@@ -8,7 +8,7 @@ A study of every direction, distance, and place reference in the Book of Mormon,
 - No direction loops: 22 north-south and 14 east-west statements are jointly satisfiable, and a solved layout satisfies all of them.
 - "Up" is always toward Nephi (south) and "down" toward Zarahemla (north) across about 60 verses, so the usage is consistent. The text alone does not settle whether that means elevation, direction, or both. The Old World usage ("up" to Jerusalem, "down" into the wilderness) follows elevation and idiom, not compass direction: the Red Sea is south of Jerusalem.
 - Only eleven numeric travel times exist in the whole book; only one pair of places gets two different numbers.
-- 24 tests: 18 consistent, 1 unresolved tension, 1 minor tension, 4 notes.
+- 20 tests: 18 consistent, 1 unresolved tension, 1 minor tension. Four further entries are notes on open points, not tests.
   - Tension: Nephihah. Alma 51:25 says Amalickiah would not attack it, 51:26 lists it among cities he took, and Alma 59 has it still Nephite until it falls in the thirtieth year.
   - Minor: the neck's width, a day and a half (Alma 22:32) versus a day (Helaman 4:7), possibly two different lines.
 
