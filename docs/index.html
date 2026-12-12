@@ -382,7 +382,7 @@ function buildMap(){
     var bg=k==='contested'?'repeating-linear-gradient(45deg,var(--contested) 0 3px,transparent 3px 6px)':'var('+SIDE_VAR[k]+')';
     rail.appendChild(el('div','row','<i class="sw sq" style="background:'+bg+'"></i>'+esc(MP.sides[k])));
   });
-  rail.appendChild(el('p','hint','Colors by holder when an era is picked. In "All Eras", regions use their group color.'));
+  rail.appendChild(el('p','hint','Colors by holder when an era is picked. In "All Eras," regions use their group color.'));
   rail.appendChild(el('h3','','Markers'));
   rail.appendChild(el('div','hint','<svg width="150" height="62" aria-hidden="true" style="color:var(--ink)"><circle cx="8" cy="9" r="5.5" fill="currentColor"/><text x="20" y="13" font-size="12" fill="currentColor">city</text><path d="M78 3.5L83.5 13.5H72.5Z" fill="currentColor"/><text x="90" y="13" font-size="12" fill="currentColor">hill</text><path d="M3 26L8 34L13 26" fill="none" stroke="currentColor" stroke-width="2"/><text x="20" y="34" font-size="12" fill="currentColor">valley</text><rect x="74" y="25" width="8" height="8" fill="currentColor"/><text x="90" y="34" font-size="12" fill="currentColor">place</text><text x="3" y="55" font-size="12" font-style="italic" fill="currentColor">Land name</text></svg>'));
 
