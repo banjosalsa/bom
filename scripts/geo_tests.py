@@ -12,7 +12,7 @@ def build_tests(ctx):
         detail=[
             f"The longest north-to-south chain the text supports is: {L(ns_chain[0])}.",
             f"The longest west-to-east chain is: {L(ew_chain[0])}.",
-            f"Cycles found: north-south {len(ctx['cyc']['ns_all'])}, east-west {len(ctx['cyc']['ew_all'])}. I then built a layout from the constraints; it violates {ctx['viol'][0]} of {ctx['n_ns_c']} north-south and {ctx['viol'][1]} of {ctx['n_ew_c']} east-west rules (see the Map view).",
+            f"Cycles found: north-south {len(ctx['cyc']['ns_all'])}, east-west {len(ctx['cyc']['ew_all'])}. A hand-placed map was then checked against all {ctx['nns']} north-south and {ctx['new']} east-west statements. It breaks {ctx['viol'][0]} north-south and {ctx['viol'][1]} east-west ones (see the Approximate Map & Timeline).",
             "Caveat: the text gives few absolute directions. Most are “A is north of B” pairs, so this is a test for contradictions, not a proof that the map is unique."],
         rows=[dict(label='Desolation is north of Bountiful', v=['ALMA 22:31', '3 NEPHI 3:23']),
               dict(label='Zarahemla is south of Bountiful', v=['3 NEPHI 3:23', 'HELAMAN 1:23']),
@@ -23,15 +23,15 @@ def build_tests(ctx):
     T.append(dict(
         id='D2', group='Direction', verdict='consistent',
         title="\"Up\" and \"down\" are used consistently",
-        summary="Across about 60 verses, travel toward Nephi and the southern wilderness is always “up”, and travel toward Zarahemla, Jershon, and Desolation is always “down”. I found no reversal, so the usage is internally consistent. The Old World verses follow a separate usage: “up” to Jerusalem and “down” away from it into the wilderness. That Old World usage matches elevation and the Hebrew Bible idiom of going “up” to Jerusalem, not a compass direction. The text alone does not settle whether the New World “up/down” means elevation, direction, or both.",
-        detail=["I searched every motion verb followed by “up” or “down” and a place name. Nephi and Zarahemla are the two best-attested endpoints, and the usage never flips.",
+        summary="Across about 60 verses, travel toward Nephi and the southern wilderness is always “up”, and travel toward Zarahemla, Jershon, and Desolation is always “down”. No reversal turned up, so the usage is internally consistent. The Old World verses follow a separate usage: “up” to Jerusalem and “down” away from it into the wilderness. That Old World usage matches elevation and the Hebrew Bible idiom of going “up” to Jerusalem, not a compass direction. The text alone does not settle whether the New World “up/down” means elevation, direction, or both.",
+        detail=["The project involved a search across every motion verb followed by “up” or “down” and a place name. Nephi and Zarahemla are the two best-attested endpoints, and the usage never flips.",
                 "One edge case: 3 Nephi 6:25 has a complaint “came up unto the land of Zarahemla”. The origin is not stated, so it cannot be tested.",
                 "Mosiah 7:6 has Ammon go “down into the land of Nephi” from the hill north of Shilom. That is a local descent into the city, so it fits.",
                 "Mormon 4:1 has the Nephites go “up” out of Desolation toward the Lamanites, while Mormon 3:7 and 4:19 have the Lamanites “come down” on Desolation. That pattern matches the rest: the south is higher.",
                 "The rule holds even in side remarks: Alma 22:31 has the Mulekites come “up into the south wilderness” from the north, Alma 27:26 has the Ammonites go “down into the land of Jershon” from the southern border, and Alma 2:24 calls Minon “above the land of Zarahemla, in the course of the land of Nephi”.",
                 "Untestable cases: Ether 7:5 and 14:11 have armies come “up unto the land of Moron” without saying where from.",
                 "Old World, checked against real geography: the Red Sea is south of Jerusalem, so “came down by the borders near the shore of the Red Sea” (1 Nephi 2:5) cannot mean north. It fits elevation: Jerusalem sits in the hills at roughly 2,500 ft (750 m), and the route to the Gulf of Aqaba descends through the Judean wilderness and the Dead Sea and Arabah rift to sea level. “Up to Jerusalem” also fits the common Hebrew idiom, which is used from any direction.",
-                "Limit: in the New World I mapped “up” to south and “down” to north because that is how the verses line up. A higher Nephi would explain the same pattern, so the test shows the usage never flips, not which meaning the author intended. The north-south constraints rest on explicit “northward” and “southward” statements. The one place that leans on elevation-style wording is the inferred relation putting Minon south of Zarahemla (“above”, Alma 2:24), which is already marked inferred."],
+                "Limit: in the New World, “up” was mapped to south and “down” to north because that is how the verses line up. A higher Nephi would explain the same pattern, so the test shows the usage never flips, not which meaning the author intended. The north-south constraints rest on explicit “northward” and “southward” statements. The one place that leans on elevation-style wording is the inferred relation putting Minon south of Zarahemla (“above”, Alma 2:24), which is already marked inferred."],
         rows=[dict(label=f"{d} {pl}: {sense}", v=vs) for d, pl, vs, sense in ctx['UPDOWN']]))
 
     T.append(dict(
@@ -123,7 +123,7 @@ def build_tests(ctx):
         summary="Down to the Red Sea borders, three days in the wilderness to a valley by a river that empties into the Red Sea, four days south-southeast to Shazer, many days on “nearly the same course” to Nahom, then “nearly eastward” to Bountiful. The headings never double back.",
         detail=["The text's own stated headings are SSE, “nearly the same course as in the beginning”, and then “nearly eastward”. Together they describe one turn, from south-southeast to east.",
                 "The whole overland trip is given as eight years in the wilderness (1 Nephi 17:4), which is a duration and not comparable to the day counts.",
-                "I did not map this onto any real-world place, as asked."],
+                "No attempt was made to map this onto any real-world place."],
         rows=[dict(label='Three days; valley by a river; near the Red Sea', v=['1 NEPHI 2:5', '1 NEPHI 2:6']),
               dict(label='Four days nearly south-southeast to Shazer', v=['1 NEPHI 16:13']),
               dict(label='Same course to Nahom', v=['1 NEPHI 16:33', '1 NEPHI 16:34']),
@@ -135,7 +135,7 @@ def build_tests(ctx):
         id='X1', group='Cross-reference', verdict='consistent',
         title='Where did the Mulekites first land? The text answers it',
         summary="Alma 22:30-31 puts their first landing in the north, in the land of the Jaredite bones, and then says “they came from there up into the south wilderness”. Helaman 6:10 agrees (“the Lord did bring Mulek into the land north”). Omni 1:16 is a compressed summary of the same history.",
-        detail=["Correction to my first pass: I had flagged this as a minor tension and said no verse states the migration south. Alma 22:31 states it in its first clause. The “they” follows directly from “the people of Zarahemla... the place of their first landing”, so it refers to them.",
+        detail=["Correction to the first pass: it had been flagged as a minor tension, with the claim that no verse states the migration south. Alma 22:31 states it in its first clause. The “they” follows directly from “the people of Zarahemla... the place of their first landing”, so it refers to them.",
                 "Omni 1:16 says they were brought “into the land where Mosiah discovered them; and they had dwelt there from that time forth”. Read against Alma 22:31, “the land” is the land in general and the dwelling is from their arrival in it, with the move south left out.",
                 "This also explains Omni 1:21: the people of Zarahemla were the ones who “discovered” the last Jaredite, Coriantumr, which fits their having landed in the north."],
         rows=[dict(label='"the place of their first landing" (north, by Desolation)', v=['ALMA 22:30']),
@@ -170,7 +170,7 @@ def build_tests(ctx):
         id='X4', group='Cross-reference', verdict='consistent',
         title='The scouts: did they think they had found Zarahemla?',
         summary="Mosiah 8:8 says Limhi's scouts “found not the land of Zarahemla”. Mosiah 21:26 says they found the bones land and, “having supposed it to be the land of Zarahemla”, went home.",
-        detail=["On a closer reading this is not a tension. Mosiah 8:8 is Limhi speaking after Ammon has arrived, so he now knows the scouts missed Zarahemla. Mosiah 21:26 is the narrator explaining what the scouts believed at the time. Both statements are true together; I had over-flagged it in the first pass.",
+        detail=["On a closer reading this is not a tension. Mosiah 8:8 is Limhi speaking after Ammon has arrived, so he now knows the scouts missed Zarahemla. Mosiah 21:26 is the narrator explaining what the scouts believed at the time. Both statements are true together; the first pass over-flagged it.",
                 "It also shows the scouts were lost, which fits Mosiah 21:25."],
         rows=[dict(label='"found not the land of Zarahemla"', v=['MOSIAH 8:8']),
               dict(label='"having supposed it to be the land of Zarahemla"', v=['MOSIAH 21:26'])]))
@@ -223,7 +223,7 @@ def build_tests(ctx):
         id='N0', group='Distance', verdict='note',
         title='Every travel-time number in the text',
         summary="The whole book gives only eleven numeric travel times. Only one pair of places, the two seas across the neck, gets two different numbers. That is why a triangle test of the kind “A-B plus B-C versus A-C” cannot be run anywhere.",
-        detail=["I searched every verse for a number followed by “day”, “days”, or “day's” near travel words. The list: 1 Nephi 2:6 (3 days), 16:13 (4 days), Mosiah 7:4 (40 days, lost), 22:16 (2-day pursuit), 23:3 (8 days), 24:20 (one day, “traveled all day”), 24:25 (12 days), Alma 8:6 (3 days), Alma 22:32 (a day and a half), Helaman 4:7 (a day), Ether 6:11 (344 days at sea). Everything else is “many days” or a duration of a battle or a stay.",
+        detail=["The project involved a search across every verse for a number followed by “day”, “days”, or “day's” near travel words. The list: 1 Nephi 2:6 (3 days), 16:13 (4 days), Mosiah 7:4 (40 days, lost), 22:16 (2-day pursuit), 23:3 (8 days), 24:20 (one day, “traveled all day”), 24:25 (12 days), Alma 8:6 (3 days), Alma 22:32 (a day and a half), Helaman 4:7 (a day), Ether 6:11 (344 days at sea). Everything else is “many days” or a duration of a battle or a stay.",
                 "Mosiah 23:3, 24:20 and 24:25 chain into one route (21 days), but no other route connects the same endpoints with a number, so there is nothing to check them against."],
         rows=[dict(label='Old World', v=['1 NEPHI 2:6', '1 NEPHI 16:13']),
               dict(label='Nephi to Zarahemla region', v=['MOSIAH 7:4', 'MOSIAH 22:16', 'MOSIAH 23:3', 'MOSIAH 24:20', 'MOSIAH 24:25']),
@@ -238,7 +238,7 @@ def build_tests(ctx):
         detail=["The clash is inside one sentence-flow. 51:25 describes the method: keep the army down by the seashore and leave a garrison in each city taken. 51:26 opens “And thus he went on”, meaning by that method, and then names the one city 51:25 said he avoided.",
                 "The rest of the 51:26 list checks out against later chapters. Moroni was taken in 51:23 and is still the Lamanite base in 62:25 and 62:32-34. Mulek is held until Moroni retakes it (52:2, 52:26). Gid is held until Alma 55. Morianton is still a Lamanite stronghold in 55:33. Lehi is still Lamanite when Moroni marches on it after Nephihah (62:30). Omner is never mentioned again. Only Nephihah breaks the pattern.",
                 "Positive evidence that Nephihah stayed Nephite. 51:24: refugees from Moroni flee to it. 56:25, in Helaman's account of the 26th-27th years: the western Lamanites “durst not... cross the head of Sidon, over to the city of Nephihah”, which only makes sense if it was not theirs. 59:5: its people are “gathered together from the city of Moroni and the city of Lehi and the city of Morianton”, the very cities the Lamanites took. 59:9: Moroni thought it “easier to keep the city from falling... than to retake it”, which assumes it had not fallen. 59:11: only now is it “lost”.",
-                "Correction to my earlier write-up: I leaned on the fact that no recapture of Nephihah is recorded between Alma 51 and 59. That is weak evidence. The book also never narrates the retaking of Morianton, Omner, or Lehi; it only says Moroni pursued the Lamanites “from city to city” (62:32). The positive statements above are what carry the case.",
+                "Correction to the earlier write-up: it leaned on the fact that no recapture of Nephihah is recorded between Alma 51 and 59. That is weak evidence. The book also never narrates the retaking of Morianton, Omner, or Lehi; it only says Moroni pursued the Lamanites “from city to city” (62:32). The positive statements above are what carry the case.",
                 "Readings that would reconcile it, none stated in the text: (1) 51:26 is a summary list of the region and “the city of Nephihah” was included by mistake, which is the simplest fit, since it is the only entry the later chapters contradict; (2) Nephihah fell soon after 51:25 and was retaken off the record before Helaman's 26th-27th-year report, a window of about a year; (3) 50:14 calls it “the city, or the land, Nephihah”, so the Lamanites might have taken part of the land and not the city. But 51:26 says “the city of Nephihah” outright, so this reading is weak.",
                 "Location side-note: 51:26 calls all six cities “on the east borders by the seashore”. 51:25 contrasts Nephihah with the seashore, 50:14 puts it inland between Moroni and Aaron, and 62:25 has Lamanites flee from Nephihah “into the land of Moroni, which was in the borders by the seashore”. Nephihah is again the outlier in that list.",
                 "Verdict: a real tension that the text leaves unresolved. It reads most like a slip in one list, not a broken geography or timeline."],
@@ -289,7 +289,7 @@ def build_tests(ctx):
         id='M3', group='Naming', verdict='note',
         title='East-coast order: Bountiful, Gid, then Mulek?',
         summary="Helaman 5:15 has Nephi and Lehi preach at Bountiful, then Gid, then Mulek. Elsewhere Mulek is the city next to Bountiful (Alma 51:28, 52:20), so the preachers went past Mulek or took another road.",
-        detail=["Not a contradiction: travelling preachers need not go in map order, and the text never says which of Gid and Mulek is further north. I note it because Alma 51:26 lists the cities as the Lamanites took them heading north, and there Gid comes before Mulek."],
+        detail=["Not a contradiction: travelling preachers need not go in map order, and the text never says which of Gid and Mulek is further north. It is noted here because Alma 51:26 lists the cities as the Lamanites took them heading north, and there Gid comes before Mulek."],
         rows=[dict(label='Bountiful, then Gid, then Mulek', v=['HELAMAN 5:14', 'HELAMAN 5:15']),
               dict(label='Mulek is last before Bountiful; "plains between the two cities"', v=['ALMA 51:26', 'ALMA 51:28', 'ALMA 52:20'])]))
 
@@ -297,7 +297,7 @@ def build_tests(ctx):
         id='M4', group='Naming', verdict='note',
         title='The city of Aaron is far from Ammonihah',
         summary="Alma 8:13 has Alma leave Ammonihah, west of the Sidon, heading for the city of Aaron. Alma 50:14 later places Nephihah between Aaron and the coastal city Moroni, which puts Aaron toward the east.",
-        detail=["Either Alma set out on a long trip across the land, or there are two places called Aaron. The text says nothing about the distance, and Alma turns back “speedily” after the angel appears (8:18), so this cannot be tested. I list it as an open point, not a tension."],
+        detail=["Either Alma set out on a long trip across the land, or there are two places called Aaron. The text says nothing about the distance, and Alma turns back “speedily” after the angel appears (8:18), so this cannot be tested. It is listed as an open point, not a tension."],
         rows=[dict(label='Alma heads from Ammonihah toward Aaron', v=['ALMA 8:13', 'ALMA 8:18']),
               dict(label='Nephihah between Moroni (east sea) and Aaron', v=['ALMA 50:13', 'ALMA 50:14'])]))
     order = {'Direction': 0, 'Distance': 1, 'Cross-reference': 2, 'Naming': 3}
