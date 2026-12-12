@@ -12,15 +12,15 @@ A study of every direction, distance, and place reference in the Book of Mormon,
   - Tension: Nephihah. Alma 51:25 says Amalickiah would not attack it, 51:26 lists it among cities he took, and Alma 59 has it still Nephite until it falls in the thirtieth year.
   - Minor: the neck's width, a day and a half (Alma 22:32) versus a day (Helaman 4:7), possibly two different lines.
 
-The text gives few absolute directions and very few numbers, so passing means no contradiction was found, not that the geography is unique.
+The text gives few absolute directions and very few numbers, so passing means the project found no contradiction, not that the geography is unique.
 
 ### Second-pass corrections
 
 - Mulekite landing: no longer a tension. Alma 22:31 states the move: "they came from there up into the south wilderness".
 - Limhi's scouts (Mosiah 8:8 vs 21:26): not a tension; one verse is hindsight, the other what they believed.
 - Alma's route from Mormon to Zarahemla is 8 + 1 + 12 = 21 days, not 20.
-- The three days in 1 Nephi 2:6 are not clearly counted from Jerusalem; marked inferred.
-- Constraint map: region anchors were inverted, so places without stated directions sat in the wrong half. Fixed.
+- The text does not clearly count the three days in 1 Nephi 2:6 from Jerusalem; the project marks that inferred.
+- Constraint map: the map had inverted its region anchors, so places without stated directions sat in the wrong half. Fixed.
 - Added: Manti on the southern strip by the head of the Sidon (Alma 22:27); the Ether/Mormon route order match; the 3 Nephi destruction check; the Gideon-Manti meeting told twice.
 
 ## Approximate Map & Timeline

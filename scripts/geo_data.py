@@ -245,7 +245,7 @@ RELS = [
  ("cumorah","route","jordan",None,["MORMON 5:7","MORMON 6:2","MORMON 6:4"],"Flight again, then the gathering at Cumorah","explicit"),
  ("cumorah","S","ripliancum",None,["ETHER 15:8","ETHER 15:10","ETHER 15:11"],"Shiz flees “southward” from Ripliancum to Ogath; Coriantumr camps by hill Ramah","inferred"),
  ("mormon","route","zarahemla",None,["MOSIAH 18:34","MOSIAH 23:3","MOSIAH 24:20","MOSIAH 24:25"],"Alma's people: 8 days to Helam, 1 day to the valley of Alma, 12 days to Zarahemla","explicit"),
- ("jacobugath","in","land_north",None,["3 NEPHI 7:12","3 NEPHI 9:9"],"King Jacob's band flees “into the northernmost part of the land”; their city Jacobugath is later burned","inferred"),
+ ("jacobugath","in","land_north",None,["3 NEPHI 7:12","3 NEPHI 9:9"],"King Jacob's band flees “into the northernmost part of the land”; fire later burns their city Jacobugath","inferred"),
 ]
 
 # up/down usage observations (for the elevation-consistency test)
@@ -260,5 +260,5 @@ UPDOWN = [
  ("down","Jershon",["ALMA 27:26"],"From the southern border wilderness the Ammonites “went down into the land of Jershon”"),
  ("above","Minon",["ALMA 2:24"],"Minon is “above the land of Zarahemla, in the course of the land of Nephi”"),
  ("up/down","Jerusalem (Old World)",["1 NEPHI 3:9","1 NEPHI 4:1","1 NEPHI 4:34","1 NEPHI 5:1","1 NEPHI 2:5"],"“up” to Jerusalem and “down” into the wilderness. This follows elevation and idiom, not compass direction (the Red Sea is south of Jerusalem)"),
- ("down","Middoni",["ALMA 20:7"],"Middoni lies below Ishmael; Aaron/Ammon in Middoni are later reached “up” from the Nephi side (ALMA 22:3)"),
+ ("down","Middoni",["ALMA 20:7"],"Middoni lies below Ishmael; later, travelers from the Nephi side go “up” to reach Aaron and Ammon in Middoni (ALMA 22:3)"),
 ]

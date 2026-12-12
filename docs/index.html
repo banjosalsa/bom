@@ -168,7 +168,7 @@ main{flex:1;min-height:0;position:relative}
   <section class="view on" id="v-home"><div class="pad"><div class="wrap home" id="home-body"></div></div></section>
   <section class="view" id="v-graph">
     <aside class="rail" id="rail-graph"></aside>
-    <div class="canvas"><div class="maphint">Places are positioned to show links, not real locations.</div><svg id="svg-graph" role="img" aria-label="Force-directed graph of places and their stated relations"></svg>
+    <div class="canvas"><div class="maphint">The layout positions places to show links, not real locations.</div><svg id="svg-graph" role="img" aria-label="Force-directed graph of places and their stated relations"></svg>
       <div class="legend" id="legend-graph"></div></div>
     <aside class="evid" id="evid-graph"><p class="hint">Click a place to see every relation and verse that involves it. Click a link to see its evidence. Drag nodes to rearrange; scroll to zoom.</p></aside>
   </section>
@@ -210,7 +210,7 @@ function edgeTitle(e){
 fetch('geo_out.json').then(function(r){return r.json();}).then(function(d){
   D=d; d.nodes.forEach(function(n){NODE[n.id]=n;}); EDGES=d.edges; REG=d.regions;
   tiles(); buildHome(); buildGraph(); buildMap(); buildLoc(); buildTests(); buildAbout(); route();
-}).catch(function(e){document.body.insertAdjacentHTML('beforeend','<p style="padding:20px">The data file could not be loaded: '+esc(e.message)+'</p>');});
+}).catch(function(e){document.body.insertAdjacentHTML('beforeend','<p style="padding:20px">The page could not load the data file: '+esc(e.message)+'</p>');});
 
 function tiles(){
   var s=D.stats, t=document.getElementById('tiles');
@@ -503,7 +503,7 @@ function eraPanel(){
   document.getElementById('tl-title').textContent=E?E.label:'All Eras';
   document.getElementById('tl-when').textContent=E?E.when:'Every place at once';
   if(!E){
-    host.innerHTML='<h2>All Eras</h2><p class="sub">Every place the text locates, shown together.</p><p>Drag the timeline to see the land era by era. Each stop shows only the places named in that part of the book, colors regions by who holds them, and draws the journeys and campaigns, with the verses below.</p><p class="hint">Click any region, city, or feature for its relations and verses. Toggle the stated-direction arrows in the left panel to see exactly what the map is built from.</p>';
+    host.innerHTML='<h2>All Eras</h2><p class="sub">Every place the text locates, shown together.</p><p>Drag the timeline to see the land era by era. Each stop shows only the places named in that part of the book, colors regions by who holds them, and draws the journeys and campaigns, with the verses below.</p><p class="hint">Click any region, city, or feature for its relations and verses. Toggle the stated-direction arrows in the left panel to see exactly what the map rests on.</p>';
     return;
   }
   host.appendChild(el('h2','',esc(E.label)));
@@ -621,7 +621,7 @@ function buildTests(){
   var host=document.getElementById('tests-body'); host.innerHTML='';
   host.appendChild(el('h2','','Consistency Tests'));
   var c=D.tests.filter(function(t){return t.verdict==='consistent';}).length, m=D.tests.filter(function(t){return t.verdict==='minor tension';}).length, tn=D.tests.filter(function(t){return t.verdict==='tension';}).length, nt=D.tests.filter(function(t){return t.verdict==='note';}).length;
-  host.appendChild(el('p','', '<b>'+c+' of '+D.tests.length+'</b> tests came out consistent. <b>'+tn+'</b> is a real tension the text leaves unresolved (Nephihah), <b>'+m+'</b> is a minor numeric tension (the width of the neck), and <b>'+nt+'</b> are notes on open points. No place is put in two incompatible positions.'));
+  host.appendChild(el('p','', '<b>'+c+' of '+D.tests.length+'</b> tests came out consistent. <b>'+tn+'</b> is a real tension the text leaves unresolved (Nephihah), <b>'+m+'</b> is a minor numeric tension (the width of the neck), and <b>'+nt+'</b> are notes on open points. The layout puts no place in two incompatible positions.'));
   var last='';
   D.tests.forEach(function(t){
     if(t.group!==last){host.appendChild(el('div','grp',esc(t.group))); last=t.group;}
@@ -644,37 +644,37 @@ function buildHome(){
   var link=function(id,txt){return '<a href="#tests" data-go="tests:'+id+'">'+txt+'</a>';};
   host.innerHTML=
    '<h2>Project Overview</h2>'+
-   '<p>A study of every direction, distance, and place reference in the Book of Mormon, linked into one web and tested for contradictions. It is built only from the text, with no outside maps, no commentary, and no real-world locations.</p>'+
+   '<p>A study of every direction, distance, and place reference in the Book of Mormon, linked into one web and tested for contradictions. It draws only on the text, with no outside maps, no commentary, and no real-world locations.</p>'+
    '<h2>Internal Consistency Testing</h2>'+
    '<p>Does the text contradict itself about where things are? For example, if one verse puts A three days from B, another puts B one day from C, and a third puts A ten days from C, those statements cannot all be true. This project collects the verses that locate places, links them into a web of '+s.nodes+' places and '+s.edges+' relations, and checks them against each other.</p>'+
    '<h2>Results</h2><ul>'+
    '<li><b>Directions never go in circles.</b> The text gives '+s.ns_constraints+' north-south and '+s.ew_constraints+' east-west statements. A circular chain (A north of B, B north of C, C north of A) would be impossible, and none exists. One hand-placed map fits all of them at once.</li>'+
-   '<li><b>&ldquo;Up&rdquo; and &ldquo;down&rdquo; are used consistently.</b> Across about 60 verses, going toward Nephi is always &ldquo;up&rdquo; and going toward Zarahemla is always &ldquo;down.&rdquo; The text alone does not say whether that means elevation, direction, or both.</li>'+
+   '<li><b>The text uses &ldquo;up&rdquo; and &ldquo;down&rdquo; consistently.</b> Across about 60 verses, going toward Nephi is always &ldquo;up&rdquo; and going toward Zarahemla is always &ldquo;down.&rdquo; The text alone does not say whether that means elevation, direction, or both.</li>'+
    '<li><b>Travel times are scarce.</b> Only eleven numeric travel times appear in the whole book, and only one pair of places gets two different numbers.</li>'+
    '<li><b>'+c+' of '+N+' tests came out consistent.</b> The rest are notes or the tension'+((tn&&mn)?'s':'')+' below.</li>'+
    (tn?'<li><b>One unresolved tension:</b> '+link(tn.id,'Nephihah')+'. Alma 51 both says Amalickiah would not attack it and lists it among the cities he took, while Alma 59 has it still Nephite.</li>':'')+
    (mn?'<li><b>One minor tension:</b> '+link(mn.id,'the width of the narrow neck')+', given as a day and a half in one verse and a day in another. They may describe two different lines.</li>':'')+
    '</ul>'+
    '<h2>Limitations</h2>'+
-   '<p>Passing a test means no contradiction was found, not that the geography is uniquely determined. The text gives few absolute directions and very few numbers. Relations were chosen by reading, so one that was overlooked would not be tested. Of the '+s.edges+' relations, '+s.explicit+' are stated outright and the rest are inferred and marked as such. Positions on the Connections Diagram and the Approximate Map are not real locations.</p>'+
+   '<p>Passing a test means the project found no contradiction, not that the text pins down the geography uniquely. The text gives few absolute directions and very few numbers. Relations come from close reading, so a relation the reading overlooked goes untested. Of the '+s.edges+' relations, the text states '+s.explicit+' outright; the project infers the rest and marks them as such. Positions on the Connections Diagram and the Approximate Map are not real locations.</p>'+
    '<h2>Explore</h2><div class="gocards">'+
    [['graph','Connections Diagram','Every place and the relations between them. Click a place or a link to see its verses.'],
     ['map','Approximate Map & Timeline','A hand-placed sketch that fits every stated direction, with a timeline of seven eras.'],
     ['loc','Verses by Location','Each place with the verses that name it alongside a direction, distance, border, or movement cue.'],
     ['tests','Consistency Tests','All '+N+' tests, with the evidence for each.'],
-    ['about','Method','How the relations were built, and the limits.']].map(function(x){
+    ['about','Method','How the project built the relations, and the limits.']].map(function(x){
       return '<button type="button" class="gocard" data-go="'+x[0]+'"><b>'+esc(x[1])+'</b>'+esc(x[2])+'</button>';}).join('')+
    '</div>';
 }
 function buildAbout(){
   var s=D.stats, host=document.getElementById('about-body');
   host.innerHTML='<h2>Method</h2><ol class="method">'+
-   '<li><b>Source.</b> Only the Book of Mormon text in the project was used. No outside maps, commentary, or real-world locations.</li>'+
-   '<li><b>Extraction.</b> A pattern pass flagged verses with direction words, borders, distances, journeys, and movement near place names. The flagged verses were then read in order, and '+s.edges+' relations among '+s.nodes+' places were curated. '+s.explicit+' are stated outright; the rest are marked <i>inferred</i> and drawn with long dashes.</li>'+
+   '<li><b>Source.</b> The project used only the Book of Mormon text. No outside maps, commentary, or real-world locations.</li>'+
+   '<li><b>Extraction.</b> A pattern pass flagged verses with direction words, borders, distances, journeys, and movement near place names. The project then read the flagged verses in order and curated '+s.edges+' relations among '+s.nodes+' places. The text states '+s.explicit+' outright; the project marks the rest <i>inferred</i> and draws them with long dashes.</li>'+
    '<li><b>Relation types.</b> Direction (A is north, south, east, or west of B), borders/near, contains, travel time, journey, listed-together, and tension. Each relation links to its verses.</li>'+
-   '<li><b>Tests.</b> Direction statements were treated as a strict ordering on two axes and checked for loops: '+s.ns_constraints+' north-south and '+s.ew_constraints+' east-west statements, no loops. The Map places every location by hand and is checked automatically so that every stated direction holds; regions have no borders in the text, so they are drawn as soft areas around their places. The timeline shows which places each era names, who holds them, and the journeys, with verses. Every numeric travel time in the book (eleven of them) was collected; only one pair of places gets two different numbers. The rest are cross-reference checks written up by hand, with the evidence attached.</li>'+
-   '<li><b>Limits.</b> The text gives few absolute directions and very few numbers, so passing the tests means no contradiction was found, not that the geography is uniquely determined. Place lists were curated by reading, so an overlooked relation would not be tested. The verse index lists every verse that names a place with a cue, so you can check for yourself.</li>'+
-   '<li><b>Second pass.</b> A slower reread corrected three first-pass calls: the Mulekite landing (Alma 22:31 states the move south), Limhi&rsquo;s scouts (not a tension), and the Alma-route total (21 days, not 20). It added the Nephihah tension, the matching Ether/Mormon route order, the 3 Nephi destruction check, and the repeated Gideon-Manti meeting.</li><li><b>Inferred relations.</b> Where a verse implies but does not state a direction (for example Minon being "above" Zarahemla toward Nephi), it is marked inferred. Remove them and no result changes: the loop test passes with explicit relations alone.</li></ol>';
+   '<li><b>Tests.</b> The project treated direction statements as a strict ordering on two axes and checked them for loops: '+s.ns_constraints+' north-south and '+s.ew_constraints+' east-west statements, no loops. The Map places every location by hand, and an automatic check confirms that every stated direction holds; the text gives regions no borders, so the map draws them as soft areas around their places. The timeline shows which places each era names, who holds them, and the journeys, with verses. The project collected every numeric travel time in the book (eleven of them); only one pair of places gets two different numbers. The rest are cross-reference checks written up by hand, with the evidence attached.</li>'+
+   '<li><b>Limits.</b> The text gives few absolute directions and very few numbers, so passing the tests means the project found no contradiction, not that the text determines the geography uniquely. The project curated place lists by reading, so an overlooked relation would go untested. The verse index lists every verse that names a place with a cue, so you can check for yourself.</li>'+
+   '<li><b>Second pass.</b> A slower reread corrected three first-pass calls: the Mulekite landing (Alma 22:31 states the move south), Limhi&rsquo;s scouts (not a tension), and the Alma-route total (21 days, not 20). It added the Nephihah tension, the matching Ether/Mormon route order, the 3 Nephi destruction check, and the repeated Gideon-Manti meeting.</li><li><b>Inferred relations.</b> Where a verse implies but does not state a direction (for example Minon being "above" Zarahemla toward Nephi), the project marks it inferred. Remove them and no result changes: the loop test passes with explicit relations alone.</li></ol>';
 }
 })();
 </script>
