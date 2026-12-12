@@ -191,6 +191,7 @@ PAT = {
  'david': r"land of David", 'joshua': r"land of Joshua", 'teancum_c': r"city (?:of )?Teancum|city Teancum", 'boaz': r"city Boaz", 'cumorah': r"Cumorah|hill Ramah",
  'nimrod': r"valley (?:of )?Nimrod|valley Nimrod", 'moriancumer': r"Moriancumer", 'moron': r"land of Moron", 'ablom': r"Ablom", 'ripliancum': r"Ripliancum", 'ogath': r"Ogath",
  'corihor': r"land of Corihor|valley of Corihor", 'shurr': r"valley of Shurr", 'comnor': r"hill Comnor", 'agosh': r"Agosh",
+ 'riplah': r"Riplah", 'siron': r"\bSiron\b", 'akish': r"wilderness of Akish",
 }
 DIRW = re.compile(r"\b(north|south|east|west|northward|southward|eastward|westward|northern|southern|eastern|western)\b", re.I)
 REL = re.compile(r"\b(borders?|bordering|near|nearer|by the (?:sea|river|seashore|waters)|seashore|narrow|round about|beyond|between|joining|joined|toward|towards|head of)\b", re.I)

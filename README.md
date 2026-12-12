@@ -4,11 +4,11 @@ A study of every direction, distance, and place reference in the Book of Mormon,
 
 ## Result
 
-- 82 places and 118 curated relations, each linked to its verses.
-- No direction loops: 22 north-south and 14 east-west statements are jointly satisfiable, and a solved layout satisfies all of them.
-- "Up" is always toward Nephi (south) and "down" toward Zarahemla (north) across about 60 verses, so the usage is consistent. The text alone does not settle whether that means elevation, direction, or both. The Old World usage ("up" to Jerusalem, "down" into the wilderness) follows elevation and idiom, not compass direction: the Red Sea is south of Jerusalem.
-- Only eleven numeric travel times exist in the whole book; only one pair of places gets two different numbers.
-- 20 tests: 18 consistent, 1 unresolved tension, 1 minor tension. Four further entries are notes on open points, not tests.
+- 86 places and 138 curated relations, each linked to its verses.
+- No direction loops: 23 north-south and 18 east-west statements are jointly satisfiable, and the hand-placed map satisfies all of them.
+- "Up" is always toward Nephi (south) and "down" toward Zarahemla (north) across about 60 verses, so the usage is consistent. The text also goes "down" to the seashore in either compass direction (Alma 52:22-23, 62:32) and "up" and "down" mountains, so the words follow elevation: the land of Nephi was higher ground. The Old World usage ("up" to Jerusalem, "down" toward the Red Sea, which is south) follows elevation too. "Go up to battle" is an idiom that either side uses.
+- Only twelve numeric travel times exist in the whole book; only one pair of places gets two different numbers.
+- 20 tests: 18 consistent, 1 unresolved tension, 1 minor tension. Five further entries are notes on open points, not tests.
   - Tension: Nephihah. Alma 51:25 says Amalickiah would not attack it, 51:26 lists it among cities he took, and Alma 59 has it still Nephite until it falls in the thirtieth year.
   - Minor: the neck's width, a day and a half (Alma 22:32) versus a day (Helaman 4:7), possibly two different lines.
 
@@ -22,6 +22,18 @@ The text gives few absolute directions and very few numbers, so passing means th
 - The text does not clearly count the three days in 1 Nephi 2:6 from Jerusalem; the project marks that inferred.
 - Constraint map: the map had inverted its region anchors, so places without stated directions sat in the wrong half. Fixed.
 - Added: Manti on the southern strip by the head of the Sidon (Alma 22:27); the Ether/Mormon route order match; the 3 Nephi destruction check; the Gideon-Manti meeting told twice.
+
+### Third-pass additions and corrections
+
+A fresh scan of every verse for direction, border, distance, travel-time, and up/down cues, then a check of every relation and test against its verses.
+
+- Added places: Hill Riplah (east bank of the Sidon near Manti, Alma 43:31-35), Siron (Alma 39:3), the wilderness of Akish, and the eastern seashore of Coriantumr's last war (Ether 14).
+- Added relations: the land of first inheritance on the west coast (Alma 22:28); the west sea west of Zarahemla (Alma 22:28); Bountiful running from the east sea to the west sea (Alma 22:33); Antionum bordering the southern wilderness (Alma 31:3); Judea and Antiparah by the west sea (Alma 53:22, 56:31); Shilom on the way from Nephi toward Zarahemla (Mosiah 7:5-6, 22:11); and the Ether 14 campaign (Akish, Agosh, east to the seashore, Corihor, Comnor, Ripliancum).
+- New travel time: about a day of pursuit from Amnihu to the valley of Gideon (Alma 2:19-20). The total is now twelve.
+- New note M5: Alma 53:6 calls Mulek, beside Bountiful, a stronghold "in the land of Nephi," while Alma 52:12 treats that front as the land of Zarahemla.
+- Up/down test rewritten: the seashore verses rule out a pure compass reading, and Ether 7:5 and 14:11 do name their origins (Nehor and the wilderness of Akish).
+- Corrections: the Middoni note had the direction backward (Alma 22:3 has Ammon come "up out of Middoni" to Nephi); the project now marks Lehi north of Moroni and the south wilderness south of Manti as inferred; Alma 24:1 lists Amulon and Helam together but never says they border; Gideon is east of Zarahemla, not south-east; the Nephi-Zarahemla test title now says about 21 days; two relation notes had broken quotation marks.
+- More reused names in M1: Onidah, Gilgal, Laman, and Jordan.
 
 ## Approximate Map & Timeline
 
