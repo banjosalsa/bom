@@ -643,11 +643,11 @@ function buildHome(){
   var tn=T.filter(function(t){return t.verdict==='tension';})[0], mn=T.filter(function(t){return t.verdict==='minor tension';})[0];
   var link=function(id,txt){return '<a href="#tests" data-go="tests:'+id+'">'+txt+'</a>';};
   host.innerHTML=
-   '<h2>What This Project Is</h2>'+
+   '<h2>Project Overview</h2>'+
    '<p>A study of every direction, distance and place reference in the Book of Mormon, linked into one web and tested for contradictions. It is built only from the text, with no outside maps, no commentary and no real-world locations.</p>'+
-   '<h2>The Question It Asks</h2>'+
+   '<h2>Internal Consistency Testing</h2>'+
    '<p>Does the text contradict itself about where things are? For example, if one verse puts A three days from B, another puts B one day from C, and a third puts A ten days from C, those statements cannot all be true. This project collects the verses that locate places, links them into a web of '+s.nodes+' places and '+s.edges+' relations, and checks them against each other.</p>'+
-   '<h2>What the Tests Found</h2><ul>'+
+   '<h2>Results</h2><ul>'+
    '<li><b>Directions never go in circles.</b> The text gives '+s.ns_constraints+' north-south and '+s.ew_constraints+' east-west statements. A circular chain (A north of B, B north of C, C north of A) would be impossible, and none exists. One hand-placed map fits all of them at once.</li>'+
    '<li><b>&ldquo;Up&rdquo; and &ldquo;down&rdquo; are used consistently.</b> Across about 60 verses, going toward Nephi is always &ldquo;up&rdquo; and going toward Zarahemla is always &ldquo;down.&rdquo; The text alone does not say whether that means elevation, direction or both.</li>'+
    '<li><b>Travel times are scarce.</b> Only eleven numeric travel times appear in the whole book, and only one pair of places gets two different numbers.</li>'+
@@ -655,9 +655,9 @@ function buildHome(){
    (tn?'<li><b>One unresolved tension:</b> '+link(tn.id,'Nephihah')+'. Alma 51 both says Amalickiah would not attack it and lists it among the cities he took, while Alma 59 has it still Nephite.</li>':'')+
    (mn?'<li><b>One minor tension:</b> '+link(mn.id,'the width of the narrow neck')+', given as a day and a half in one verse and a day in another. They may describe two different lines.</li>':'')+
    '</ul>'+
-   '<h2>What the Results Do Not Show</h2>'+
+   '<h2>Limitations</h2>'+
    '<p>Passing a test means no contradiction was found, not that the geography is uniquely determined. The text gives few absolute directions and very few numbers. Relations were chosen by reading, so one that was overlooked would not be tested. Of the '+s.edges+' relations, '+s.explicit+' are stated outright and the rest are inferred and marked as such. Positions on the Connections Diagram and the Approximate Map are not real locations.</p>'+
-   '<h2>Explore the Project</h2><div class="gocards">'+
+   '<h2>Explore</h2><div class="gocards">'+
    [['graph','Connections Diagram','Every place and the relations between them. Click a place or a link to see its verses.'],
     ['map','Approximate Map & Timeline','A hand-placed sketch that fits every stated direction, with a timeline of seven eras.'],
     ['loc','Verses by Location','Each place with the verses that name it alongside a direction, distance, border or movement cue.'],
