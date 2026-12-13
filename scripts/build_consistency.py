@@ -1,4 +1,4 @@
-"""Build docs/consistency/data.json for the Internal Consistency and Timeline site.
+"""Build docs/data/consistency.json for the Book of Mormon Studies site (the non-geography tests, timeline, and lineages).
 
 Checks every cited verse exists, every keyword appears in the cited text, every arithmetic line,
 and recomputes the order of judge-year markers in Alma through 3 Nephi 2.
@@ -95,8 +95,8 @@ out = dict(tests=T, verses={r: V[r] for r in sorted(used)}, timeline=E, eras=ERA
            lineages=[dict(name=f['name'], note=f['note'], links=[dict(p=a, c=b, rel=r, v=v) for a, b, r, v, _ in f['links']], side=[dict(who=w, note=n, v=v) for w, n, v, _ in f['side']]) for f in LIN],
            judgeScan=dict(count=len(marks), marks=marks, flashbacks=[m for m in marks if 'flash' in m], missing=missing, reversals=len(reversals)),
            headings=heads, stats=dict(verses=len(V), chapters=len(d)))
-os.makedirs(os.path.join(ROOT, 'docs/consistency'), exist_ok=True)
-json.dump(out, open(os.path.join(ROOT, 'docs/consistency/data.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+os.makedirs(os.path.join(ROOT, 'docs/data'), exist_ok=True)
+json.dump(out, open(os.path.join(ROOT, 'docs/data/consistency.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 from collections import Counter
 print('tests', len(T), Counter(t['verdict'] for t in T), Counter(t['origin'] for t in T))
 print('lineage families', len(LIN), 'links', sum(len(f['links']) for f in LIN))

@@ -1,6 +1,6 @@
 # Style Guide: Writing in Tyler's Voice
 
-Read this before writing or publishing any text for the Book of Mormon studies (the Geography Web, the Internal Consistency and Timeline, the /bom/ landing page, Project Notes posts, and the README), or anything else written in Tyler's voice on winterton.fyi. Check every new or edited sentence against it before you commit.
+Read this before writing or publishing any text for the Book of Mormon studies (the Book of Mormon Studies site at /bom/, Project Notes posts, and the README), or anything else written in Tyler's voice on winterton.fyi. Check every new or edited sentence against it before you commit.
 
 ## Voice
 

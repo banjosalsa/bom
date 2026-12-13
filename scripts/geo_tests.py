@@ -12,7 +12,7 @@ def build_tests(ctx):
         detail=[
             f"The longest north-to-south chain the text supports is: {L(ns_chain[0])}.",
             f"The longest west-to-east chain is: {L(ew_chain[0])}.",
-            f"Cycles found: north-south {len(ctx['cyc']['ns_all'])}, east-west {len(ctx['cyc']['ew_all'])}. A hand-placed map was then checked against all {ctx['nns']} north-south and {ctx['new']} east-west statements. It breaks {ctx['viol'][0]} north-south and {ctx['viol'][1]} east-west ones (see the Approximate Map & Timeline).",
+            f"Cycles found: north-south {len(ctx['cyc']['ns_all'])}, east-west {len(ctx['cyc']['ew_all'])}. A hand-placed map was then checked against all {ctx['nns']} north-south and {ctx['new']} east-west statements. It breaks {ctx['viol'][0]} north-south and {ctx['viol'][1]} east-west ones (see the Map tab).",
             "Caveat: the text gives few absolute directions. Most are “A is north of B” pairs, so this is a test for contradictions, not a proof that the map is unique."],
         rows=[dict(label='Desolation is north of Bountiful', v=['ALMA 22:31', '3 NEPHI 3:23']),
               dict(label='Zarahemla is south of Bountiful', v=['3 NEPHI 3:23', 'HELAMAN 1:23']),

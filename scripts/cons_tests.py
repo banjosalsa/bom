@@ -385,16 +385,6 @@ add(id='S9', cat='Storylines and Cross-References', verdict='consistent', origin
           dict(label='Letter covers the 26th, 27th, 28th, and 29th years', v=['ALMA 56:9', 'ALMA 56:20', 'ALMA 57:5', 'ALMA 57:6'], kw=['twenty and']),
           dict(label='Written at the end of the 29th year', v=['ALMA 58:38'], kw=['twenty and ninth year, in the latter end'])])
 
-add(id='S10', cat='Storylines and Cross-References', verdict='open', origin='prior',
-    title='Nephihah: Taken or Spared?',
-    summary='Alma 51:25 says Amalickiah would not let his army attack Nephihah. The next verse lists Nephihah among the cities he took. Five chapters later, the Lamanites still do not dare go near it, and in Alma 59 it falls for what reads as the first time.',
-    detail=['This remains the clearest unresolved tension in the narrative. One possible reading is that 51:26 summarizes every city the campaign eventually took. But the other cities in that list fell in the 25th year, and Nephihah did not fall until the 30th.',
-            'The Geography Web carries the same test (with the map) under Nephihah.'],
-    rows=[dict(label='Not attacked; listed among cities taken', v=['ALMA 51:24', 'ALMA 51:25', 'ALMA 51:26'], kw=['Nephihah']),
-          dict(label='The Lamanites dare not “cross the head of Sidon, over to the city of Nephihah”', v=['ALMA 56:25'], kw=['Nephihah']),
-          dict(label='Year 30: Nephihah attacked and lost', v=['ALMA 59:5', 'ALMA 59:9', 'ALMA 59:11'], kw=['Nephihah']),
-          dict(label='Retaken by Moroni and Pahoran', v=['ALMA 62:18', 'ALMA 62:26'], kw=['Nephihah'])])
-
 add(id='S11', cat='Storylines and Cross-References', verdict='consistent', origin='new',
     title='The Two Sets of Plates',
     summary='Nephi says he made a second set of plates for the ministry, “for a wise purpose” he does not know, 30 years after leaving Jerusalem. Later keepers point readers to “the other plates” for wars. Mormon, finding the small plates, uses the same words: “a wise purpose.”',
@@ -403,13 +393,6 @@ add(id='S11', cat='Storylines and Cross-References', verdict='consistent', origi
           dict(label='Made 30 years after leaving', v=['2 NEPHI 5:28', '2 NEPHI 5:30'], kw=['thirty years', 'Make other plates']),
           dict(label='Later keepers point to the other plates', v=['JAROM 1:14', 'OMNI 1:11'], kw=['plates']),
           dict(label='Mormon: “I do this for a wise purpose”', v=['WORDS OF MORMON 1:3', 'WORDS OF MORMON 1:7'], kw=['wise purpose'])])
-
-add(id='S12', cat='Storylines and Cross-References', verdict='consistent', origin='new',
-    title='Ether\'s Hill Ramah Is Mormon\'s Hill',
-    summary='Moroni, abridging Ether, notes that the Jaredites\' last battle camp, the hill Ramah, is “that same hill where my father Mormon did hide up the records.” Earlier, the Jaredite king Omer passes “the place where the Nephites were destroyed.” The Jaredite story places its events relative to the Nephite ending.',
-    rows=[dict(label='Ramah = the hill of Mormon\'s records', v=['ETHER 15:11'], kw=['Ramah']),
-          dict(label='Mormon hides the records at Cumorah', v=['MORMON 6:6'], kw=['Cumorah']),
-          dict(label='Omer passes the place of the Nephite destruction', v=['ETHER 9:3'], kw=['Nephites were destroyed'])])
 
 add(id='S13', cat='Storylines and Cross-References', verdict='consistent', origin='new',
     title='Alma Remembers His Father\'s Story Correctly',

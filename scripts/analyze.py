@@ -319,6 +319,6 @@ stats = dict(nodes=len(nodes), edges=len(edges), types=dict(types), verses_embed
              map_violations=dict(ns=len(viol_ns), ew=len(viol_ew)), explicit=sum(1 for e in edges if e['st'] == 'explicit'))
 out = dict(regions={k: dict(name=v[0], color=v[1]) for k, v in g.REGIONS.items()}, nodes=list(nodes.values()), edges=edges, verses=verses,
            index=idx_out, tests=tests, stats=stats, map=MAP, updown=[dict(dir=d, place=p, v=vs, sense=s) for d, p, vs, s in g.UPDOWN])
-json.dump(out, open('data/geo_out.json', 'w')); json.dump(out, open('docs/geography/geo_out.json', 'w'))
+json.dump(out, open('data/geo_out.json', 'w')); json.dump(out, open('docs/data/geo_out.json', 'w'))
 print(stats)
 print("tests:", [(x['id'], x['verdict']) for x in tests])
