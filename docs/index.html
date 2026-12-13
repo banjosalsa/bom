@@ -69,5 +69,6 @@ BomBlog.load('blog/').then(P=>{
   el.innerHTML=P.slice(0,3).map(p=>`<article class="post"><h3><a href="blog/#${p.id}">${BomBlog.inline(p.title)}</a></h3><time datetime="${p.date.toISOString().slice(0,10)}">${p.dateText}</time>${BomBlog.rebase(p.html,true)}</article>`).join('');
 }).catch(()=>{document.getElementById('posts').innerHTML='<p class="empty">The page could not load the posts.</p>'});
 </script>
+<script>/* Keep links between the Book of Mormon pages in the same tab. */document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest("a[href]");if(!a||(a.target&&a.target!=="_self"))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname)return;e.preventDefault();location.assign(u.href);});</script>
 </body>
 </html>

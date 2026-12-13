@@ -129,7 +129,7 @@ th{font:500 12px var(--font-body);text-transform:uppercase;letter-spacing:.04em;
 <header>
   <div>
     <h1><a href="#overview" data-go="overview">Book of Mormon Internal Consistency and Timeline</a></h1>
-    <p>Tests of dates, names, storylines, and prophecies against the text itself, with a master timeline. A companion to the <a href="/bom/geography/">Book of Mormon Geography Web</a>.</p>
+    <p>Tests of dates, names, storylines, and prophecies against the text itself, with a master timeline. A companion to the <a href="/bom/geography/" target="_self">Book of Mormon Geography Web</a>.</p>
   </div>
   <div class="tiles" id="tiles"></div>
 </header>
@@ -402,5 +402,6 @@ function buildMethod(){
 }
 window.addEventListener('resize',()=>{if(document.getElementById('v-timeline').classList.contains('on')){drawTimeline();drawJudgeScan()}});
 </script>
+<script>/* Keep links between the Book of Mormon pages in the same tab. */document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest("a[href]");if(!a||(a.target&&a.target!=="_self"))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname)return;e.preventDefault();location.assign(u.href);});</script>
 </body>
 </html>
