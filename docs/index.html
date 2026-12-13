@@ -207,7 +207,7 @@ function edgeTitle(e){
   return a+' '+REL_NAME[e.rel]+' '+b;
 }
 
-fetch('geo_out.json').then(function(r){return r.json();}).then(function(d){
+fetch('geo_out.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
   D=d; d.nodes.forEach(function(n){NODE[n.id]=n;}); EDGES=d.edges; REG=d.regions;
   tiles(); buildHome(); buildGraph(); buildMap(); buildLoc(); buildTests(); buildAbout(); route();
 }).catch(function(e){document.body.insertAdjacentHTML('beforeend','<p style="padding:20px">The page could not load the data file: '+esc(e.message)+'</p>');});
