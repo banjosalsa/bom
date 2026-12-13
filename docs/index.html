@@ -110,9 +110,15 @@ main{max-width:1100px;margin:0 auto;padding:18px 20px 60px}
 table{border-collapse:collapse;width:100%;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font:500 12px var(--font-body);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--bg)}
+.ev:focus:not(:focus-visible),.hit:focus{outline:none}
 .ref{font:500 12px var(--font-mono);color:var(--accent);cursor:pointer;text-decoration:underline dotted}
 .ev:focus:not(:focus-visible){outline:none}
 .tblwrap{overflow-x:auto}
+.treewrap{overflow-x:auto;padding:8px 0 4px;-webkit-overflow-scrolling:touch}
+.tinfo-in{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
+.tinfo-in h3{font-size:17px}
+.tinfo-in{max-height:420px;overflow:auto}
+.tn:hover rect{stroke:var(--accent)}
 .tree{padding-top:8px}
 .lnode{margin:6px 0;font-size:14.5px;line-height:1.45}
 .lnode .branch{color:var(--muted);margin-right:6px}
@@ -167,7 +173,7 @@ body.mapmode main{max-width:none;padding:10px 12px 12px}
     <iframe id="mapframe" title="Approximate map, connections diagram, and verses by place" loading="lazy"></iframe>
   </section>
   <section class="view" id="v-timeline">
-    <p class="lede">All dated events on one scale, counted from Lehi's departure. Switch the labels to judge years or years from the sign of Christ's birth, or zoom into an era. Dashed, hollow marks are approximate placements, and each one says what it rests on. Select any mark to see its verses.</p>
+    <p class="lede">The peoples of the Book of Mormon as storylines: each colored line is a people, lines merge where peoples unite and split where they divide, and thin dark lines follow individual people across them. Below are the dated events and the books that cover each span. Select anything to read its verses. Use the era buttons to see an era at an even scale, or switch the year labels.</p>
     <div class="tlctl"><div class="seg" id="eras"></div></div>
     <div class="tlctl"><span class="count">Scale Labels:</span><div class="seg" id="scales"></div></div>
     <div class="legend" id="legend"></div>
@@ -305,41 +311,85 @@ function buildTimeline(){
   const S=document.getElementById('scales');
   S.innerHTML=Object.entries(SCALES).map(([k,[n]])=>`<button data-s="${k}" aria-pressed="${k==='lehi'}">${n}</button>`).join('');
   S.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{scale=b.dataset.s;S.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTimeline()}));
-  document.getElementById('legend').innerHTML=Object.entries(KINDS).map(([k,n])=>`<span><i class="dot" style="background:var(--k-${k})"></i>${n}</span>`).join('')+'<span><i class="dot" style="border:1.5px dashed var(--muted)"></i>Approximate</span>';
+  document.getElementById('legend').innerHTML='<span><i class="dot" style="background:#1D9E75;border-radius:2px;width:18px;height:5px"></i>Each colored line is a people</span><span><i class="dot" style="background:var(--ink);border-radius:1px;width:18px;height:2px"></i>Thin dark lines are individual people</span>'+Object.entries(KINDS).map(([k,n])=>`<span><i class="dot" style="background:var(--k-${k})"></i>${n}</span>`).join('')+'<span><i class="dot" style="border:1.5px dashed var(--muted)"></i>Approximate event</span><span><i class="dot" style="background:var(--warn-soft);border:1px solid var(--warn);border-radius:2px;width:16px"></i>Flashback</span>';
   drawJudgeScan();
 }
 function drawTimeline(){
-  const wrap=document.getElementById('tlwrap'),info=document.getElementById('tlinfo'),note=document.getElementById('tlnote');
+  const wrap=document.getElementById('tlwrap'),info=document.getElementById('tlinfo'),note=document.getElementById('tlnote'),SL=D.storyline;
   document.getElementById('scales').parentElement.style.display=era==='jaredites'?'none':'flex';
   if(era==='jaredites'){
-    note.textContent='The text gives no years for the Jaredites. Each box is one generation in the king line from Ether 1, in order from Jared to Ether. See test N1.';
+    note.textContent='The text gives no years for the Jaredites. Each box is one generation in the king line from Ether 1, in order from Jared to Ether. See test N1 and the Jaredite tree on the People tab.';
     wrap.innerHTML=`<div style="padding:12px"><div class="jar">${D.jaredites.map((j,i)=>`<button data-j="${i}"><i>Generation ${i+1}</i><b>${esc(j.name)}</b>${esc(j.note)}</button>`).join('')}</div></div>`;
     wrap.querySelectorAll('[data-j]').forEach(b=>b.addEventListener('click',()=>{const j=D.jaredites[+b.dataset.j];info.innerHTML=`<div class="card" style="padding:12px 14px"><h3>${esc(j.name)}</h3>${verseHTML(j.v)}</div>`}));
     info.innerHTML='';return;
   }
-  const er=D.eras.find(e=>e.id===era);
-  const lo=er?er.start:-10,hi=er?er.end:1030;
-  note.textContent=er?er.note:'Use the era buttons to zoom in. The Zeniff colony overlaps the end of the Lehi-to-Benjamin era because it runs alongside it.';
-  const ev=D.timeline.map((e,i)=>({...e,i})).filter(e=>(er?e.era===era:true));
-  const W=Math.max(wrap.clientWidth||900, er?Math.max(900,ev.length*30):1000), padL=16,padR=er?300:16,top=34,rowH=er?22:14;
-  const x=y=>padL+(y-lo)/(hi-lo)*(W-padL-padR);
-  // pack into rows: labels shown in era views
-  const rows=[];const showLab=!!er;
-  ev.sort((a,b)=>a.y-b.y||((b.end||b.y)-(a.end||a.y)));
-  for(const e of ev){const x0=x(e.y)-6,x1=Math.max(x(e.end??e.y),x(e.y))+6+(showLab?Math.min(e.label.length,48)*6.4+8:0);
-    let r=0;while(rows[r]!==undefined&&rows[r]>x0)r++;rows[r]=x1;e.row=r}
-  const H=top+rows.length*rowH+40;
-  const f=SCALES[scale][1],step=(hi-lo)>400?100:(hi-lo)>150?20:10;
-  let ticks='';for(let t=Math.ceil(lo/step)*step;t<=hi;t+=step){const X=x(t);ticks+=`<line x1="${X}" x2="${X}" y1="${top-8}" y2="${H-24}" stroke="var(--line)"/><text x="${X}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono">${f(t)}</text>`}
-  const marks=ev.map(e=>{const X=x(e.y),Y=top+e.row*rowH+6,col=`var(--k-${e.kind})`,lab=e.label.length>48?e.label.slice(0,46)+'…':e.label;
-    const bar=e.end!=null?`<rect x="${X}" y="${Y-4}" width="${Math.max(2,x(e.end)-X)}" height="8" rx="4" fill="${e.approx?'none':col}" fill-opacity=".35" stroke="${col}" ${e.approx?'stroke-dasharray="3 2"':''}/>`:'';
-    const dot=`<circle cx="${X}" cy="${Y}" r="${er?5:4}" fill="${e.approx?'var(--panel)':col}" stroke="${col}" stroke-width="1.6" ${e.approx?'stroke-dasharray="2 1.5"':''}/>`;
-    const tx=showLab?`<text x="${(e.end!=null?Math.max(x(e.end),X):X)+8}" y="${Y+4}" font-size="12" fill="var(--ink)">${esc(lab)}</text>`:'';
-    return `<g class="ev" data-i="${e.i}" style="cursor:pointer" tabindex="0" role="button" aria-label="${esc(e.label)}"><title>${esc(e.label)} (${f(e.y)})</title>${bar}${dot}${tx}<rect x="${X-7}" y="${Y-8}" width="${showLab?Math.min(e.label.length,48)*6.4+16+(e.end!=null?x(e.end)-X:0):14}" height="16" fill="transparent"/></g>`}).join('');
-  const eraBands=er?'':D.eras.filter(e=>e.id!=='zeniff').map((e,k)=>`<text x="${x((e.start+e.end)/2)}" y="16" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-weight="500">${esc(e.name)}</text>`).join('');
-  wrap.innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="Timeline">${ticks}${eraBands}${marks}</svg>`;
-  const sel=i=>{const e=D.timeline[i];info.innerHTML=`<div class="card" style="padding:12px 14px"><div class="top"><span class="id">${['Lehi '+e.y,'Judges '+(e.y-509),'Sign '+(e.y-600)].join(' · ')}${e.end!=null?' to '+(e.end):''}</span><h3>${esc(e.label)}</h3>${e.approx?'<span class="tag v-noteworthy">Approximate</span>':''}</div>${e.note?`<p class="sum">${esc(e.note)}</p>`:''}${verseHTML(e.v)}</div>`};
-  wrap.querySelectorAll('.ev').forEach(g=>{g.addEventListener('click',()=>sel(+g.dataset.i));g.addEventListener('keydown',k=>{if(k.key==='Enter')sel(+g.dataset.i)})});
+  const er=D.eras.find(e=>e.id===era),all=!er;
+  note.textContent=all?'Each colored line is a people; lines run together where peoples merge and split where they divide. Thin dark lines are individual people. In this full view the long quiet stretches (Lehi to Benjamin, and the two centuries after Christ) are compressed so the busy eras have room; the era buttons show each era at an even scale.':er.note+' Event labels appear below the storylines.';
+  const W=Math.max(wrap.clientWidth||900, all?1150:1000), padL=14, padR=all?18:220;
+  const lo=all?-230:er.start, hi=all?1030:er.end;
+  const STOPS=[[-230,0],[0,.11],[476,.30],[640,.66],[900,.775],[1030,1]];
+  const x=y=>{if(y==='jar')y=-12;
+    if(!all)return padL+(y-lo)/(hi-lo)*(W-padL-padR);
+    if(y<=STOPS[0][0])return padL;
+    for(let i=1;i<STOPS.length;i++){const[a,fa]=STOPS[i-1],[b,fb]=STOPS[i];if(y<=b)return padL+(fa+(y-a)/(b-a)*(fb-fa))*(W-padL-padR)}
+    return W-padR};
+  const top=44,LS=62,ly=s=>top+16+s*LS,laneBot=ly(3)+26;
+  const f=SCALES[scale][1];
+  let svg='';
+  // compressed-band shading and axis
+  if(all){[[0,476],[640,900]].forEach(([a,b])=>{svg+=`<rect x="${x(a)}" y="${top-6}" width="${x(b)-x(a)}" height="${laneBot-top+6}" fill="var(--line)" opacity=".28"/>`});
+    svg+=`<rect x="${x(-230)}" y="${top-6}" width="${x(-10)-x(-230)}" height="${laneBot-top+6}" fill="var(--line)" opacity=".45"/>`}
+  const ticks=[];if(all){[[0,476,100],[476,640,20],[640,900,100],[900,1030,20]].forEach(([a,b,s])=>{for(let t=Math.ceil(a/s)*s;t<b;t+=s)ticks.push(t)})}
+  else{const s=(hi-lo)>400?100:(hi-lo)>150?20:10;for(let t=Math.ceil(lo/s)*s;t<=hi;t+=s)ticks.push(t)}
+  const axY=laneBot+6;
+  [...new Set(ticks)].forEach(t=>{const X=x(t);svg+=`<line x1="${X}" x2="${X}" y1="${top-6}" y2="${axY}" stroke="var(--line)"/><text x="${X}" y="${axY+12}" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="IBM Plex Mono">${f(t)}</text>`});
+  svg+=`<text x="${padL}" y="${axY+26}" font-size="10.5" fill="var(--muted)">${SCALES[scale][0]}</text>`;
+  // markers for the sign and the visit
+  [[601,'Sign of the birth'],[634,'Christ appears']].forEach(([y,l],i)=>{if(y<lo||y>hi)return;const X=x(y);svg+=`<line x1="${X}" x2="${X}" y1="${top-20+i*10}" y2="${laneBot}" stroke="var(--muted)" stroke-dasharray="3 3"/><text x="${X+4}" y="${top-12+i*10}" font-size="11" fill="var(--muted)">${l}</text>`});
+  // Jaredite prefix
+  const items=[];
+  if(all){const y0=ly(2),x0=x(-222),x1=x(-12);svg+=`<g class="hit" data-k="jar"><line x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}" stroke="#878787" stroke-width="4" stroke-linecap="round"/>${D.jaredites.map((j,i)=>`<line x1="${x0+i*(x1-x0)/(D.jaredites.length-1)}" x2="${x0+i*(x1-x0)/(D.jaredites.length-1)}" y1="${y0-5}" y2="${y0+5}" stroke="#878787"/>`).join('')}<text x="${x0}" y="${y0-12}" font-size="12" font-weight="600" fill="#5E5E5E">Jaredites (undated)</text><rect x="${x0}" y="${y0-24}" width="${x1-x0}" height="34" fill="transparent"/></g>`}
+  const pt=(p,off)=>[x(p[0]),ly(p[1])+off];
+  const pathD=(pts,off)=>{let d='';pts.forEach((p,i)=>{const[X,Y]=pt(p,off);if(!i){d=`M${X},${Y}`;return}const[px,py]=pt(pts[i-1],off);d+=py===Y?` L${X},${Y}`:` C${(px+X)/2},${py} ${(px+X)/2},${Y} ${X},${Y}`});return d};
+  const vis=(a,b)=>!(b<lo||a>hi);
+  // peoples
+  SL.peoples.forEach((p,i)=>{[p.path,p.path2].filter(Boolean).forEach(pts=>{
+    if(!vis(pts[0][0],pts[pts.length-1][0]))return;
+    svg+=`<g class="hit" data-k="p${i}"><path d="${pathD(pts,p.off)}" fill="none" stroke="${p.color}" stroke-width="${all?5:6}" stroke-linecap="round" opacity=".9"/><path d="${pathD(pts,p.off)}" fill="none" stroke="transparent" stroke-width="16"/></g>`;
+    for(let k=0;k<pts.length-1;k++){if(pts[k][1]!==pts[k+1][1])continue;const a=Math.max(pts[k][0],lo),b=Math.min(pts[k+1][0],hi);if(b-a<=0||x(b)-x(a)<130)continue;
+      if(p.id==='lamanites'&&pts[k][1]===2)continue;
+      const t=pts[k][1]===2&&p.id==='nephites'&&pts[k][0]>600?'One people, “the children of Christ”':p.name;items.push({x:x(a)+6,y:ly(pts[k][1])+p.off-9,w:t.length*6.8,t,fill:p.color,fw:600,fs:12,k:'p'+i,dir:-1})}
+  })});
+  // characters
+  SL.chars.forEach((c,i)=>{const pts=c.path.map(p=>[p[0]==='jar'?-12:p[0],p[1]]);if(!vis(pts[0][0],pts[pts.length-1][0]))return;
+    const d=pathD(pts,11);svg+=`<g class="hit" data-k="c${i}"><path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="transparent" stroke-width="12"/></g>`;
+    const s=Math.max(pts[0][0],lo),[X,Y]=[x(s),ly(pts[0][1])+11];
+    if(x(Math.min(pts[pts.length-1][0],hi))-X>34||!all)items.push({x:X+2,y:Y+13,w:c.name.length*6,t:c.name,fill:'var(--ink)',fw:400,fs:11,k:'c'+i,dir:1})});
+  const placed=[];items.forEach(it=>{let y0=it.y,ok=false;for(let tries=0;tries<5&&!ok;tries++){ok=!placed.some(q=>it.x<q.x+q.w&&q.x<it.x+it.w&&Math.abs(q.y-y0)<12);if(!ok)y0+=12*it.dir}
+    if(!ok)return;placed.push({x:it.x,y:y0,w:it.w});svg+=`<text x="${it.x}" y="${y0}" font-size="${it.fs}" font-weight="${it.fw}" fill="${it.fill}" class="hit" data-k="${it.k}">${esc(it.t)}</text>`});
+  // event rail
+  let y=axY+44;const evs=D.timeline.map((e,i)=>({...e,i})).filter(e=>vis(e.y,e.end??e.y)).sort((a,b)=>a.y-b.y);
+  svg+=`<text x="${padL}" y="${y}" font-size="12" font-weight="600" fill="var(--muted)">Events</text>`;y+=12;
+  const rows=[];const rowH=all?12:19;
+  evs.forEach(e=>{const X=x(e.y),w=all?10:Math.min(e.label.length,46)*6.1+16;let r=0;while(rows[r]!==undefined&&rows[r]>X-6)r++;rows[r]=X+w+(e.end!=null?x(e.end)-X:0);e.row=r});
+  evs.forEach(e=>{const X=x(e.y),Y=y+e.row*rowH+6,col=`var(--k-${e.kind})`,lab=e.label.length>46?e.label.slice(0,44)+'…':e.label;
+    svg+=`<g class="hit" data-k="e${e.i}">${e.end!=null?`<rect x="${X}" y="${Y-3}" width="${Math.max(2,x(e.end)-X)}" height="6" rx="3" fill="${col}" opacity=".35"/>`:''}<circle cx="${X}" cy="${Y}" r="${all?3.5:4.5}" fill="${e.approx?'var(--panel)':col}" stroke="${col}" stroke-width="1.5" ${e.approx?'stroke-dasharray="2 1.5"':''}/>${all?'':`<text x="${X+8}" y="${Y+4}" font-size="11.5" fill="var(--ink)">${esc(lab)}</text>`}<rect x="${X-6}" y="${Y-7}" width="${all?12:Math.min(e.label.length,46)*6.1+16}" height="14" fill="transparent"/></g>`});
+  y+=(rows.length||1)*rowH+26;
+  // narrator strip
+  svg+=`<text x="${padL}" y="${y}" font-size="12" font-weight="600" fill="var(--muted)">Books and the Years They Cover</text>`;y+=10;
+  SL.books.forEach((b,i)=>{const s=b.s==='jar'?-222:b.s,e=b.e==='jar'?-12:b.e;if(!vis(s,e))return;const X1=x(Math.max(s,lo)),X2=x(Math.min(e,hi)),Y=y;
+    svg+=`<g class="hit" data-k="b${i}"><rect x="${X1}" y="${Y}" width="${Math.max(3,X2-X1)}" height="11" rx="2" fill="var(--accent)" opacity=".75"/>${(b.flash||[]).filter(f=>vis(f[0],f[1])).map(f=>`<rect x="${x(Math.max(f[0],lo))}" y="${Y}" width="${Math.max(3,x(Math.min(f[1],hi))-x(Math.max(f[0],lo)))}" height="11" rx="2" fill="url(#hatch)" stroke="var(--warn)" stroke-width="1"/>`).join('')}<text x="${Math.min(X2,W-padR)+5}" y="${Y+9.5}" font-size="11" fill="var(--ink)">${esc(b.name)}</text><rect x="${X1}" y="${Y-2}" width="${Math.max(30,X2-X1+60)}" height="15" fill="transparent"/></g>`;y+=15});
+  const H=y+16;
+  wrap.innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="Storyline timeline of the peoples in the Book of Mormon"><defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--warn-soft)"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--warn)" stroke-width="1.6"/></pattern></defs>${svg}</svg>`;
+  const yrs=(a,b)=>{const one=v=>`Lehi ${v} · Judges ${v-509} · Sign ${v-600}`;return b!=null&&b!==a?`${one(a)} to ${one(b)}`:one(a)};
+  const card=(title,sub,txt,v,ap)=>info.innerHTML=`<div class="card" style="padding:12px 14px"><div class="top">${sub?`<span class="id">${esc(sub)}</span>`:''}<h3>${esc(title)}</h3>${ap?'<span class="tag v-noteworthy">Approximate</span>':''}</div>${txt?`<p class="sum">${esc(txt)}</p>`:''}${verseHTML(v)}</div>`;
+  const sel=k=>{const t=k[0],n=k.slice(1);
+    if(k==='jar'){const j=SL.jaredites;card(j.name,'Before Lehi; no years given',j.note,j.v);return}
+    if(t==='p'){const p=SL.peoples[+n];card(p.name,'',p.note,p.v,p.approx);return}
+    if(t==='c'){const c=SL.chars[+n];const a=c.path.find(q=>q[0]!=='jar');card(c.name,'',c.note,c.v,c.approx);return}
+    if(t==='b'){const b=SL.books[+n];card('The Book of '+b.name.replace(/^(\d) /,'$1 '),b.s==='jar'?'Undated':yrs(b.s,b.e),b.note+((b.flash||[]).length?' Flashbacks (hatched): '+b.flash.map(f=>f[2]).join('; ')+'.':''),b.v,b.approx);return}
+    if(t==='e'){const e=D.timeline[+n];card(e.label,yrs(e.y,e.end),e.note,e.v,e.approx)}};
+  wrap.querySelectorAll('.hit').forEach(g=>{g.style.cursor='pointer';g.addEventListener('click',()=>sel(g.dataset.k))});
 }
 function drawJudgeScan(){
   const S=D.judgeScan,M=S.marks,wrap=document.getElementById('jswrap');
@@ -361,40 +411,75 @@ function buildKeepers(){
   <ol class="steps">${N3.rows.map(r=>`<li><b>${esc(r.label)}</b><br><span style="font-size:13px">${refLinks(r.v)}</span></li>`).join('')}</ol>`;
   wireRefs('#v-keepers');testLinks('#v-keepers');
 }
-const REL={son:'son',daughter:'daughter',sons:'sons',daughters:'daughters',children:'children',descendant:'descendant'};
-function familyTree(f){
-  const kids={},hasParent=new Set(),order=[];
-  const add=n=>{if(!order.includes(n))order.push(n)};
-  f.links.forEach(l=>{(kids[l.p]=kids[l.p]||[]).push(l);hasParent.add(l.c);add(l.p);add(l.c)});
-  const notes={};f.side.forEach(x=>{(notes[x.who]=notes[x.who]||[]).push(x);add(x.who)});
-  const roots=order.filter(n=>!hasParent.has(n));
-  const node=(n,link,depth,seen)=>{
-    if(seen.has(n))return '';seen.add(n);
-    const rel=link?`<span class="rel ${link.rel==='descendant'?'desc':''}">${link.rel==='descendant'?'descendant':REL[link.rel]}</span>`:'';
-    const nt=(notes[n]||[]).map(x=>`<div class="lnote">${esc(x.note)} <span class="lrefs">${refLinks(x.v)}</span></div>`).join('');
-    const line=`<div class="lnode" style="padding-left:${depth*22}px">${depth?'<span class="branch">└</span>':''}<b>${esc(n)}</b>${rel}${link?` <span class="lrefs">${refLinks(link.v)}</span>`:''}${nt?`<div style="padding-left:${depth?18:0}px">${nt}</div>`:''}</div>`;
-    return line+(kids[n]||[]).map(l=>node(l.c,l,depth+1,seen)).join('');
-  };
-  const seen=new Set();return roots.map(r=>node(r,null,0,seen)).join('');
+const KEEP=new Set(['Nephi','Jacob','Enos','Jarom','Omni','Amaron','Chemish','Abinadom','Amaleki','Benjamin','Mosiah II','Alma the Younger','Helaman','Shiblon','Helaman (son of Helaman)','Nephi (son of Helaman)','Nephi (the disciple)','Nephi (writer of 4 Nephi)','Amos','Amos (son of Amos)','Ammaron','Mormon','Moroni (son of Mormon)']);
+const TREE={};
+function buildFamily(f,i){
+  const N={},get=n=>N[n]||(N[n]={name:n,kids:[],up:null,notes:[]});
+  f.links.forEach(l=>{const p=get(l.p),c=get(l.c);p.kids.push(c);c.up={p,l}});
+  f.side.forEach(x=>get(x.who).notes.push(x));
+  const ties=[];
+  D.siblings.forEach(s=>{if(!N[s.b])return;const a=get(s.a),b=N[s.b];if(a.up||a.tied)return;a.tied=true;
+    if(b.up){b.up.p.kids.splice(b.up.p.kids.indexOf(b)+1,0,a);a.up={p:b.up.p,l:{rel:'brother',v:s.v,of:b.name}}}else ties.push([b,a,s])});
+  let roots=Object.values(N).filter(n=>!n.up);
+  ties.forEach(([b,a])=>{roots=roots.filter(r=>r!==a);roots.splice(roots.indexOf(b)+1,0,a)});
+  const depth=(n,d)=>Math.max(d,...n.kids.map(k=>depth(k,d+1)));const maxD=Math.max(...roots.map(r=>depth(r,0)));
+  const col=new Set();if(maxD>9){const walk=(n,d)=>{if(d>0&&d%7===0&&n.kids.length)col.add(n.name);n.kids.forEach(k=>walk(k,d+1))};roots.forEach(r=>walk(r,0))}
+  TREE[i]={f,N,roots,ties,col,hl:''};drawFamily(i);
+}
+function drawFamily(i){
+  const T=TREE[i],{roots,col,ties}=T,W=n=>Math.min(200,Math.max(74,n.name.length*7+22)),H=34,LV=76,GAP=14;
+  const vis=n=>col.has(n.name)?[]:n.kids;
+  const width=n=>{const k=vis(n);return k.length?Math.max(W(n),k.reduce((a,c)=>a+width(c),0)+GAP*(k.length-1)):W(n)};
+  let maxY=0;const pos=[];
+  const place=(n,x0,d)=>{const w=width(n),k=vis(n);let cx;
+    if(k.length){let x=x0+(w-(k.reduce((a,c)=>a+width(c),0)+GAP*(k.length-1)))/2;const cs=k.map(c=>{const r=place(c,x,d+1);x+=width(c)+GAP;return r});cx=(cs[0]+cs[cs.length-1])/2}else cx=x0+w/2;
+    n.x=cx;n.y=d*LV+10;maxY=Math.max(maxY,n.y+H);pos.push(n);return cx};
+  let x=10;roots.forEach(r=>{place(r,x,0);x+=width(r)+GAP*2});
+  const SW=x+10,SH=maxY+30;let g='';
+  pos.forEach(n=>{const k=vis(n);if(!k.length)return;const yb=n.y+H,ym=yb+(LV-H)/2;
+    g+=`<path d="M${n.x},${yb} V${ym}" stroke="var(--muted)" fill="none"/>`;
+    if(k.length>1)g+=`<path d="M${k[0].x},${ym} H${k[k.length-1].x}" stroke="var(--muted)" fill="none"/>`;
+    k.forEach(c=>{const r=c.up.l.rel,dash=r==='descendant'||r==='brother';g+=`<path d="M${c.x},${ym} V${c.y}" stroke="var(--muted)" fill="none" ${dash?'stroke-dasharray="4 3"':''}/>`;
+      if(r==='descendant'||r==='brother')g+=`<text x="${c.x+4}" y="${c.y-6}" font-size="10" fill="var(--muted)">${r==='descendant'?'descendant':'brother'}</text>`})});
+  ties.forEach(([b,a])=>{g+=`<path d="M${b.x+W(b)/2},${b.y+H/2} H${a.x-W(a)/2}" stroke="var(--muted)" stroke-dasharray="4 3" fill="none"/><text x="${(b.x+W(b)/2+a.x-W(a)/2)/2}" y="${b.y+H/2-5}" text-anchor="middle" font-size="10" fill="var(--muted)">brother</text>`});
+  pos.forEach(n=>{const w=W(n),grp=/\b(sons|daughters|children|sisters)\b/.test(n.name),keep=KEEP.has(n.name),hl=T.hl&&n.name.toLowerCase().includes(T.hl);
+    g+=`<g class="tn" data-n="${esc(n.name)}" style="cursor:pointer"><rect x="${n.x-w/2}" y="${n.y}" width="${w}" height="${H}" rx="5" fill="${keep?'var(--accent-soft)':'var(--panel)'}" stroke="${hl?'var(--warn)':keep?'var(--accent)':'var(--line)'}" stroke-width="${hl?2.5:1}" ${grp?'stroke-dasharray="3 2"':''}/><text x="${n.x}" y="${n.y+H/2+4}" text-anchor="middle" font-size="12.5" ${grp?'font-style="italic"':''} fill="var(--ink)">${esc(n.name)}</text>${n.notes.length?`<circle cx="${n.x+w/2-5}" cy="${n.y+5}" r="2.5" fill="var(--warn)"/>`:''}</g>`;
+    if(n.kids.length){const c=col.has(n.name);g+=`<g class="tt" data-n="${esc(n.name)}" style="cursor:pointer"><circle cx="${n.x}" cy="${n.y+H+7}" r="7" fill="var(--panel)" stroke="var(--accent)"/><text x="${n.x}" y="${n.y+H+10.5}" text-anchor="middle" font-size="11" fill="var(--accent)">${c?'+':'−'}</text></g>`;
+      if(c)g+=`<text x="${n.x+11}" y="${n.y+H+11}" font-size="10.5" fill="var(--accent)">${countBelow(n)} more</text>`}});
+  const el=document.getElementById('tw'+i);el.innerHTML=`<svg width="${SW}" height="${SH}" role="img" aria-label="Family tree: ${esc(T.f.name)}">${g}</svg>`;
+  el.querySelectorAll('.tt').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const n=b.dataset.n;col.has(n)?col.delete(n):col.add(n);drawFamily(i)}));
+  el.querySelectorAll('.tn').forEach(b=>b.addEventListener('click',()=>nodeInfo(i,b.dataset.n)));
+  if(T.hl){const h=[...el.querySelectorAll('.tn')].find(b=>b.dataset.n.toLowerCase().includes(T.hl));if(h)el.scrollLeft=Math.max(0,h.getBBox().x-el.clientWidth/2+60)}
+}
+function countBelow(n){return n.kids.reduce((a,k)=>a+1+countBelow(k),0)}
+function nodeInfo(i,name){const T=TREE[i],n=T.N[name],out=[];
+  if(n.up){const l=n.up.l;out.push(`<div class="row"><div class="lab">${esc(l.rel==='brother'?'Brother of '+l.of+'; the text does not name their father':(l.rel==='descendant'?'Descendant of ':(/s$/.test(l.rel)||l.rel==='children'?'Children of ':l.rel==='daughter'?'Daughter of ':'Son of '))+(l.rel==='brother'?'':n.up.p.name))}</div>${verseHTML(l.v)}</div>`)}
+  T.ties.filter(t=>t[1]===n).forEach(([b,a,s])=>out.push(`<div class="row"><div class="lab">Brother of ${esc(b.name)}</div>${verseHTML(s.v)}</div>`));
+  const ch=n.kids.filter(k=>k.up.l.rel!=='brother'&&k.up.l.rel!=='descendant'),ds=n.kids.filter(k=>k.up.l.rel==='descendant');
+  if(ch.length)out.push(`<p class="sum"><b>Children named:</b> ${esc(ch.map(k=>k.name).join(', '))}. Tap a child for the verses.</p>`);
+  if(ds.length)out.push(`<p class="sum"><b>Descendants named:</b> ${esc(ds.map(k=>k.name).join(', '))}.</p>`);
+  n.notes.forEach(x=>out.push(`<div class="row"><div class="lab">${esc(x.note.charAt(0).toUpperCase()+x.note.slice(1))}</div>${verseHTML(x.v)}</div>`));
+  document.getElementById('ti'+i).innerHTML=`<div class="tinfo-in"><h3>${esc(name)}${KEEP.has(name)?' <span class="tag v-resolved">Record Keeper</span>':''}</h3>${out.join('')||'<p class="sum">No verses beyond the links shown.</p>'}</div>`;
 }
 function buildLineages(){
   const t=id=>D.tests.find(x=>x.id===id),N1=t('N1'),N4=t('N4'),L=D.lineages;
   const people=new Set();L.forEach(f=>{f.links.forEach(l=>{people.add(l.p);people.add(l.c)});f.side.forEach(x=>people.add(x.who))});
   document.getElementById('v-lineages').innerHTML=`
-  <p class="lede">Every family link the Book of Mormon states, however short: father and son, mother, daughters, and “descendant of” lines that skip generations. ${L.length} families, ${L.reduce((a,f)=>a+f.links.length,0)} parent-to-child or ancestor-to-descendant links, and about ${people.size} people or groups. Where the text names only a brother, the brother appears as a note rather than as a guessed son. Select any reference to read the verse.</p>
+  <p class="lede">Every family link the Book of Mormon states, however short, drawn as family trees: father and son, daughters, and “descendant of” lines (dashed) that skip generations. Shaded boxes are record keepers; a dot marks a person with notes. Tap a name for its verses, and tap + or − to open or close a branch. ${L.length} families, ${L.reduce((a,f)=>a+f.links.length,0)} parent-to-child or ancestor-to-descendant links, and about ${people.size} people or groups. Where the text names only a brother, the tree ties the brothers with a dashed line instead of guessing a father.</p>
   <div class="bar"><input type="search" id="lq" placeholder="Find a name (e.g. Amulek, Coriantum, Pahoran)" aria-label="Find a name"><span class="count" id="lcount"></span></div>
-  <div id="lfam">${L.map((f,i)=>`<details class="card fam" data-i="${i}" open><summary><div class="top"><h3>${esc(f.name)}</h3><span class="tag v-resolved">${f.links.length} ${f.links.length===1?'link':'links'}</span></div><p class="sum">${esc(f.note)}</p></summary><div class="body tree">${familyTree(f)}</div></details>`).join('')}</div>
+  <div id="lfam">${L.map((f,i)=>`<details class="card fam" data-i="${i}" open><summary><div class="top"><h3>${esc(f.name)}</h3><span class="tag v-resolved">${f.links.length} ${f.links.length===1?'link':'links'}</span></div><p class="sum">${esc(f.note)}</p></summary><div class="body"><div class="treewrap" id="tw${i}"></div><div class="tinfo" id="ti${i}"></div></div></details>`).join('')}</div>
   <h2 class="grp">The Jaredite King List Against the Story</h2>
   <p class="lede">Each link in Ether 1 (left) beside the verse in Ether 6-11 that tells the same link as story (right). See test <a href="#test-N1">N1</a>.</p>
   <div class="tblwrap"><table><thead><tr><th>Link (Child ← Parent)</th><th>King List</th><th>Story</th></tr></thead><tbody>${N1.rows.map(r=>`<tr><td>${esc(r.label)}</td><td>${refLinks([r.v[0]])}</td><td>${refLinks([r.v[1]])}</td></tr>`).join('')}</tbody></table></div>
   <h2 class="grp">Same Name, Different People</h2>
   <p class="lede">Names the book reuses for different people, with the verses that tell them apart. See test <a href="#test-N4">N4</a>.</p>
   <div class="tblwrap"><table><thead><tr><th>Name</th><th>Verses</th></tr></thead><tbody>${N4.rows.map(r=>`<tr><td>${esc(r.label)}</td><td>${refLinks(r.v)}</td></tr>`).join('')}</tbody></table></div>`;
+  L.forEach((f,i)=>buildFamily(f,i));
   wireRefs('#v-lineages');testLinks('#v-lineages');
   const q=document.getElementById('lq'),cnt=document.getElementById('lcount');
   q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;
     document.querySelectorAll('#lfam .fam').forEach(el=>{const f=L[+el.dataset.i];const hit=!v||JSON.stringify([f.name,f.links.map(l=>[l.p,l.c]),f.side.map(x=>[x.who,x.note])]).toLowerCase().includes(v);el.style.display=hit?'':'none';if(hit)n++;
-      el.querySelectorAll('.lnode>b').forEach(b=>b.classList.toggle('hl',!!v&&b.textContent.toLowerCase().includes(v)))});
+      const T=TREE[+el.dataset.i];T.hl=v;if(v){Object.values(T.N).forEach(n=>{if(n.name.toLowerCase().includes(v)){let u=n.up;while(u){T.col.delete(u.p.name);u=u.p.up}}})}drawFamily(+el.dataset.i)});
     cnt.textContent=v?`${n} of ${L.length} families`:''});
 }
 function wireRefs(sel){document.querySelectorAll(sel+' .ref').forEach(s=>{s.tabIndex=0;const open=e=>{e.stopPropagation();pop(s,s.dataset.r)};s.addEventListener('click',open);s.addEventListener('keydown',k=>{if(k.key==='Enter')open(k)})})}

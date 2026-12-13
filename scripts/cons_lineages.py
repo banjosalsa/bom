@@ -197,3 +197,17 @@ fam('Biblical Lines Named in the Text', 'Old Testament family links that the Boo
     ('Jeberechiah', 'Zechariah', 'son', ['2 NEPHI 18:2'], ['son of Jeberechiah']),
     ('Tabeal', 'Son of Tabeal', 'son', ['2 NEPHI 17:6'], ['son of Tabeal']),
 ], side=[('Cain', 'brother of Abel', ['HELAMAN 6:27'], ['his brother Abel'])])
+
+# Brothers named without a stated parent: (person, brother, verses, keywords). The family tree draws a dashed sibling tie.
+SIB = [
+    ('Chemish', 'Amaron', ['OMNI 1:8'], ['my brother Chemish']),
+    ('Ammaron', 'Amos (son of Amos)', ['4 NEPHI 1:47'], ['his brother, Ammaron']),
+    ('Timothy', 'Nephi (the disciple)', ['3 NEPHI 19:4'], ['whose name was Timothy']),
+    ('Mathonihah', 'Mathoni', ['3 NEPHI 19:4'], ['Mathonihah, his brother']),
+    ('Amalickiah', 'Ammoron', ['ALMA 52:3'], ['brother of Amalickiah']),
+    ('Seantum', 'Seezoram', ['HELAMAN 9:26'], ['Seantum']),
+    ('Cohor (son of Corihor)', 'Noah (Jaredite)', ['ETHER 7:15'], ['Cohor his brother']),
+    ('Gilead', 'Shared', ['ETHER 14:8'], ['Gilead']),
+    ('Shiz', 'Lib (rival of Coriantumr)', ['ETHER 14:17'], ['Shiz']),
+    ('Abel', 'Cain', ['HELAMAN 6:27'], ['his brother Abel']),
+]
