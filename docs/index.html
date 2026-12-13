@@ -4,29 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book of Mormon Text Studies</title>
+<meta name="description" content="Two studies that test the Book of Mormon against itself: the Geography Web and the Internal Consistency and Timeline, plus short project notes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f3f5f6;--panel:#fff;--ink:#18262e;--muted:#5b6b74;--line:#d5dde1;--accent:#1d6a87}
-@media (prefers-color-scheme: dark){:root{--bg:#0f1a20;--panel:#16252d;--ink:#e4edf1;--muted:#93a5af;--line:#2a3d47;--accent:#6cc0de}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:48px 20px}
-h1{font:600 32px/1.15 'Newsreader',Georgia,serif;margin:0 0 8px}
-p{color:var(--muted);margin:0 0 26px;max-width:62ch}
-a.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 12px;color:var(--ink);text-decoration:none}
-a.card:hover,a.card:focus-visible{border-color:var(--accent)}
-a.card b{display:block;font:600 21px 'Newsreader',Georgia,serif;color:var(--accent);margin-bottom:4px}
-.home{font-size:14px;color:var(--muted)}.home a{color:var(--accent)}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <main>
+  <p class="crumb"><a href="/">winterton.fyi</a></p>
   <h1>Book of Mormon Text Studies</h1>
-  <p>Two studies that test the Book of Mormon against itself, using only the text and its original headings, with no outside maps or commentary.</p>
-  <a class="card" href="geography/"><b>Geography Web</b>Every direction, distance, and place reference in the text, linked into one graph, placed on an approximate map, and tested for contradictions.</a>
-  <a class="card" href="consistency/"><b>Internal Consistency and Timeline</b>Dates, names, storylines, prophecies, and the original headings tested against the text, with a master timeline and per-era views.</a>
-  <p class="home"><a href="/">winterton.fyi</a></p>
+  <p class="lede">Two studies that test the Book of Mormon against itself. Each one uses only the text and its original headings, with no outside maps, commentary, or assumptions about history, and every result links to the verses behind it.</p>
+
+  <h2>The Studies</h2>
+
+  <section class="proj">
+    <h3><a href="geography/">Geography Web</a></h3>
+    <p>Every direction, distance, and place reference in the book, gathered into a single web of places and tested for contradictions. If the text says one city is north of another, or a journey took a certain number of days, the project checks that statement against every other statement about the same places.</p>
+    <div class="stats" id="geo-stats"></div>
+    <ul>
+      <li><b>Connections Diagram:</b> every place and the stated relations between them.</li>
+      <li><b>Approximate Map and Timeline:</b> a hand-placed map with seas, the river Sidon, the narrow neck, and seven eras.</li>
+      <li><b>Verses by Location:</b> each place with every verse that mentions it.</li>
+      <li><b>Consistency Tests:</b> directions, distances, travel times, and "up" and "down."</li>
+    </ul>
+    <p>Headline: the direction statements are all compatible with each other, and one map satisfies every one of them. One open tension remains (the city of Nephihah), plus one minor question about the width of the narrow neck.</p>
+    <a class="go" href="geography/">Open the Geography Web →</a>
+  </section>
+
+  <section class="proj">
+    <h3><a href="consistency/">Internal Consistency and Timeline</a></h3>
+    <p>The book tells one story across about a thousand years and more than a dozen narrators. This study looks for the places where it could have tripped over itself: year counts, ages, king lists, record keepers, events told twice, prophecies and their fulfillment, and the original book headings.</p>
+    <div class="stats" id="cons-stats"></div>
+    <ul>
+      <li><b>Consistency Tests:</b> each with its reasoning, its arithmetic, and the full text of every verse cited.</li>
+      <li><b>Timeline:</b> one master timeline that you can label in years from Lehi, judge years, or years from the sign, with views for each era and a generation-by-generation view of the Jaredites.</li>
+      <li><b>Record Keepers and Lineages:</b> the chain of record keepers, the Jaredite king list compared with the story, and names the book reuses for different people.</li>
+      <li><b>Original Headings:</b> each book heading compared with the chapters it introduces.</li>
+    </ul>
+    <p>Headline: four separate calendars agree in 3 Nephi 2, the Jaredite king list matches its story link for link, and every promise to tell something "hereafter" is kept. The only open tension is Nephihah again.</p>
+    <a class="go" href="consistency/">Open the Consistency Study →</a>
+  </section>
+
+  <h2>Project Notes</h2>
+  <div id="posts"><p class="empty">Loading posts…</p></div>
+  <p class="more"><a href="blog/">All posts →</a></p>
+
+  <footer>Built from the text of the Book of Mormon. Passing a test means the project found no contradiction; it does not settle how the book was written.</footer>
 </main>
+<script src="blog/blog.js"></script>
+<script>
+const stat=(b,l,c)=>`<div class="stat ${c||''}"><b>${b}</b><span>${l}</span></div>`;
+fetch('geography/geo_out.json').then(r=>r.json()).then(d=>{
+  const v=k=>d.tests.filter(t=>t.verdict===k).length;
+  document.getElementById('geo-stats').innerHTML=stat(d.nodes.length,'Places')+stat(d.edges.length,'Relations')+stat(d.tests.length-v('note'),'Tests')+stat(v('consistent'),'Consistent','ok')+stat(v('minor tension'),'Minor','warn')+stat(v('tension'),'Open Tension','bad');
+}).catch(()=>{});
+fetch('consistency/data.json').then(r=>r.json()).then(d=>{
+  const T=d.tests,n=k=>T.filter(t=>k.includes(t.verdict)).length;
+  document.getElementById('cons-stats').innerHTML=stat(T.length,'Tests')+stat(n(['consistent','resolved','tight']),'Consistent','ok')+stat(n(['noteworthy','minor','note']),'Notes and Minor','warn')+stat(n(['open']),'Open Tension','bad')+stat(Object.keys(d.verses).length,'Verses Cited')+stat(d.timeline.length,'Timeline Events');
+}).catch(()=>{});
+BomBlog.load('blog/').then(P=>{
+  const el=document.getElementById('posts');
+  if(!P.length){el.innerHTML='<p class="empty">No posts yet.</p>';return}
+  el.innerHTML=P.slice(0,3).map(p=>`<article class="post"><h3><a href="blog/#${p.id}">${BomBlog.inline(p.title)}</a></h3><time datetime="${p.date.toISOString().slice(0,10)}">${p.dateText}</time>${BomBlog.rebase(p.html,true)}</article>`).join('');
+}).catch(()=>{document.getElementById('posts').innerHTML='<p class="empty">Posts could not be loaded.</p>'});
+</script>
 </body>
 </html>

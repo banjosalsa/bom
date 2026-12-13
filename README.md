@@ -49,3 +49,15 @@ Rebuild from the repo root:
 - `scripts/cons_tests.py`: test write-ups and verse citations (edit here).
 - `scripts/cons_timeline.py`: timeline events and the Jaredite generation track.
 - `data/headings.json`: the original book and section headings (not the modern chapter summaries).
+
+## Landing Page and Project Notes (blog)
+
+`docs/index.html` is the landing page at `winterton.fyi/bom/`: an overview of both studies, with live counts read from each site's data, and the three newest posts. `docs/blog/` lists all posts.
+
+To post, edit `docs/blog/posts.md` (the GitHub app works) and add a new post at the top:
+
+    ## 2026-12-20 — Title of the Post
+
+    Paragraph text, with **bold**, *italic*, [links](../consistency/#test-S10), "- " lists, and "> " quotes.
+
+Commit the file, and the post appears on the site within a minute or two. Nothing needs to be built. The instructions are also at the top of `posts.md`.
