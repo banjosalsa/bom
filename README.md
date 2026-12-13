@@ -22,13 +22,13 @@ A timeline with seven stops (Jaredites, Lehi & Nephi, Mosiah & Zeniff, Alma, Cap
 
 ## Dashboard
 
-`docs/index.html` plus `docs/geo_out.json`: an Overview landing page (the page title links back to it), the Connections Diagram, the Approximate Map & Timeline, Verses by Location (with a key for the direction/distance, border, and movement tags), Consistency Tests and Method. The four cards in the header link to the matching tab; the Tensions card jumps to the first tension test. To view locally: `cd docs && python3 -m http.server`. For GitHub Pages, serve from the `docs/` folder.
+`docs/geography/index.html` plus `docs/geography/geo_out.json`: an Overview landing page (the page title links back to it), the Connections Diagram, the Approximate Map & Timeline, Verses by Location (with a key for the direction/distance, border, and movement tags), Consistency Tests and Method. The four cards in the header link to the matching tab; the Tensions card jumps to the first tension test. To view locally: `cd docs && python3 -m http.server`. GitHub Pages serves the `docs/` folder; `docs/index.html` is a small landing page linking the two sites.
 
 ## Rebuilding
 
 Run from the repo root:
 
-    python3 scripts/analyze.py      # reads data/parsed.json and scripts/geo_data.py, writes data/ and docs/ geo_out.json
+    python3 scripts/analyze.py      # reads data/parsed.json and scripts/geo_data.py, writes data/geo_out.json and docs/geography/geo_out.json
 
 - `scripts/geo_data.py`: curated places and relations with verse references (edit here).
 - `scripts/geo_tests.py`: the consistency test write-ups.
@@ -37,7 +37,7 @@ Run from the repo root:
 
 ## Internal Consistency and Timeline (companion site)
 
-`docs/consistency/` is a second site, served at `<pages-url>/consistency/`. It tests dates, names, storylines, prophecies, and the original book headings against the text, and charts a master timeline with per-era views, using the same text-only rule.
+`docs/consistency/` is a second site, served at `winterton.fyi/bom/consistency/` (the Geography Web is at `winterton.fyi/bom/geography/`). It tests dates, names, storylines, prophecies, and the original book headings against the text, and charts a master timeline with per-era views, using the same text-only rule.
 
 - 61 tests: 55 consistent (including 3 explained differences and 2 that fit only within tight limits), 2 noteworthy (implied long lifespans in 4 Nephi and the small plates), 1 minor spelling issue (Shiblon/Shiblom), 2 notes, and 1 open tension (Nephihah, shared with the Geography Web). 42 tests are new; 19 carry forward and re-check earlier findings.
 - The build checks every cited verse, every key word, every written sum, and the order of all 164 judge-year markers.
