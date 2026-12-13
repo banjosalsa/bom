@@ -1,4 +1,6 @@
-# Book of Mormon geography web
+# Book of Mormon Geography Web
+
+**Writing style:** all reader-facing text follows [`STYLE.md`](STYLE.md). Read it before writing or publishing anything here.
 
 A study of every direction, distance, and place reference in the Book of Mormon, linked into one graph and tested for internal contradictions. Built only from the text in `data/bom.txt`, with no outside maps or commentary, and no mapping onto real-world places.
 
@@ -22,7 +24,7 @@ A timeline with seven stops (Jaredites, Lehi & Nephi, Mosiah & Zeniff, Alma, Cap
 
 ## Dashboard
 
-`docs/geography/index.html` plus `docs/geography/geo_out.json`: an Overview landing page (the page title links back to it), the Connections Diagram, the Approximate Map & Timeline, Verses by Location (with a key for the direction/distance, border, and movement tags), Consistency Tests and Method. The four cards in the header link to the matching tab; the Tensions card jumps to the first tension test. To view locally: `cd docs && python3 -m http.server`. GitHub Pages serves the `docs/` folder; `docs/index.html` is a small landing page linking the two sites.
+`docs/geography/index.html` plus `docs/geography/geo_out.json`: an Overview landing page (the page title links back to it), the Connections Diagram, the Approximate Map & Timeline, Verses by Location (with a key for the direction/distance, border, and movement tags), Consistency Tests, and Method. The four cards in the header link to the matching tab; the Tensions card jumps to the first tension test. To view locally: `cd docs && python3 -m http.server`. GitHub Pages serves the `docs/` folder; `docs/index.html` is a small landing page linking the two sites.
 
 ## Rebuilding
 
@@ -39,7 +41,7 @@ Run from the repo root:
 
 `docs/consistency/` is a second site, served at `winterton.fyi/bom/consistency/` (the Geography Web is at `winterton.fyi/bom/geography/`). It tests dates, names, storylines, prophecies, and the original book headings against the text, and charts a master timeline with per-era views, using the same text-only rule.
 
-- 61 tests: 55 consistent (including 3 explained differences and 2 that fit only within tight limits), 2 noteworthy (implied long lifespans in 4 Nephi and the small plates), 1 minor spelling issue (Shiblon/Shiblom), 2 notes, and 1 open tension (Nephihah, shared with the Geography Web). 42 tests are new; 19 carry forward and re-check earlier findings.
+- 61 tests: 55 consistent (including 3 explained differences and 2 that fit only within tight limits), 2 noteworthy (implied long lifespans in 4 Nephi and the small plates), 1 minor spelling issue (Shiblon/Shiblom), 2 notes, and 1 open tension (Nephihah, shared with the Geography Web).
 - The build checks every cited verse, every key word, every written sum, and the order of all 164 judge-year markers.
 
 Rebuild from the repo root:
@@ -60,4 +62,4 @@ To post, edit `docs/blog/posts.md` (the GitHub app works) and add a new post at 
 
     Paragraph text, with **bold**, *italic*, [links](../consistency/#test-S10), "- " lists, and "> " quotes.
 
-Commit the file, and the post appears on the site within a minute or two. Nothing needs to be built. The instructions are also at the top of `posts.md`.
+Commit the file, and the post appears on the site within a minute or two. The site needs no build step. The instructions are also at the top of `posts.md`.

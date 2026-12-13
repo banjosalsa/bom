@@ -23,7 +23,7 @@ BomBlog.load('').then(P=>{
   el.innerHTML=P.map(p=>`<article class="post" id="${p.id}"><h3><a href="#${p.id}">${BomBlog.inline(p.title)}</a></h3><time datetime="${p.date.toISOString().slice(0,10)}">${p.dateText}</time>${p.html}</article>`).join('');
   const h=location.hash.slice(1),t=h&&document.getElementById(h);
   if(t){t.scrollIntoView();t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1600)}
-}).catch(()=>{document.getElementById('posts').innerHTML='<p class="empty">Posts could not be loaded.</p>'});
+}).catch(()=>{document.getElementById('posts').innerHTML='<p class="empty">The page could not load the posts.</p>'});
 </script>
 </body>
 </html>

@@ -60,7 +60,6 @@ main{max-width:1100px;margin:0 auto;padding:18px 20px 60px}
 .v-minor{background:var(--warn-soft);color:var(--warn)}
 .v-open{background:var(--bad-soft);color:var(--bad)}
 .v-note{background:var(--note-soft);color:var(--note)}
-.o-new{background:var(--accent);color:var(--panel)}
 .o-prior{background:var(--line);color:var(--muted)}
 .bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 14px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
 .bar input[type=search]{flex:1 1 220px;padding:7px 9px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);font:inherit}
@@ -141,7 +140,6 @@ th{font:500 12px var(--font-body);text-transform:uppercase;letter-spacing:.04em;
       <input type="search" id="q" placeholder="Search tests, names, or verses (e.g. Nephihah, Alma 17)" aria-label="Search tests">
       <select id="fcat" aria-label="Category"></select>
       <select id="fver" aria-label="Verdict"></select>
-      <label><input type="checkbox" id="fnew"> New in This Review Only</label>
       <span class="count" id="tcount"></span>
     </div>
     <div id="tlist"></div>
@@ -149,7 +147,7 @@ th{font:500 12px var(--font-body);text-transform:uppercase;letter-spacing:.04em;
   <section class="view" id="v-timeline">
     <p class="lede">All dated events on one scale, counted from Lehi's departure. Switch the labels to judge years or years from the sign of Christ's birth, or zoom into an era. Dashed, hollow marks are approximate placements, and each one says what it rests on. Select any mark to see its verses.</p>
     <div class="tlctl"><div class="seg" id="eras"></div></div>
-    <div class="tlctl"><span class="count">Scale labels:</span><div class="seg" id="scales"></div></div>
+    <div class="tlctl"><span class="count">Scale Labels:</span><div class="seg" id="scales"></div></div>
     <div class="legend" id="legend"></div>
     <div class="tlwrap" id="tlwrap"></div>
     <p class="tlnote" id="tlnote"></p>
@@ -173,17 +171,16 @@ fetch('data.json').then(r=>r.json()).then(d=>{D=d;init()}).catch(e=>{document.qu
 
 function verseHTML(refs){return refs.map(r=>`<div class="v"><b>${esc(fmtRef(r))}</b>${esc(D.verses[r]||'')}</div>`).join('')}
 function vtag(v){return `<span class="tag v-${v}">${VERD[v][0]}</span>`}
-function otag(o){return o==='new'?'<span class="tag o-new">New</span>':'<span class="tag o-prior">Earlier Review</span>'}
 
 function init(){
   const T=D.tests, n=v=>T.filter(t=>t.verdict===v).length;
   document.getElementById('tiles').innerHTML=[
     ['tests','',T.length,'Tests'],['tests','consistent',n('consistent')+n('resolved')+n('tight'),'Consistent','ok'],
     ['tests','noteworthy',n('noteworthy')+n('minor')+n('note'),'Notes and Minor','warn'],['tests','open',n('open'),'Open Tension','bad'],
-    ['tests','new',T.filter(t=>t.origin==='new').length,'New Findings']
+    ['tests','',Object.keys(D.verses).length,'Verses Cited']
   ].map(([v,f,num,lab,c])=>`<a class="tile ${c||''}" href="#tests" data-go="${v}" data-f="${f}"><b>${num}</b><span>${lab}</span></a>`).join('');
   document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const f=a.dataset.f;
-    if(f!==undefined){document.getElementById('fver').value=(f==='consistent'||f==='noteworthy'||f==='open')?f+'+':'';document.getElementById('fnew').checked=f==='new';document.getElementById('fcat').value='';document.getElementById('q').value='';renderTests()}
+    if(f!==undefined&&a.dataset.go==='tests'){document.getElementById('fver').value=(f==='consistent'||f==='noteworthy'||f==='open')?f+'+':'';document.getElementById('fcat').value='';document.getElementById('q').value='';renderTests()}
     show(a.dataset.go)}));
   document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
   buildOverview();buildTestsUI();buildTimeline();buildLineages();buildHeadings();buildMethod();
@@ -196,7 +193,7 @@ function show(v,push=true){document.querySelectorAll('.view').forEach(s=>s.class
 function route(){const h=location.hash.slice(1);if(!h){show('overview',false);return}
   if(h.startsWith('test-')){gotoTest(h.slice(5));return}
   if(document.getElementById('v-'+h))show(h,false)}
-function gotoTest(id){document.getElementById('fver').value='';document.getElementById('fcat').value='';document.getElementById('fnew').checked=false;document.getElementById('q').value='';renderTests();
+function gotoTest(id){document.getElementById('fver').value='';document.getElementById('fcat').value='';document.getElementById('q').value='';renderTests();
   show('tests',false);history.replaceState(null,'','#test-'+id);const el=document.getElementById('t-'+id);if(!el)return;el.open=true;
   setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)},30)}
 
@@ -206,22 +203,21 @@ function buildOverview(){
   document.getElementById('v-overview').innerHTML=`
   <h2>What This Site Tests</h2>
   <p class="lede">The Book of Mormon tells a single story across about a thousand years, through more than a dozen narrators. That gives it many chances to contradict itself: a year count that runs backward, a king list that disagrees with the story, a prophecy that misses its date. This project checked the text against itself on four fronts (dates, names, storylines, and prophecies), plus the original book headings. It used only the text of the book and its original headings, with no outside commentary.</p>
-  <p class="lede">The project began with the findings from earlier reviews in this series, re-checked each one, and then made a fresh pass through the whole text. Of the ${T.length} tests, ${T.filter(t=>t.origin==='new').length} are new.</p>
   <h2>Headline Results</h2>
   <p class="lede">The project found one open tension, the city of Nephihah, which the Geography Web also flags. Everything else is consistent, explained by a closer reading, or worth noticing without being a contradiction.</p>
   <div class="gocards">
     ${pick('D4','Four separate calendars (judge years, years since Mosiah, years since Lehi, and years since the sign) mark the same moment in 3 Nephi 2.')}
     ${pick('D12','Alma the Elder’s age at death makes the undated Zeniff colony story need about two decades. The text leaves room for them.')}
     ${pick('N1','All 29 links in the Jaredite king list match the story told chapters later, including the repeated names.')}
-    ${pick('S6','Eight promises to tell something "hereafter" are all kept, one of them about 400 years later in the narrative.')}
-    ${pick('P4','The book flags its own omission: Jesus notices that a fulfilled prophecy was never written down, and it is added.')}
+    ${pick('S6','The narrators keep all eight promises to tell something “hereafter,” one of them about 400 years later in the narrative.')}
+    ${pick('P4','The book flags its own omission: Jesus notices that no one wrote down a fulfilled prophecy, and he has it added.')}
     ${pick('D13','4 Nephi’s numbers require record keepers who lived well over a century, and its own generation markers agree.')}
     ${pick('H8','The 4 Nephi heading works if the author is the disciple’s son. A detail in 3 Nephi 19:4 adds new support for that reading.')}
-    ${pick('S10','The one open tension: Alma 51:26 lists Nephihah as taken, while 51:25 and Alma 59 say it was not taken until later.')}
+    ${pick('S10','The one open tension: Alma 51:26 lists Nephihah as taken, while 51:25 and Alma 59 say the Lamanites took it only later.')}
   </div>
   <h2>How to Read a Verdict</h2>
   <div class="keygrid">${Object.keys(VERD).map(k=>`${vtag(k)}<span>${VERD[k][1]}</span>`).join('')}</div>
-  <p class="lede">A passing test means the project found no contradiction. It does not prove the story true, and it does not prove how the book was written.</p>`;
+  <p class="lede">A passing test means the project found no contradiction. It does not prove the story true, and it does not prove how the book came to be.</p>`;
   document.querySelectorAll('#v-overview [data-t]').forEach(b=>b.addEventListener('click',()=>gotoTest(b.dataset.t)));
 }
 
@@ -229,19 +225,19 @@ function buildTestsUI(){
   const fc=document.getElementById('fcat'),fv=document.getElementById('fver');
   fc.innerHTML='<option value="">All Categories</option>'+CATS.map(c=>`<option>${c}</option>`).join('');
   fv.innerHTML='<option value="">All Verdicts</option><option value="consistent+">Consistent (Any Kind)</option><option value="noteworthy+">Notes and Minor Issues</option><option value="open+">Open Tension</option>'+Object.keys(VERD).map(k=>`<option value="${k}">${VERD[k][0]}</option>`).join('');
-  ['q','fcat','fver','fnew'].forEach(id=>document.getElementById(id).addEventListener('input',renderTests));
+  ['q','fcat','fver'].forEach(id=>document.getElementById(id).addEventListener('input',renderTests));
   renderTests();
 }
 function testHTML(t){
   const rows=t.rows.map(r=>`<div class="row"><div class="lab">${esc(r.label)}</div>${verseHTML(r.v)}</div>`).join('');
   const h=t.heading_text?`<div class="head1830"><b>Original Heading${t.heading_text.chapter?' before '+esc(fmtRef(t.heading_text.book+' '+t.heading_text.chapter+':1').replace(/:1$/,'')):' of '+esc(t.heading_text.title||fmtRef(t.heading_text.book+' 1:1').replace(/ 1:1$/,''))}</b>${t.heading_text.subtitle?esc(t.heading_text.subtitle)+'. ':''}${esc(t.heading_text.text)}</div>`:'';
-  return `<details class="card" id="t-${t.id}"><summary><div class="top"><span class="id">${t.id}</span><h3>${esc(t.title)}</h3>${vtag(t.verdict)} ${otag(t.origin)}</div><p class="sum">${esc(t.summary)}</p><div class="more">Show the reasoning and verses</div></summary>
+  return `<details class="card" id="t-${t.id}"><summary><div class="top"><span class="id">${t.id}</span><h3>${esc(t.title)}</h3>${vtag(t.verdict)}</div><p class="sum">${esc(t.summary)}</p><div class="more">Show the Reasoning and Verses</div></summary>
   <div class="body"><button class="copy" data-link="${t.id}">Copy Link</button>${t.detail.map(p=>`<p>${esc(p)}</p>`).join('')}${t.calc.length?`<div class="calc">${t.calc.map(c=>`<div>${esc(c)}</div>`).join('')}</div>`:''}${h}${rows}</div></details>`;
 }
 function renderTests(){
-  const q=document.getElementById('q').value.trim().toLowerCase(),c=document.getElementById('fcat').value,v=document.getElementById('fver').value,nw=document.getElementById('fnew').checked;
+  const q=document.getElementById('q').value.trim().toLowerCase(),c=document.getElementById('fcat').value,v=document.getElementById('fver').value;
   const grp={'consistent+':['consistent','resolved','tight'],'noteworthy+':['noteworthy','minor','note'],'open+':['open']};
-  const L=D.tests.filter(t=>(!c||t.cat===c)&&(!v||(grp[v]?grp[v].includes(t.verdict):t.verdict===v))&&(!nw||t.origin==='new')&&(!q||JSON.stringify([t.id,t.title,t.summary,t.detail,t.rows.map(r=>[r.label,r.v.map(fmtRef)])]).toLowerCase().includes(q)));
+  const L=D.tests.filter(t=>(!c||t.cat===c)&&(!v||(grp[v]?grp[v].includes(t.verdict):t.verdict===v))&&(!q||JSON.stringify([t.id,t.title,t.summary,t.detail,t.rows.map(r=>[r.label,r.v.map(fmtRef)])]).toLowerCase().includes(q)));
   document.getElementById('tcount').textContent=`${L.length} of ${D.tests.length} tests`;
   document.getElementById('tlist').innerHTML=CATS.map(cat=>{const G=L.filter(t=>t.cat===cat);return G.length?`<h2 class="grp">${cat}</h2>`+G.map(testHTML).join(''):''}).join('')||'<p>No tests match.</p>';
   document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const u=location.href.split('#')[0]+'#test-'+b.dataset.link;navigator.clipboard?.writeText(u).then(()=>{b.textContent='Copied'})}));
@@ -299,7 +295,7 @@ function drawJudgeScan(){
   const W=Math.max(wrap.clientWidth||900,900),H=240,pl=36,pr=12,pt=12,pb=26,x=i=>pl+i/(M.length-1)*(W-pl-pr),y=v=>pt+(1-v/100)*(H-pt-pb);
   let g='';for(let v=0;v<=100;v+=20)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="10.5" fill="var(--muted)" font-family="IBM Plex Mono">${v}</text>`;
   const pts=M.map((m,i)=>`<circle cx="${x(i)}" cy="${y(m.y)}" r="${m.flash?3.6:2.6}" fill="${m.flash?'var(--warn)':'var(--accent)'}"><title>${fmtRef(m.ref)}: year ${m.y}${m.flash?' (flashback: '+m.flash+')':''}</title></circle>`).join('');
-  wrap.innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="Judge-year markers in verse order">${g}<text x="${W-pr}" y="${H-6}" text-anchor="end" font-size="10.5" fill="var(--muted)">Verse order, Alma 1 to 3 Nephi 2 →</text>${pts}</svg>`;
+  wrap.innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="Judge-year markers in verse order">${g}<text x="${W-pr}" y="${H-6}" text-anchor="end" font-size="10.5" fill="var(--muted)">Verse Order, Alma 1 to 3 Nephi 2 →</text>${pts}</svg>`;
 }
 
 // ---------------- lineages
@@ -330,7 +326,7 @@ function buildHeadings(){
   const tested={};D.tests.filter(t=>t.cat==='Original Headings').forEach(t=>{});
   const map={'1 NEPHI|null':'H1','2 NEPHI|null':'H2','JACOB|null':'H2','MOSIAH|9':'H3','MOSIAH|23':'H3','ALMA|null':'H3','ALMA|45':'H3','ALMA|17':'H4','ALMA|21':'H4','ALMA|36':'H4','ALMA|38':'H4','ALMA|39':'H4','ALMA|5':null,'ALMA|7':null,'ALMA|9':'P7','HELAMAN|null':'H5','HELAMAN|7':'H5','HELAMAN|13':'H5','3 NEPHI|null':'H6','3 NEPHI|11':'H7','4 NEPHI|null':'H8','MORONI|9':'H7'};
   document.getElementById('v-headings').innerHTML=`
-  <p class="lede">The book-level and section headings that were part of the original text, as distinct from the modern chapter summaries. The project text lacked them, so they were added for this review and tested against the body text. The 4 Nephi wording was checked against the Joseph Smith Papers transcript of the 1830 edition, which reads "which is the son of Nephi" where modern editions read "who is the son of Nephi." See the Method tab for sources.</p>
+  <p class="lede">The book-level and section headings that were part of the original text, as distinct from the modern chapter summaries. The project's main text file leaves them out, so the project adds them here and tests each one against the chapters it introduces. The project compared the 4 Nephi wording with the Joseph Smith Papers transcript of the 1830 edition, which reads “which is the son of Nephi” where modern editions read “who is the son of Nephi.” See the Method tab for sources.</p>
   ${D.headings.map(h=>{const k=h.book+'|'+h.chapter,tid=map[k];return `<div class="card" style="padding:12px 14px"><div class="top"><span class="id">${esc(h.chapter?'Before '+fmtRef(h.book+' '+h.chapter+':1').replace(/:1$/,''):(h.title||fmtRef(h.book+' 1:1').replace(/ 1:1$/,'')))}</span>${tid?`<a href="#test-${tid}" data-t="${tid}" class="tag v-consistent" style="text-decoration:none">Tested in ${tid}</a>`:'<span class="tag o-prior">Matches; No Separate Test</span>'}</div>${h.subtitle?`<p class="sum"><i>${esc(h.subtitle)}</i></p>`:''}<p class="sum">${esc(h.text)}</p></div>`}).join('')}`;
   document.querySelectorAll('#v-headings [data-t]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();gotoTest(a.dataset.t)}));
 }
@@ -342,23 +338,23 @@ function buildMethod(){
   <h2>Sources</h2>
   <ul>
    <li><b>Body text:</b> the project's copy of the Book of Mormon (${D.stats.chapters} chapters, ${D.stats.verses.toLocaleString()} verses), the same file the Geography Web uses. The review relied on no outside commentary, maps, or assumptions about history.</li>
-   <li><b>Original headings:</b> taken from the structured scripture dataset that the project text came from, which keeps the original book and section headings (not the modern chapter summaries). The 4 Nephi heading was compared with the Joseph Smith Papers transcript of the 1830 first edition, which has "which is the son of Nephi" for the modern "who is the son of Nephi." That one-word difference does not change the test.</li>
+   <li><b>Original headings:</b> taken from the structured scripture dataset that the project text came from, which keeps the original book and section headings (not the modern chapter summaries). The project compared the 4 Nephi heading with the Joseph Smith Papers transcript of the 1830 first edition, which has “which is the son of Nephi” for the modern “who is the son of Nephi.” That one-word difference does not change the test.</li>
   </ul>
-  <h2>How the Review Ran</h2>
+  <h2>How the Project Works</h2>
   <ol>
-   <li>It started from the findings of the earlier reviews in this series and re-read every cited verse. Those tests are labeled "Earlier Review." Earlier calls that later proved wrong (the Alma fast, the 79-versus-100 count in 4 Nephi) appear here with their corrections.</li>
-   <li>A script pulled every numbered year, age, and duration in the book (about 330 statements) and every judge-year marker (${S.count}), and checked the markers' order. The Timeline tab charts the result.</li>
-   <li>It compared every name list with the narrative it summarizes (the Jaredite kings, the record keepers, and the chief judges), scanned all proper names for near-identical spellings, and reviewed each name used for more than one person.</li>
-   <li>It paired each prophecy with a dated or narrated outcome, and checked each promise to tell something "hereafter" against the later text.</li>
-   <li>It tested every original heading against the chapters it introduces.</li>
+   <li>A script pulls every numbered year, age, and duration in the book (about 330 statements) and every judge-year marker (${S.count}), and checks the order of the markers. The Timeline tab charts the result.</li>
+   <li>The project compares every name list with the story it summarizes (the Jaredite kings, the record keepers, and the chief judges), scans all proper names for near-identical spellings, and reviews each name that the book uses for more than one person.</li>
+   <li>It pairs each prophecy with a dated or narrated outcome and checks each promise to tell something “hereafter” against the later text.</li>
+   <li>It compares events that the book tells more than once, such as Alma’s conversion and the arrival of Ammon’s party, and reads every cited verse in full.</li>
+   <li>It tests every original heading against the chapters it introduces.</li>
   </ol>
   <h2>Counting Conventions</h2>
-  <p>The site places all events on one scale, counted from Lehi's departure (year 0). Judge year <i>n</i> equals Lehi year 509 + <i>n</i> (tests D3 and D4). Year <i>n</i> from the sign equals Lehi year 600 + <i>n</i>, which the text itself confirms by giving year 9 as 609 (3 Nephi 2:6-8). The text counts "the thirtieth year of his age" and similar phrases as plain totals (test D2), and this site does the same.</p>
+  <p>The site places all events on one scale, counted from Lehi's departure (year 0). Judge year <i>n</i> equals Lehi year 509 + <i>n</i> (tests D3 and D4). Year <i>n</i> from the sign equals Lehi year 600 + <i>n</i>, which the text itself confirms by giving year 9 as 609 (3 Nephi 2:6-8). The text counts “the thirtieth year of his age” and similar phrases as plain totals (test D2), and this site does the same.</p>
   <h2>Checks Built into the Data</h2>
   <p>The build script (<code>scripts/build_consistency.py</code>) stops if any cited verse is missing, if a key word or number cited for a row does not appear in its verses, if any written sum is wrong, or if a judge year drops without an explained flashback. Every verse shown on this site comes from the project text, not from memory.</p>
   <h2>Limits</h2>
   <ul>
-   <li>"Consistent" means the project found no contradiction. Many statements are loose enough ("many days," "about") that they could hardly conflict.</li>
+   <li>“Consistent” means the project found no contradiction. Many statements are loose enough (“many days,” “about”) that they could hardly conflict.</li>
    <li>Approximate timeline placements (dashed) are this project's estimates within the text's constraints, not dates the text gives.</li>
    <li>Whether the long implied lifespans (tests D13 and D14) are plausible is a question about the world, not about the text, so this site does not judge it.</li>
   </ul>

@@ -25,7 +25,7 @@
       <li><b>Connections Diagram:</b> every place and the stated relations between them.</li>
       <li><b>Approximate Map and Timeline:</b> a hand-placed map with seas, the river Sidon, the narrow neck, and seven eras.</li>
       <li><b>Verses by Location:</b> each place with every verse that mentions it.</li>
-      <li><b>Consistency Tests:</b> directions, distances, travel times, and "up" and "down."</li>
+      <li><b>Consistency Tests:</b> directions, distances, travel times, and “up” and “down.”</li>
     </ul>
     <p>Headline: the direction statements are all compatible with each other, and one map satisfies every one of them. One open tension remains (the city of Nephihah), plus one minor question about the width of the narrow neck.</p>
     <a class="go" href="geography/">Open the Geography Web →</a>
@@ -41,15 +41,15 @@
       <li><b>Record Keepers and Lineages:</b> the chain of record keepers, the Jaredite king list compared with the story, and names the book reuses for different people.</li>
       <li><b>Original Headings:</b> each book heading compared with the chapters it introduces.</li>
     </ul>
-    <p>Headline: four separate calendars agree in 3 Nephi 2, the Jaredite king list matches its story link for link, and every promise to tell something "hereafter" is kept. The only open tension is Nephihah again.</p>
+    <p>Headline: four separate calendars agree in 3 Nephi 2, the Jaredite king list matches its story link for link, and the narrators keep every promise to tell something “hereafter.” The only open tension is Nephihah again.</p>
     <a class="go" href="consistency/">Open the Consistency Study →</a>
   </section>
 
   <h2>Project Notes</h2>
   <div id="posts"><p class="empty">Loading posts…</p></div>
-  <p class="more"><a href="blog/">All posts →</a></p>
+  <p class="more"><a href="blog/">All Posts →</a></p>
 
-  <footer>Built from the text of the Book of Mormon. Passing a test means the project found no contradiction; it does not settle how the book was written.</footer>
+  <footer>Built from the text of the Book of Mormon. Passing a test means the project found no contradiction; it does not settle how the book came to be.</footer>
 </main>
 <script src="blog/blog.js"></script>
 <script>
@@ -66,7 +66,7 @@ BomBlog.load('blog/').then(P=>{
   const el=document.getElementById('posts');
   if(!P.length){el.innerHTML='<p class="empty">No posts yet.</p>';return}
   el.innerHTML=P.slice(0,3).map(p=>`<article class="post"><h3><a href="blog/#${p.id}">${BomBlog.inline(p.title)}</a></h3><time datetime="${p.date.toISOString().slice(0,10)}">${p.dateText}</time>${BomBlog.rebase(p.html,true)}</article>`).join('');
-}).catch(()=>{document.getElementById('posts').innerHTML='<p class="empty">Posts could not be loaded.</p>'});
+}).catch(()=>{document.getElementById('posts').innerHTML='<p class="empty">The page could not load the posts.</p>'});
 </script>
 </body>
 </html>

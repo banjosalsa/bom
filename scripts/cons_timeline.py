@@ -41,7 +41,7 @@ ev(421, 'Zeniff reigns (more than 22 years)', ['MOSIAH 9:14', 'MOSIAH 10:3', 'MO
 ev(427, 'Alma the Elder born (computed)', ['MOSIAH 29:45'], 'zeniff', 'ruler', approx=True, note='Computed: he dies at 82 around year 509.')
 ev(445, 'Noah reigns', ['MOSIAH 11:1'], 'zeniff', 'ruler', end=456, approx=True, lane=0)
 ev(453, 'Abinadi\'s first warning, then two years later his return', ['MOSIAH 11:20', 'MOSIAH 12:1'], 'zeniff', 'prophecy', approx=True)
-ev(455, 'Abinadi burned; the young Alma flees', ['MOSIAH 17:2', 'MOSIAH 17:20'], 'zeniff', 'prophecy', approx=True, note='Latest year in which Alma (born about 427) is still "a young man."')
+ev(455, 'Abinadi burned; the young Alma flees', ['MOSIAH 17:2', 'MOSIAH 17:20'], 'zeniff', 'prophecy', approx=True, note='Latest year in which Alma (born about 427) is still “a young man.”')
 ev(456, 'Noah burned; Limhi reigns under tribute', ['MOSIAH 19:20', 'MOSIAH 19:26'], 'zeniff', 'ruler', end=479, approx=True, lane=0)
 ev(456, 'Alma\'s people in Helam, then in bondage to Amulon', ['MOSIAH 23:19', 'MOSIAH 24:9'], 'zeniff', 'migration', end=480, approx=True, lane=1)
 ev(479, 'Ammon reaches Limhi (fixed by Mosiah 7:1)', ['MOSIAH 7:7', 'MOSIAH 21:22'], 'zeniff', 'migration')
@@ -79,7 +79,7 @@ ev(J(62), 'Nephi yields the seat to Cezoram', ['HELAMAN 4:18', 'HELAMAN 5:1'], '
 ev(J(66), 'Cezoram and his son murdered', ['HELAMAN 6:15'], 'judges', 'ruler')
 ev(J(69), 'Nephi returns; Seezoram murdered', ['HELAMAN 7:1', 'HELAMAN 9:6'], 'judges', 'prophecy', approx=True, note='The murder happens during Nephi\'s preaching after year 69.')
 ev(J(72), 'War, then famine (years 72 to 75)', ['HELAMAN 11:1', 'HELAMAN 11:5'], 'judges', 'war', end=J(76))
-ev(J(86), 'Samuel the Lamanite: "five years more"', ['HELAMAN 13:1', 'HELAMAN 14:2'], 'judges', 'prophecy')
+ev(J(86), 'Samuel the Lamanite: “five years more”', ['HELAMAN 13:1', 'HELAMAN 14:2'], 'judges', 'prophecy')
 ev(J(90), 'Great signs and wonders', ['HELAMAN 16:13'], 'judges', 'prophecy')
 ev(J(91), '600 years from Lehi', ['3 NEPHI 1:1'], 'judges', 'record')
 ev(J(92), 'The sign of Christ\'s birth', ['3 NEPHI 1:4', '3 NEPHI 1:15'], 'judges', 'prophecy')
@@ -98,7 +98,7 @@ ev(C(100), 'The disciples all gone except the three', ['4 NEPHI 1:14'], 'christ'
 ev(C(110), 'The first generation gone; Nephi dies; Amos keeps the record', ['4 NEPHI 1:18', '4 NEPHI 1:19'], 'christ', 'record')
 ev(C(194), 'Amos dies; his son Amos keeps the record', ['4 NEPHI 1:21'], 'christ', 'record')
 ev(C(200), 'The second generation nearly gone', ['4 NEPHI 1:22'], 'christ', 'record')
-ev(C(201), 'Pride; property no longer shared', ['4 NEPHI 1:24', '4 NEPHI 1:25'], 'christ', 'record')
+ev(C(201), 'Pride; the people stop sharing property', ['4 NEPHI 1:24', '4 NEPHI 1:25'], 'christ', 'record')
 ev(C(231), 'A great division among the people', ['4 NEPHI 1:35'], 'christ', 'war')
 ev(C(305), 'Amos dies; his brother Ammaron keeps the record', ['4 NEPHI 1:47'], 'christ', 'record')
 ev(C(320), 'Ammaron hides the records', ['4 NEPHI 1:48'], 'christ', 'record')
@@ -108,7 +108,7 @@ ev(C(310), 'Mormon born (computed)', ['MORMON 1:2'], 'mormon', 'record', approx=
 ev(C(320), 'Ammaron speaks to the 10-year-old Mormon', ['MORMON 1:2', 'MORMON 1:3'], 'mormon', 'record')
 ev(C(321), 'Mormon, 11, carried to Zarahemla', ['MORMON 1:6'], 'mormon', 'migration', approx=True)
 ev(C(326), 'Mormon leads the Nephite army in his 16th year', ['MORMON 2:2'], 'mormon', 'war')
-ev(C(334), 'Mormon takes the plates at about 24', ['MORMON 1:3', 'MORMON 2:17'], 'mormon', 'record', approx=True, note='Ammaron said "about twenty and four years old."')
+ev(C(334), 'Mormon takes the plates at about 24', ['MORMON 1:3', 'MORMON 2:17'], 'mormon', 'record', approx=True, note='Ammaron said “about twenty and four years old.”')
 ev(C(345), 'The Nephites flee', ['MORMON 2:16'], 'mormon', 'war')
 ev(C(350), 'Treaty dividing the land', ['MORMON 2:28'], 'mormon', 'war')
 ev(C(360), 'The Lamanite king\'s letter', ['MORMON 3:4'], 'mormon', 'war')
@@ -122,15 +122,15 @@ ev(C(421), 'Moroni seals the records (more than 420 years)', ['MORONI 10:1', 'MO
 # Jaredite generational track (no years in the text).
 JAR = [('Jared and his brother', ['ETHER 1:33', 'ETHER 6:12'], 'Cross the sea in eight barges'), ('Orihah', ['ETHER 6:27'], 'The only son willing to be king'),
        ('Kib', ['ETHER 7:3', 'ETHER 7:7'], 'Captive to his son Corihor'), ('Shule', ['ETHER 7:9'], 'Restores his father'),
-       ('Omer', ['ETHER 8:4', 'ETHER 9:3'], 'Captive half his days; flees past the hill Shim'), ('Emer', ['ETHER 9:14', 'ETHER 9:22'], 'Sees the "Son of Righteousness"'),
+       ('Omer', ['ETHER 8:4', 'ETHER 9:3'], 'Captive half his days; flees past the hill Shim'), ('Emer', ['ETHER 9:14', 'ETHER 9:22'], 'Sees the “Son of Righteousness”'),
        ('Coriantum', ['ETHER 9:21', 'ETHER 9:24'], 'Lives to 142'), ('Com', ['ETHER 9:25'], 'Reigns 49 years'),
-       ('Heth', ['ETHER 9:27', 'ETHER 9:30'], 'Kills his father; famine'), ('Shez', ['ETHER 10:1'], '"A descendant of Heth," the one survivor'),
-       ('Riplakish', ['ETHER 10:4', 'ETHER 10:8'], 'Reigns 42 years; killed'), ('Morianton', ['ETHER 10:9'], '"A descendant of Riplakish," after many years'),
+       ('Heth', ['ETHER 9:27', 'ETHER 9:30'], 'Kills his father; famine'), ('Shez', ['ETHER 10:1'], '“A descendant of Heth,” the one survivor'),
+       ('Riplakish', ['ETHER 10:4', 'ETHER 10:8'], 'Reigns 42 years; killed'), ('Morianton', ['ETHER 10:9'], '“A descendant of Riplakish,” after many years'),
        ('Kim', ['ETHER 10:13', 'ETHER 10:14'], 'Reigns 8 years; captive'), ('Levi', ['ETHER 10:14'], 'Born in captivity'),
        ('Corom', ['ETHER 10:16', 'ETHER 10:17'], ''), ('Kish', ['ETHER 10:17'], ''), ('Lib', ['ETHER 10:18', 'ETHER 10:19'], 'Hunts in the land southward'),
        ('Hearthom', ['ETHER 10:29', 'ETHER 10:30'], 'Captive'), ('Heth', ['ETHER 10:31'], 'Captive all his days'),
        ('Aaron', ['ETHER 10:31'], 'Captive'), ('Amnigaddah', ['ETHER 10:31'], 'Captive'), ('Coriantum', ['ETHER 10:31'], 'Captive'),
        ('Com', ['ETHER 10:32'], 'Wins back the kingdom'), ('Shiblom', ['ETHER 11:4', 'ETHER 11:9'], 'Slain (spelled Shiblon in Ether 1)'),
-       ('Seth', ['ETHER 11:9'], 'Captive'), ('Ahah', ['ETHER 11:10'], ''), ('Ethem', ['ETHER 11:11'], '"A descendant of Ahah"'),
+       ('Seth', ['ETHER 11:9'], 'Captive'), ('Ahah', ['ETHER 11:10'], ''), ('Ethem', ['ETHER 11:11'], '“A descendant of Ahah”'),
        ('Moron', ['ETHER 11:14', 'ETHER 11:18'], 'Overthrown; captive'), ('Coriantor', ['ETHER 11:18', 'ETHER 11:23'], 'Captive all his days'),
        ('Ether', ['ETHER 11:23', 'ETHER 13:20'], 'Prophesies to Coriantumr, the last king')]
