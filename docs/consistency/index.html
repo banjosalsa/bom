@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book of Mormon Internal Consistency and Timeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Same survey-sheet palette as the Geography Web, so the two sites read as siblings. */
+:root{
+  --bg:#f3f5f6; --panel:#ffffff; --ink:#18262e; --muted:#5b6b74; --line:#d5dde1;
+  --accent:#1d6a87; --accent-soft:#dcecf2;
+  --ok:#2c7a4b; --ok-soft:#dff0e5; --warn:#a8641a; --warn-soft:#f7e8d3; --bad:#b3372c; --bad-soft:#f6dcd9;
+  --note:#6d5a9e; --note-soft:#ebe6f6;
+  --k-record:#1d6a87; --k-ruler:#6d5a9e; --k-war:#b4571f; --k-prophecy:#2c7a4b; --k-migration:#8b6a12;
+  --font-display:'Newsreader',Georgia,serif; --font-body:'IBM Plex Sans',system-ui,sans-serif; --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1a20; --panel:#16252d; --ink:#e4edf1; --muted:#93a5af; --line:#2a3d47;
+    --accent:#6cc0de; --accent-soft:#1d3a47;
+    --ok:#6cc58c; --ok-soft:#1c3a29; --warn:#e0a35a; --warn-soft:#3d2d16; --bad:#ee8a7f; --bad-soft:#431f1b;
+    --note:#a993e0; --note-soft:#2b2443;
+    --k-record:#6cc0de; --k-ruler:#a993e0; --k-war:#e08850; --k-prophecy:#6cc58c; --k-migration:#d4b04a;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--font-body)}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:balance}
+a{color:var(--accent)}
+header{padding:16px 20px 12px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end}
+header h1{font-size:25px;line-height:1.15}
+header h1 a{color:inherit;text-decoration:none}header h1 a:hover{text-decoration:underline}
+header p{margin:3px 0 0;color:var(--muted);max-width:62ch;font-size:14px}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.tile{border:1px solid var(--line);border-radius:6px;padding:6px 12px;min-width:96px;color:inherit;text-decoration:none;background:var(--panel)}
+a.tile:hover,a.tile:focus-visible{border-color:var(--accent)}
+.tile b{display:block;font:600 21px var(--font-display);font-variant-numeric:tabular-nums}
+.tile span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tile.ok b{color:var(--ok)}.tile.warn b{color:var(--warn)}.tile.bad b{color:var(--bad)}
+nav{display:flex;gap:2px;padding:0 20px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;z-index:5}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:11px 14px;font:500 14px var(--font-body);color:var(--muted);cursor:pointer;white-space:nowrap}
+nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:1100px;margin:0 auto;padding:18px 20px 60px}
+.view{display:none}.view.on{display:block}
+.lede{max-width:72ch}
+.home h2{margin:26px 0 8px;font-size:21px}.home h2:first-child{margin-top:4px}
+.gocards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:10px 0 0}
+.gocard{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit;line-height:1.45}
+.gocard:hover{border-color:var(--accent)}.gocard b{display:block;color:var(--accent);margin-bottom:3px;font-weight:600}
+.keygrid{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:baseline;max-width:780px}
+.tag{display:inline-block;font:500 11px var(--font-mono);padding:1px 7px;border-radius:9px;white-space:nowrap;vertical-align:1px}
+.v-consistent{background:var(--ok-soft);color:var(--ok)}
+.v-resolved{background:var(--accent-soft);color:var(--accent)}
+.v-tight{background:var(--ok-soft);color:var(--ok);outline:1px dashed var(--ok)}
+.v-noteworthy{background:var(--warn-soft);color:var(--warn)}
+.v-minor{background:var(--warn-soft);color:var(--warn)}
+.v-open{background:var(--bad-soft);color:var(--bad)}
+.v-note{background:var(--note-soft);color:var(--note)}
+.o-new{background:var(--accent);color:var(--panel)}
+.o-prior{background:var(--line);color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 14px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.bar input[type=search]{flex:1 1 220px;padding:7px 9px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);font:inherit}
+.bar select{padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);font:inherit}
+.bar label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.count{font-size:13px;color:var(--muted)}
+.grp{margin:22px 0 8px;font-size:19px}
+.card{scroll-margin-top:56px;background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:0 0 10px}
+.card.flash{outline:2px solid var(--accent);outline-offset:2px}
+.card summary{list-style:none;cursor:pointer;padding:12px 14px}
+.card summary::-webkit-details-marker{display:none}
+.card .top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.card .id{font:500 12px var(--font-mono);color:var(--muted)}
+.card h3{font-size:18px;flex:1 1 300px}
+.card .sum{margin:5px 0 0;color:var(--ink)}
+.card .more{font-size:12.5px;color:var(--accent);margin-top:4px}
+.card[open] .more{display:none}
+.body{padding:0 14px 14px;border-top:1px solid var(--line)}
+.body p{margin:10px 0 0;max-width:80ch}
+.calc{margin:10px 0 0;padding:8px 10px;background:var(--bg);border-radius:6px;font:13px/1.6 var(--font-mono)}
+.head1830{margin:10px 0 0;padding:8px 10px;border:1px dashed var(--line);border-radius:6px;font-size:14px}
+.head1830 b{font:500 11px var(--font-mono);color:var(--muted);display:block;text-transform:uppercase;letter-spacing:.04em}
+.row{margin:12px 0 0}
+.row .lab{font-weight:600;font-size:14px}
+.v{margin:5px 0 0;padding:6px 9px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 5px 5px 0;font-size:14px}
+.v b{font:500 12px var(--font-mono);color:var(--accent);margin-right:6px}
+.copy{float:right;background:none;border:1px solid var(--line);border-radius:5px;color:var(--muted);font:12px var(--font-body);padding:2px 8px;cursor:pointer;margin:8px 0 0 8px}
+.tlctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:5px 11px;font:500 13px var(--font-body);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);margin:4px 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tlwrap{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+.tlwrap svg{display:block}
+.tlnote{font-size:13px;color:var(--muted);margin:6px 0 0}
+#tlinfo{margin-top:12px}
+.jar{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.jar button{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:8px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:13.5px}
+.jar button:hover{border-color:var(--accent)}
+.jar button b{display:block;font-family:var(--font-display);font-size:16px}
+.jar button i{font-style:normal;font:500 11px var(--font-mono);color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.steps li{position:relative;margin:0 0 12px;padding-left:16px}
+.steps li:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px var(--font-body);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--bg)}
+.ref{font:500 12px var(--font-mono);color:var(--accent);cursor:pointer;text-decoration:underline dotted}
+.ev:focus:not(:focus-visible){outline:none}
+.tblwrap{overflow-x:auto}
+.method h2{font-size:20px;margin:24px 0 6px}.method h2:first-child{margin-top:4px}.method p,.method li{max-width:78ch}
+.pop{position:fixed;z-index:20;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:10px 12px;font-size:14px}
+@media (max-width:640px){header h1{font-size:21px}.tiles{margin-left:0}main{padding:14px 12px 50px}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1><a href="#overview" data-go="overview">Book of Mormon Internal Consistency and Timeline</a></h1>
+    <p>Tests of dates, names, storylines, and prophecies against the text itself, with a master timeline. A companion to the <a href="../index.html">Book of Mormon Geography Web</a>.</p>
+  </div>
+  <div class="tiles" id="tiles"></div>
+</header>
+<nav role="tablist" id="tabs">
+  <button role="tab" data-v="overview" aria-selected="true">Overview</button>
+  <button role="tab" data-v="tests" aria-selected="false">Consistency Tests</button>
+  <button role="tab" data-v="timeline" aria-selected="false">Timeline</button>
+  <button role="tab" data-v="lineages" aria-selected="false">Record Keepers and Lineages</button>
+  <button role="tab" data-v="headings" aria-selected="false">Original Headings</button>
+  <button role="tab" data-v="method" aria-selected="false">Method</button>
+</nav>
+<main>
+  <section class="view on home" id="v-overview"></section>
+  <section class="view" id="v-tests">
+    <div class="bar">
+      <input type="search" id="q" placeholder="Search tests, names, or verses (e.g. Nephihah, Alma 17)" aria-label="Search tests">
+      <select id="fcat" aria-label="Category"></select>
+      <select id="fver" aria-label="Verdict"></select>
+      <label><input type="checkbox" id="fnew"> New in This Review Only</label>
+      <span class="count" id="tcount"></span>
+    </div>
+    <div id="tlist"></div>
+  </section>
+  <section class="view" id="v-timeline">
+    <p class="lede">All dated events on one scale, counted from Lehi's departure. Switch the labels to judge years or years from the sign of Christ's birth, or zoom into an era. Dashed, hollow marks are approximate placements, and each one says what it rests on. Select any mark to see its verses.</p>
+    <div class="tlctl"><div class="seg" id="eras"></div></div>
+    <div class="tlctl"><span class="count">Scale labels:</span><div class="seg" id="scales"></div></div>
+    <div class="legend" id="legend"></div>
+    <div class="tlwrap" id="tlwrap"></div>
+    <p class="tlnote" id="tlnote"></p>
+    <div id="tlinfo"></div>
+    <h2 class="grp">Judge-Year Order Check</h2>
+    <p class="lede" id="jsnote"></p>
+    <div class="tlwrap" id="jswrap"></div>
+  </section>
+  <section class="view" id="v-lineages"></section>
+  <section class="view" id="v-headings"></section>
+  <section class="view method" id="v-method"></section>
+</main>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const VERD={consistent:['Consistent','Statements agree; nothing needs explaining.'],resolved:['Explained Difference','Looks different at first; a closer reading of the text explains it.'],tight:['Consistent but Tight','Works, but only within narrow limits that the text never states.'],noteworthy:['Noteworthy','Consistent, but implies something unusual, such as very long lives.'],minor:['Minor Issue','A spelling or wording slip, not a story conflict.'],open:['Open Tension','Two passages are hard to reconcile from the text alone.'],note:['Note','A remark about the text, not a test of the story.']};
+const CATS=['Dates and Chronology','Names and Lineages','Storylines and Cross-References','Prophecy and Fulfillment','Original Headings','Text Notes'];
+const KINDS={record:'Records and Writers',ruler:'Rulers and Judges',war:'Wars',prophecy:'Prophecy and Signs',migration:'Journeys'};
+const fmtRef=r=>{const m=r.match(/^(.*) (\d+):(\d+)$/);if(!m)return r;let b=m[1].toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace('Of Mormon','of Mormon');return `${b} ${m[2]}:${m[3]}`};
+let D;
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;init()}).catch(e=>{document.querySelector('main').innerHTML='<p>Could not load data.json. Open this page through a web server (for example, python3 -m http.server).</p>'});
+
+function verseHTML(refs){return refs.map(r=>`<div class="v"><b>${esc(fmtRef(r))}</b>${esc(D.verses[r]||'')}</div>`).join('')}
+function vtag(v){return `<span class="tag v-${v}">${VERD[v][0]}</span>`}
+function otag(o){return o==='new'?'<span class="tag o-new">New</span>':'<span class="tag o-prior">Earlier Review</span>'}
+
+function init(){
+  const T=D.tests, n=v=>T.filter(t=>t.verdict===v).length;
+  document.getElementById('tiles').innerHTML=[
+    ['tests','',T.length,'Tests'],['tests','consistent',n('consistent')+n('resolved')+n('tight'),'Consistent','ok'],
+    ['tests','noteworthy',n('noteworthy')+n('minor')+n('note'),'Notes and Minor','warn'],['tests','open',n('open'),'Open Tension','bad'],
+    ['tests','new',T.filter(t=>t.origin==='new').length,'New Findings']
+  ].map(([v,f,num,lab,c])=>`<a class="tile ${c||''}" href="#tests" data-go="${v}" data-f="${f}"><b>${num}</b><span>${lab}</span></a>`).join('');
+  document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const f=a.dataset.f;
+    if(f!==undefined){document.getElementById('fver').value=(f==='consistent'||f==='noteworthy'||f==='open')?f+'+':'';document.getElementById('fnew').checked=f==='new';document.getElementById('fcat').value='';document.getElementById('q').value='';renderTests()}
+    show(a.dataset.go)}));
+  document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+  buildOverview();buildTestsUI();buildTimeline();buildLineages();buildHeadings();buildMethod();
+  route();window.addEventListener('hashchange',route);
+}
+function show(v,push=true){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+  if(push&&location.hash.slice(1).split('/')[0]!==v)history.replaceState(null,'','#'+v);
+  if(v==='timeline')drawTimeline();window.scrollTo(0,0)}
+function route(){const h=location.hash.slice(1);if(!h){show('overview',false);return}
+  if(h.startsWith('test-')){gotoTest(h.slice(5));return}
+  if(document.getElementById('v-'+h))show(h,false)}
+function gotoTest(id){document.getElementById('fver').value='';document.getElementById('fcat').value='';document.getElementById('fnew').checked=false;document.getElementById('q').value='';renderTests();
+  show('tests',false);history.replaceState(null,'','#test-'+id);const el=document.getElementById('t-'+id);if(!el)return;el.open=true;
+  setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)},30)}
+
+function buildOverview(){
+  const T=D.tests,byId=id=>T.find(t=>t.id===id);
+  const pick=(id,txt)=>`<button class="gocard" data-t="${id}"><b>${esc(byId(id).title)}</b>${esc(txt)}</button>`;
+  document.getElementById('v-overview').innerHTML=`
+  <h2>What This Site Tests</h2>
+  <p class="lede">The Book of Mormon tells a single story across about a thousand years, through more than a dozen narrators. That gives it many chances to contradict itself: a year count that runs backward, a king list that disagrees with the story, a prophecy that misses its date. This project checked the text against itself on four fronts (dates, names, storylines, and prophecies), plus the original book headings. It used only the text of the book and its original headings, with no outside commentary.</p>
+  <p class="lede">The project began with the findings from earlier reviews in this series, re-checked each one, and then made a fresh pass through the whole text. Of the ${T.length} tests, ${T.filter(t=>t.origin==='new').length} are new.</p>
+  <h2>Headline Results</h2>
+  <p class="lede">The project found one open tension, the city of Nephihah, which the Geography Web also flags. Everything else is consistent, explained by a closer reading, or worth noticing without being a contradiction.</p>
+  <div class="gocards">
+    ${pick('D4','Four separate calendars (judge years, years since Mosiah, years since Lehi, and years since the sign) mark the same moment in 3 Nephi 2.')}
+    ${pick('D12','Alma the Elder’s age at death makes the undated Zeniff colony story need about two decades. The text leaves room for them.')}
+    ${pick('N1','All 29 links in the Jaredite king list match the story told chapters later, including the repeated names.')}
+    ${pick('S6','Eight promises to tell something "hereafter" are all kept, one of them about 400 years later in the narrative.')}
+    ${pick('P4','The book flags its own omission: Jesus notices that a fulfilled prophecy was never written down, and it is added.')}
+    ${pick('D13','4 Nephi’s numbers require record keepers who lived well over a century, and its own generation markers agree.')}
+    ${pick('H8','The 4 Nephi heading works if the author is the disciple’s son. A detail in 3 Nephi 19:4 adds new support for that reading.')}
+    ${pick('S10','The one open tension: Alma 51:26 lists Nephihah as taken, while 51:25 and Alma 59 say it was not taken until later.')}
+  </div>
+  <h2>How to Read a Verdict</h2>
+  <div class="keygrid">${Object.keys(VERD).map(k=>`${vtag(k)}<span>${VERD[k][1]}</span>`).join('')}</div>
+  <p class="lede">A passing test means the project found no contradiction. It does not prove the story true, and it does not prove how the book was written.</p>`;
+  document.querySelectorAll('#v-overview [data-t]').forEach(b=>b.addEventListener('click',()=>gotoTest(b.dataset.t)));
+}
+
+function buildTestsUI(){
+  const fc=document.getElementById('fcat'),fv=document.getElementById('fver');
+  fc.innerHTML='<option value="">All Categories</option>'+CATS.map(c=>`<option>${c}</option>`).join('');
+  fv.innerHTML='<option value="">All Verdicts</option><option value="consistent+">Consistent (Any Kind)</option><option value="noteworthy+">Notes and Minor Issues</option><option value="open+">Open Tension</option>'+Object.keys(VERD).map(k=>`<option value="${k}">${VERD[k][0]}</option>`).join('');
+  ['q','fcat','fver','fnew'].forEach(id=>document.getElementById(id).addEventListener('input',renderTests));
+  renderTests();
+}
+function testHTML(t){
+  const rows=t.rows.map(r=>`<div class="row"><div class="lab">${esc(r.label)}</div>${verseHTML(r.v)}</div>`).join('');
+  const h=t.heading_text?`<div class="head1830"><b>Original Heading${t.heading_text.chapter?' before '+esc(fmtRef(t.heading_text.book+' '+t.heading_text.chapter+':1').replace(/:1$/,'')):' of '+esc(t.heading_text.title||fmtRef(t.heading_text.book+' 1:1').replace(/ 1:1$/,''))}</b>${t.heading_text.subtitle?esc(t.heading_text.subtitle)+'. ':''}${esc(t.heading_text.text)}</div>`:'';
+  return `<details class="card" id="t-${t.id}"><summary><div class="top"><span class="id">${t.id}</span><h3>${esc(t.title)}</h3>${vtag(t.verdict)} ${otag(t.origin)}</div><p class="sum">${esc(t.summary)}</p><div class="more">Show the reasoning and verses</div></summary>
+  <div class="body"><button class="copy" data-link="${t.id}">Copy Link</button>${t.detail.map(p=>`<p>${esc(p)}</p>`).join('')}${t.calc.length?`<div class="calc">${t.calc.map(c=>`<div>${esc(c)}</div>`).join('')}</div>`:''}${h}${rows}</div></details>`;
+}
+function renderTests(){
+  const q=document.getElementById('q').value.trim().toLowerCase(),c=document.getElementById('fcat').value,v=document.getElementById('fver').value,nw=document.getElementById('fnew').checked;
+  const grp={'consistent+':['consistent','resolved','tight'],'noteworthy+':['noteworthy','minor','note'],'open+':['open']};
+  const L=D.tests.filter(t=>(!c||t.cat===c)&&(!v||(grp[v]?grp[v].includes(t.verdict):t.verdict===v))&&(!nw||t.origin==='new')&&(!q||JSON.stringify([t.id,t.title,t.summary,t.detail,t.rows.map(r=>[r.label,r.v.map(fmtRef)])]).toLowerCase().includes(q)));
+  document.getElementById('tcount').textContent=`${L.length} of ${D.tests.length} tests`;
+  document.getElementById('tlist').innerHTML=CATS.map(cat=>{const G=L.filter(t=>t.cat===cat);return G.length?`<h2 class="grp">${cat}</h2>`+G.map(testHTML).join(''):''}).join('')||'<p>No tests match.</p>';
+  document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const u=location.href.split('#')[0]+'#test-'+b.dataset.link;navigator.clipboard?.writeText(u).then(()=>{b.textContent='Copied'})}));
+}
+
+// ---------------- timeline
+let era='all',scale='lehi';
+const SCALES={lehi:['Years from Lehi',y=>y],judges:['Judge Years',y=>y-509],christ:['Years from the Sign',y=>y-600]};
+function buildTimeline(){
+  const E=document.getElementById('eras');
+  E.innerHTML=[['all','All Eras'],...D.eras.map(e=>[e.id,e.name]),['jaredites','Jaredites (by Generation)']].map(([id,n])=>`<button data-e="${id}" aria-pressed="${id==='all'}">${esc(n)}</button>`).join('');
+  E.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{era=b.dataset.e;E.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTimeline()}));
+  const S=document.getElementById('scales');
+  S.innerHTML=Object.entries(SCALES).map(([k,[n]])=>`<button data-s="${k}" aria-pressed="${k==='lehi'}">${n}</button>`).join('');
+  S.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{scale=b.dataset.s;S.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTimeline()}));
+  document.getElementById('legend').innerHTML=Object.entries(KINDS).map(([k,n])=>`<span><i class="dot" style="background:var(--k-${k})"></i>${n}</span>`).join('')+'<span><i class="dot" style="border:1.5px dashed var(--muted)"></i>Approximate</span>';
+  drawJudgeScan();
+}
+function drawTimeline(){
+  const wrap=document.getElementById('tlwrap'),info=document.getElementById('tlinfo'),note=document.getElementById('tlnote');
+  document.getElementById('scales').parentElement.style.display=era==='jaredites'?'none':'flex';
+  if(era==='jaredites'){
+    note.textContent='The text gives no years for the Jaredites. Each box is one generation in the king line from Ether 1, in order from Jared to Ether. See test N1.';
+    wrap.innerHTML=`<div style="padding:12px"><div class="jar">${D.jaredites.map((j,i)=>`<button data-j="${i}"><i>Generation ${i+1}</i><b>${esc(j.name)}</b>${esc(j.note)}</button>`).join('')}</div></div>`;
+    wrap.querySelectorAll('[data-j]').forEach(b=>b.addEventListener('click',()=>{const j=D.jaredites[+b.dataset.j];info.innerHTML=`<div class="card" style="padding:12px 14px"><h3>${esc(j.name)}</h3>${verseHTML(j.v)}</div>`}));
+    info.innerHTML='';return;
+  }
+  const er=D.eras.find(e=>e.id===era);
+  const lo=er?er.start:-10,hi=er?er.end:1030;
+  note.textContent=er?er.note:'Use the era buttons to zoom in. The Zeniff colony overlaps the end of the Lehi-to-Benjamin era because it runs alongside it.';
+  const ev=D.timeline.map((e,i)=>({...e,i})).filter(e=>(er?e.era===era:true));
+  const W=Math.max(wrap.clientWidth||900, er?Math.max(900,ev.length*30):1000), padL=16,padR=er?300:16,top=34,rowH=er?22:14;
+  const x=y=>padL+(y-lo)/(hi-lo)*(W-padL-padR);
+  // pack into rows: labels shown in era views
+  const rows=[];const showLab=!!er;
+  ev.sort((a,b)=>a.y-b.y||((b.end||b.y)-(a.end||a.y)));
+  for(const e of ev){const x0=x(e.y)-6,x1=Math.max(x(e.end??e.y),x(e.y))+6+(showLab?Math.min(e.label.length,48)*6.4+8:0);
+    let r=0;while(rows[r]!==undefined&&rows[r]>x0)r++;rows[r]=x1;e.row=r}
+  const H=top+rows.length*rowH+40;
+  const f=SCALES[scale][1],step=(hi-lo)>400?100:(hi-lo)>150?20:10;
+  let ticks='';for(let t=Math.ceil(lo/step)*step;t<=hi;t+=step){const X=x(t);ticks+=`<line x1="${X}" x2="${X}" y1="${top-8}" y2="${H-24}" stroke="var(--line)"/><text x="${X}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono">${f(t)}</text>`}
+  const marks=ev.map(e=>{const X=x(e.y),Y=top+e.row*rowH+6,col=`var(--k-${e.kind})`,lab=e.label.length>48?e.label.slice(0,46)+'…':e.label;
+    const bar=e.end!=null?`<rect x="${X}" y="${Y-4}" width="${Math.max(2,x(e.end)-X)}" height="8" rx="4" fill="${e.approx?'none':col}" fill-opacity=".35" stroke="${col}" ${e.approx?'stroke-dasharray="3 2"':''}/>`:'';
+    const dot=`<circle cx="${X}" cy="${Y}" r="${er?5:4}" fill="${e.approx?'var(--panel)':col}" stroke="${col}" stroke-width="1.6" ${e.approx?'stroke-dasharray="2 1.5"':''}/>`;
+    const tx=showLab?`<text x="${(e.end!=null?Math.max(x(e.end),X):X)+8}" y="${Y+4}" font-size="12" fill="var(--ink)">${esc(lab)}</text>`:'';
+    return `<g class="ev" data-i="${e.i}" style="cursor:pointer" tabindex="0" role="button" aria-label="${esc(e.label)}"><title>${esc(e.label)} (${f(e.y)})</title>${bar}${dot}${tx}<rect x="${X-7}" y="${Y-8}" width="${showLab?Math.min(e.label.length,48)*6.4+16+(e.end!=null?x(e.end)-X:0):14}" height="16" fill="transparent"/></g>`}).join('');
+  const eraBands=er?'':D.eras.filter(e=>e.id!=='zeniff').map((e,k)=>`<text x="${x((e.start+e.end)/2)}" y="16" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-weight="500">${esc(e.name)}</text>`).join('');
+  wrap.innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="Timeline">${ticks}${eraBands}${marks}</svg>`;
+  const sel=i=>{const e=D.timeline[i];info.innerHTML=`<div class="card" style="padding:12px 14px"><div class="top"><span class="id">${['Lehi '+e.y,'Judges '+(e.y-509),'Sign '+(e.y-600)].join(' · ')}${e.end!=null?' to '+(e.end):''}</span><h3>${esc(e.label)}</h3>${e.approx?'<span class="tag v-noteworthy">Approximate</span>':''}</div>${e.note?`<p class="sum">${esc(e.note)}</p>`:''}${verseHTML(e.v)}</div>`};
+  wrap.querySelectorAll('.ev').forEach(g=>{g.addEventListener('click',()=>sel(+g.dataset.i));g.addEventListener('keydown',k=>{if(k.key==='Enter')sel(+g.dataset.i)})});
+}
+function drawJudgeScan(){
+  const S=D.judgeScan,M=S.marks,wrap=document.getElementById('jswrap');
+  document.getElementById('jsnote').textContent=`Every judge-year marker from Alma 1 to 3 Nephi 2 (${S.count} of them), in verse order. A contradiction would appear as an unexplained drop. The only drops are ${S.flashbacks.length} markers inside three flashbacks that the text introduces as flashbacks (orange). Years never named on their own: ${S.missing.join(', ')}. See test D5.`;
+  const W=Math.max(wrap.clientWidth||900,900),H=240,pl=36,pr=12,pt=12,pb=26,x=i=>pl+i/(M.length-1)*(W-pl-pr),y=v=>pt+(1-v/100)*(H-pt-pb);
+  let g='';for(let v=0;v<=100;v+=20)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="10.5" fill="var(--muted)" font-family="IBM Plex Mono">${v}</text>`;
+  const pts=M.map((m,i)=>`<circle cx="${x(i)}" cy="${y(m.y)}" r="${m.flash?3.6:2.6}" fill="${m.flash?'var(--warn)':'var(--accent)'}"><title>${fmtRef(m.ref)}: year ${m.y}${m.flash?' (flashback: '+m.flash+')':''}</title></circle>`).join('');
+  wrap.innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="Judge-year markers in verse order">${g}<text x="${W-pr}" y="${H-6}" text-anchor="end" font-size="10.5" fill="var(--muted)">Verse order, Alma 1 to 3 Nephi 2 →</text>${pts}</svg>`;
+}
+
+// ---------------- lineages
+function buildLineages(){
+  const t=id=>D.tests.find(x=>x.id===id),refs=v=>v.map(r=>`<span class="ref" data-r="${r}">${esc(fmtRef(r))}</span>`).join(', ');
+  const N3=t('N3'),N1=t('N1'),N4=t('N4');
+  document.getElementById('v-lineages').innerHTML=`
+  <h2 class="grp" style="margin-top:4px">The Chain of Record Keepers</h2>
+  <p class="lede">Every handoff from Nephi to Moroni, with the verse that records it. Select a reference to read the verse. Full reasoning is in <a href="#test-N3">test N3</a>, and the open link at 4 Nephi is in <a href="#test-H8">test H8</a>.</p>
+  <ol class="steps">${N3.rows.map(r=>`<li><b>${esc(r.label)}</b><br><span style="font-size:13px">${refs(r.v)}</span></li>`).join('')}</ol>
+  <h2 class="grp">The Jaredite King List Against the Story</h2>
+  <p class="lede">Each link in Ether 1 (left) beside the verse in Ether 6-11 that tells the same link as story (right). See <a href="#test-N1">test N1</a>.</p>
+  <div class="tblwrap"><table><thead><tr><th>Link (Child ← Parent)</th><th>King List</th><th>Story</th></tr></thead><tbody>${N1.rows.map(r=>`<tr><td>${esc(r.label)}</td><td>${refs([r.v[0]])}</td><td>${refs([r.v[1]])}</td></tr>`).join('')}</tbody></table></div>
+  <h2 class="grp">Same Name, Different People</h2>
+  <p class="lede">Names the book reuses for different people, with the verses that tell them apart. See <a href="#test-N4">test N4</a>.</p>
+  <div class="tblwrap"><table><thead><tr><th>Name</th><th>Verses</th></tr></thead><tbody>${N4.rows.map(r=>`<tr><td>${esc(r.label)}</td><td>${refs(r.v)}</td></tr>`).join('')}</tbody></table></div>`;
+  wireRefs('#v-lineages');
+  document.querySelectorAll('#v-lineages a[href^="#test-"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();gotoTest(a.getAttribute('href').slice(6))}));
+}
+function wireRefs(sel){document.querySelectorAll(sel+' .ref').forEach(s=>{s.tabIndex=0;const open=e=>{e.stopPropagation();pop(s,s.dataset.r)};s.addEventListener('click',open);s.addEventListener('keydown',k=>{if(k.key==='Enter')open(k)})})}
+let popEl;
+function pop(anchor,r){popEl?.remove();popEl=document.createElement('div');popEl.className='pop';popEl.innerHTML=`<b style="font:500 12px var(--font-mono);color:var(--accent)">${esc(fmtRef(r))}</b><div>${esc(D.verses[r]||'')}</div>`;document.body.appendChild(popEl);
+  const b=anchor.getBoundingClientRect();popEl.style.left=Math.max(8,Math.min(b.left,innerWidth-popEl.offsetWidth-8))+'px';popEl.style.top=(b.bottom+6+popEl.offsetHeight>innerHeight?b.top-popEl.offsetHeight-6:b.bottom+6)+'px'}
+document.addEventListener('click',()=>{popEl?.remove();popEl=null});
+
+// ---------------- headings
+function buildHeadings(){
+  const tested={};D.tests.filter(t=>t.cat==='Original Headings').forEach(t=>{});
+  const map={'1 NEPHI|null':'H1','2 NEPHI|null':'H2','JACOB|null':'H2','MOSIAH|9':'H3','MOSIAH|23':'H3','ALMA|null':'H3','ALMA|45':'H3','ALMA|17':'H4','ALMA|21':'H4','ALMA|36':'H4','ALMA|38':'H4','ALMA|39':'H4','ALMA|5':null,'ALMA|7':null,'ALMA|9':'P7','HELAMAN|null':'H5','HELAMAN|7':'H5','HELAMAN|13':'H5','3 NEPHI|null':'H6','3 NEPHI|11':'H7','4 NEPHI|null':'H8','MORONI|9':'H7'};
+  document.getElementById('v-headings').innerHTML=`
+  <p class="lede">The book-level and section headings that were part of the original text, as distinct from the modern chapter summaries. The project text lacked them, so they were added for this review and tested against the body text. The 4 Nephi wording was checked against the Joseph Smith Papers transcript of the 1830 edition, which reads "which is the son of Nephi" where modern editions read "who is the son of Nephi." See the Method tab for sources.</p>
+  ${D.headings.map(h=>{const k=h.book+'|'+h.chapter,tid=map[k];return `<div class="card" style="padding:12px 14px"><div class="top"><span class="id">${esc(h.chapter?'Before '+fmtRef(h.book+' '+h.chapter+':1').replace(/:1$/,''):(h.title||fmtRef(h.book+' 1:1').replace(/ 1:1$/,'')))}</span>${tid?`<a href="#test-${tid}" data-t="${tid}" class="tag v-consistent" style="text-decoration:none">Tested in ${tid}</a>`:'<span class="tag o-prior">Matches; No Separate Test</span>'}</div>${h.subtitle?`<p class="sum"><i>${esc(h.subtitle)}</i></p>`:''}<p class="sum">${esc(h.text)}</p></div>`}).join('')}`;
+  document.querySelectorAll('#v-headings [data-t]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();gotoTest(a.dataset.t)}));
+}
+
+// ---------------- method
+function buildMethod(){
+  const S=D.judgeScan;
+  document.getElementById('v-method').innerHTML=`
+  <h2>Sources</h2>
+  <ul>
+   <li><b>Body text:</b> the project's copy of the Book of Mormon (${D.stats.chapters} chapters, ${D.stats.verses.toLocaleString()} verses), the same file the Geography Web uses. The review relied on no outside commentary, maps, or assumptions about history.</li>
+   <li><b>Original headings:</b> taken from the structured scripture dataset that the project text came from, which keeps the original book and section headings (not the modern chapter summaries). The 4 Nephi heading was compared with the Joseph Smith Papers transcript of the 1830 first edition, which has "which is the son of Nephi" for the modern "who is the son of Nephi." That one-word difference does not change the test.</li>
+  </ul>
+  <h2>How the Review Ran</h2>
+  <ol>
+   <li>It started from the findings of the earlier reviews in this series and re-read every cited verse. Those tests are labeled "Earlier Review." Earlier calls that later proved wrong (the Alma fast, the 79-versus-100 count in 4 Nephi) appear here with their corrections.</li>
+   <li>A script pulled every numbered year, age, and duration in the book (about 330 statements) and every judge-year marker (${S.count}), and checked the markers' order. The Timeline tab charts the result.</li>
+   <li>It compared every name list with the narrative it summarizes (the Jaredite kings, the record keepers, and the chief judges), scanned all proper names for near-identical spellings, and reviewed each name used for more than one person.</li>
+   <li>It paired each prophecy with a dated or narrated outcome, and checked each promise to tell something "hereafter" against the later text.</li>
+   <li>It tested every original heading against the chapters it introduces.</li>
+  </ol>
+  <h2>Counting Conventions</h2>
+  <p>The site places all events on one scale, counted from Lehi's departure (year 0). Judge year <i>n</i> equals Lehi year 509 + <i>n</i> (tests D3 and D4). Year <i>n</i> from the sign equals Lehi year 600 + <i>n</i>, which the text itself confirms by giving year 9 as 609 (3 Nephi 2:6-8). The text counts "the thirtieth year of his age" and similar phrases as plain totals (test D2), and this site does the same.</p>
+  <h2>Checks Built into the Data</h2>
+  <p>The build script (<code>scripts/build_consistency.py</code>) stops if any cited verse is missing, if a key word or number cited for a row does not appear in its verses, if any written sum is wrong, or if a judge year drops without an explained flashback. Every verse shown on this site comes from the project text, not from memory.</p>
+  <h2>Limits</h2>
+  <ul>
+   <li>"Consistent" means the project found no contradiction. Many statements are loose enough ("many days," "about") that they could hardly conflict.</li>
+   <li>Approximate timeline placements (dashed) are this project's estimates within the text's constraints, not dates the text gives.</li>
+   <li>Whether the long implied lifespans (tests D13 and D14) are plausible is a question about the world, not about the text, so this site does not judge it.</li>
+  </ul>
+  <h2>Files</h2>
+  <p><code>scripts/cons_tests.py</code> holds the test write-ups, <code>scripts/cons_timeline.py</code> the timeline events, and <code>data/headings.json</code> the original headings. Running <code>python3 -I scripts/build_consistency.py</code> from the repo root rebuilds <code>docs/consistency/data.json</code>.</p>`;
+}
+window.addEventListener('resize',()=>{if(document.getElementById('v-timeline').classList.contains('on')){drawTimeline();drawJudgeScan()}});
+</script>
+</body>
+</html>

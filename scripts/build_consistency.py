@@ -1,0 +1,95 @@
+"""Build docs/consistency/data.json for the Internal Consistency and Timeline site.
+
+Checks every cited verse exists, every keyword appears in the cited text, every arithmetic line,
+and recomputes the order of judge-year markers in Alma through 3 Nephi 2.
+Run from the repo root: python3 -I scripts/build_consistency.py
+"""
+import json, re, sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+from cons_tests import T
+from cons_timeline import E, ERAS, JAR
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+d = json.load(open(os.path.join(ROOT, 'data/parsed.json')))
+H = json.load(open(os.path.join(ROOT, 'data/headings.json')))
+V = {}
+order = []
+for k, vs in d.items():
+    b, c = k.split('|')
+    for n, t, _ in vs:
+        r = f'{b} {c}:{n}'; V[r] = t; order.append((b, int(c), n, t, r))
+
+errs = []
+used = set()
+def chk(refs, kws, where):
+    txt = ''
+    for r in refs:
+        if r not in V: errs.append(f'{where}: missing verse {r}'); continue
+        used.add(r); txt += ' ' + V[r]
+    for k in kws or []:
+        if k.lower() not in txt.lower(): errs.append(f'{where}: keyword "{k}" not in {refs}')
+
+for t in T:
+    for i, row in enumerate(t['rows']):
+        chk(row['v'], row.get('kw'), f"{t['id']} row {i+1}")
+for e in E: chk(e['v'], [], f"timeline {e['label']}")
+for name, refs, _ in JAR: chk(refs, [], f'jaredite {name}')
+
+# arithmetic lines of the form "a + b = c" or "a - b = c" (with optional "about")
+for t in T:
+    for line in t['calc']:
+        for m in re.finditer(r'(-?[\d,]+) ([+-]) \(?(-?[\d,]+)\)? = (?:about )?(?:year )?(-?[\d,]+)', line):
+            a, op, b, c = int(m.group(1).replace(',', '')), m.group(2), int(m.group(3).replace(',', '')), int(m.group(4).replace(',', ''))
+            got = a + b if op == '+' else a - b
+            if got != c: errs.append(f"{t['id']} calc: {m.group(0)} (got {got})")
+
+# ---- judge-year order scan
+ORD = {'first':1,'second':2,'third':3,'fourth':4,'fifth':5,'sixth':6,'seventh':7,'eighth':8,'ninth':9,'tenth':10,'eleventh':11,'twelfth':12,
+       'thirteenth':13,'fourteenth':14,'fifteenth':15,'sixteenth':16,'seventeenth':17,'eighteenth':18,'nineteenth':19,'twentieth':20,
+       'thirtieth':30,'fortieth':40,'fiftieth':50,'sixtieth':60,'seventieth':70,'eightieth':80,'ninetieth':90}
+TENS = {'twenty':20,'thirty':30,'forty':40,'fifty':50,'sixty':60,'seventy':70,'eighty':80,'ninety':90}
+pat = re.compile(r'\b(?:(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety) and )?(' + '|'.join(ORD) + r')\s+year\b', re.I)
+BOOKS = ['ALMA', 'HELAMAN', '3 NEPHI']
+marks = []
+for b, c, n, t, r in order:
+    if b not in BOOKS: continue
+    if b == '3 NEPHI' and (c > 2 or (c == 2 and n > 4)): continue
+    for m in pat.finditer(t):
+        tail = t[m.end():m.end()+25]
+        if re.match(r'\s*(of (his|my|their|her) (age|life)|of my reign)', tail): continue
+        val = (TENS[m.group(1).lower()] if m.group(1) else 0) + ORD[m.group(2).lower()]
+        marks.append(dict(ref=r, y=val))
+FLASH = {'ALMA 17:6': 'Sons of Mosiah, set up as a flashback', 'ALMA 28:10': '"From the first year to the fifteenth"',
+         'ALMA 56:7': 'Helaman\'s letter', 'ALMA 56:9': 'Helaman\'s letter', 'ALMA 56:20': 'Helaman\'s letter', 'ALMA 57:5': 'Helaman\'s letter',
+         'ALMA 57:6': 'Helaman\'s letter', 'ALMA 58:38': 'Helaman\'s letter'}
+hi = 0; reversals = []
+for mk in marks:
+    if mk['ref'] in FLASH: mk['flash'] = FLASH[mk['ref']]; continue
+    if mk['y'] < hi: reversals.append(mk)
+    hi = max(hi, mk['y'])
+if reversals: errs.append(f'unexplained judge-year reversals: {reversals}')
+years_seen = sorted({m['y'] for m in marks if 'flash' not in m})
+missing = [y for y in range(1, 100) if y not in years_seen]
+
+if errs:
+    print('\n'.join(errs)); sys.exit(1)
+
+# headings with the 1830 note
+heads = []
+for h in H:
+    heads.append(dict(book=h['book'].upper(), chapter=h['chapter'], title=h.get('title'), subtitle=h.get('subtitle'), text=h['heading']))
+for t in T:
+    if t.get('heading'):
+        b, c = t['heading']
+        hh = [h for h in heads if h['book'] == b and h['chapter'] == c]
+        if not hh: print('no heading for', t['id'], b, c); sys.exit(1)
+        t['heading_text'] = hh[0]
+
+out = dict(tests=T, verses={r: V[r] for r in sorted(used)}, timeline=E, eras=ERAS, jaredites=[dict(name=a, v=b, note=c) for a, b, c in JAR],
+           judgeScan=dict(count=len(marks), marks=marks, flashbacks=[m for m in marks if 'flash' in m], missing=missing, reversals=len(reversals)),
+           headings=heads, stats=dict(verses=len(V), chapters=len(d)))
+os.makedirs(os.path.join(ROOT, 'docs/consistency'), exist_ok=True)
+json.dump(out, open(os.path.join(ROOT, 'docs/consistency/data.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+from collections import Counter
+print('tests', len(T), Counter(t['verdict'] for t in T), Counter(t['origin'] for t in T))
+print('verses cited', len(used), 'timeline events', len(E), 'judge-year markers', len(marks), 'flashback markers', len(out['judgeScan']['flashbacks']), 'unmentioned judge years', missing)

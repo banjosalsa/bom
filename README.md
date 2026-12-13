@@ -34,3 +34,18 @@ Run from the repo root:
 - `scripts/geo_tests.py`: the consistency test write-ups.
 - `scripts/parse.py`, `geo_extract.py`, `geo_show.py`, `v.py`: parsing, candidate extraction, and verse lookup (`python3 scripts/v.py "ALMA 22:27-34"`).
 - `data/bom.txt`, `data/parsed.json`: the text and its parsed form.
+
+## Internal Consistency and Timeline (companion site)
+
+`docs/consistency/` is a second site, served at `<pages-url>/consistency/`. It tests dates, names, storylines, prophecies, and the original book headings against the text, and charts a master timeline with per-era views, using the same text-only rule.
+
+- 61 tests: 55 consistent (including 3 explained differences and 2 that fit only within tight limits), 2 noteworthy (implied long lifespans in 4 Nephi and the small plates), 1 minor spelling issue (Shiblon/Shiblom), 2 notes, and 1 open tension (Nephihah, shared with the Geography Web). 42 tests are new; 19 carry forward and re-check earlier findings.
+- The build checks every cited verse, every key word, every written sum, and the order of all 164 judge-year markers.
+
+Rebuild from the repo root:
+
+    python3 -I scripts/build_consistency.py   # reads data/parsed.json, data/headings.json; writes docs/consistency/data.json
+
+- `scripts/cons_tests.py`: test write-ups and verse citations (edit here).
+- `scripts/cons_timeline.py`: timeline events and the Jaredite generation track.
+- `data/headings.json`: the original book and section headings (not the modern chapter summaries).
