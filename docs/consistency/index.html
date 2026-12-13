@@ -112,6 +112,14 @@ th{font:500 12px var(--font-body);text-transform:uppercase;letter-spacing:.04em;
 .ref{font:500 12px var(--font-mono);color:var(--accent);cursor:pointer;text-decoration:underline dotted}
 .ev:focus:not(:focus-visible){outline:none}
 .tblwrap{overflow-x:auto}
+.tree{padding-top:8px}
+.lnode{margin:6px 0;font-size:14.5px;line-height:1.45}
+.lnode .branch{color:var(--muted);margin-right:6px}
+.rel{font:500 11px var(--font-mono);padding:1px 6px;border-radius:9px;background:var(--ok-soft);color:var(--ok);margin-left:8px}
+.rel.desc{background:var(--warn-soft);color:var(--warn)}
+.lrefs{font-size:12.5px}
+.lnote{font-size:13px;color:var(--muted);margin-top:2px}
+.lnode b.hl{background:var(--accent-soft);border-radius:3px;padding:0 3px}
 .method h2{font-size:20px;margin:24px 0 6px}.method h2:first-child{margin-top:4px}.method p,.method li{max-width:78ch}
 .pop{position:fixed;z-index:20;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:10px 12px;font-size:14px}
 @media (max-width:640px){header h1{font-size:21px}.tiles{margin-left:0}main{padding:14px 12px 50px}}
@@ -121,15 +129,16 @@ th{font:500 12px var(--font-body);text-transform:uppercase;letter-spacing:.04em;
 <header>
   <div>
     <h1><a href="#overview" data-go="overview">Book of Mormon Internal Consistency and Timeline</a></h1>
-    <p>Tests of dates, names, storylines, and prophecies against the text itself, with a master timeline. A companion to the <a href="../geography/">Book of Mormon Geography Web</a>.</p>
+    <p>Tests of dates, names, storylines, and prophecies against the text itself, with a master timeline. A companion to the <a href="/bom/geography/">Book of Mormon Geography Web</a>.</p>
   </div>
   <div class="tiles" id="tiles"></div>
 </header>
 <nav role="tablist" id="tabs">
   <button role="tab" data-v="overview" aria-selected="true">Overview</button>
-  <button role="tab" data-v="tests" aria-selected="false">Consistency Tests</button>
+  <button role="tab" data-v="tests" aria-selected="false">Consistency</button>
   <button role="tab" data-v="timeline" aria-selected="false">Timeline</button>
-  <button role="tab" data-v="lineages" aria-selected="false">Record Keepers and Lineages</button>
+  <button role="tab" data-v="keepers" aria-selected="false">Record Keepers</button>
+  <button role="tab" data-v="lineages" aria-selected="false">Lineages</button>
   <button role="tab" data-v="headings" aria-selected="false">Original Headings</button>
   <button role="tab" data-v="method" aria-selected="false">Method</button>
 </nav>
@@ -156,6 +165,7 @@ th{font:500 12px var(--font-body);text-transform:uppercase;letter-spacing:.04em;
     <p class="lede" id="jsnote"></p>
     <div class="tlwrap" id="jswrap"></div>
   </section>
+  <section class="view" id="v-keepers"></section>
   <section class="view" id="v-lineages"></section>
   <section class="view" id="v-headings"></section>
   <section class="view method" id="v-method"></section>
@@ -176,14 +186,13 @@ function init(){
   const T=D.tests, n=v=>T.filter(t=>t.verdict===v).length;
   document.getElementById('tiles').innerHTML=[
     ['tests','',T.length,'Tests'],['tests','consistent',n('consistent')+n('resolved')+n('tight'),'Consistent','ok'],
-    ['tests','noteworthy',n('noteworthy')+n('minor')+n('note'),'Notes and Minor','warn'],['tests','open',n('open'),'Open Tension','bad'],
-    ['tests','',Object.keys(D.verses).length,'Verses Cited']
+    ['tests','noteworthy',n('noteworthy')+n('minor')+n('note'),'Notes and Minor Tensions','warn'],['tests','open',n('open'),'Open Tension','bad']
   ].map(([v,f,num,lab,c])=>`<a class="tile ${c||''}" href="#tests" data-go="${v}" data-f="${f}"><b>${num}</b><span>${lab}</span></a>`).join('');
   document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const f=a.dataset.f;
     if(f!==undefined&&a.dataset.go==='tests'){document.getElementById('fver').value=(f==='consistent'||f==='noteworthy'||f==='open')?f+'+':'';document.getElementById('fcat').value='';document.getElementById('q').value='';renderTests()}
     show(a.dataset.go)}));
   document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
-  buildOverview();buildTestsUI();buildTimeline();buildLineages();buildHeadings();buildMethod();
+  buildOverview();buildTestsUI();buildTimeline();buildKeepers();buildLineages();buildHeadings();buildMethod();
   route();window.addEventListener('hashchange',route);
 }
 function show(v,push=true){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
@@ -212,7 +221,7 @@ function buildOverview(){
     ${pick('S6','The narrators keep all eight promises to tell something “hereafter,” one of them about 400 years later in the narrative.')}
     ${pick('P4','The book flags its own omission: Jesus notices that no one wrote down a fulfilled prophecy, and he has it added.')}
     ${pick('D13','4 Nephi’s numbers require record keepers who lived well over a century, and its own generation markers agree.')}
-    ${pick('H8','The 4 Nephi heading works if the author is the disciple’s son. A detail in 3 Nephi 19:4 adds new support for that reading.')}
+    ${pick('H8','The 4 Nephi heading works if the author is the disciple’s son. A detail in 3 Nephi 19:4 also supports that reading.')}
     ${pick('S10','The one open tension: Alma 51:26 lists Nephihah as taken, while 51:25 and Alma 59 say the Lamanites took it only later.')}
   </div>
   <h2>How to Read a Verdict</h2>
@@ -224,7 +233,7 @@ function buildOverview(){
 function buildTestsUI(){
   const fc=document.getElementById('fcat'),fv=document.getElementById('fver');
   fc.innerHTML='<option value="">All Categories</option>'+CATS.map(c=>`<option>${c}</option>`).join('');
-  fv.innerHTML='<option value="">All Verdicts</option><option value="consistent+">Consistent (Any Kind)</option><option value="noteworthy+">Notes and Minor Issues</option><option value="open+">Open Tension</option>'+Object.keys(VERD).map(k=>`<option value="${k}">${VERD[k][0]}</option>`).join('');
+  fv.innerHTML='<option value="">All Verdicts</option><option value="consistent+">Consistent (Any Kind)</option><option value="noteworthy+">Notes and Minor Tensions</option><option value="open+">Open Tension</option>'+Object.keys(VERD).map(k=>`<option value="${k}">${VERD[k][0]}</option>`).join('');
   ['q','fcat','fver'].forEach(id=>document.getElementById(id).addEventListener('input',renderTests));
   renderTests();
 }
@@ -299,21 +308,51 @@ function drawJudgeScan(){
 }
 
 // ---------------- lineages
-function buildLineages(){
-  const t=id=>D.tests.find(x=>x.id===id),refs=v=>v.map(r=>`<span class="ref" data-r="${r}">${esc(fmtRef(r))}</span>`).join(', ');
-  const N3=t('N3'),N1=t('N1'),N4=t('N4');
-  document.getElementById('v-lineages').innerHTML=`
+const refLinks=v=>v.map(r=>`<span class="ref" data-r="${r}">${esc(fmtRef(r))}</span>`).join(', ');
+function testLinks(sel){document.querySelectorAll(sel+' a[href^="#test-"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();gotoTest(a.getAttribute('href').slice(6))}))}
+function buildKeepers(){
+  const N3=D.tests.find(x=>x.id==='N3');
+  document.getElementById('v-keepers').innerHTML=`
   <h2 class="grp" style="margin-top:4px">The Chain of Record Keepers</h2>
-  <p class="lede">Every handoff from Nephi to Moroni, with the verse that records it. Select a reference to read the verse. Full reasoning is in <a href="#test-N3">test N3</a>, and the open link at 4 Nephi is in <a href="#test-H8">test H8</a>.</p>
-  <ol class="steps">${N3.rows.map(r=>`<li><b>${esc(r.label)}</b><br><span style="font-size:13px">${refs(r.v)}</span></li>`).join('')}</ol>
+  <p class="lede">Every handoff of the records from Nephi to Moroni, with the verse that records it. Select a reference to read the verse. Test <a href="#test-N3">N3</a> gives the full reasoning, and test <a href="#test-H8">H8</a> covers the one open link, the writer of 4 Nephi.</p>
+  <ol class="steps">${N3.rows.map(r=>`<li><b>${esc(r.label)}</b><br><span style="font-size:13px">${refLinks(r.v)}</span></li>`).join('')}</ol>`;
+  wireRefs('#v-keepers');testLinks('#v-keepers');
+}
+const REL={son:'son',daughter:'daughter',sons:'sons',daughters:'daughters',children:'children',descendant:'descendant'};
+function familyTree(f){
+  const kids={},hasParent=new Set(),order=[];
+  const add=n=>{if(!order.includes(n))order.push(n)};
+  f.links.forEach(l=>{(kids[l.p]=kids[l.p]||[]).push(l);hasParent.add(l.c);add(l.p);add(l.c)});
+  const notes={};f.side.forEach(x=>{(notes[x.who]=notes[x.who]||[]).push(x);add(x.who)});
+  const roots=order.filter(n=>!hasParent.has(n));
+  const node=(n,link,depth,seen)=>{
+    if(seen.has(n))return '';seen.add(n);
+    const rel=link?`<span class="rel ${link.rel==='descendant'?'desc':''}">${link.rel==='descendant'?'descendant':REL[link.rel]}</span>`:'';
+    const nt=(notes[n]||[]).map(x=>`<div class="lnote">${esc(x.note)} <span class="lrefs">${refLinks(x.v)}</span></div>`).join('');
+    const line=`<div class="lnode" style="padding-left:${depth*22}px">${depth?'<span class="branch">└</span>':''}<b>${esc(n)}</b>${rel}${link?` <span class="lrefs">${refLinks(link.v)}</span>`:''}${nt?`<div style="padding-left:${depth?18:0}px">${nt}</div>`:''}</div>`;
+    return line+(kids[n]||[]).map(l=>node(l.c,l,depth+1,seen)).join('');
+  };
+  const seen=new Set();return roots.map(r=>node(r,null,0,seen)).join('');
+}
+function buildLineages(){
+  const t=id=>D.tests.find(x=>x.id===id),N1=t('N1'),N4=t('N4'),L=D.lineages;
+  const people=new Set();L.forEach(f=>{f.links.forEach(l=>{people.add(l.p);people.add(l.c)});f.side.forEach(x=>people.add(x.who))});
+  document.getElementById('v-lineages').innerHTML=`
+  <p class="lede">Every family link the Book of Mormon states, however short: father and son, mother, daughters, and “descendant of” lines that skip generations. ${L.length} families, ${L.reduce((a,f)=>a+f.links.length,0)} parent-to-child or ancestor-to-descendant links, and about ${people.size} people or groups. Where the text names only a brother, the brother appears as a note rather than as a guessed son. Select any reference to read the verse.</p>
+  <div class="bar"><input type="search" id="lq" placeholder="Find a name (e.g. Amulek, Coriantum, Pahoran)" aria-label="Find a name"><span class="count" id="lcount"></span></div>
+  <div id="lfam">${L.map((f,i)=>`<details class="card fam" data-i="${i}" open><summary><div class="top"><h3>${esc(f.name)}</h3><span class="tag v-resolved">${f.links.length} ${f.links.length===1?'link':'links'}</span></div><p class="sum">${esc(f.note)}</p></summary><div class="body tree">${familyTree(f)}</div></details>`).join('')}</div>
   <h2 class="grp">The Jaredite King List Against the Story</h2>
-  <p class="lede">Each link in Ether 1 (left) beside the verse in Ether 6-11 that tells the same link as story (right). See <a href="#test-N1">test N1</a>.</p>
-  <div class="tblwrap"><table><thead><tr><th>Link (Child ← Parent)</th><th>King List</th><th>Story</th></tr></thead><tbody>${N1.rows.map(r=>`<tr><td>${esc(r.label)}</td><td>${refs([r.v[0]])}</td><td>${refs([r.v[1]])}</td></tr>`).join('')}</tbody></table></div>
+  <p class="lede">Each link in Ether 1 (left) beside the verse in Ether 6-11 that tells the same link as story (right). See test <a href="#test-N1">N1</a>.</p>
+  <div class="tblwrap"><table><thead><tr><th>Link (Child ← Parent)</th><th>King List</th><th>Story</th></tr></thead><tbody>${N1.rows.map(r=>`<tr><td>${esc(r.label)}</td><td>${refLinks([r.v[0]])}</td><td>${refLinks([r.v[1]])}</td></tr>`).join('')}</tbody></table></div>
   <h2 class="grp">Same Name, Different People</h2>
-  <p class="lede">Names the book reuses for different people, with the verses that tell them apart. See <a href="#test-N4">test N4</a>.</p>
-  <div class="tblwrap"><table><thead><tr><th>Name</th><th>Verses</th></tr></thead><tbody>${N4.rows.map(r=>`<tr><td>${esc(r.label)}</td><td>${refs(r.v)}</td></tr>`).join('')}</tbody></table></div>`;
-  wireRefs('#v-lineages');
-  document.querySelectorAll('#v-lineages a[href^="#test-"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();gotoTest(a.getAttribute('href').slice(6))}));
+  <p class="lede">Names the book reuses for different people, with the verses that tell them apart. See test <a href="#test-N4">N4</a>.</p>
+  <div class="tblwrap"><table><thead><tr><th>Name</th><th>Verses</th></tr></thead><tbody>${N4.rows.map(r=>`<tr><td>${esc(r.label)}</td><td>${refLinks(r.v)}</td></tr>`).join('')}</tbody></table></div>`;
+  wireRefs('#v-lineages');testLinks('#v-lineages');
+  const q=document.getElementById('lq'),cnt=document.getElementById('lcount');
+  q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;
+    document.querySelectorAll('#lfam .fam').forEach(el=>{const f=L[+el.dataset.i];const hit=!v||JSON.stringify([f.name,f.links.map(l=>[l.p,l.c]),f.side.map(x=>[x.who,x.note])]).toLowerCase().includes(v);el.style.display=hit?'':'none';if(hit)n++;
+      el.querySelectorAll('.lnode>b').forEach(b=>b.classList.toggle('hl',!!v&&b.textContent.toLowerCase().includes(v)))});
+    cnt.textContent=v?`${n} of ${L.length} families`:''});
 }
 function wireRefs(sel){document.querySelectorAll(sel+' .ref').forEach(s=>{s.tabIndex=0;const open=e=>{e.stopPropagation();pop(s,s.dataset.r)};s.addEventListener('click',open);s.addEventListener('keydown',k=>{if(k.key==='Enter')open(k)})})}
 let popEl;

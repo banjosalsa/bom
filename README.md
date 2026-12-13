@@ -50,6 +50,7 @@ Rebuild from the repo root:
 
 - `scripts/cons_tests.py`: test write-ups and verse citations (edit here).
 - `scripts/cons_timeline.py`: timeline events and the Jaredite generation track.
+- `scripts/cons_lineages.py`: every family line the text states, shown on the Lineages tab.
 - `data/headings.json`: the original book and section headings (not the modern chapter summaries).
 
 ## Landing Page and Project Notes (blog)

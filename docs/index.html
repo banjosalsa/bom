@@ -36,9 +36,10 @@
     <p>The book tells one story across about a thousand years and more than a dozen narrators. This study looks for the places where it could have tripped over itself: year counts, ages, king lists, record keepers, events told twice, prophecies and their fulfillment, and the original book headings.</p>
     <div class="stats" id="cons-stats"></div>
     <ul>
-      <li><b>Consistency Tests:</b> each with its reasoning, its arithmetic, and the full text of every verse cited.</li>
+      <li><b>Consistency:</b> each test with its reasoning, its arithmetic, and the full text of every verse cited.</li>
       <li><b>Timeline:</b> one master timeline that you can label in years from Lehi, judge years, or years from the sign, with views for each era and a generation-by-generation view of the Jaredites.</li>
-      <li><b>Record Keepers and Lineages:</b> the chain of record keepers, the Jaredite king list compared with the story, and names the book reuses for different people.</li>
+      <li><b>Record Keepers:</b> every handoff of the records from Nephi to Moroni.</li>
+      <li><b>Lineages:</b> every family line the book states, from a single father and son to the Jaredite king line from Jared to Ether, plus names the book reuses for different people.</li>
       <li><b>Original Headings:</b> each book heading compared with the chapters it introduces.</li>
     </ul>
     <p>Headline: four separate calendars agree in 3 Nephi 2, the Jaredite king list matches its story link for link, and the narrators keep every promise to tell something “hereafter.” The only open tension is Nephihah again.</p>
@@ -60,7 +61,7 @@ fetch('geography/geo_out.json').then(r=>r.json()).then(d=>{
 }).catch(()=>{});
 fetch('consistency/data.json').then(r=>r.json()).then(d=>{
   const T=d.tests,n=k=>T.filter(t=>k.includes(t.verdict)).length;
-  document.getElementById('cons-stats').innerHTML=stat(T.length,'Tests')+stat(n(['consistent','resolved','tight']),'Consistent','ok')+stat(n(['noteworthy','minor','note']),'Notes and Minor','warn')+stat(n(['open']),'Open Tension','bad')+stat(Object.keys(d.verses).length,'Verses Cited')+stat(d.timeline.length,'Timeline Events');
+  document.getElementById('cons-stats').innerHTML=stat(T.length,'Tests')+stat(n(['consistent','resolved','tight']),'Consistent','ok')+stat(n(['noteworthy','minor','note']),'Notes and Minor Tensions','warn')+stat(n(['open']),'Open Tension','bad')+stat(d.timeline.length,'Timeline Events');
 }).catch(()=>{});
 BomBlog.load('blog/').then(P=>{
   const el=document.getElementById('posts');

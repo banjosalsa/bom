@@ -8,6 +8,7 @@ import json, re, sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
 from cons_tests import T
 from cons_timeline import E, ERAS, JAR
+from cons_lineages import F as LIN
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(ROOT, 'data/parsed.json')))
@@ -34,6 +35,11 @@ for t in T:
         chk(row['v'], row.get('kw'), f"{t['id']} row {i+1}")
 for e in E: chk(e['v'], [], f"timeline {e['label']}")
 for name, refs, _ in JAR: chk(refs, [], f'jaredite {name}')
+for fm in LIN:
+    for a, b, rel, refs, kws in fm['links']:
+        if rel not in ('son', 'daughter', 'sons', 'daughters', 'children', 'descendant'): errs.append(f'lineage bad relation {rel}')
+        chk(refs, kws, f"lineage {fm['name']}: {a} -> {b}")
+    for who, note, refs, kws in fm['side']: chk(refs, kws, f"lineage note {fm['name']}: {who}")
 
 # arithmetic lines of the form "a + b = c" or "a - b = c" (with optional "about")
 for t in T:
@@ -86,10 +92,12 @@ for t in T:
         t['heading_text'] = hh[0]
 
 out = dict(tests=T, verses={r: V[r] for r in sorted(used)}, timeline=E, eras=ERAS, jaredites=[dict(name=a, v=b, note=c) for a, b, c in JAR],
+           lineages=[dict(name=f['name'], note=f['note'], links=[dict(p=a, c=b, rel=r, v=v) for a, b, r, v, _ in f['links']], side=[dict(who=w, note=n, v=v) for w, n, v, _ in f['side']]) for f in LIN],
            judgeScan=dict(count=len(marks), marks=marks, flashbacks=[m for m in marks if 'flash' in m], missing=missing, reversals=len(reversals)),
            headings=heads, stats=dict(verses=len(V), chapters=len(d)))
 os.makedirs(os.path.join(ROOT, 'docs/consistency'), exist_ok=True)
 json.dump(out, open(os.path.join(ROOT, 'docs/consistency/data.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 from collections import Counter
 print('tests', len(T), Counter(t['verdict'] for t in T), Counter(t['origin'] for t in T))
+print('lineage families', len(LIN), 'links', sum(len(f['links']) for f in LIN))
 print('verses cited', len(used), 'timeline events', len(E), 'judge-year markers', len(marks), 'flashback markers', len(out['judgeScan']['flashbacks']), 'unmentioned judge years', missing)
