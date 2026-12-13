@@ -14,27 +14,6 @@ A study of every direction, distance, and place reference in the Book of Mormon,
 
 The text gives few absolute directions and very few numbers, so passing means the project found no contradiction, not that the geography is unique.
 
-### Second-pass corrections
-
-- Mulekite landing: no longer a tension. Alma 22:31 states the move: "they came from there up into the south wilderness".
-- Limhi's scouts (Mosiah 8:8 vs 21:26): not a tension; one verse is hindsight, the other what they believed.
-- Alma's route from Mormon to Zarahemla is 8 + 1 + 12 = 21 days, not 20.
-- The text does not clearly count the three days in 1 Nephi 2:6 from Jerusalem; the project marks that inferred.
-- Constraint map: the map had inverted its region anchors, so places without stated directions sat in the wrong half. Fixed.
-- Added: Manti on the southern strip by the head of the Sidon (Alma 22:27); the Ether/Mormon route order match; the 3 Nephi destruction check; the Gideon-Manti meeting told twice.
-
-### Third-pass additions and corrections
-
-A fresh scan of every verse for direction, border, distance, travel-time, and up/down cues, then a check of every relation and test against its verses.
-
-- Added places: Hill Riplah (east bank of the Sidon near Manti, Alma 43:31-35), Siron (Alma 39:3), the wilderness of Akish, and the eastern seashore of Coriantumr's last war (Ether 14).
-- Added relations: the land of first inheritance on the west coast (Alma 22:28); the west sea west of Zarahemla (Alma 22:28); Bountiful running from the east sea to the west sea (Alma 22:33); Antionum bordering the southern wilderness (Alma 31:3); Judea and Antiparah by the west sea (Alma 53:22, 56:31); Shilom on the way from Nephi toward Zarahemla (Mosiah 7:5-6, 22:11); and the Ether 14 campaign (Akish, Agosh, east to the seashore, Corihor, Comnor, Ripliancum).
-- New travel time: about a day of pursuit from Amnihu to the valley of Gideon (Alma 2:19-20). The total is now twelve.
-- New note M5: Alma 53:6 calls Mulek, beside Bountiful, a stronghold "in the land of Nephi," while Alma 52:12 treats that front as the land of Zarahemla.
-- Up/down test rewritten: the seashore verses rule out a pure compass reading, and Ether 7:5 and 14:11 do name their origins (Nehor and the wilderness of Akish).
-- Corrections: the Middoni note had the direction backward (Alma 22:3 has Ammon come "up out of Middoni" to Nephi); the project now marks Lehi north of Moroni and the south wilderness south of Manti as inferred; Alma 24:1 lists Amulon and Helam together but never says they border; Gideon is east of Zarahemla, not south-east; the Nephi-Zarahemla test title now says about 21 days; two relation notes had broken quotation marks.
-- More reused names in M1: Onidah, Gilgal, Laman, and Jordan.
-
 ## Approximate Map & Timeline
 
 The map view draws lands as soft colored regions with cities as balls inside them, plus the river Sidon, the east and west seas, the narrow strip of wilderness, and the narrow neck. Places are hand-placed in `scripts/map_data.py`; `analyze.py` checks that every stated north/south/east/west relation holds on the map and that every place sits on land. The text gives no borders, so regions are soft areas around their places, and nothing is to scale.
