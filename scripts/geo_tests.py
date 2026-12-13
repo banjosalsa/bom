@@ -224,7 +224,7 @@ def build_tests(ctx):
               dict(label='Gilgal, Laman, and Jordan: each both a city and an earlier place', v=['ETHER 13:27', '3 NEPHI 9:6', '1 NEPHI 2:8', '3 NEPHI 9:10', '1 NEPHI 10:9', 'MORMON 5:3'])]))
 
     T.append(dict(
-        id='M2', group='Naming', verdict='consistent',
+        id='M2', group='Direction', verdict='consistent',
         title='Around the first city of Nephi: three directions agree',
         summary="A hill north of Shilom (Mosiah 7:5, 11:13), a Lamanite host “on the south of the land of Shilom” (9:14) and another that “came up upon the north of the land of Shilom” (10:8) all fit one layout.",
         detail=["King Noah's tower near the temple overlooks both Shilom and Shemlon (Mosiah 11:12), and Lamanites appear “within the borders” at Shemlon (Mosiah 19:6).",

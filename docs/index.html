@@ -624,7 +624,7 @@ function buildTests(){
   host.appendChild(el('h2','','Consistency Tests'));
   var c=D.tests.filter(function(t){return t.verdict==='consistent';}).length, m=D.tests.filter(function(t){return t.verdict==='minor tension';}).length, tn=D.tests.filter(function(t){return t.verdict==='tension';}).length, nt=D.tests.filter(function(t){return t.verdict==='note';}).length;
   host.appendChild(el('p','', '<b>'+c+' of '+(D.tests.length-nt)+'</b> tests came out consistent. <b>'+tn+'</b> is a real tension the text leaves unresolved (Nephihah), and <b>'+m+'</b> is a minor numeric tension (the width of the neck). The other <b>'+nt+'</b> entries are notes on open points, not tests. The layout puts no place in two incompatible positions.'));
-  var last='', tests=D.tests.filter(function(t){return t.verdict!=='note';}), notes=D.tests.filter(function(t){return t.verdict==='note';});
+  var tests=D.tests.filter(function(t){return t.verdict!=='note';}), notes=D.tests.filter(function(t){return t.verdict==='note';});
   function addCard(t){
     var cls=t.verdict==='consistent'?'consistent':(t.verdict==='note'?'note':(t.verdict==='tension'?'tension':'minor'));
     var card=el('div','card'); card.id='t-'+t.id;
@@ -635,9 +635,10 @@ function buildTests(){
     (t.rows||[]).forEach(function(r){var b=el('div','rel','<div class="head">'+esc(r.label)+'</div>'); r.v.forEach(function(ref){b.insertAdjacentHTML('beforeend',vhtml(ref));}); det.appendChild(b);});
     card.appendChild(det); host.appendChild(card);
   }
-  tests.forEach(function(t){
-    if(t.group!==last){host.appendChild(el('div','grp',esc(t.group))); last=t.group;}
-    addCard(t);
+  var order=[]; tests.forEach(function(t){if(order.indexOf(t.group)<0) order.push(t.group);});
+  order.forEach(function(g){
+    host.appendChild(el('div','grp',esc(g)));
+    tests.filter(function(t){return t.group===g;}).forEach(addCard);
   });
   if(notes.length){
     var h=el('h2','notes-h','Notes'); h.id='notes'; host.appendChild(h);
