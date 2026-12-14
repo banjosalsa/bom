@@ -26,7 +26,7 @@ A timeline with seven stops (Jaredites, Lehi & Nephi, Mosiah & Zeniff, Alma, Cap
 
 ## Site Layout
 
-`docs/index.html` is the whole site: Overview (headline findings and the newest posts), Tests (geography tests carry a "G" prefix, such as GX7), Map (an embedded `docs/map/index.html` with the approximate map and eras, the connections diagram, and verses by place), Timeline (a storyline chart: each people is a line that splits and merges, individual people ride along, and a strip shows the years each book covers, with flashbacks hatched), People (lineages, one family at a time with a picker and name search, drawn as family trees; and record keepers), and About (method, original headings, and a link to contribute). The five header cards link to tests, consistent tests, the open tension, the Map, and People. To view locally, serve a folder that contains `docs` as `bom` (for example, `mkdir -p /tmp/site && ln -s "$PWD/docs" /tmp/site/bom && cd /tmp/site && python3 -m http.server`) and open `/bom/`.
+`docs/index.html` is the whole site: Overview (headline findings and the newest posts), Tests (geography tests carry a "G" prefix, such as GX7), Map (an embedded `docs/map/index.html` with the approximate map and eras, the connections diagram, and verses by place), Timeline (five views behind a toggle: Events, Leaders, Peoples, Books, and Jaredite Kings, each filterable by era), People (lineages, one family at a time with a picker and name search, drawn as family trees; and record keepers), and About (method, original headings, and a link to contribute). The five header cards link to tests, consistent tests, the open tension, the Map, and People. To view locally, serve a folder that contains `docs` as `bom` (for example, `mkdir -p /tmp/site && ln -s "$PWD/docs" /tmp/site/bom && cd /tmp/site && python3 -m http.server`) and open `/bom/`.
 
 ## Rebuilding
 
@@ -41,7 +41,7 @@ Run from the repo root:
 
 ## Consistency Tests, Timeline, and Lineages
 
-The non-geography half of the site: tests of dates, names, storylines, prophecies, and the original book headings, plus the storyline timeline and every family line the text states, using the same text-only rule.
+The non-geography half of the site: tests of dates, names, storylines, prophecies, and the original book headings, plus the timelines and every family line the text states, using the same text-only rule.
 
 - 59 tests: 54 consistent (including 3 explained differences and 2 that fit only within tight limits), 2 noteworthy (implied long lifespans in 4 Nephi and the small plates), 1 minor spelling issue (Shiblon/Shiblom), and 2 notes. Nephihah and the hill Ramah are covered by the geography tests.
 - The build checks every cited verse, every key word, every written sum, every lineage link, and the order of all 164 judge-year markers.
@@ -53,7 +53,8 @@ Rebuild from the repo root:
 - `scripts/cons_tests.py`: test write-ups and verse citations (edit here).
 - `scripts/cons_timeline.py`: timeline events and the Jaredite generation track.
 - `scripts/cons_lineages.py`: every family line the text states, plus sibling ties, drawn as family trees on the People tab.
-- `scripts/cons_storyline.py`: the peoples, individual people, and book spans drawn on the storyline timeline, each with verses.
+- `scripts/cons_storyline.py`: the book spans and flashbacks for the Books view.
+- `scripts/cons_leaders.py`: kings, chief judges, chief captains, and record keepers with their years, plus the peoples and the points where they split and join, for the Leaders and Peoples views.
 - `data/headings.json`: the original book and section headings (not the modern chapter summaries).
 
 ## Project Notes (blog)

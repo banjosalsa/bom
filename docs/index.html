@@ -99,7 +99,33 @@ main{max-width:1100px;margin:0 auto;padding:18px 20px 60px}
 .tlwrap svg{display:block}
 .tlnote{font-size:13px;color:var(--muted);margin:6px 0 0}
 #tlinfo{margin-top:12px}
-.jar{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.tlviews{margin:0 0 10px}.tlviews button{font-size:14px;padding:7px 14px}
+.tleras{margin:0 0 10px}.tleras button,.tlkinds button{font-size:12.5px;padding:4px 10px}
+.tlkinds{margin:0 0 10px}.tlkinds button{display:inline-flex;align-items:center;gap:6px}.tlkinds button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.tlkinds button[aria-pressed="true"]{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.tlnote{color:var(--muted);font-size:13.5px;margin:2px 0 10px;max-width:80ch}
+.tlbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gt{display:flex}.gtl{flex:none;border-right:1px solid var(--line);background:var(--panel)}
+.gl{box-sizing:border-box;margin:0;display:flex;align-items:center;gap:7px;padding:0 10px 0 12px;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden}
+.gl span{line-height:1.15}
+@media (max-width:640px){.gl{white-space:normal;font-size:12px;padding:0 6px 0 10px}.gl.glg{font-size:10px}}
+.gl i{flex:none;width:9px;height:9px;border-radius:50%}
+.gl.glg{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.gtc{overflow-x:auto;flex:1;-webkit-overflow-scrolling:touch}
+.gtc .hit{cursor:pointer}.gtc .hit .hl{stroke:none}.gtc .hit:hover .hl,.gtc .hit.on .hl{stroke:var(--ink);stroke-width:1.5}
+.tlaxis{font-size:11.5px;color:var(--muted);margin:0;padding:8px 12px;border-top:1px solid var(--line)}
+.tlcard{padding:12px 14px;margin-top:12px}.tlcard .yrs{font:500 12px var(--font-mono);color:var(--accent);margin:4px 0}
+.evlist{padding:6px 14px 12px}
+.evera{font-size:16px;margin:16px 0 4px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.ev2{display:grid;grid-template-columns:92px 20px 1fr;cursor:pointer;border-radius:6px}
+.ev2:hover{background:var(--bg)}
+.evy{text-align:right;padding:9px 6px 9px 0}.evy b{display:block;font:600 15px var(--font-mono);color:var(--ink)}.evy b small{font-size:12px;color:var(--muted)}.evy span{font-size:11px;color:var(--muted)}
+.evd{position:relative}.evd:before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;background:var(--line)}
+.evd i{position:absolute;left:4px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--panel)}.evd i.ap{background:var(--panel);border:2.5px solid var(--c);width:12px;height:12px;box-sizing:border-box}
+.evb{padding:8px 4px 9px 8px;min-width:0}.evt{font-size:14.5px;color:var(--ink)}.evm{font-size:11.5px;color:var(--muted);margin-top:2px}
+.ev2.open{background:var(--bg)}.evv{margin-top:8px}
+@media (max-width:640px){.ev2{grid-template-columns:62px 18px 1fr}.evy b{font-size:13.5px}.evy span{font-size:10px}.tlviews button{font-size:13px;padding:6px 11px}}
+.jar{padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
 .jar button{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:8px 10px;cursor:pointer;color:var(--ink);font:inherit;font-size:13.5px}
 .jar button:hover{border-color:var(--accent)}
 .jar button b{display:block;font-family:var(--font-display);font-size:16px}
@@ -188,12 +214,12 @@ body.mapmode main{max-width:none;padding:10px 12px 12px}
     <iframe id="mapframe" title="Approximate map, connections diagram, and verses by place" loading="lazy"></iframe>
   </section>
   <section class="view" id="v-timeline">
-    <p class="lede">The peoples of the Book of Mormon as storylines: each colored line is a people, lines merge where peoples unite and split where they divide, and thin dark lines follow individual people across them. Below are the dated events and the books that cover each span. Select anything to read its verses. Use the era buttons to see an era at an even scale, or switch the year labels.</p>
-    <div class="tlctl"><div class="seg" id="eras"></div></div>
-    <div class="tlctl"><span class="count">Scale Labels:</span><div class="seg" id="scales"></div></div>
-    <div class="legend" id="legend"></div>
-    <div class="tlwrap" id="tlwrap"></div>
+    <p class="lede">The Book of Mormon's dates, people, and peoples, one view at a time. Pick a view and an era, then tap anything to read its verses.</p>
+    <div class="seg tlviews" id="tlviews"></div>
+    <div class="seg tleras" id="eras"></div>
+    <div class="seg tlkinds" id="kinds"></div>
     <p class="tlnote" id="tlnote"></p>
+    <div class="tlbox" id="tlwrap"></div>
     <div id="tlinfo"></div>
     <h2 class="grp">Judge-Year Order Check</h2>
     <p class="lede" id="jsnote"></p>
@@ -269,7 +295,7 @@ function buildOverview(){
   <div class="gocards">
     ${go('tests','Tests',`${T.length} tests of geography, dates, names, storylines, prophecies, and the original headings, each with its reasoning and the full text of every verse it cites.`)}
     ${go('map','Map',`An approximate map of ${g.nodes.length} places, a diagram of the ${g.edges.length} stated relations between them, and every verse for each place.`)}
-    ${go('timeline','Timeline','One timeline from Lehi to Moroni, labeled in years from Lehi, judge years, or years from the sign, with a view for each era and the Jaredite kings by generation.')}
+    ${go('timeline','Timeline','Five timelines from Lehi to Moroni: dated events, leaders and record keepers, peoples splitting and joining, the years each book covers, and the Jaredite kings by generation.')}
     ${go('people','People','Every family line the text states, from single father-and-son pairs to the Jaredite king line, plus the chain of record keepers from Nephi to Moroni.')}
   </div>
   <h2>Headline Results</h2>
@@ -317,94 +343,106 @@ function renderTests(){
 }
 
 // ---------------- timeline
-let era='all',scale='lehi';
-const SCALES={lehi:['Years from Lehi',y=>y],judges:['Judge Years',y=>y-509],christ:['Years from the Sign',y=>y-600]};
+let era='all',tlview='events';const KOFF=new Set();
+const TLVIEWS=[['events','Events'],['leaders','Leaders'],['peoples','Peoples'],['books','Books'],['jaredites','Jaredite Kings']];
+const BANDS=[['lehi',0,509],['judges',509,600],['christ',600,905],['mormon',905,1025]];
+function yearText(y){const p=[`${y} years from Lehi`];if(y>509&&y<=609)p.push(`judge year ${y-509}`);if(y>600)p.push(`year ${y-600} from the sign`);return p.join(' · ')}
+function spanText(a,b){return b!=null&&b!==a?`${yearText(a)} to ${yearText(b)}`:yearText(a)}
 function buildTimeline(){
+  const V=document.getElementById('tlviews');
+  V.innerHTML=TLVIEWS.map(([k,n])=>`<button data-t="${k}" aria-pressed="${k===tlview}">${n}</button>`).join('');
+  V.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{tlview=b.dataset.t;V.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTimeline()}));
   const E=document.getElementById('eras');
-  E.innerHTML=[['all','All Eras'],...D.eras.map(e=>[e.id,e.name]),['jaredites','Jaredites (by Generation)']].map(([id,n])=>`<button data-e="${id}" aria-pressed="${id==='all'}">${esc(n)}</button>`).join('');
+  E.innerHTML=[['all','All Eras'],...D.eras.map(e=>[e.id,e.name])].map(([id,n])=>`<button data-e="${id}" aria-pressed="${id==='all'}">${esc(n)}</button>`).join('');
   E.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{era=b.dataset.e;E.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTimeline()}));
-  const S=document.getElementById('scales');
-  S.innerHTML=Object.entries(SCALES).map(([k,[n]])=>`<button data-s="${k}" aria-pressed="${k==='lehi'}">${n}</button>`).join('');
-  S.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{scale=b.dataset.s;S.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTimeline()}));
-  document.getElementById('legend').innerHTML='<span><i class="dot" style="background:#1D9E75;border-radius:2px;width:18px;height:5px"></i>Each colored line is a people</span><span><i class="dot" style="background:var(--ink);border-radius:1px;width:18px;height:2px"></i>Thin dark lines are individual people</span>'+Object.entries(KINDS).map(([k,n])=>`<span><i class="dot" style="background:var(--k-${k})"></i>${n}</span>`).join('')+'<span><i class="dot" style="border:1.5px dashed var(--muted)"></i>Approximate event</span><span><i class="dot" style="background:var(--warn-soft);border:1px solid var(--warn);border-radius:2px;width:16px"></i>Flashback</span>';
-  drawJudgeScan();
+  const K=document.getElementById('kinds');
+  K.innerHTML=Object.entries(KINDS).map(([k,n])=>`<button data-k="${k}" aria-pressed="true"><i class="dot" style="background:var(--k-${k})"></i>${n}</button>`).join('');
+  K.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;KOFF.has(k)?KOFF.delete(k):KOFF.add(k);b.setAttribute('aria-pressed',!KOFF.has(k));drawTimeline()}));
+  drawTimeline();drawJudgeScan();
+  let lastW=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)<40)return;lastW=innerWidth;clearTimeout(window._tlr);window._tlr=setTimeout(()=>{if(tlview!=='events'&&tlview!=='jaredites'){const k=document.querySelector('#tlwrap .hit.on')?.dataset.k,keep=document.getElementById('tlinfo').innerHTML;drawTimeline();document.getElementById('tlinfo').innerHTML=keep;if(k)document.querySelector(`#tlwrap .hit[data-k="${k}"]`)?.classList.add('on')}},200)});
 }
+function tlCard(title,sub,txt,v,ap){const info=document.getElementById('tlinfo');
+  info.innerHTML=`<div class="card tlcard"><div class="top"><h3>${esc(title)}</h3>${ap?'<span class="tag v-noteworthy">Approximate</span>':''}</div>${sub?`<p class="yrs">${esc(sub)}</p>`:''}${txt?`<p class="sum">${esc(txt)}</p>`:''}${verseHTML(v||[])}</div>`;
+  const r=info.getBoundingClientRect();if(r.top>innerHeight-80||r.bottom<0)info.scrollIntoView({behavior:'smooth',block:'nearest'})}
 function drawTimeline(){
-  const wrap=document.getElementById('tlwrap'),info=document.getElementById('tlinfo'),note=document.getElementById('tlnote'),SL=D.storyline;
-  document.getElementById('scales').parentElement.style.display=era==='jaredites'?'none':'flex';
-  if(era==='jaredites'){
-    note.textContent='The text gives no years for the Jaredites. Each box is one generation in the king line from Ether 1, in order from Jared to Ether. See test N1 and the Jaredite tree on the People tab.';
-    wrap.innerHTML=`<div style="padding:12px"><div class="jar">${D.jaredites.map((j,i)=>`<button data-j="${i}"><i>Generation ${i+1}</i><b>${esc(j.name)}</b>${esc(j.note)}</button>`).join('')}</div></div>`;
-    wrap.querySelectorAll('[data-j]').forEach(b=>b.addEventListener('click',()=>{const j=D.jaredites[+b.dataset.j];info.innerHTML=`<div class="card" style="padding:12px 14px"><h3>${esc(j.name)}</h3>${verseHTML(j.v)}</div>`}));
-    info.innerHTML='';return;
-  }
-  const er=D.eras.find(e=>e.id===era),all=!er;
-  note.textContent=all?'Each colored line is a people; lines run together where peoples merge and split where they divide. Thin dark lines are individual people. In this full view the long quiet stretches (Lehi to Benjamin, and the two centuries after Christ) are compressed so the busy eras have room; the era buttons show each era at an even scale.':er.note+' Event labels appear below the storylines.';
-  const W=Math.max(wrap.clientWidth||900, all?1150:1000), padL=14, padR=all?18:220;
-  const lo=all?-230:er.start, hi=all?1030:er.end;
-  const STOPS=[[-230,0],[0,.11],[476,.30],[640,.66],[900,.775],[1030,1]];
-  const x=y=>{if(y==='jar')y=-12;
-    if(!all)return padL+(y-lo)/(hi-lo)*(W-padL-padR);
-    if(y<=STOPS[0][0])return padL;
-    for(let i=1;i<STOPS.length;i++){const[a,fa]=STOPS[i-1],[b,fb]=STOPS[i];if(y<=b)return padL+(fa+(y-a)/(b-a)*(fb-fa))*(W-padL-padR)}
-    return W-padR};
-  const top=44,LS=62,ly=s=>top+16+s*LS,laneBot=ly(3)+26;
-  const f=SCALES[scale][1];
-  let svg='';
-  // compressed-band shading and axis
-  if(all){[[0,476],[640,900]].forEach(([a,b])=>{svg+=`<rect x="${x(a)}" y="${top-6}" width="${x(b)-x(a)}" height="${laneBot-top+6}" fill="var(--line)" opacity=".28"/>`});
-    svg+=`<rect x="${x(-230)}" y="${top-6}" width="${x(-10)-x(-230)}" height="${laneBot-top+6}" fill="var(--line)" opacity=".45"/>`}
-  const ticks=[];if(all){[[0,476,100],[476,640,20],[640,900,100],[900,1030,20]].forEach(([a,b,s])=>{for(let t=Math.ceil(a/s)*s;t<b;t+=s)ticks.push(t)})}
-  else{const s=(hi-lo)>400?100:(hi-lo)>150?20:10;for(let t=Math.ceil(lo/s)*s;t<=hi;t+=s)ticks.push(t)}
-  const axY=laneBot+6;
-  [...new Set(ticks)].forEach(t=>{const X=x(t);svg+=`<line x1="${X}" x2="${X}" y1="${top-6}" y2="${axY}" stroke="var(--line)"/><text x="${X}" y="${axY+12}" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="IBM Plex Mono">${f(t)}</text>`});
-  svg+=`<text x="${padL}" y="${axY+26}" font-size="10.5" fill="var(--muted)">${SCALES[scale][0]}</text>`;
-  // markers for the sign and the visit
-  [[601,'Sign of the birth'],[634,'Christ appears']].forEach(([y,l],i)=>{if(y<lo||y>hi)return;const X=x(y);svg+=`<line x1="${X}" x2="${X}" y1="${top-20+i*10}" y2="${laneBot}" stroke="var(--muted)" stroke-dasharray="3 3"/><text x="${X+4}" y="${top-12+i*10}" font-size="11" fill="var(--muted)">${l}</text>`});
-  // Jaredite prefix
-  const items=[];
-  if(all){const y0=ly(2),x0=x(-222),x1=x(-12);svg+=`<g class="hit" data-k="jar"><line x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}" stroke="#878787" stroke-width="4" stroke-linecap="round"/>${D.jaredites.map((j,i)=>`<line x1="${x0+i*(x1-x0)/(D.jaredites.length-1)}" x2="${x0+i*(x1-x0)/(D.jaredites.length-1)}" y1="${y0-5}" y2="${y0+5}" stroke="#878787"/>`).join('')}<text x="${x0}" y="${y0-12}" font-size="12" font-weight="600" fill="#5E5E5E">Jaredites (undated)</text><rect x="${x0}" y="${y0-24}" width="${x1-x0}" height="34" fill="transparent"/></g>`}
-  const pt=(p,off)=>[x(p[0]),ly(p[1])+off];
-  const pathD=(pts,off)=>{let d='';pts.forEach((p,i)=>{const[X,Y]=pt(p,off);if(!i){d=`M${X},${Y}`;return}const[px,py]=pt(pts[i-1],off);d+=py===Y?` L${X},${Y}`:` C${(px+X)/2},${py} ${(px+X)/2},${Y} ${X},${Y}`});return d};
-  const vis=(a,b)=>!(b<lo||a>hi);
-  // peoples
-  SL.peoples.forEach((p,i)=>{[p.path,p.path2].filter(Boolean).forEach(pts=>{
-    if(!vis(pts[0][0],pts[pts.length-1][0]))return;
-    svg+=`<g class="hit" data-k="p${i}"><path d="${pathD(pts,p.off)}" fill="none" stroke="${p.color}" stroke-width="${all?5:6}" stroke-linecap="round" opacity=".9"/><path d="${pathD(pts,p.off)}" fill="none" stroke="transparent" stroke-width="16"/></g>`;
-    for(let k=0;k<pts.length-1;k++){if(pts[k][1]!==pts[k+1][1])continue;const a=Math.max(pts[k][0],lo),b=Math.min(pts[k+1][0],hi);if(b-a<=0||x(b)-x(a)<130)continue;
-      if(p.id==='lamanites'&&pts[k][1]===2)continue;
-      const t=pts[k][1]===2&&p.id==='nephites'&&pts[k][0]>600?'One people, “the children of Christ”':p.name;items.push({x:x(a)+6,y:ly(pts[k][1])+p.off-9,w:t.length*6.8,t,fill:p.color,fw:600,fs:12,k:'p'+i,dir:-1})}
-  })});
-  // characters
-  SL.chars.forEach((c,i)=>{const pts=c.path.map(p=>[p[0]==='jar'?-12:p[0],p[1]]);if(!vis(pts[0][0],pts[pts.length-1][0]))return;
-    const d=pathD(pts,11);svg+=`<g class="hit" data-k="c${i}"><path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="transparent" stroke-width="12"/></g>`;
-    const s=Math.max(pts[0][0],lo),[X,Y]=[x(s),ly(pts[0][1])+11];
-    if(x(Math.min(pts[pts.length-1][0],hi))-X>34||!all)items.push({x:X+2,y:Y+13,w:tw(c.name,11),t:c.name,fill:'var(--ink)',fw:400,fs:11,k:'c'+i,dir:1})});
-  const placed=[];items.forEach(it=>{it.w=tw(it.t,it.fs);it.x=Math.max(2,Math.min(it.x,W-4-it.w));let y0=it.y,ok=false;for(let tries=0;tries<5&&!ok;tries++){ok=!placed.some(q=>it.x<q.x+q.w&&q.x<it.x+it.w&&Math.abs(q.y-y0)<12);if(!ok)y0+=12*it.dir}
-    if(!ok)return;placed.push({x:it.x,y:y0,w:it.w});svg+=`<text x="${it.x}" y="${y0}" font-size="${it.fs}" font-weight="${it.fw}" fill="${it.fill}" class="hit" data-k="${it.k}">${esc(it.t)}</text>`});
-  // event rail
-  let y=axY+44;const evs=D.timeline.map((e,i)=>({...e,i})).filter(e=>vis(e.y,e.end??e.y)).sort((a,b)=>a.y-b.y);
-  svg+=`<text x="${padL}" y="${y}" font-size="12" font-weight="600" fill="var(--muted)">Events</text>`;y+=12;
-  const rows=[];const rowH=all?12:19;
-  evs.forEach(e=>{const X=x(e.y),X2=e.end!=null?x(e.end):X;e.tw=all?0:tw(e.label,11.5);e.left=!all&&X2+8+e.tw>W-4;const a=e.left?X-8-e.tw:X-6,b=e.left?X2+6:X2+8+e.tw+8;let r=0;while(rows[r]!==undefined&&rows[r]>a)r++;rows[r]=all?X+10:b;e.row=r});
-  evs.forEach(e=>{const X=x(e.y),Y=y+e.row*rowH+6,col=`var(--k-${e.kind})`,lab=e.label;
-    svg+=`<g class="hit" data-k="e${e.i}">${e.end!=null?`<rect x="${X}" y="${Y-3}" width="${Math.max(2,x(e.end)-X)}" height="6" rx="3" fill="${col}" opacity=".35"/>`:''}<circle cx="${X}" cy="${Y}" r="${all?3.5:4.5}" fill="${e.approx?'var(--panel)':col}" stroke="${col}" stroke-width="1.5" ${e.approx?'stroke-dasharray="2 1.5"':''}/>${all?'':`<text x="${e.left?X-8:(e.end!=null?x(e.end):X)+8}" y="${Y+4}" font-size="11.5" fill="var(--ink)" ${e.left?'text-anchor="end"':''}>${esc(lab)}</text>`}<rect x="${e.left?X-10-e.tw:X-6}" y="${Y-7}" width="${all?12:e.tw+16+(e.end!=null?x(e.end)-X:0)}" height="14" fill="transparent"/></g>`});
-  y+=(rows.length||1)*rowH+26;
-  // narrator strip
-  svg+=`<text x="${padL}" y="${y}" font-size="12" font-weight="600" fill="var(--muted)">Books and the Years They Cover</text>`;y+=10;
-  SL.books.forEach((b,i)=>{const s=b.s==='jar'?-222:b.s,e=b.e==='jar'?-12:b.e;if(!vis(s,e))return;const X1=x(Math.max(s,lo)),X2=x(Math.min(e,hi)),Y=y;
-    svg+=`<g class="hit" data-k="b${i}"><rect x="${X1}" y="${Y}" width="${Math.max(3,X2-X1)}" height="11" rx="2" fill="var(--accent)" opacity=".75"/>${(b.flash||[]).filter(f=>vis(f[0],f[1])).map(f=>`<rect x="${x(Math.max(f[0],lo))}" y="${Y}" width="${Math.max(3,x(Math.min(f[1],hi))-x(Math.max(f[0],lo)))}" height="11" rx="2" fill="url(#hatch)" stroke="var(--warn)" stroke-width="1"/>`).join('')}${X2+5+tw(b.name,11)>W-4?`<text x="${X1-5}" y="${Y+9.5}" font-size="11" fill="var(--ink)" text-anchor="end">${esc(b.name)}</text>`:`<text x="${X2+5}" y="${Y+9.5}" font-size="11" fill="var(--ink)">${esc(b.name)}</text>`}<rect x="${X1}" y="${Y-2}" width="${Math.max(30,X2-X1+60)}" height="15" fill="transparent"/></g>`;y+=15});
-  const H=y+16;
-  wrap.innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="Storyline timeline of the peoples in the Book of Mormon"><defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--warn-soft)"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--warn)" stroke-width="1.6"/></pattern></defs>${svg}</svg>`;
-  const yrs=(a,b)=>{const one=v=>`Lehi ${v} · Judges ${v-509} · Sign ${v-600}`;return b!=null&&b!==a?`${one(a)} to ${one(b)}`:one(a)};
-  const card=(title,sub,txt,v,ap)=>info.innerHTML=`<div class="card" style="padding:12px 14px"><div class="top">${sub?`<span class="id">${esc(sub)}</span>`:''}<h3>${esc(title)}</h3>${ap?'<span class="tag v-noteworthy">Approximate</span>':''}</div>${txt?`<p class="sum">${esc(txt)}</p>`:''}${verseHTML(v)}</div>`;
-  const sel=k=>{const t=k[0],n=k.slice(1);
-    if(k==='jar'){const j=SL.jaredites;card(j.name,'Before Lehi; no years given',j.note,j.v);return}
-    if(t==='p'){const p=SL.peoples[+n];card(p.name,'',p.note,p.v,p.approx);return}
-    if(t==='c'){const c=SL.chars[+n];const a=c.path.find(q=>q[0]!=='jar');card(c.name,'',c.note,c.v,c.approx);return}
-    if(t==='b'){const b=SL.books[+n];card('The Book of '+b.name.replace(/^(\d) /,'$1 '),b.s==='jar'?'Undated':yrs(b.s,b.e),b.note+((b.flash||[]).length?' Flashbacks (hatched): '+b.flash.map(f=>f[2]).join('; ')+'.':''),b.v,b.approx);return}
-    if(t==='e'){const e=D.timeline[+n];card(e.label,yrs(e.y,e.end),e.note,e.v,e.approx)}};
-  wrap.querySelectorAll('.hit').forEach(g=>{g.style.cursor='pointer';g.addEventListener('click',()=>sel(g.dataset.k))});
+  const wrap=document.getElementById('tlwrap'),note=document.getElementById('tlnote'),info=document.getElementById('tlinfo');
+  document.getElementById('eras').style.display=tlview==='jaredites'?'none':'';
+  document.getElementById('kinds').style.display=tlview==='events'?'':'none';
+  info.innerHTML='';
+  const er=D.eras.find(e=>e.id===era);
+  const NOTES={events:'Every dated event in the text, in order. Tap an event for its verses.',
+    leaders:'Kings, chief judges, chief captains, and record keepers, with the years each served. A faded end means the text gives no exact year.',
+    peoples:'Each row is a people, drawn for the years it exists as a separate people. The curves show where peoples split off or join together.',
+    books:'Each book of the Book of Mormon and the years its story covers. Hatched stretches are flashbacks, told later in the book than they happened.',
+    jaredites:'The text gives no years for the Jaredites. Each box is one generation in the king line from Ether 1, in order from Jared to Ether. See test N1 and the Jaredite tree on the People tab.'};
+  note.textContent=NOTES[tlview]+(er&&tlview!=='jaredites'?' '+er.note:'');
+  if(tlview==='jaredites'){
+    wrap.innerHTML=`<div class="jar">${D.jaredites.map((j,i)=>`<button data-j="${i}"><i>Generation ${i+1}</i><b>${esc(j.name)}</b>${esc(j.note)}</button>`).join('')}</div>`;
+    wrap.querySelectorAll('[data-j]').forEach(b=>b.addEventListener('click',()=>{const j=D.jaredites[+b.dataset.j];tlCard(j.name,'',j.note,j.v)}));return}
+  if(tlview==='events')return drawEvents(wrap,er);
+  const SL=D.storyline;let rows=[],flows=[];
+  if(tlview==='leaders'){const G=D.leaders.groups;
+    G.forEach(([g,name,col])=>{const rs=D.leaders.rows.map((r,i)=>({...r,i})).filter(r=>r.g===g);rows.push({group:name,color:col});
+      rs.forEach(r=>rows.push({label:r.name,color:col,segs:[{s:r.s,e:r.e,a:r.a,k:'l'+r.i}]}))})}
+  if(tlview==='peoples'){const order=['mulekites','family','nephites','colony','almas','robbers','one','ammonites','lamanites'];
+    order.forEach(id=>{const i=SL.lanes.findIndex(l=>l.id===id),l=SL.lanes[i];rows.push({label:l.name,color:l.color,id,segs:l.segs.map(([s,e,a])=>({s,e,a,k:'n'+i})),thick:true})});flows=SL.flows}
+  if(tlview==='books'){SL.books.forEach((b,i)=>{if(b.s==='jar'){rows.push({label:b.name,color:'var(--accent)',undated:true,k:'b'+i});return}
+    rows.push({label:b.name,color:'var(--accent)',segs:[{s:b.s,e:b.e,a:b.approx?'se':'',k:'b'+i},...(b.flash||[]).map(f=>({s:f[0],e:f[1],a:'',k:'b'+i,hatch:true}))]})})}
+  drawGantt(wrap,rows,flows,er);
+  const sel=k=>{const t=k[0],n=+k.slice(1);
+    if(t==='l'){const r=D.leaders.rows[n],g=D.leaders.groups.find(x=>x[0]===r.g)[1];tlCard(r.name,g.replace(/s$/,'').replace(/Kings of/,'King of')+' · '+spanText(r.s,r.e),r.note,r.v,!!r.a)}
+    if(t==='n'){const l=SL.lanes[n];tlCard(l.name,l.segs.map(([s,e])=>spanText(s,e)).join('; '),l.note,l.v,l.segs.some(s=>s[2]))}
+    if(t==='f'){const f=SL.flows[n],a=SL.lanes.find(l=>l.id===f[0]),b=SL.lanes.find(l=>l.id===f[1]);tlCard(f[3],`${a.name} to ${b.name} · ${yearText(f[2])}`,'',[...new Set([...b.v])].slice(0,3))}
+    if(t==='b'){const b=SL.books[n];tlCard('The Book of '+b.name,b.s==='jar'?'No years given':spanText(b.s,b.e),b.note+((b.flash||[]).length?' Flashbacks (hatched): '+b.flash.map(f=>f[2]).join('; ')+'.':''),b.v,b.approx)}
+    wrap.querySelectorAll('.hit').forEach(g=>g.classList.toggle('on',g.dataset.k===k))};
+  wrap.querySelectorAll('.hit').forEach(g=>g.addEventListener('click',()=>sel(g.dataset.k)));
+}
+function tlScale(er,W,padL,padR){
+  if(er){const lo=er.start,hi=er.end;return{lo,hi,x:y=>padL+(Math.max(lo,Math.min(hi,y))-lo)/(hi-lo)*(W-padL-padR)}}
+  const ST=[[0,0],[400,.17],[505,.29],[640,.74],[905,.86],[1025,1]];
+  return{lo:0,hi:1025,x:y=>{y=Math.max(0,Math.min(1025,y));for(let i=1;i<ST.length;i++){const[a,fa]=ST[i-1],[b,fb]=ST[i];if(y<=b)return padL+(fa+(y-a)/(b-a)*(fb-fa))*(W-padL-padR)}}}}
+function tlTicks(sc,er,minGap){
+  let c=er?(()=>{const span=sc.hi-sc.lo,st=[5,10,20,25,50,100].find(s=>span/s<=12)||100,o=[];for(let y=Math.ceil(sc.lo/st)*st;y<=sc.hi;y+=st)o.push(y);return o})():[0,100,200,300,400,450,500,525,550,575,600,625,650,700,800,900,950,1000];
+  const o=[];c.forEach(y=>{if(!o.length||sc.x(y)-sc.x(o[o.length-1])>=minGap)o.push(y)});return o}
+function drawGantt(wrap,rows,flows,er){
+  const phone=innerWidth<640,RH=30,HH=46;
+  rows=rows.filter(r=>r.group||r.undated||r.segs.some(s=>!er||(s.e>er.start&&s.s<er.end)));
+  rows=rows.filter((r,i)=>!r.group||(rows[i+1]&&!rows[i+1].group));
+  const LW=Math.min(phone?132:250,Math.max(...rows.map(r=>r.group?tw(r.group.toUpperCase(),11)+40:tw(r.label,13)+(r.thick?44:28)),90));
+  const avail=(wrap.clientWidth||900)-LW-2,W=Math.max(avail,er?(phone?560:600):(phone?820:820)),padL=12,padR=22,sc=tlScale(er,W,padL,padR),x=sc.x;
+  const H=HH+rows.length*RH+8,yOf=i=>HH+i*RH;
+  let g='',defs='',gi=0;
+  // era bands
+  if(!er)BANDS.forEach(([id,a,b],j)=>{const X1=x(a),X2=x(b),nm=D.eras.find(e=>e.id===id).name;g+=`<rect x="${X1}" y="0" width="${X2-X1}" height="${H}" fill="${j%2?'var(--bg)':'transparent'}"/>`;
+    g+=`<text x="${(X1+X2)/2}" y="15" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--muted)">${esc(tw(nm,11.5)<X2-X1-8?nm:nm.split(' ')[0])}</text>`});
+  else g+=`<text x="${padL}" y="15" font-size="11.5" font-weight="600" fill="var(--muted)">${esc(er.name)}</text>`;
+  tlTicks(sc,er,phone?40:46).forEach(y=>{const X=x(y);g+=`<line x1="${X}" x2="${X}" y1="${HH-8}" y2="${H}" stroke="var(--line)" stroke-width="1"/><text x="${X}" y="${HH-13}" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="var(--font-mono)">${y}</text>`});
+  g+=`<line x1="0" x2="${W}" y1="${HH-5}" y2="${HH-5}" stroke="var(--line)"/>`;
+  // rows
+  const rowIdx={};rows.forEach((r,i)=>{const Y=yOf(i);if(r.id)rowIdx[r.id]=i;
+    if(r.group){g+=`<rect x="0" y="${Y}" width="${W}" height="${RH}" fill="var(--panel)" opacity=".55"/>`;return}
+    if(r.undated){g+=`<g class="hit" data-k="${r.k}"><text x="${padL}" y="${Y+RH/2+4}" font-size="11.5" font-style="italic" fill="var(--muted)">No years given (Jaredite history before Lehi)</text></g>`;return}
+    const bh=r.thick?14:12;
+    r.segs.forEach(s=>{if(er&&(s.e<=er.start||s.s>=er.end))return;let X1=x(s.s),X2=x(s.e);if(X2-X1<7){const m=(X1+X2)/2;X1=m-3.5;X2=m+3.5}
+      let fill=r.color;
+      if(s.hatch)fill='url(#hatch)';
+      else if(s.a){const id='tg'+(gi++),fs=s.a.includes('s'),fe=s.a.includes('e');defs+=`<linearGradient id="${id}"><stop offset="0" stop-color="${r.color}" stop-opacity="${fs?.18:1}"/><stop offset="${fs?.35:0}" stop-color="${r.color}" stop-opacity="1"/><stop offset="${fe?.65:1}" stop-color="${r.color}" stop-opacity="1"/><stop offset="1" stop-color="${r.color}" stop-opacity="${fe?.18:1}"/></linearGradient>`;fill=`url(#${id})`}
+      g+=`<g class="hit" data-k="${s.k}"><rect x="${X1}" y="${Y+(RH-bh)/2}" width="${X2-X1}" height="${bh}" rx="${bh/2}" fill="${fill}" ${s.hatch?'stroke="var(--warn)" stroke-width="1"':''}/><rect class="hl" x="${X1-3}" y="${Y+(RH-bh)/2-3}" width="${X2-X1+6}" height="${bh+6}" rx="${bh/2+3}" fill="none"/><rect x="${X1-4}" y="${Y}" width="${X2-X1+8}" height="${RH}" fill="transparent"/></g>`})});
+  // flows between lanes
+  flows.forEach((f,j)=>{const a=rowIdx[f[0]],b=rowIdx[f[1]];if(a==null||b==null)return;if(er&&(f[2]<er.start||f[2]>er.end))return;
+    const X=x(f[2]),Y1=yOf(a)+RH/2,Y2=yOf(b)+RH/2,dx=Math.min(26,Math.abs(Y2-Y1)*.35),col=rows[b].color;
+    g+=`<g class="hit" data-k="f${D.storyline.flows.indexOf(f)}"><path d="M${X},${Y1} C${X+dx},${Y1} ${X},${Y2} ${X+dx},${Y2}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round" opacity=".75"/><circle cx="${X}" cy="${Y1}" r="3.5" fill="var(--panel)" stroke="${col}" stroke-width="2"/><path d="M${X},${Y1} C${X+dx},${Y1} ${X},${Y2} ${X+dx},${Y2}" fill="none" stroke="transparent" stroke-width="12"/></g>`});
+  const labels=rows.map(r=>r.group?`<div class="gl glg" style="height:${RH}px"><i style="background:${r.color}"></i>${esc(r.group)}</div>`:`<div class="gl" style="height:${RH}px" title="${esc(r.label)}">${r.thick?`<i style="background:${r.color}"></i>`:''}<span>${esc(r.label)}</span></div>`).join('');
+  wrap.innerHTML=`<div class="gt"><div class="gtl" style="width:${LW}px;padding-top:${HH}px">${labels}</div><div class="gtc"><svg width="${W}" height="${H}" role="img" aria-label="Timeline chart"><defs>${defs}<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--warn-soft)"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--warn)" stroke-width="1.6"/></pattern></defs>${g}</svg></div></div><p class="tlaxis">Years from Lehi's departure. Judge year 1 is year 510; year 1 from the sign is year 601.${er?'':' The long quiet stretches are compressed so the busy years have room; pick an era to see it at an even scale.'}</p>`;
+}
+function drawEvents(wrap,er){
+  const evs=D.timeline.map((e,i)=>({...e,i})).filter(e=>!KOFF.has(e.kind)&&(!er||e.era===er.id)).sort((a,b)=>a.y-b.y||a.i-b.i);
+  let h='',cur=null;
+  evs.forEach(e=>{if(!er&&e.era!==cur){cur=e.era;h+=`<h3 class="evera">${esc(D.eras.find(x=>x.id===cur).name)}</h3>`}
+    const sub=e.y>509&&e.y<=609?`Judge year ${e.y-509}`:e.y>600?`Year ${e.y-600} from the sign`:'';
+    h+=`<div class="ev2" data-i="${e.i}" tabindex="0"><div class="evy"><b>${e.approx?'~':''}${e.y}${e.end!=null?'<small>–'+e.end+'</small>':''}</b>${sub?`<span>${sub}</span>`:''}</div><div class="evd" style="--c:var(--k-${e.kind})"><i class="${e.approx?'ap':''}"></i></div><div class="evb"><div class="evt">${esc(e.label)}</div><div class="evm">${KINDS[e.kind]}${e.approx?' · Approximate year':''} · ${e.v.map(fmtRef).join(', ')}</div><div class="evv" hidden>${e.note?`<p class="sum">${esc(e.note)}</p>`:''}${verseHTML(e.v)}</div></div></div>`});
+  wrap.innerHTML=`<div class="evlist">${h||'<p class="sum">No events match these filters.</p>'}</div>`;
+  wrap.querySelectorAll('.ev2').forEach(d=>{const t=()=>{const v=d.querySelector('.evv');v.hidden=!v.hidden;d.classList.toggle('open',!v.hidden)};d.addEventListener('click',t);d.addEventListener('keydown',k=>{if(k.key==='Enter')t()})});
 }
 function drawJudgeScan(){
   const S=D.judgeScan,M=S.marks,wrap=document.getElementById('jswrap');
@@ -594,7 +632,7 @@ function buildAbout(){
   </ol>
   <h2>How the Consistency Tests Work</h2>
   <ol>
-   <li>A script pulls every numbered year, age, and duration in the book (about 330 statements) and every judge-year marker (${S.count}), and checks the order of the markers. The Timeline tab charts the result.</li>
+   <li>A script pulls every numbered year, age, and duration in the book (about 330 statements) and every judge-year marker (${S.count}), and checks the order of the markers. The Timeline tab shows the result.</li>
    <li>The project compares every name list with the story it summarizes (the Jaredite kings, the record keepers, and the chief judges), scans all proper names for near-identical spellings, and reviews each name that the book uses for more than one person.</li>
    <li>It pairs each prophecy with a dated or narrated outcome and checks each promise to tell something “hereafter” against the later text.</li>
    <li>It compares events that the book tells more than once, such as Alma’s conversion and the arrival of Ammon’s party, and reads every cited verse in full.</li>

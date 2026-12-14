@@ -10,6 +10,7 @@ from cons_tests import T
 from cons_timeline import E, ERAS, JAR
 from cons_lineages import F as LIN, SIB
 import cons_storyline as SL
+import cons_leaders as LD
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(ROOT, 'data/parsed.json')))
@@ -39,6 +40,7 @@ for name, refs, _ in JAR: chk(refs, [], f'jaredite {name}')
 for a, b, refs, kws in SIB: chk(refs, kws, f'sibling {a}/{b}')
 for p_ in SL.PEOPLES + SL.CHARS + SL.BOOKS: chk(p_['v'], [], f"storyline {p_['name']}")
 chk(SL.JAREDITES['v'], [], 'storyline Jaredites')
+for p_ in LD.L + LD.LANES: chk(p_['v'], [], f"leaders {p_['name']}")
 for fm in LIN:
     for a, b, rel, refs, kws in fm['links']:
         if rel not in ('son', 'daughter', 'sons', 'daughters', 'children', 'descendant'): errs.append(f'lineage bad relation {rel}')
@@ -96,7 +98,8 @@ for t in T:
         t['heading_text'] = hh[0]
 
 out = dict(tests=T, verses={r: V[r] for r in sorted(used)}, timeline=E, eras=ERAS, jaredites=[dict(name=a, v=b, note=c) for a, b, c in JAR],
-           storyline=dict(peoples=SL.PEOPLES, chars=SL.CHARS, books=SL.BOOKS, jaredites=SL.JAREDITES),
+           storyline=dict(peoples=SL.PEOPLES, chars=SL.CHARS, books=SL.BOOKS, jaredites=SL.JAREDITES, lanes=LD.LANES, flows=LD.FLOWS),
+           leaders=dict(groups=LD.GROUPS, rows=LD.L),
            siblings=[dict(a=a, b=b, v=v) for a, b, v, _ in SIB],
            lineages=[dict(name=f['name'], note=f['note'], links=[dict(p=a, c=b, rel=r, v=v) for a, b, r, v, _ in f['links']], side=[dict(who=w, note=n, v=v) for w, n, v, _ in f['side']]) for f in LIN],
            judgeScan=dict(count=len(marks), marks=marks, flashbacks=[m for m in marks if 'flash' in m], missing=missing, reversals=len(reversals)),

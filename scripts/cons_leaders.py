@@ -1,0 +1,114 @@
+# Leaders and record keepers with the years they served, for the Leaders timeline.
+# Years count from Lehi's departure (judge year n = 509 + n; year n from the sign = 600 + n).
+# a = 's' when the start year is approximate, 'e' when the end is, 'se' for both. note says what the years rest on.
+
+def J(n): return 509 + n
+def C(n): return 600 + n
+
+GROUPS = [
+    ('kings', 'Nephite Kings', '#6d5a9e'),
+    ('colony', 'Kings of Zeniff\'s Colony', '#ba7517'),
+    ('judges', 'Chief Judges', '#1d6a87'),
+    ('military', 'Chief Captains', '#b4571f'),
+    ('keepers', 'Record Keepers', '#2c7a4b'),
+]
+
+L = []
+def add(g, name, s, e, v, note, a=''):
+    L.append(dict(g=g, name=name, s=s, e=e, v=v, note=note, a=a))
+
+# Kings
+add('kings', 'Nephi', 30, 55, ['2 NEPHI 5:18', 'JACOB 1:1', 'JACOB 1:9'], 'His people want him as king; he anoints a successor when he grows old, about year 55.', 's')
+add('kings', 'Later kings named Nephi', 55, 340, ['JACOB 1:9', 'JACOB 1:11'], 'Each king takes the name Nephi (“second Nephi, third Nephi”). The text names none of them and gives no reign lengths.', 'se')
+add('kings', 'Mosiah I', 340, 390, ['OMNI 1:12', 'OMNI 1:19', 'OMNI 1:23'], 'Leads the righteous to Zarahemla and becomes king of both peoples. The text gives no years for his reign.', 'se')
+add('kings', 'Benjamin', 390, 476, ['OMNI 1:23', 'OMNI 1:25', 'MOSIAH 6:4'], 'Reigns after his father Mosiah; gives the kingdom to his son in year 476.', 's')
+add('kings', 'Mosiah II', 476, J(0), ['MOSIAH 6:4', 'MOSIAH 29:46'], 'Begins to reign at 30 and reigns 33 years; the reign of the judges follows.')
+
+# Zeniff's colony
+add('colony', 'Zeniff', 421, 445, ['MOSIAH 9:14', 'MOSIAH 10:3', 'MOSIAH 10:22'], 'Reigns more than 22 years in the land of Nephi. Placement follows test D12.', 'se')
+add('colony', 'Noah', 445, 456, ['MOSIAH 11:1', 'MOSIAH 19:20'], 'Reigns until his own people burn him.', 'se')
+add('colony', 'Limhi', 456, 480, ['MOSIAH 19:26', 'MOSIAH 22:11'], 'Reigns under Lamanite tribute until his people escape to Zarahemla.', 'se')
+
+# Chief judges
+add('judges', 'Alma the Younger', J(0), J(9), ['MOSIAH 29:44', 'ALMA 4:20'], 'The first chief judge; gives the seat to Nephihah at the start of the ninth year.')
+add('judges', 'Nephihah', J(9), J(24), ['ALMA 4:17', 'ALMA 50:37'], 'Dies in the 24th year.')
+add('judges', 'Pahoran', J(24), J(40), ['ALMA 50:40', 'HELAMAN 1:2'], 'His son, also named Pahoran, takes the seat; he dies at the start of the 40th year.')
+add('judges', 'Pahoran (son of Pahoran)', J(40), J(41), ['HELAMAN 1:5', 'HELAMAN 1:9'], 'Murdered by Kishkumen in the 40th year.')
+add('judges', 'Pacumeni', J(41), J(42), ['HELAMAN 1:13', 'HELAMAN 1:21'], 'Killed when Coriantumr takes Zarahemla in the 41st year.')
+add('judges', 'Helaman (son of Helaman)', J(42), J(53), ['HELAMAN 2:2', 'HELAMAN 3:37'], 'Dies in the 53rd year.')
+add('judges', 'Nephi (son of Helaman)', J(53), J(62), ['HELAMAN 3:37', 'HELAMAN 5:1'], 'Yields the seat to Cezoram in the 62nd year to preach.')
+add('judges', 'Cezoram', J(62), J(66), ['HELAMAN 5:1', 'HELAMAN 6:15'], 'Murdered on the judgment seat in the 66th year.')
+add('judges', 'Son of Cezoram', J(66), J(67), ['HELAMAN 6:15'], 'Murdered the same year as his father.')
+add('judges', 'Seezoram', J(67), J(69), ['HELAMAN 9:23', 'HELAMAN 9:26'], 'Murdered by his brother Seantum while Nephi preaches; the text does not give the year he took the seat.', 's')
+add('judges', 'Lachoneus', C(0), C(28), ['3 NEPHI 1:1', '3 NEPHI 3:1'], 'Chief judge in year 600 and through the war with Giddianhi. The text does not say when he took the seat or when his term ended.', 'se')
+add('judges', 'Lachoneus (son of Lachoneus)', C(28), C(30), ['3 NEPHI 6:19', '3 NEPHI 7:1'], 'Holds his father\'s seat until the chief judge is murdered in the 30th year and the people break into tribes.', 's')
+
+# Chief captains
+add('military', 'Captain Moroni', J(18), J(35), ['ALMA 43:17', 'ALMA 62:43'], 'Chief captain at 25; hands command to his son Moronihah.')
+add('military', 'Moronihah', J(35), J(62), ['ALMA 62:43', 'HELAMAN 4:10'], 'Leads the armies at least through the 61st year, when half the lost lands are regained.', 'e')
+add('military', 'Gidgiddoni', C(16), C(21), ['3 NEPHI 3:18', '3 NEPHI 4:13'], 'Great commander of the Nephite armies in the war with the Gadianton robbers.', 'se')
+add('military', 'Mormon', C(326), C(363), ['MORMON 2:2', 'MORMON 3:11'], 'Leads the Nephite armies from his 16th year until he refuses to lead them.')
+add('military', 'Mormon (again)', C(380), C(385), ['MORMON 5:1', 'MORMON 6:11'], 'Takes command again and leads his people to Cumorah.')
+
+# Record keepers
+add('keepers', 'Nephi', 0, 55, ['1 NEPHI 1:1', 'JACOB 1:1'], 'Keeps the record from the start and gives the small plates to Jacob in year 55.')
+add('keepers', 'Jacob', 55, 110, ['JACOB 1:1', 'JACOB 7:27'], 'Gives the plates to his son Enos when he is old. The text gives no year.', 'e')
+add('keepers', 'Enos', 110, 179, ['JACOB 7:27', 'ENOS 1:25'], 'Writes that 179 years have passed.', 's')
+add('keepers', 'Jarom', 179, 238, ['JAROM 1:13', 'JAROM 1:15'], 'Gives the plates to Omni in year 238.')
+add('keepers', 'Omni', 238, 282, ['OMNI 1:3'], 'Gives the plates to Amaron after 282 years.')
+add('keepers', 'Amaron', 282, 320, ['OMNI 1:3', 'OMNI 1:5', 'OMNI 1:8'], 'Gives the plates to his brother Chemish after 320 years.')
+add('keepers', 'Chemish', 320, 330, ['OMNI 1:8', 'OMNI 1:10'], 'Writes one verse; the text gives no years.', 'e')
+add('keepers', 'Abinadom', 330, 360, ['OMNI 1:10', 'OMNI 1:12'], 'Son of Chemish; the text gives no years.', 'se')
+add('keepers', 'Amaleki', 360, 400, ['OMNI 1:12', 'OMNI 1:25'], 'Born in the days of Mosiah I; gives the plates to Benjamin.', 'se')
+add('keepers', 'Benjamin', 400, 476, ['OMNI 1:25', 'MOSIAH 1:16'], 'Receives the plates from Amaleki and gives them to his son Mosiah.', 's')
+add('keepers', 'Mosiah II', 476, J(0), ['MOSIAH 1:16', 'MOSIAH 28:20'], 'Gives all the records to Alma the Younger.', 'e')
+add('keepers', 'Alma the Younger', J(0), J(19), ['MOSIAH 28:20', 'ALMA 37:1', 'ALMA 45:18'], 'Gives the records to Helaman and departs in the 19th year.')
+add('keepers', 'Helaman', J(19), J(35), ['ALMA 37:1', 'ALMA 62:52'], 'Dies in the 35th year.')
+add('keepers', 'Shiblon', J(36), J(39), ['ALMA 63:1', 'ALMA 63:11'], 'Takes the records at the start of the 36th year; dies in the 39th.')
+add('keepers', 'Helaman (son of Helaman)', J(39), J(53), ['ALMA 63:11', 'HELAMAN 3:37'], 'Dies in the 53rd year.')
+add('keepers', 'Nephi (son of Helaman)', J(53), C(0), ['HELAMAN 3:37', '3 NEPHI 1:2'], 'Gives the records to his son Nephi and departs in year 600.')
+add('keepers', 'Nephi (the disciple)', C(0), C(110), ['3 NEPHI 1:2', '4 NEPHI 1:19'], 'Dies about 110 years after the sign; his son Amos keeps the record.')
+add('keepers', 'Amos', C(110), C(194), ['4 NEPHI 1:19', '4 NEPHI 1:21'], 'Dies 194 years after the coming of Christ.')
+add('keepers', 'Amos (son of Amos)', C(194), C(305), ['4 NEPHI 1:21', '4 NEPHI 1:47'], 'Dies after 305 years; his brother Ammaron keeps the record.')
+add('keepers', 'Ammaron', C(305), C(320), ['4 NEPHI 1:47', '4 NEPHI 1:48'], 'Hides the records in year 320.')
+add('keepers', 'Mormon', C(334), C(385), ['MORMON 1:3', 'MORMON 2:17', 'MORMON 6:6'], 'Takes the plates at about 24 and gives them to Moroni before Cumorah.', 'se')
+add('keepers', 'Moroni', C(385), C(421), ['MORMON 6:6', 'MORMON 8:1', 'MORONI 10:1'], 'Finishes his father\'s record and seals it more than 420 years after the sign.', 's')
+
+# Peoples as lanes with the years each exists as a distinct people, and the flows between them.
+LANES = [
+    dict(id='family', name='Lehi\'s Family', color='#8a8a8a', segs=[(0, 20, '')],
+         note='Lehi\'s family and Ishmael\'s family travel together until Lehi dies.', v=['1 NEPHI 7:5', '2 NEPHI 4:12', '2 NEPHI 5:5']),
+    dict(id='mulekites', name='People of Zarahemla', color='#7F77DD', segs=[(11, 350, 's')],
+         note='They leave Jerusalem when Zedekiah is carried captive, after Lehi, and unite with Mosiah\'s people. The text gives no year for either.', v=['OMNI 1:15', 'OMNI 1:16', 'OMNI 1:19']),
+    dict(id='nephites', name='Nephites', color='#1D9E75', segs=[(20, C(34), ''), (C(231), C(385), '')],
+         note='Nephi leads his followers away after Lehi dies. After Christ\'s visit there are no “-ites” until the people divide again in year 231 after the sign. The Nephite nation ends at Cumorah.', v=['2 NEPHI 5:6', '4 NEPHI 1:17', '4 NEPHI 1:36', 'MORMON 6:5']),
+    dict(id='colony', name='Zeniff\'s Colony', color='#BA7517', segs=[(420, 480, 'se')],
+         note='Zeniff leads a group back to the land of Nephi. Three kings later, Limhi\'s people escape to Zarahemla. Placement follows test D12.', v=['MOSIAH 9:1', 'MOSIAH 9:3', 'MOSIAH 22:13']),
+    dict(id='almas', name='Alma\'s People', color='#D4537E', segs=[(455, 481, 'se')],
+         note='About 450 believers flee King Noah with Alma, settle Helam, fall into bondage under Amulon, and escape to Zarahemla.', v=['MOSIAH 18:34', 'MOSIAH 18:35', 'MOSIAH 23:19', 'MOSIAH 24:25']),
+    dict(id='ammonites', name='People of Ammon', color='#993556', segs=[(J(14), J(42), 'e')],
+         note='Lamanite converts of the sons of Mosiah. They move to Jershon among the Nephites, and their sons later march with Helaman.', v=['ALMA 27:26', 'ALMA 28:1', 'ALMA 53:22']),
+    dict(id='robbers', name='Gadianton Robbers', color='#5E5E5E', segs=[(J(42), C(21), ''), (C(258), C(385), 's')],
+         note='Gadianton takes over Kishkumen\'s band in the 42nd year. The Nephites destroy the robbers in the war of 3 Nephi 4-5. After year 250 the “secret oaths” return, and by Mormon\'s day robbers fill the land.', v=['HELAMAN 2:4', 'HELAMAN 2:13', '3 NEPHI 5:4', '4 NEPHI 1:42', 'MORMON 2:8']),
+    dict(id='one', name='One People', color='#3B8BD0', segs=[(C(34), C(231), '')],
+         note='After Christ\'s visit, “there were no robbers, nor murderers, neither were there Lamanites, nor any manner of -ites.”', v=['4 NEPHI 1:17', '4 NEPHI 1:20']),
+    dict(id='lamanites', name='Lamanites', color='#D85A30', segs=[(20, C(34), ''), (C(194), C(421), 's')],
+         note='Laman and Lemuel\'s followers. They merge into the one people after Christ\'s visit; “a small part” takes the name Lamanites again while the first Amos keeps the record.', v=['2 NEPHI 5:5', '4 NEPHI 1:17', '4 NEPHI 1:20', 'MORONI 10:1']),
+]
+# (from lane, to lane, year, label)
+FLOWS = [
+    ('family', 'nephites', 20, 'Nephi\'s people separate'),
+    ('family', 'lamanites', 20, 'Laman and Lemuel\'s people'),
+    ('mulekites', 'nephites', 350, 'Unite under Mosiah I'),
+    ('nephites', 'colony', 420, 'Zeniff returns to the land of Nephi'),
+    ('colony', 'almas', 455, 'Alma\'s followers flee Noah'),
+    ('colony', 'nephites', 480, 'Limhi\'s people reach Zarahemla'),
+    ('almas', 'nephites', 481, 'Alma\'s people reach Zarahemla'),
+    ('lamanites', 'ammonites', J(14), 'Lamanite converts'),
+    ('nephites', 'robbers', J(42), 'Gadianton\'s band'),
+    ('nephites', 'one', C(34), 'One people after Christ\'s visit'),
+    ('lamanites', 'one', C(34), 'One people after Christ\'s visit'),
+    ('one', 'lamanites', C(194), 'A small part revolts'),
+    ('one', 'nephites', C(231), 'The people divide'),
+    ('nephites', 'robbers', C(258), 'Secret oaths return'),
+]
