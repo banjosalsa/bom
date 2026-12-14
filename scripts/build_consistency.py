@@ -11,6 +11,7 @@ from cons_timeline import E, ERAS, JAR
 from cons_lineages import F as LIN, SIB
 import cons_storyline as SL
 import cons_leaders as LD
+import cons_people as CP
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(ROOT, 'data/parsed.json')))
@@ -103,7 +104,7 @@ out = dict(tests=T, verses={r: V[r] for r in sorted(used)}, timeline=E, eras=ERA
            siblings=[dict(a=a, b=b, v=v) for a, b, v, _ in SIB],
            lineages=[dict(name=f['name'], note=f['note'], links=[dict(p=a, c=b, rel=r, v=v) for a, b, r, v, _ in f['links']], side=[dict(who=w, note=n, v=v) for w, n, v, _ in f['side']]) for f in LIN],
            judgeScan=dict(count=len(marks), marks=marks, flashbacks=[m for m in marks if 'flash' in m], missing=missing, reversals=len(reversals)),
-           headings=heads, stats=dict(verses=len(V), chapters=len(d)))
+           headings=heads, stats=dict(verses=len(V), chapters=len(d), individuals=len(CP.P)))
 os.makedirs(os.path.join(ROOT, 'docs/data'), exist_ok=True)
 json.dump(out, open(os.path.join(ROOT, 'docs/data/consistency.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 from collections import Counter

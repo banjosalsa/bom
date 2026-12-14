@@ -142,6 +142,21 @@ th{font:500 12px var(--font-body);text-transform:uppercase;letter-spacing:.04em;
 .ref{font:500 12px var(--font-mono);color:var(--accent);cursor:pointer;text-decoration:underline dotted}
 .ev:focus:not(:focus-visible){outline:none}
 .tblwrap{overflow-x:auto}
+.ilist{padding:4px 0}
+.iletter{font:600 12px var(--font-mono);color:var(--muted);padding:12px 16px 4px;border-bottom:1px solid var(--line)}
+.ip{border-bottom:1px solid var(--line)}
+.iph{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;text-align:left;background:none;border:0;padding:10px 16px;cursor:pointer;color:var(--ink);font:inherit}
+.iph:hover{background:var(--bg)}
+.ipn{font-weight:600;font-size:14.5px}.ipc{font:500 11.5px var(--font-mono);color:var(--accent);align-self:center;white-space:nowrap}
+.ipd{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.ipb{padding:4px 16px 14px}
+.igrp h4{font-size:13px;margin:10px 0 6px;color:var(--ink)}
+.ibk{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:5px}
+.ibn{font-size:12px;color:var(--muted);margin-right:4px;min-width:78px}
+.ir{font:500 11.5px var(--font-mono);padding:2px 6px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--accent);cursor:pointer}
+.ir.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.iverse{margin-top:8px}
+@media (max-width:640px){.iph{grid-template-columns:1fr}.ipc{justify-self:start}.ibn{min-width:100%}}
 .lpick{padding:12px 14px;margin-bottom:14px}
 .lrow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .lrow select{flex:1;min-width:0;font:500 14px var(--font-body);padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
@@ -228,9 +243,10 @@ body.mapmode main{max-width:none;padding:10px 12px 12px}
     <div class="tlwrap" id="jswrap"></div>
   </section>
   <section class="view" id="v-people">
-    <div class="seg" id="pseg" style="margin:0 0 16px"><button data-p="lineages" aria-pressed="true">Lineages</button><button data-p="keepers" aria-pressed="false">Record Keepers</button></div>
+    <div class="seg" id="pseg" style="margin:0 0 16px"><button data-p="lineages" aria-pressed="true">Lineages</button><button data-p="keepers" aria-pressed="false">Record Keepers</button><button data-p="individuals" aria-pressed="false">Individuals</button></div>
     <div id="v-lineages"></div>
     <div id="v-keepers" hidden></div>
+    <div id="v-individuals" hidden></div>
   </section>
   <section class="view method" id="v-about"></section>
 </main>
@@ -257,7 +273,7 @@ function init(){
     ['tests','consistent',n(['consistent','resolved','tight']),'Consistent','ok'],
     [open.length===1?'test-'+open[0].id:'tests','open',open.length,open.length===1?'Open Tension':'Open Tensions','bad'],
     ['map',null,D.geo.nodes.length,'Places',''],
-    ['people',null,peopleCount(),'People','']
+    ['people',null,D.stats.individuals||peopleCount(),'People','']
   ].map(([v,f,num,lab,c])=>`<a class="tile ${c}" href="#${v}" data-go="${v}"${f===null?'':` data-f="${f}"`}><b>${num}</b><span>${lab}</span></a>`).join('');
   document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const f=a.dataset.f,v=a.dataset.go;
     if(v.startsWith('test-')){gotoTest(v.slice(5));return}
@@ -269,7 +285,46 @@ function init(){
   route();window.addEventListener('hashchange',route);window.addEventListener('resize',sizeMap);
 }
 function peopleView(p){document.querySelectorAll('#pseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
-  document.getElementById('v-lineages').hidden=p!=='lineages';document.getElementById('v-keepers').hidden=p!=='keepers'}
+  document.getElementById('v-lineages').hidden=p!=='lineages';document.getElementById('v-keepers').hidden=p!=='keepers';document.getElementById('v-individuals').hidden=p!=='individuals';if(p==='individuals')buildIndividuals()}
+let PPL=null,TXT=null,pera='all';
+const PERAS=[['all','All'],['old','Old World'],['lehi','Lehi to Benjamin'],['zeniff','The Zeniff Colony'],['judges','Reign of the Judges'],['christ','Christ to Ammaron'],['mormon','Mormon and Moroni'],['jar','Jaredites']];
+async function buildIndividuals(){
+  const el=document.getElementById('v-individuals');if(PPL){return}
+  el.innerHTML='<p class="sum">Loading…</p>';
+  const [a,b]=await Promise.all([fetch('data/people.json').then(r=>r.json()),fetch('data/text.json').then(r=>r.json())]);PPL=a.people;TXT=b;
+  const fam=new Set();D.lineages.forEach(f=>{f.links.forEach(l=>{fam.add(l.p);fam.add(l.c)});f.side.forEach(x=>fam.add(x.who))});
+  PPL.forEach(p=>{p.imp=p.implied.reduce((n,g)=>n+g.refs.length,0);p.fam=fam.has(p.name)});
+  el.innerHTML=`<p class="lede">All ${PPL.length} individuals in the Book of Mormon: everyone the text names, plus a few it describes without a name. Tap a person to see every verse that names them, and the verses that refer to them without the name, such as a narrator's “I” or Nephi's “my father.”</p>
+  <div class="card lpick"><div class="lrow"><input type="search" id="iq" placeholder="Find a person, such as Samuel" aria-label="Find a person"></div><div class="seg" id="iera">${PERAS.map(([k,n])=>`<button data-e="${k}" aria-pressed="${k==='all'}">${n}</button>`).join('')}</div></div>
+  <div id="ilist" class="card ilist"></div>`;
+  document.getElementById('iq').addEventListener('input',drawIndividuals);
+  document.querySelectorAll('#iera button').forEach(b=>b.addEventListener('click',()=>{pera=b.dataset.e;document.querySelectorAll('#iera button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawIndividuals()}));
+  drawIndividuals();
+}
+function sortKey(n){return n.replace(/^(The|Wife of) /,'').toLowerCase()}
+function drawIndividuals(){
+  const q=document.getElementById('iq').value.trim().toLowerCase();
+  const L=PPL.filter(p=>(pera==='all'||p.era===pera)&&(!q||p.name.toLowerCase().includes(q)||p.note.toLowerCase().includes(q))).sort((a,b)=>sortKey(a.name)<sortKey(b.name)?-1:1);
+  let h='',cur='';
+  L.forEach(p=>{const i=PPL.indexOf(p),l=sortKey(p.name)[0].toUpperCase();if(l!==cur&&!q){cur=l;h+=`<div class="iletter">${l}</div>`}
+    h+=`<div class="ip" data-i="${i}"><button class="iph" aria-expanded="false"><span class="ipn">${esc(p.name)}</span><span class="ipc">${p.named.length} named${p.imp?` · ${p.imp} implied`:''}</span><span class="ipd">${esc(p.note)}</span></button><div class="ipb" hidden></div></div>`});
+  const el=document.getElementById('ilist');el.innerHTML=h||'<p class="sum" style="padding:12px">No one matches.</p>';
+  el.querySelectorAll('.iph').forEach(b=>b.addEventListener('click',()=>{const box=b.nextElementSibling,open=box.hidden;box.hidden=!open;b.setAttribute('aria-expanded',open);if(open&&!box.dataset.done){box.innerHTML=personBody(PPL[+b.parentElement.dataset.i]);box.dataset.done=1;wireIRefs(box)}}));
+  if(L.length===1)el.querySelector('.iph').click();
+}
+function chipList(refs){const byB={};refs.forEach(r=>{const b=r.replace(/ \d+:\d+$/,'');(byB[b]=byB[b]||[]).push(r)});
+  return Object.entries(byB).map(([b,rs])=>`<div class="ibk"><span class="ibn">${esc(fmtRef(b+' 1:1').replace(/ 1:1$/,''))}</span>${rs.map(r=>`<button class="ir" data-r="${r}">${r.match(/\d+:\d+$/)[0]}</button>`).join('')}</div>`).join('')}
+function personBody(p){let h='';
+  if(p.named.length)h+=`<div class="igrp"><h4>Named in ${p.named.length} ${p.named.length===1?'verse':'verses'}</h4>${chipList(p.named)}</div>`;
+  p.implied.forEach(g=>h+=`<div class="igrp"><h4>${esc(g.label)}: ${g.refs.length} more ${g.refs.length===1?'verse':'verses'}</h4>${chipList(g.refs)}</div>`);
+  if(p.fam)h+=`<p class="sum"><a href="#people" class="ifam" data-n="${esc(p.name)}">See ${esc(p.name)} in the family trees →</a></p>`;
+  return h+`<div class="iverse"></div>`}
+function wireIRefs(box){const out=box.querySelector('.iverse');
+  box.querySelectorAll('.ir').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('on');const r=b.dataset.r,id='iv-'+r.replace(/\W/g,'_');
+    const ex=box.querySelector('#'+id);if(!on){ex&&ex.remove();return}
+    if(!ex){let row=b.closest('.ibk'),at=row;while(at.nextElementSibling&&at.nextElementSibling.classList.contains('v'))at=at.nextElementSibling;at.insertAdjacentHTML('afterend',`<div class="v" id="${id}"><b>${esc(fmtRef(r))}</b>${esc(TXT[r]||'')}</div>`)}}));
+  const f=box.querySelector('.ifam');if(f)f.addEventListener('click',e=>{e.preventDefault();peopleView('lineages');const q=document.getElementById('lq');q.value=f.dataset.n;q.dispatchEvent(new Event('input'));document.getElementById('v-lineages').scrollIntoView({behavior:'smooth'})})}
+
 function sizeMap(){if(!document.body.classList.contains('mapmode'))return;const f=document.getElementById('mapframe');
   const top=f.getBoundingClientRect().top+window.scrollY;f.style.height=Math.max(460,window.innerHeight-(document.getElementById('tabs').offsetHeight)-70)+'px'}
 const ALIAS={method:'about',lineages:'people',keepers:'people',headings:'about',consistency:'tests'};
@@ -655,10 +710,13 @@ function buildAbout(){
   <p>The site places all events on one scale, counted from Lehi’s departure (year 0). Judge year <i>n</i> equals Lehi year 509 + <i>n</i> (tests D3 and D4). Year <i>n</i> from the sign equals Lehi year 600 + <i>n</i>, which the text itself confirms by giving year 9 as 609 (3 Nephi 2:6-8). The text counts “the thirtieth year of his age” and similar phrases as plain totals (test D2), and this site does the same.</p>
   <h2>Checks Built into the Data</h2>
   <p>The build scripts stop if any cited verse is missing, if a key word or number cited for a row does not appear in its verses, if any written sum is wrong, if a judge year drops without an explained flashback, or if the map breaks a stated direction. Every verse shown on this site comes from the project text, not from memory.</p>
+  <h2>Individuals</h2>
+  <p>The Individuals list on the People tab covers every person the text names, plus a few it describes without a name, such as the brother of Jared. A verse counts as naming a person when the name appears as a person and not as a place, so “the land of Gideon” does not count for Gideon. Where several people share a name, such as the four Nephis, the project assigns each mention by where it falls in the text and by phrases such as “our father Lehi.” A verse counts as implied when it refers to the person without the name: a narrator’s or speaker’s “I” in that person’s own writing or sermon, Nephi’s “my father” for Lehi, or “the king” while Aaron teaches Lamoni’s father. Pronouns elsewhere in the story are not traced.</p>
   <h2>Limits</h2>
   <ul>
    <li>“Consistent” means the project found no contradiction. Many statements are loose enough (“many days,” “about”) that they could hardly conflict, and the text gives few absolute directions and very few numbers.</li>
    <li>The project curates relations and family links by reading, so an overlooked statement would go untested. The verse lists let readers check for themselves.</li>
+   <li>The Individuals list assigns shared names by rules and reading, so a few mentions may land on the wrong person of that name. Corrections are welcome on GitHub.</li>
    <li>Approximate placements on the map and timeline are this project’s estimates within the text’s constraints, not facts the text gives.</li>
    <li>Whether the long implied lifespans (tests D13 and D14) are plausible is a question about the world, not about the text, so this site does not judge it.</li>
   </ul>
