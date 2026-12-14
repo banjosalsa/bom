@@ -113,6 +113,8 @@ main{max-width:1100px;margin:0 auto;padding:18px 20px 60px}
 .gl.glg{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .gtc{overflow-x:auto;flex:1;-webkit-overflow-scrolling:touch}
 .gtc .hit{cursor:pointer}.gtc .hit .hl{stroke:none}.gtc .hit:hover .hl,.gtc .hit.on .hl{stroke:var(--ink);stroke-width:1.5}
+.tlleg{display:flex;flex-wrap:wrap;gap:6px 18px;padding:9px 12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink)}
+.tlleg span{display:inline-flex;align-items:center;gap:7px}.tlleg svg{flex:none}
 .tlaxis{font-size:11.5px;color:var(--muted);margin:0;padding:8px 12px;border-top:1px solid var(--line)}
 .tlcard{padding:12px 14px;margin-top:12px}.tlcard .yrs{font:500 12px var(--font-mono);color:var(--accent);margin:4px 0}
 .evlist{padding:6px 14px 12px}
@@ -388,7 +390,14 @@ function drawTimeline(){
     order.forEach(id=>{const i=SL.lanes.findIndex(l=>l.id===id),l=SL.lanes[i];rows.push({label:l.name,color:l.color,id,segs:l.segs.map(([s,e,a])=>({s,e,a,k:'n'+i})),thick:true})});flows=SL.flows}
   if(tlview==='books'){SL.books.forEach((b,i)=>{if(b.s==='jar'){rows.push({label:b.name,color:'var(--accent)',undated:true,k:'b'+i});return}
     rows.push({label:b.name,color:'var(--accent)',segs:[{s:b.s,e:b.e,a:b.approx?'se':'',k:'b'+i},...(b.flash||[]).map(f=>({s:f[0],e:f[1],a:'',k:'b'+i,hatch:true}))]})})}
-  drawGantt(wrap,rows,flows,er);
+  const solid=c=>`<svg width="30" height="12"><rect x="1" y="1" width="28" height="10" rx="5" fill="${c}"/></svg>`,
+    fade=c=>`<svg width="30" height="12"><defs><linearGradient id="lgf"><stop offset="0" stop-color="${c}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".15"/></linearGradient></defs><rect x="1" y="1" width="28" height="10" rx="5" fill="url(#lgf)"/></svg>`,
+    hatch=`<svg width="30" height="12"><rect x="1" y="1" width="28" height="10" rx="5" fill="url(#hatch)" stroke="var(--warn)"/></svg>`,
+    curve=`<svg width="30" height="16"><path d="M3,3 C14,3 10,13 27,13" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round"/><circle cx="4" cy="3" r="3" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.8"/></svg>`;
+  const LEG={leaders:[[solid('var(--muted)'),'Years in office'],[fade('var(--muted)'),'Faded end: the text gives no exact year']],
+    peoples:[[solid('var(--muted)'),'Years as a separate people'],[curve,'Split off or joined another people'],[fade('var(--muted)'),'Faded end: approximate year']],
+    books:[[solid('var(--accent)'),'Years the story covers'],[hatch,'Flashback: earlier years the book tells later, such as Zeniff\'s colony in Mosiah 9-22'],[fade('var(--accent)'),'Faded end: approximate year']]};
+  drawGantt(wrap,rows,flows,er,LEG[tlview]);
   const sel=k=>{const t=k[0],n=+k.slice(1);
     if(t==='l'){const r=D.leaders.rows[n],g=D.leaders.groups.find(x=>x[0]===r.g)[1];tlCard(r.name,g.replace(/s$/,'').replace(/Kings of/,'King of')+' · '+spanText(r.s,r.e),r.note,r.v,!!r.a)}
     if(t==='n'){const l=SL.lanes[n];tlCard(l.name,l.segs.map(([s,e])=>spanText(s,e)).join('; '),l.note,l.v,l.segs.some(s=>s[2]))}
@@ -404,7 +413,7 @@ function tlScale(er,W,padL,padR){
 function tlTicks(sc,er,minGap){
   let c=er?(()=>{const span=sc.hi-sc.lo,st=[5,10,20,25,50,100].find(s=>span/s<=12)||100,o=[];for(let y=Math.ceil(sc.lo/st)*st;y<=sc.hi;y+=st)o.push(y);return o})():[0,100,200,300,400,450,500,525,550,575,600,625,650,700,800,900,950,1000];
   const o=[];c.forEach(y=>{if(!o.length||sc.x(y)-sc.x(o[o.length-1])>=minGap)o.push(y)});return o}
-function drawGantt(wrap,rows,flows,er){
+function drawGantt(wrap,rows,flows,er,leg){
   const phone=innerWidth<640,RH=30,HH=46;
   rows=rows.filter(r=>r.group||r.undated||r.segs.some(s=>!er||(s.e>er.start&&s.s<er.end)));
   rows=rows.filter((r,i)=>!r.group||(rows[i+1]&&!rows[i+1].group));
@@ -433,7 +442,7 @@ function drawGantt(wrap,rows,flows,er){
     const X=x(f[2]),Y1=yOf(a)+RH/2,Y2=yOf(b)+RH/2,dx=Math.min(26,Math.abs(Y2-Y1)*.35),col=rows[b].color;
     g+=`<g class="hit" data-k="f${D.storyline.flows.indexOf(f)}"><path d="M${X},${Y1} C${X+dx},${Y1} ${X},${Y2} ${X+dx},${Y2}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round" opacity=".75"/><circle cx="${X}" cy="${Y1}" r="3.5" fill="var(--panel)" stroke="${col}" stroke-width="2"/><path d="M${X},${Y1} C${X+dx},${Y1} ${X},${Y2} ${X+dx},${Y2}" fill="none" stroke="transparent" stroke-width="12"/></g>`});
   const labels=rows.map(r=>r.group?`<div class="gl glg" style="height:${RH}px"><i style="background:${r.color}"></i>${esc(r.group)}</div>`:`<div class="gl" style="height:${RH}px" title="${esc(r.label)}">${r.thick?`<i style="background:${r.color}"></i>`:''}<span>${esc(r.label)}</span></div>`).join('');
-  wrap.innerHTML=`<div class="gt"><div class="gtl" style="width:${LW}px;padding-top:${HH}px">${labels}</div><div class="gtc"><svg width="${W}" height="${H}" role="img" aria-label="Timeline chart"><defs>${defs}<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--warn-soft)"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--warn)" stroke-width="1.6"/></pattern></defs>${g}</svg></div></div><p class="tlaxis">Years from Lehi's departure. Judge year 1 is year 510; year 1 from the sign is year 601.${er?'':' The long quiet stretches are compressed so the busy years have room; pick an era to see it at an even scale.'}</p>`;
+  wrap.innerHTML=`<div class="gt"><div class="gtl" style="width:${LW}px;padding-top:${HH}px">${labels}</div><div class="gtc"><svg width="${W}" height="${H}" role="img" aria-label="Timeline chart"><defs>${defs}<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--warn-soft)"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--warn)" stroke-width="1.6"/></pattern></defs>${g}</svg></div></div>${leg?`<div class="tlleg">${leg.map(([sw,t])=>`<span>${sw}${esc(t)}</span>`).join('')}</div>`:''}<p class="tlaxis">Years from Lehi's departure. Judge year 1 is year 510; year 1 from the sign is year 601.${er?'':' The long quiet stretches are compressed so the busy years have room; pick an era to see it at an even scale.'}</p>`;
 }
 function drawEvents(wrap,er){
   const evs=D.timeline.map((e,i)=>({...e,i})).filter(e=>!KOFF.has(e.kind)&&(!er||e.era===er.id)).sort((a,b)=>a.y-b.y||a.i-b.i);
