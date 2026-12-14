@@ -116,6 +116,7 @@ main{flex:1;min-height:0;position:relative}
 .tl-stop{position:absolute;transform:translateX(-50%);background:none;border:0;font:500 11.5px var(--font-body);color:var(--muted);cursor:pointer;white-space:nowrap;padding:2px 4px}
 .tl-stop:first-child{transform:none} .tl-stop:last-child{transform:translateX(-100%)}
 .tl-stop.on{color:var(--accent);font-weight:600}
+@media (max-width:640px){.tl-stops{height:38px}.tl-stop{font-size:11px;padding:2px 2px}.tl-stop:nth-child(even){top:16px}}
 .enote{border-top:1px solid var(--line);padding:8px 0}
 .eh{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .nb{cursor:default}
@@ -143,13 +144,14 @@ main{flex:1;min-height:0;position:relative}
   #v-map .evid,#v-graph .evid{position:static;width:auto;box-shadow:none;border-left:0;border-top:1px solid var(--line);overflow:visible}
   .maphint{max-width:calc(100% - 24px);font-size:10.5px;padding:3px 7px;z-index:2}
   .tl-stop{font-size:10px;padding:2px 1px}
-  .tl-stop:not(.on){max-width:46px;overflow:hidden;text-overflow:ellipsis}
 }
 @media (max-width:900px){.evid{position:absolute;right:0;top:0;bottom:0;width:min(380px,92vw);box-shadow:-6px 0 18px rgba(0,0,0,.18)} .rail{width:170px}}
 @media (max-width:640px){.rail{display:none} header{padding:10px 16px}.tiles{margin-left:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 header{display:none!important}#v-home,#v-tests,#v-about{display:none!important}
 nav{padding:0 12px}
+nav .sm{display:none}
+@media (max-width:640px){nav{padding:0 2px;gap:0}nav button{padding:10px 9px;font-size:13px}nav .lg{display:none}nav .sm{display:inline}}
 </style>
 </head>
 <body>
@@ -161,9 +163,9 @@ nav{padding:0 12px}
   <div class="tiles" id="tiles"></div>
 </header>
 <nav role="tablist" id="tabs">
-  <button role="tab" aria-selected="true" data-v="map">Approximate Map and Eras</button>
-  <button role="tab" aria-selected="false" data-v="graph">Connections Diagram</button>
-  <button role="tab" aria-selected="false" data-v="loc">Verses by Place</button>
+  <button role="tab" aria-selected="true" data-v="map"><span class="lg">Approximate Map and Eras</span><span class="sm">Map and Eras</span></button>
+  <button role="tab" aria-selected="false" data-v="graph"><span class="lg">Connections Diagram</span><span class="sm">Connections</span></button>
+  <button role="tab" aria-selected="false" data-v="loc"><span class="lg">Verses by Place</span><span class="sm">Verses</span></button>
 </nav>
 <main>
   <section class="view" id="v-home"><div class="pad"><div class="wrap home" id="home-body"></div></div></section>
@@ -235,7 +237,7 @@ function show(v){
   Array.prototype.forEach.call(document.querySelectorAll('.view'),function(s){s.classList.toggle('on',s.id==='v-'+v);});
   if(location.hash!=='#'+v) { try{history.replaceState(null,'','#'+v);}catch(x){} }
   if(v==='graph'&&G.sim&&!G.fit){ var gn=document.getElementById('svg-graph'), gw=gn.clientWidth, gh=gn.clientHeight;
-    if(gw&&gh){ G.fit=true; G.sim.force('center',d3.forceCenter(gw/2,gh/2)).force('x',d3.forceX(gw/2).strength(.03)).force('y',d3.forceY(gh/2).strength(.03)); G.sim.alpha(0.9).restart(); setTimeout(fitGraph,2800); } }
+    if(gw&&gh){ G.fit=true; G.sim.force('center',d3.forceCenter(gw/2,gh/2)).force('x',d3.forceX(gw/2)/*fx*/.strength(.09*Math.min(1.4,Math.max(.7,gh/gw)))).force('y',d3.forceY(gh/2).strength(.05)); G.sim.alpha(0.9).restart(); setTimeout(fitGraph,2800); } }
   else if(v==='graph'&&G.sim) G.sim.alpha(0.01).restart();
 }
 var VIEWS=['map','graph','loc'];
@@ -326,7 +328,7 @@ function buildGraph(){
   G.nodeSel.append('text').attr('dy',function(d){return -(10+Math.min(12,d.deg*1.1));}).attr('text-anchor','middle').attr('font-size',11).attr('fill','currentColor').style('paint-order','stroke').attr('stroke',cssv('--panel')).attr('stroke-width',3).style('pointer-events','none').text(function(d){return d.label;});
   G.sim=d3.forceSimulation(nodes).force('link',d3.forceLink(links).id(function(d){return d.id;}).distance(function(d){return d.e.rel==='tension'?140:(DIR[d.e.rel]?95:75);}).strength(.5))
     .force('charge',d3.forceManyBody().strength(-260)).force('center',d3.forceCenter(w/2,h/2)).force('collide',d3.forceCollide(24))
-    .force('x',d3.forceX(w/2).strength(.03)).force('y',d3.forceY(h/2).strength(.03))
+    .force('x',d3.forceX(w/2)/*fx*/.strength(.09*Math.min(1.4,Math.max(.7,h/w)))).force('y',d3.forceY(h/2).strength(.05))
     .on('tick',function(){
       G.linkSel.selectAll('line').attr('x1',function(d){return d.source.x;}).attr('y1',function(d){return d.source.y;}).attr('x2',function(d){return d.target.x;}).attr('y2',function(d){return d.target.y;});
       G.linkLbl.attr('x',function(d){return (d.source.x+d.target.x)/2;}).attr('y',function(d){return (d.source.y+d.target.y)/2-3;});
@@ -337,9 +339,9 @@ function buildGraph(){
 }
 function fitGraph(){
   var svg=d3.select('#svg-graph'), n=svg.node(), w=n.clientWidth, h=n.clientHeight; if(!w||!h||!G.zoom||!G.nodes) return;
-  function span(key){var v=G.nodes.map(function(d){return d[key];}).sort(function(a,b){return a-b;}), i=Math.floor(v.length*0.06), j=Math.ceil(v.length*0.94)-1; return [v[i],v[j]];}
-  var X=span('x'), Y=span('y'), bw=(X[1]-X[0])+120, bh=(Y[1]-Y[0])+120; if(bw<=0||bh<=0) return;
-  var k=Math.max(0.45,Math.min(1,0.95*Math.min(w/bw,h/bh)));
+  function span(key){var v=G.nodes.map(function(d){return d[key];}).sort(function(a,b){return a-b;}), i=0, j=v.length-1; return [v[i],v[j]];}
+  var X=span('x'), Y=span('y'), bw=(X[1]-X[0])+170, bh=(Y[1]-Y[0])+60; if(bw<=0||bh<=0) return;
+  var k=Math.max(0.5,Math.min(1,0.97*Math.min(w/bw,h/bh)));
   var tx=w/2-k*(X[0]+X[1])/2, ty=h/2-k*(Y[0]+Y[1])/2;
   svg.transition().duration(600).call(G.zoom.transform,d3.zoomIdentity.translate(tx,ty).scale(k));
 }
