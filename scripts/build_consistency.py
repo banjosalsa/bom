@@ -43,7 +43,7 @@ chk(SL.JAREDITES['v'], [], 'storyline Jaredites')
 for p_ in LD.L + LD.LANES: chk(p_['v'], [], f"leaders {p_['name']}")
 for fm in LIN:
     for a, b, rel, refs, kws in fm['links']:
-        if rel not in ('son', 'daughter', 'sons', 'daughters', 'children', 'descendant'): errs.append(f'lineage bad relation {rel}')
+        if rel not in ('son', 'son-inferred', 'daughter', 'sons', 'daughters', 'children', 'descendant'): errs.append(f'lineage bad relation {rel}')
         chk(refs, kws, f"lineage {fm['name']}: {a} -> {b}")
     for who, note, refs, kws in fm['side']: chk(refs, kws, f"lineage note {fm['name']}: {who}")
 

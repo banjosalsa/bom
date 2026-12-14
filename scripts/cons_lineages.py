@@ -22,10 +22,11 @@ fam('Lehi and Sariah', 'Lehi\'s household, his sons\' families, and the small-pl
     ('Enos', 'Jarom', 'son', ['JAROM 1:1'], ['my father, Enos']),
     ('Jarom', 'Omni', 'son', ['JAROM 1:15', 'OMNI 1:1'], ['my son Omni']),
     ('Omni', 'Amaron', 'son', ['OMNI 1:3'], ['my son Amaron']),
+    ('Omni', 'Chemish', 'son-inferred', ['OMNI 1:8'], ['my brother Chemish']),
     ('Chemish', 'Abinadom', 'son', ['OMNI 1:10'], ['son of Chemish']),
     ('Abinadom', 'Amaleki', 'son', ['OMNI 1:12'], ['son of Abinadom']),
 ], side=[('Sariah', 'wife of Lehi', ['1 NEPHI 2:5', '1 NEPHI 5:6'], ['Sariah']),
-         ('Chemish', 'brother of Amaron, Omni\'s son; the text never names Chemish\'s father', ['OMNI 1:8'], ['my brother Chemish']),
+         ('Chemish', 'Amaron calls him “my brother.” The text never names Chemish\'s father, so the tree assumes he is also a son of Omni, absent anything to the contrary', ['OMNI 1:8'], ['my brother Chemish']),
          ('Amaleki', 'had no children and a brother who went with Zeniff', ['OMNI 1:25', 'OMNI 1:30'], ['no seed', 'brother'])])
 
 fam('Lehi\'s Later Descendants', 'People the text traces back to Nephi or Lehi, often across many unnamed generations.', [
@@ -90,11 +91,13 @@ fam('Alma\'s Line', 'Seven generations of record keepers, from Alma the Elder to
     ('Nephi (the disciple)', 'Nephi (writer of 4 Nephi)', 'son', ['4 NEPHI 1:19'], ['Nephi']),
     ('Nephi (writer of 4 Nephi)', 'Amos', 'son', ['4 NEPHI 1:19'], ['his son Amos']),
     ('Amos', 'Amos (son of Amos)', 'son', ['4 NEPHI 1:21'], ['his son Amos']),
-], side=[('Timothy', 'brother of Nephi the disciple, whom Nephi raised from the dead', ['3 NEPHI 19:4'], ['whose name was Timothy']),
+    ('Amos', 'Ammaron', 'son-inferred', ['4 NEPHI 1:47'], ['his brother, Ammaron']),
+    ('Nephi (son of Helaman)', 'Timothy', 'son-inferred', ['3 NEPHI 19:4'], ['whose name was Timothy']),
+], side=[('Timothy', 'brother of Nephi the disciple, who raised him from the dead. The text never names Timothy\'s father, so the tree assumes he is also a son of Nephi (son of Helaman), absent anything to the contrary', ['3 NEPHI 19:4'], ['whose name was Timothy']),
          ('Alma the Elder', 'a descendant of Nephi (see Lehi\'s Later Descendants)', ['MOSIAH 17:2'], ['descendant of Nephi']),
          ('Jonas', '“his son” follows Nephi and Timothy in the list of the twelve; it most naturally means Nephi\'s son', ['3 NEPHI 19:4'], ['his son']),
          ('Nephi (writer of 4 Nephi)', 'the original 1830 heading calls him “the son of Nephi, one of the disciples of Jesus Christ”; the body text alone does not name his father (see test H8)', ['4 NEPHI 1:19'], ['Nephi']),
-         ('Ammaron', 'brother of the second Amos; the text does not name his father', ['4 NEPHI 1:47'], ['his brother, Ammaron'])])
+         ('Ammaron', 'brother of the second Amos. The text never names Ammaron\'s father, so the tree assumes he is also a son of the first Amos, absent anything to the contrary', ['4 NEPHI 1:47'], ['his brother, Ammaron'])])
 
 fam('Mormon and Moroni', 'The last Nephite record keepers.', [
     ('Mormon (the father)', 'Mormon', 'son', ['MORMON 1:5'], ['my father\'s name was Mormon']),
@@ -200,9 +203,6 @@ fam('Biblical Lines Named in the Text', 'Old Testament family links that the Boo
 
 # Brothers named without a stated parent: (person, brother, verses, keywords). The family tree draws a dashed sibling tie.
 SIB = [
-    ('Chemish', 'Amaron', ['OMNI 1:8'], ['my brother Chemish']),
-    ('Ammaron', 'Amos (son of Amos)', ['4 NEPHI 1:47'], ['his brother, Ammaron']),
-    ('Timothy', 'Nephi (the disciple)', ['3 NEPHI 19:4'], ['whose name was Timothy']),
     ('Mathonihah', 'Mathoni', ['3 NEPHI 19:4'], ['Mathonihah, his brother']),
     ('Amalickiah', 'Ammoron', ['ALMA 52:3'], ['brother of Amalickiah']),
     ('Seantum', 'Seezoram', ['HELAMAN 9:26'], ['Seantum']),
