@@ -155,7 +155,7 @@ th{font:500 12px var(--font-body);text-transform:uppercase;letter-spacing:.04em;
 .ibn{font-size:12px;color:var(--muted);margin-right:4px;min-width:78px}
 .ir{font:500 11.5px var(--font-mono);padding:2px 6px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--accent);cursor:pointer}
 .ir.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-.iverse{margin-top:8px}
+.ifamily h4{font-size:13px;margin:8px 0 2px}.ifnote{font-size:11.5px;color:var(--muted);margin:2px 0 4px}
 @media (max-width:640px){.iph{grid-template-columns:1fr}.ipc{justify-self:start}.ibn{min-width:100%}}
 .lpick{padding:12px 14px;margin-bottom:14px}
 .lrow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
@@ -301,6 +301,30 @@ async function buildIndividuals(){
   document.querySelectorAll('#iera button').forEach(b=>b.addEventListener('click',()=>{pera=b.dataset.e;document.querySelectorAll('#iera button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawIndividuals()}));
   drawIndividuals();
 }
+const LN2I={'Brother of Jared':'The brother of Jared',"Cezoram's son":'Son of Cezoram','Giddonah':'Giddonah (father of Amulek)','King over all the land':"Lamoni's father"};
+const I2LN=Object.fromEntries(Object.entries(LN2I).map(([a,b])=>[b,a]));
+let FG=null;
+function famGraph(){if(FG)return FG;const par={},kid={},sp={},sib=[];
+  D.lineages.forEach(f=>{f.links.forEach(l=>{(par[l.c]=par[l.c]||[]).push({p:l.p,l});(kid[l.p]=kid[l.p]||[]).push({c:l.c,l})});
+    f.side.forEach(x=>{const m=/^wife of (.+)$/.exec(x.note);if(m)sp[m[1]]={w:x.who,x}})});
+  D.siblings.forEach(s=>sib.push(s));return FG={par,kid,sp,sib}}
+function personTree(key,iname){const G=famGraph(),x=I2LN[iname]||iname;
+  if(!G.par[x]&&!G.kid[x]&&!G.sib.some(s=>s.a===x||s.b===x)&&!Object.values(G.sp).some(s=>s.w===x))return false;
+  const N={},mk=n=>N[n]||(N[n]={name:n,kids:[],up:null,notes:[]}),link=(p,c,l)=>{const P=mk(p),C=mk(c);if(!P.kids.includes(C))P.kids.push(C);C.up={p:P,l}};
+  let top=x;const wifeOf=Object.entries(G.sp).find(([h,s])=>s.w===x);if(wifeOf&&!G.par[x])top=wifeOf[0];
+  let cur=top,guard=0;while(G.par[cur]&&guard++<40){const {p,l}=G.par[cur][0];link(p,cur,l);cur=p}
+  const par0=G.par[top]&&G.par[top][0].p;if(par0)(G.kid[par0]||[]).forEach(({c,l})=>link(par0,c,l));
+  mk(top);(G.kid[top]||[]).forEach(({c,l})=>{link(top,c,l);if(top===x)(G.kid[c]||[]).forEach(g=>link(c,g.c,g.l))});
+  if(top!==x)mk(x);
+  Object.values(N).forEach(n=>{const s=G.sp[n.name];if(s){const w=mk(s.w);n.spouse=w;w.isSpouse=n;w.spouseNote=s.x}});
+  G.sib.forEach(s=>{if(s.a!==x&&s.b!==x)return;const other=s.a===x?s.b:s.a;
+    if(!G.par[x]&&G.par[other]){let c=other,g=0;while(G.par[c]&&g++<40){const {p,l}=G.par[c][0];link(p,c,l);c=p}const {p:op,l:ol}=G.par[other][0];if(ol.rel==='descendant')link(op,x,{rel:'descendant',v:ol.v});mk(x).bro={b:mk(other),v:s.v}}
+    else{const o=mk(other);if(!o.up)o.bro={b:mk(x),v:s.v}}});
+  TREE[key]={f:{name:iname},N,chain:false,hl:'',hlx:x};drawTree(key);return true}
+function openPerson(lname){const iname=LN2I[lname]||lname;pera='all';document.querySelectorAll('#iera button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.e==='all'));
+  const q=document.getElementById('iq');q.value=iname;drawIndividuals();
+  const row=[...document.querySelectorAll('#ilist .ip')].find(r=>PPL[+r.dataset.i].name===iname);
+  if(row){const h=row.querySelector('.iph');if(h.getAttribute('aria-expanded')!=='true')h.click();row.scrollIntoView({behavior:'smooth',block:'start'})}}
 function sortKey(n){return n.replace(/^(The|Wife of) /,'').toLowerCase()}
 function drawIndividuals(){
   const q=document.getElementById('iq').value.trim().toLowerCase();
@@ -309,7 +333,9 @@ function drawIndividuals(){
   L.forEach(p=>{const i=PPL.indexOf(p),l=sortKey(p.name)[0].toUpperCase();if(l!==cur&&!q){cur=l;h+=`<div class="iletter">${l}</div>`}
     h+=`<div class="ip" data-i="${i}"><button class="iph" aria-expanded="false"><span class="ipn">${esc(p.name)}</span><span class="ipc">${p.named.length} named${p.imp?` · ${p.imp} implied`:''}</span><span class="ipd">${esc(p.note)}</span></button><div class="ipb" hidden></div></div>`});
   const el=document.getElementById('ilist');el.innerHTML=h||'<p class="sum" style="padding:12px">No one matches.</p>';
-  el.querySelectorAll('.iph').forEach(b=>b.addEventListener('click',()=>{const box=b.nextElementSibling,open=box.hidden;box.hidden=!open;b.setAttribute('aria-expanded',open);if(open&&!box.dataset.done){box.innerHTML=personBody(PPL[+b.parentElement.dataset.i]);box.dataset.done=1;wireIRefs(box)}}));
+  el.querySelectorAll('.iph').forEach(b=>b.addEventListener('click',()=>{const box=b.nextElementSibling,open=box.hidden;box.hidden=!open;b.setAttribute('aria-expanded',open);if(open&&!box.dataset.done){const i=+b.parentElement.dataset.i,p=PPL[i];box.innerHTML=personBody(p);box.dataset.done=1;wireIRefs(box);
+    const fam=box.querySelector('.ifamily');fam.innerHTML=`<h4>Family</h4><div class="treewrap" id="twP${i}"></div><p class="ifnote">Tap a name to open that person.</p>`;
+    if(personTree('P'+i,p.name)){fam.querySelectorAll('.tn').forEach(t=>{if(t.dataset.n!==(I2LN[p.name]||p.name))t.addEventListener('click',()=>openPerson(t.dataset.n));else t.style.cursor='default'})}else fam.remove()}}));
   if(L.length===1)el.querySelector('.iph').click();
 }
 function chipList(refs){const byB={};refs.forEach(r=>{const b=r.replace(/ \d+:\d+$/,'');(byB[b]=byB[b]||[]).push(r)});
@@ -317,13 +343,12 @@ function chipList(refs){const byB={};refs.forEach(r=>{const b=r.replace(/ \d+:\d
 function personBody(p){let h='';
   if(p.named.length)h+=`<div class="igrp"><h4>Named in ${p.named.length} ${p.named.length===1?'verse':'verses'}</h4>${chipList(p.named)}</div>`;
   p.implied.forEach(g=>h+=`<div class="igrp"><h4>${esc(g.label)}: ${g.refs.length} more ${g.refs.length===1?'verse':'verses'}</h4>${chipList(g.refs)}</div>`);
-  if(p.fam)h+=`<p class="sum"><a href="#people" class="ifam" data-n="${esc(p.name)}">See ${esc(p.name)} in the family trees →</a></p>`;
-  return h+`<div class="iverse"></div>`}
-function wireIRefs(box){const out=box.querySelector('.iverse');
+  return `<div class="ifamily"></div>`+h}
+function wireIRefs(box){
   box.querySelectorAll('.ir').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('on');const r=b.dataset.r,id='iv-'+r.replace(/\W/g,'_');
     const ex=box.querySelector('#'+id);if(!on){ex&&ex.remove();return}
     if(!ex){let row=b.closest('.ibk'),at=row;while(at.nextElementSibling&&at.nextElementSibling.classList.contains('v'))at=at.nextElementSibling;at.insertAdjacentHTML('afterend',`<div class="v" id="${id}"><b>${esc(fmtRef(r))}</b>${esc(TXT[r]||'')}</div>`)}}));
-  const f=box.querySelector('.ifam');if(f)f.addEventListener('click',e=>{e.preventDefault();peopleView('lineages');const q=document.getElementById('lq');q.value=f.dataset.n;q.dispatchEvent(new Event('input'));document.getElementById('v-lineages').scrollIntoView({behavior:'smooth'})})}
+}
 
 function sizeMap(){if(!document.body.classList.contains('mapmode'))return;const f=document.getElementById('mapframe');
   const top=f.getBoundingClientRect().top+window.scrollY;f.style.height=Math.max(460,window.innerHeight-(document.getElementById('tabs').offsetHeight)-70)+'px'}
@@ -550,7 +575,7 @@ function drawFamily(i){
 }
 function boxLines(n){const g=isGroup(n.name);if(!g||tw(n.name,12.5,true)<118||!n.name.includes(' '))return[n.name];
   const w=n.name.split(' ');let best=null;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' '),b=w.slice(i).join(' '),m=Math.max(tw(a,12.5,true),tw(b,12.5,true));if(!best||m<best[0])best=[m,a,b]}return[best[1],best[2]]}
-function boxSVG(T,n,x,y,w,H){const grp=isGroup(n.name),keep=KEEP.has(n.name),hl=T.hl&&n.name.toLowerCase().includes(T.hl),L=boxLines(n),ex=L.length>1?8:0;
+function boxSVG(T,n,x,y,w,H){const grp=isGroup(n.name),keep=KEEP.has(n.name),hl=T.hlx?n.name===T.hlx:T.hl&&n.name.toLowerCase().includes(T.hl),L=boxLines(n),ex=L.length>1?8:0;
   const txt=L.length>1?`<text x="${x+w/2}" y="${y+H/2-2}" text-anchor="middle" font-size="12.5" ${grp?'font-style="italic"':''} fill="var(--ink)"><tspan x="${x+w/2}">${esc(L[0])}</tspan><tspan x="${x+w/2}" dy="15">${esc(L[1])}</tspan></text>`:`<text x="${x+w/2}" y="${y+H/2+4.5}" text-anchor="middle" font-size="12.5" ${grp?'font-style="italic"':''} fill="var(--ink)">${esc(n.name)}</text>`;
   return `<g class="tn" data-n="${esc(n.name)}" style="cursor:pointer"><rect x="${x}" y="${y-ex}" width="${w}" height="${H+ex*2}" rx="5" fill="${keep?'var(--accent-soft)':'var(--panel)'}" stroke="${hl?'var(--warn)':keep?'var(--accent)':'var(--line)'}" stroke-width="${hl?2.5:1}" ${grp?'stroke-dasharray="3 2"':''}/>${txt}${n.notes.length?`<circle cx="${x+w-6}" cy="${y-ex+6}" r="2.6" fill="var(--warn)"/>`:''}</g>`}
 const BW=n=>Math.max(...boxLines(n).map(l=>tw(l,12.5,isGroup(n.name))))+26;
@@ -570,7 +595,8 @@ function drawTree(i){
       t.kids.forEach(k=>{let o=0;if(acc){for(let d=0;d<Math.min(acc.length,k.cont.length);d++)o=Math.max(o,acc[d][1]-k.cont[d][0]+GAP)}offs.push(o);
         const kc=k.cont.map(([a,b])=>[a+o,b+o]);if(!acc)acc=kc;else{kc.forEach((c,d)=>{acc[d]=acc[d]?[Math.min(acc[d][0],c[0]),Math.max(acc[d][1],c[1])]:c})}});
       const real=t.kids.map((k,j)=>j).filter(j=>t.kids[j].rel!=='bro');const mid=real.length?(offs[real[0]]+offs[real[real.length-1]])/2:0;
-      t.kids.forEach((k,j)=>k.dx=offs[j]-mid);cont=cont.concat(acc.map(([a,b])=>[a-mid,b-mid]));
+      const sOff=t.n&&t.n.spouse?(BW(t.n)+SP/2)-t.w/2:0;
+      t.kids.forEach((k,j)=>k.dx=offs[j]-mid+sOff);cont=cont.concat(acc.map(([a,b])=>[a-mid+sOff,b-mid+sOff]));
       // the parent box must fit too
       cont[0]=[-t.w/2,t.w/2]}
     t.cont=cont};
@@ -715,10 +741,9 @@ function buildAbout(){
   <h2>Limits</h2>
   <ul>
    <li>“Consistent” means the project found no contradiction. Many statements are loose enough (“many days,” “about”) that they could hardly conflict, and the text gives few absolute directions and very few numbers.</li>
-   <li>The project curates relations and family links by reading, so an overlooked statement would go untested. The verse lists let readers check for themselves.</li>
    <li>The Individuals list assigns shared names by rules and reading, so a few mentions may land on the wrong person of that name. Corrections are welcome on GitHub.</li>
    <li>Approximate placements on the map and timeline are this project’s estimates within the text’s constraints, not facts the text gives.</li>
-   <li>Whether the long implied lifespans (tests D13 and D14) are plausible is a question about the world, not about the text, so this site does not judge it.</li>
+   <li>Some numbers imply long lives. In 4 Nephi, Ammaron would be about 125 when he hides the records in the year 320 after Christ, since his father Amos died in year 194. On the small plates, Enos would be over 100 when he writes “I began to be old” at year 179 from Lehi’s departure, unless his father Jacob had him very late. The text does not contradict itself here, and whether such ages are realistic is a question about the world rather than the text, so this site leaves it open.</li>
   </ul>
   <h2>Original Headings</h2>
   <div id="a-headings"></div>
