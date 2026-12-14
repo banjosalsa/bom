@@ -1,7 +1,7 @@
 # Consistency tests for the Internal Consistency and Timeline site.
 # Each row cites verses; “kw” lists words that must appear in the cited text (checked by build_consistency.py).
 # verdicts: consistent | tight | resolved | noteworthy | minor | open | note
-# origin: internal bookkeeping only; never shown on the site (see STYLE.md: no change history).
+# origin: internal bookkeeping only; never shown on the site.
 
 T = []
 def add(**k):

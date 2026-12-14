@@ -9,7 +9,6 @@ Formatting: blank lines separate paragraphs; **bold**, *italic*, [link text](htt
 lines starting with "- " make a list, "> " makes a quote, and "### " makes a small subheading.
 Link to a test like this: [Nephihah](../#test-GX7). Link to a tab like this: [the map](../#map).
 Save (commit) the file, and the post appears on winterton.fyi/bom/ within a minute or two.
-Writing style for posts: see STYLE.md at the top of the repo.
 -->
 
 ## 2026-12-13 — Introducing Book of Mormon Studies

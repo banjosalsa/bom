@@ -4,7 +4,7 @@
   function inline(s) {
     s = esc(s);
     s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
-    s = s.replace(/&quot;([^&]*?)&quot;/g, '“$1”'); // published text uses curly double quotes (STYLE.md)
+    s = s.replace(/&quot;([^&]*?)&quot;/g, '“$1”'); // published text uses curly double quotes
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => /^(https?:|\.\.?\/|\/|#)/.test(u) ? `<a href="${u}">${t}</a>` : t);
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
