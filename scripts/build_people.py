@@ -60,11 +60,12 @@ for i, ref in enumerate(ORDER):
             for p in hit: p['named'].add(ref)
 
 for p in people:
-    for r in p['also']: pos(r); p['named'].add(r)
     for r in p['skip']: p['named'].discard(r)
+    for r in p['also']: pos(r); p['named'].add(r)
     for a, b, label, pat in p['implied']:
         rx = re.compile(pat)
-        refs = [ORDER[i] for i in range(pos(a), pos(b) + 1) if ORDER[i] not in p['named'] and rx.search(TEXT[ORDER[i]])]
+        nm = [(pos(x), pos(y)) for x, y in p.get('not_mine', [])]
+        refs = [ORDER[i] for i in range(pos(a), pos(b) + 1) if ORDER[i] not in p['named'] and rx.search(TEXT[ORDER[i]]) and not any(x <= i <= y for x, y in nm)]
         if refs: p['imp'].append(dict(label=label, refs=refs))
 
 def era_of(p):

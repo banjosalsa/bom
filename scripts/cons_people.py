@@ -28,7 +28,9 @@ FOUNDER = r"(father|fathers|seed of|descendants? of|descendant of|children of|da
 # ---------- Lehi's family ----------
 add('Lehi', 'The prophet who leads his family out of Jerusalem about 600 years before Christ.',
     scope=[('1 NEPHI 1:1', 'WORDS OF MORMON 1:18')], when=FOUNDER, default=True,
-    implied=[('1 NEPHI 1:1', '2 NEPHI 4:12', 'Called “my father” or “our father” in Nephi\'s account', r"\b(my|our|thy|your) father\b"),
+    implied=[('1 NEPHI 1:1', '1 NEPHI 22:31', 'Called “my father” or “our father” in Nephi\'s account', r"\b(my|our|thy|your) father\b"),
+             ('2 NEPHI 1:1', '2 NEPHI 1:1', 'Called “my father” in Nephi\'s account', r"\bmy father\b"),
+             ('2 NEPHI 4:1', '2 NEPHI 4:12', 'Called “my father” in Nephi\'s account', r"\bmy father\b"),
              ('1 NEPHI 8:2', '1 NEPHI 8:35', 'Tells his dream in the first person', FIRST),
              ('2 NEPHI 1:1', '2 NEPHI 4:11', 'Blesses his family in the first person', FIRST)])
 add('Sariah', 'Lehi\'s wife.', implied=[('1 NEPHI 5:1', '1 NEPHI 5:8', 'Called “my mother”', r"\bmy mother\b")])
@@ -333,3 +335,69 @@ add('Wife of Lamoni\'s father', 'The queen of the king over all the land, who fe
     match=['queen'], scope=[('ALMA 22:19', 'ALMA 22:24')])
 add('The Lamanite queen', 'The Lamanite king\'s widow, whom Amalickiah deceives and marries. The text never gives her name.',
     match=['queen'], scope=[('ALMA 47:32', 'ALMA 47:35'), ('ALMA 52:12', 'ALMA 52:12')])
+
+# ---------- Verse-by-verse corrections from a full review of every shared name ----------
+FIX = {
+    # name: (also, skip)
+    'Aaron': ([], ['MORMON 2:9', 'MORONI 9:17']),
+    'Gideon': (['ALMA 2:20', 'ALMA 14:16'], []),
+    'Helaman': (['HELAMAN 2:2'], []),
+    'Lachoneus': (['3 NEPHI 6:19'], []),
+    'Mosiah I': (['MOSIAH 2:32'], []),
+    'Mosiah II': ([], ['MOSIAH 2:32']),
+    'Joseph': (['ALMA 3:6'], []),
+    'Joseph (sold into Egypt)': (['2 NEPHI 25:21'], ['ALMA 3:6']),
+    'Ammon': ([], ['2 NEPHI 21:14']),
+    'Laman': ([], ['1 NEPHI 2:8', 'ALMA 55:10', 'ALMA 55:12', 'ALMA 55:15']),
+    'Laman (soldier)': (['ALMA 55:10', 'ALMA 55:12', 'ALMA 55:15'], []),
+    'Pahoran': ([], ['HELAMAN 1:3']),
+    'Pahoran (son of Pahoran)': (['HELAMAN 2:3'], []),
+    'Noah': ([], ['ETHER 7:21']),
+    'Noah (Jaredite)': (['ETHER 7:21'], []),
+    'Alma the Elder': (['MOSIAH 27:8', 'MOSIAH 27:14', 'MOSIAH 28:20', 'MOSIAH 29:47'], []),
+    'Alma the Younger': ([], ['MOSIAH 27:14', 'MOSIAH 29:47']),
+    'Lehi': (['ALMA 50:19', 'HELAMAN 8:22'], ['ALMA 50:15', 'HELAMAN 4:14', 'HELAMAN 5:18', 'HELAMAN 5:20', 'HELAMAN 5:23', 'HELAMAN 5:26',
+             'HELAMAN 5:36', 'HELAMAN 5:37', 'HELAMAN 5:44', 'HELAMAN 6:6', 'HELAMAN 11:23', 'ETHER 12:14', 'HELAMAN 1:28']),
+    'Lehi (son of Zoram)': (['HELAMAN 1:28'], ['ALMA 50:15', 'ALMA 50:19']),
+    'Lehi (son of Helaman)': (['HELAMAN 4:14', 'HELAMAN 5:18', 'HELAMAN 5:20', 'HELAMAN 5:23', 'HELAMAN 5:26', 'HELAMAN 5:36', 'HELAMAN 5:37',
+                               'HELAMAN 5:44', 'HELAMAN 6:6', 'HELAMAN 11:23', 'ETHER 12:14'], ['HELAMAN 6:10']),
+    'Nephi': (['HELAMAN 8:22'], ['HELAMAN 4:14', 'HELAMAN 5:18', 'HELAMAN 5:20', 'HELAMAN 5:23', 'HELAMAN 5:26', 'HELAMAN 5:36', 'HELAMAN 5:37',
+               'HELAMAN 5:44', 'HELAMAN 6:6', 'HELAMAN 11:23', 'ETHER 12:14', '3 NEPHI 5:10']),
+    'Nephi (son of Helaman)': (['HELAMAN 4:14', 'HELAMAN 5:18', 'HELAMAN 5:20', 'HELAMAN 5:23', 'HELAMAN 5:26', 'HELAMAN 5:36', 'HELAMAN 5:37',
+                                'HELAMAN 5:44', 'HELAMAN 6:6', 'HELAMAN 11:23', 'ETHER 12:14', '3 NEPHI 2:9'], ['HELAMAN 8:22', '3 NEPHI 1:3']),
+    'Nephi (the disciple)': (['3 NEPHI 5:10'], []),
+    'Nephi (writer of 4 Nephi)': ([], ['4 NEPHI 1:21']),
+    'Jacob': (['WORDS OF MORMON 1:3', 'ALMA 3:6'], ['2 NEPHI 24:1', '1 NEPHI 20:20', '1 NEPHI 21:5']),
+    'Jacob (Israel)': (['1 NEPHI 20:20', '1 NEPHI 21:5'], ['WORDS OF MORMON 1:3', 'ALMA 3:6', 'ALMA 52:22']),
+    'Jacob (Zoramite captain)': (['ALMA 52:22'], []),
+}
+for _p in P:
+    if _p['name'] in FIX:
+        a, s = FIX[_p['name']]
+        _p['also'] += a; _p['skip'] += s
+add('Aaron (Lamanite king)', 'King of the Lamanites in Mormon\'s day, whose army commits atrocities.', match=['Aaron'], scope=[], also=['MORMON 2:9', 'MORONI 9:17'])
+
+# Speeches by other people inside a narrator's own writing, left out of that narrator's implied verses.
+NOT_MINE = {
+    'Lehi': [('1 NEPHI 17:55', '1 NEPHI 17:55')],
+    'Nephi': [('1 NEPHI 3:2', '1 NEPHI 3:6'), ('1 NEPHI 5:4', '1 NEPHI 5:5'), ('1 NEPHI 8:2', '1 NEPHI 8:35'), ('2 NEPHI 1:1', '2 NEPHI 4:11')],
+    'Jesus Christ': [('3 NEPHI 26:6', '3 NEPHI 26:12')],
+}
+for _p in P:
+    _p['not_mine'] = NOT_MINE.get(_p['name'], [])
+add('Helam', 'The first person Alma baptizes at the waters of Mormon.', scope=[('MOSIAH 18:12', 'MOSIAH 18:14')])
+add('Amgid', 'A Jaredite king whom Com defeats.', era='jar')
+add('Zenephi', 'A Nephite leader whose army carries off provisions, named in Mormon\'s letter.')
+add('Amoron', 'A Nephite who brings Mormon news of the Lamanite atrocities at Sherrizah.')
+add('Gazelem', 'The name the Lord gives a future servant who will have a stone to bring hidden things to light.')
+for _p in P:
+    if _p['name'] == 'Shiblom': _p['also'] += ['ETHER 1:11', 'ETHER 1:12']; _p['match'] = ['Shiblom', 'Shiblon']; _p['scope'] = [('ETHER 1:1', 'ETHER 15:34')]
+    if _p['name'] == 'Shiblon': _p['skip'] += ['ETHER 1:11', 'ETHER 1:12']
+    if _p['name'] == 'Moron': _p['skip'] += ['ETHER 7:17']
+    if _p['name'] == 'Amulon': _p['skip'] += ['MOSIAH 23:31']
+for _p in P:
+    if _p['name'] == 'Shiblon': _p['default'] = True
+for _p in P:
+    if _p['name'] == 'Alma the Elder': _p['also'] += ['3 NEPHI 5:12']
+    if _p['name'] == 'Alma the Younger': _p['skip'] += ['3 NEPHI 5:12']
+    if _p['name'] == 'Nephi': _p['skip'] += ['2 NEPHI 5:8']
