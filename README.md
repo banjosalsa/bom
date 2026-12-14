@@ -26,7 +26,7 @@ A timeline with seven stops (Jaredites, Lehi & Nephi, Mosiah & Zeniff, Alma, Cap
 
 ## Site Layout
 
-`docs/index.html` is the whole site: Overview (headline findings and the newest posts), Tests (geography tests carry a "G" prefix, such as GX7), Map (an embedded `docs/map/index.html` with the approximate map and eras, the connections diagram, and verses by place), Timeline (five views behind a toggle: Events, Leaders, Peoples, Books, and Jaredite Kings, each filterable by era), People (lineages, one family at a time with a picker and name search, drawn as family trees; and record keepers), and About (method, original headings, and a link to contribute). The five header cards link to tests, consistent tests, the open tension, the Map, and People. To view locally, serve a folder that contains `docs` as `bom` (for example, `mkdir -p /tmp/site && ln -s "$PWD/docs" /tmp/site/bom && cd /tmp/site && python3 -m http.server`) and open `/bom/`.
+`docs/index.html` is the whole site: Overview (headline findings and the newest posts), Tests (geography tests carry a "G" prefix, such as GX7), Map (an embedded `docs/map/index.html` with the approximate map and eras, the connections diagram, and verses by place), Timeline (four views behind a toggle: Events, Leaders, Peoples, and Books, each filterable by era), People (lineages, one family at a time with a picker and name search, drawn as family trees; and record keepers), and About (method, original headings, and a link to contribute). The five header cards link to tests, consistent tests, the open tension, the Map, and People. To view locally, serve a folder that contains `docs` as `bom` (for example, `mkdir -p /tmp/site && ln -s "$PWD/docs" /tmp/site/bom && cd /tmp/site && python3 -m http.server`) and open `/bom/`.
 
 ## Rebuilding
 
@@ -51,7 +51,7 @@ Rebuild from the repo root:
     python3 -I scripts/build_consistency.py   # reads data/parsed.json, data/headings.json; writes docs/data/consistency.json
 
 - `scripts/cons_tests.py`: test write-ups and verse citations (edit here).
-- `scripts/cons_timeline.py`: timeline events and the Jaredite generation track.
+- `scripts/cons_timeline.py`: timeline events and the Jaredite generation list.
 - `scripts/cons_lineages.py`: every family line the text states, plus sibling ties, drawn as family trees on the People tab.
 - `scripts/cons_storyline.py`: the book spans and flashbacks for the Books view.
 - `scripts/cons_leaders.py`: kings, chief judges, chief captains, and record keepers with their years, plus the peoples and the points where they split and join, for the Leaders and Peoples views.

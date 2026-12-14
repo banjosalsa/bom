@@ -20,7 +20,7 @@ The site has four parts:
 
 - **[Tests](../#tests):** 84 tests of geography, dates, names, storylines, prophecies, and the original headings, each with its reasoning and the full text of every verse it cites.
 - **[Map](../#map):** an approximate map of every place the text locates, a diagram of how those places connect, and every verse for each place.
-- **[Timeline](../#timeline):** one timeline from Lehi to Moroni, with a view for each era and the Jaredite kings by generation.
+- **[Timeline](../#timeline):** four timelines from Lehi to Moroni (events, leaders, peoples, and books), each with a view for every era.
 - **[People](../#people):** every family line the text states, plus the chain of record keepers from Nephi to Moroni.
 
 A few of the findings:

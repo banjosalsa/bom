@@ -297,7 +297,7 @@ function buildOverview(){
   <div class="gocards">
     ${go('tests','Tests',`${T.length} tests of geography, dates, names, storylines, prophecies, and the original headings, each with its reasoning and the full text of every verse it cites.`)}
     ${go('map','Map',`An approximate map of ${g.nodes.length} places, a diagram of the ${g.edges.length} stated relations between them, and every verse for each place.`)}
-    ${go('timeline','Timeline','Five timelines from Lehi to Moroni: dated events, leaders and record keepers, peoples splitting and joining, the years each book covers, and the Jaredite kings by generation.')}
+    ${go('timeline','Timeline','Four timelines from Lehi to Moroni: dated events, leaders and record keepers, peoples splitting and joining, and the years each book covers.')}
     ${go('people','People','Every family line the text states, from single father-and-son pairs to the Jaredite king line, plus the chain of record keepers from Nephi to Moroni.')}
   </div>
   <h2>Headline Results</h2>
@@ -346,7 +346,7 @@ function renderTests(){
 
 // ---------------- timeline
 let era='all',tlview='events';const KOFF=new Set();
-const TLVIEWS=[['events','Events'],['leaders','Leaders'],['peoples','Peoples'],['books','Books'],['jaredites','Jaredite Kings']];
+const TLVIEWS=[['events','Events'],['leaders','Leaders'],['peoples','Peoples'],['books','Books']];
 const BANDS=[['lehi',0,509],['judges',509,600],['christ',600,905],['mormon',905,1025]];
 function yearText(y){const p=[`${y} years from Lehi`];if(y>509&&y<=609)p.push(`judge year ${y-509}`);if(y>600)p.push(`year ${y-600} from the sign`);return p.join(' · ')}
 function spanText(a,b){return b!=null&&b!==a?`${yearText(a)} to ${yearText(b)}`:yearText(a)}
