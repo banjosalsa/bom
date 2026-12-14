@@ -268,13 +268,14 @@ function init(){
   document.getElementById('tiles').innerHTML=[
     ['tests','',T.length,'Tests',''],
     ['tests','consistent',n(['consistent','resolved','tight']),'Consistent','ok'],
+    ['tests','noteworthy',T.length-n(['consistent','resolved','tight'])-open.length,'Notes and Minor Tensions','warn'],
     [open.length===1?'test-'+open[0].id:'tests','open',open.length,open.length===1?'Open Tension':'Open Tensions','bad'],
     ['map',null,D.geo.nodes.length,'Places',''],
     ['people',null,D.stats.individuals||peopleCount(),'People','']
   ].map(([v,f,num,lab,c])=>`<a class="tile ${c}" href="#${v}" data-go="${v}"${f===null?'':` data-f="${f}"`}><b>${num}</b><span>${lab}</span></a>`).join('');
   document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const f=a.dataset.f,v=a.dataset.go;
     if(v.startsWith('test-')){gotoTest(v.slice(5));return}
-    if(f!==undefined&&v==='tests'){document.getElementById('fver').value=(f==='consistent'||f==='open')?f+'+':'';document.getElementById('fcat').value='';document.getElementById('q').value='';renderTests()}
+    if(f!==undefined&&v==='tests'){document.getElementById('fver').value=(f==='consistent'||f==='open'||f==='noteworthy')?f+'+':'';document.getElementById('fcat').value='';document.getElementById('q').value='';renderTests()}
     show(v)}));
   document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
   document.querySelectorAll('#pseg button').forEach(b=>b.addEventListener('click',()=>peopleView(b.dataset.p)));
@@ -375,7 +376,7 @@ function buildOverview(){
     ${go('tests','Tests',`${T.length} tests of geography, dates, names, storylines, prophecies, and the original headings, each with its reasoning and the full text of every verse it cites.`)}
     ${go('map','Map',`An approximate map of ${g.nodes.length} places, a diagram of the ${g.edges.length} stated relations between them, and every verse for each place.`)}
     ${go('timeline','Timeline','Four timelines from Lehi to Moroni: dated events, leaders and record keepers, peoples splitting and joining, and the years each book covers.')}
-    ${go('people','People','Every family line the text states, from single father-and-son pairs to the Jaredite king line, plus the chain of record keepers from Nephi to Moroni.')}
+    ${go('people','People',`All ${D.stats.individuals} individuals, each with every verse that names them and their own family tree, plus every family line the text states and the chain of record keepers.`)}
   </div>
   <h2>Headline Results</h2>
   <p class="lede">The project found one open tension, the city of Nephihah. Everything else is consistent, explained by a closer reading, or worth noticing without being a contradiction.</p>
