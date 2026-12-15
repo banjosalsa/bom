@@ -300,7 +300,10 @@ mark_of = {i: k for k, v in MD.MARK.items() for i in v}
 for n in nodes:
     if n in MD.POS: nodes[n]['px'], nodes[n]['py'] = MD.POS[n]
     nodes[n]['mark'] = mark_of.get(n, 'place')
-MAP = dict(violations=len(mviol), checked=sum(1 for a, rel, b, *_ in g.RELS if rel in DIR_REL and a in MD.POS and b in MD.POS), coast=MD.COAST, neck_y=MD.NECK_Y, sidon=MD.SIDON, strip=MD.STRIP, lines=MD.LINES, regions=regions_out, eras=eras_out, sides=MD.SIDES)
+T_ = MD.TERRAIN
+era_refs.update(T_['sidon']['refs']); era_refs.update(T_['mountains']['refs'])
+for _m in T_['mounts']: era_refs.update(_m['refs'])
+MAP = dict(terrain=T_, violations=len(mviol), checked=sum(1 for a, rel, b, *_ in g.RELS if rel in DIR_REL and a in MD.POS and b in MD.POS), coast=MD.COAST, neck_y=MD.NECK_Y, sidon=MD.SIDON, strip=MD.STRIP, lines=MD.LINES, regions=regions_out, eras=eras_out, sides=MD.SIDES)
 TESTS_PATH = 'scripts/geo_tests.py'
 spec2 = importlib.util.spec_from_file_location('t', TESTS_PATH); t = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(t)
 tests = t.build_tests(dict(ns_chain=ns_chain, ew_chain=ew_chain, cyc=cyc, nns=len(ns_all), new=len(ew_all), viol=(len(viol_ns), len(viol_ew)), n_ns_c=len(NSc), n_ew_c=len(EWc),

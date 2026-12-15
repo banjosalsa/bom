@@ -276,8 +276,8 @@ RELS = [
 # up/down usage observations (for the elevation-consistency test)
 UPDOWN = [
  # (direction word, place, [verses], sense)
- ("up","Nephi",["MOSIAH 7:1","MOSIAH 7:2","MOSIAH 7:4","MOSIAH 7:13","MOSIAH 8:2","MOSIAH 9:3","MOSIAH 10:18","MOSIAH 20:7","MOSIAH 28:1","MOSIAH 28:5","MOSIAH 28:9","MOSIAH 29:3","ALMA 17:8","ALMA 20:2","ALMA 24:20","ALMA 26:23","ALMA 47:1","HELAMAN 4:4"],"Travelling toward Nephi from Zarahemla (or from the north) is always “up”"),
- ("down","Zarahemla",["OMNI 1:13","ALMA 27:5","ALMA 27:7","ALMA 27:8","ALMA 27:9","ALMA 51:11","ALMA 51:12","ALMA 51:13","ALMA 53:10","ALMA 53:12","ALMA 56:25","ALMA 57:16","ALMA 57:28","ALMA 57:30","ALMA 62:7","ALMA 63:15","HELAMAN 1:15","HELAMAN 1:17","HELAMAN 4:5","HELAMAN 6:4"],"Travelling toward Zarahemla from the Lamanite lands (or from the west frontier) is always “down”"),
+ ("up","Nephi",["MOSIAH 7:1","MOSIAH 7:2","MOSIAH 7:4","MOSIAH 7:13","MOSIAH 8:2","MOSIAH 9:3","MOSIAH 10:18","MOSIAH 20:7","MOSIAH 28:1","MOSIAH 28:5","MOSIAH 28:9","MOSIAH 29:3","ALMA 17:8","ALMA 20:2","ALMA 24:20","ALMA 26:23","ALMA 47:1","HELAMAN 4:4"],"Traveling toward Nephi from Zarahemla (or from the north) is always “up”"),
+ ("down","Zarahemla",["OMNI 1:13","ALMA 27:5","ALMA 27:7","ALMA 27:8","ALMA 27:9","ALMA 51:11","ALMA 51:12","ALMA 51:13","ALMA 53:10","ALMA 53:12","ALMA 56:25","ALMA 57:16","ALMA 57:28","ALMA 57:30","ALMA 62:7","ALMA 63:15","HELAMAN 1:15","HELAMAN 1:17","HELAMAN 4:5","HELAMAN 6:4"],"Traveling toward Zarahemla from the Lamanite lands (or from the west frontier) is always “down”"),
  ("down out of","Nephi",["WORDS OF MORMON 1:13","ALMA 49:10","ALMA 56:3"],"Leaving Nephi is “down”"),
  ("up out of","Zarahemla",["MOSIAH 7:9","ALMA 26:9"],"Leaving Zarahemla for Nephi is “up”"),
  ("down","Desolation",["MORMON 3:7","MORMON 3:8","MORMON 4:1","MORMON 4:4","MORMON 4:17","MORMON 4:19"],"Lamanites attack Desolation from the south “coming down”; Nephites leave it going “up” (Mormon 4:1, 4:4)"),

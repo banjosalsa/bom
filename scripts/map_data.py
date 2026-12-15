@@ -228,3 +228,20 @@ ERAS = [
          dict(nodes=['jashon','shem'], label='Driven northward', refs=['MORMON 2:20']),
          dict(nodes=['desolation','boaz','shim','jordan','cumorah'], label='Final retreat', refs=['MORMON 4:20','MORMON 4:23','MORMON 5:3','MORMON 6:4'])]),
 ]
+
+# Terrain hints. The text gives no heights; these only show what its wording implies.
+TERRAIN = dict(
+    contours=[620, 760, 880, 990, 1090],
+    slope_note=('The text never gives a height. But in about 60 verses, travelers always go “up” to the land of Nephi and the southern '
+                'wilderness and come “down” to Zarahemla, Jershon, and Desolation, even when the compass direction varies. '
+                'That points to higher ground in the south, sloping down toward the north. The shading shows only that slope; '
+                'the lines are not measured elevations.'),
+    sidon=dict(refs=['ALMA 22:29', 'ALMA 56:25'],
+               note='The head of the river Sidon is in the southern wilderness, so the river runs north, downhill, past Manti, Zarahemla, and Gideon.'),
+    mounts=[dict(label='Mount Antipas', pt=(605, 1112), refs=['ALMA 47:7', 'ALMA 47:9', 'ALMA 47:10', 'ALMA 47:11', 'ALMA 47:12'],
+                 note='A mount in Lamanite country near Onidah, the place of arms, where Lehonti\'s men gather on “the top of the mount.” '
+                      'Amalickiah camps in the valley below it, and Lehonti will not “come down off from the mount.” Its exact place is not given.')],
+    mountains=dict(refs=['HELAMAN 11:25', 'HELAMAN 11:31', '3 NEPHI 1:27', '3 NEPHI 2:17', '3 NEPHI 3:20', '3 NEPHI 4:1', '3 NEPHI 8:10'],
+                   note='The Gadianton robbers hide “in the mountains” and the wilderness beyond the Nephite lands, and Gidgiddoni\'s men would have to “go up upon the mountains” to reach them. '
+                        'In the great destruction, a great mountain rises where the city of Moronihah stood. The text does not say where these mountains are, so the map does not place them.'),
+)

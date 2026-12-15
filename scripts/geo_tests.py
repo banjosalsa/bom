@@ -307,7 +307,7 @@ def build_tests(ctx):
         id='M3', group='Naming', verdict='note',
         title='East-Coast Order: Bountiful, Gid, Then Mulek?',
         summary="Helaman 5:15 has Nephi and Lehi preach at Bountiful, then Gid, then Mulek. Elsewhere Mulek is the city next to Bountiful (Alma 51:28, 52:20), so the preachers went past Mulek or took another road.",
-        detail=["Not a contradiction: travelling preachers need not go in map order, and the text never says which of Gid and Mulek is further north. The test includes it because Alma 51:26 lists the cities as the Lamanites took them heading north, and there Gid comes before Mulek."],
+        detail=["Not a contradiction: traveling preachers need not go in map order, and the text never says which of Gid and Mulek is farther north. The test includes it because Alma 51:26 lists the cities as the Lamanites took them heading north, and there Gid comes before Mulek."],
         rows=[dict(label='Bountiful, then Gid, then Mulek', v=['HELAMAN 5:14', 'HELAMAN 5:15']),
               dict(label='Mulek is last before Bountiful; "plains between the two cities"', v=['ALMA 51:26', 'ALMA 51:28', 'ALMA 52:20'])]))
 
