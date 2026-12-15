@@ -45,6 +45,7 @@ for p in people:
     for t in p['match']: by_token[t].append(p)
 
 unassigned = defaultdict(list)
+SPANS = defaultdict(list)  # ref -> [start, end, token, [person names]]
 for i, ref in enumerate(ORDER):
     text = TEXT[ref]
     for tok, cands in by_token.items():
@@ -57,6 +58,7 @@ for i, ref in enumerate(ORDER):
             if not hit: hit = [p for p in cands if p['rng'] is None and (len(cands) == 1 or p['default'])]
             if not hit: hit = [p for p in cands if p['default']]
             if not hit: unassigned[tok].append(ref)
+            SPANS[ref].append([a, b, tok, [p['name'] for p in hit]])
             for p in hit: p['named'].add(ref)
 
 for p in people:
@@ -67,6 +69,71 @@ for p in people:
         nm = [(pos(x), pos(y)) for x, y in p.get('not_mine', [])]
         refs = [ORDER[i] for i in range(pos(a), pos(b) + 1) if ORDER[i] not in p['named'] and rx.search(TEXT[ORDER[i]]) and not any(x <= i <= y for x, y in nm)]
         if refs: p['imp'].append(dict(label=label, refs=refs))
+
+# ---- verse link spans: people, then places ----
+SKIP = defaultdict(set); ALSO = defaultdict(list)
+for p in people:
+    for r in p['skip']: SKIP[r].add(p['name'])
+    for r in p['also']: ALSO[r].append(p)
+G = json.load(open(os.path.join(ROOT, 'docs/data/geo_out.json')))
+import cons_places as CPL
+PL_TOK = defaultdict(list)
+for nid, toks in CPL.TOKENS.items():
+    for t in toks: PL_TOK[t].append(nid)
+PLACE_CTX = re.compile(r"(\b(land|lands|city|cities|hill|valley|river)\b(,? or the land,?)?\s+(of\s+)?|\b(waters|wilderness|plains|borders|forest|sea|place)\s+of\s+)(the\s+)?$")
+links = {}
+CONV = []
+for i, ref in enumerate(ORDER):
+    text = TEXT[ref]; out = []; taken = []
+    seen = defaultdict(int)
+    for a, b, tok, names in sorted(SPANS.get(ref, [])):
+        names = [n for n in names if n not in SKIP[ref]]
+        if len(names) > 1:  # e.g. "Nephi ... his son Nephi": hand the people out in order of mention
+            k = seen[(tok, tuple(names))]; seen[(tok, tuple(names))] += 1
+            names = [names[k % len(names)]]
+        if not names:
+            names = [p['name'] for p in ALSO.get(ref, []) if tok in p['match']]
+        if names:
+            out.append([a, b, 'p', names[0]]); taken.append((a, b))
+    for p in ALSO.get(ref, []):
+        if any(o[3] == p['name'] for o in out): continue
+        done = False
+        for tok in p['match']:
+            for m in re.finditer(r"\b" + re.escape(tok) + r"\b", text):
+                if not any(x <= m.start() < y for x, y in taken):
+                    out.append([m.start(), m.end(), 'p', p['name']]); taken.append((m.start(), m.end())); done = True; break
+            if done: break
+    for tok, nids in PL_TOK.items():
+        if tok not in text: continue
+        for m in re.finditer(r"\b" + re.escape(tok) + r"\b", text):
+            if m.end() < len(text) and text[m.end()] == '-' and '-' not in tok: continue
+            if m.start() > 0 and text[m.start() - 1] == '-' and '-' not in tok: continue
+            if any(x < m.end() and m.start() < y for x, y in taken): continue
+            if re.search(r"\b(plates|book|record|records|seed|sons|daughters|children|descendants?|brother|father|son|people)\s+of\s+(the\s+)?$", text[max(0, m.start() - 30):m.start()]) and not CPL.ALWAYS.get(tok): continue
+            ctx = bool(PLACE_CTX.search(text[max(0, m.start() - 40):m.start()]))
+            nid = CPL.pick(tok, nids, i, POS, ctx, ref)
+            if nid: out.append([m.start(), m.end(), 'l', nid]); taken.append((m.start(), m.end()))
+    out.sort()
+    # "the borders of Aaron and Moroni": a name joined to a place in a list is a place too
+    for k, o in enumerate(out):
+        tok = text[o[0]:o[1]]
+        if o[2] == 'p' and tok in PL_TOK and PLACE_CTX.search(text[max(0, o[0] - 40):o[0]]):
+            nid = CPL.pick(tok, PL_TOK[tok], i, POS, True, ref)
+            if nid: out[k] = [o[0], o[1], 'l', nid]; CONV.append((ref, tok, text[max(0, o[0] - 40):o[1] + 10]))
+    for k in range(1, len(out)):
+        pa, cu = out[k - 1], out[k]
+        if pa[2] == 'l' and cu[2] == 'p' and re.fullmatch(r",? and (the )?|, |, or ", text[pa[1]:cu[0]]):
+            tok = text[cu[0]:cu[1]]
+            if tok in PL_TOK and PLACE_CTX.search(text[max(0, pa[0] - 40):pa[0]]):
+                nid = CPL.pick(tok, PL_TOK[tok], i, POS, True, ref)
+                if nid: out[k] = [cu[0], cu[1], 'l', nid]; CONV.append((ref, tok, text[max(0, pa[0] - 40):cu[1] + 10]))
+    if out: links[ref] = out
+json.dump(CONV, open('/tmp/conv.json', 'w'))
+json.dump(links, open(os.path.join(ROOT, 'docs/data/links.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump(dict(people=[dict(name=p['name'], match=p['match'], old=p['old']) for p in people],
+               places={nid: toks for nid, toks in CPL.TOKENS.items() if toks}),
+          open(os.path.join(ROOT, 'docs/data/names.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+print('linked verses', len(links), 'person links', sum(1 for v in links.values() for o in v if o[2] == 'p'), 'place links', sum(1 for v in links.values() for o in v if o[2] == 'l'))
 
 def era_of(p):
     if p['old']: return 'old'

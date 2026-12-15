@@ -217,6 +217,8 @@ function edgeTitle(e){
 fetch('../data/geo_out.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
   D=d; d.nodes.forEach(function(n){NODE[n.id]=n;}); EDGES=d.edges; REG=d.regions;
   tiles(); buildHome(); buildGraph(); buildMap(); buildLoc(); buildTests(); buildAbout(); route();
+  var pq=new URLSearchParams(location.search).get('place'); if(pq&&NODE[pq]){show('map'); selectNode(pq);}
+  window.addEventListener('message',function(e){if(e.data&&e.data.place&&NODE[e.data.place]){show('map'); selectNode(e.data.place);}});
 }).catch(function(e){document.body.insertAdjacentHTML('beforeend','<p style="padding:20px">The page could not load the data file: '+esc(e.message)+'</p>');});
 
 function tiles(){

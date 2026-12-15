@@ -87,6 +87,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 20px 60px}
 .row .lab{font-weight:600;font-size:14px}
 .v{margin:5px 0 0;padding:6px 9px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 5px 5px 0;font-size:14px}
 .v b{font:500 12px var(--font-mono);color:var(--accent);margin-right:6px}
+a.nlink{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent)}a.nlink:hover{text-decoration-color:var(--accent)}
 a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}a.vlink:hover{text-decoration-thickness:2px}
 .copy{float:right;background:none;border:1px solid var(--line);border-radius:5px;color:var(--muted);font:12px var(--font-body);padding:2px 8px;cursor:pointer;margin:8px 0 0 8px}
 .tlctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
@@ -255,7 +256,7 @@ const CATS=['Geography','Dates and Chronology','Names and Lineages','Storylines 
 const KINDS={record:'Records and Writers',ruler:'Rulers and Judges',war:'Wars',prophecy:'Prophecy and Signs',migration:'Journeys'};
 const fmtRef=r=>{const m=r.match(/^(.*) (\d+):(\d+)$/);if(!m)return r;let b=m[1].toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace('Of Mormon','of Mormon');return `${b} ${m[2]}:${m[3]}`};
 let D;
-Promise.all([fetch('data/consistency.json').then(r=>r.json()),fetch('data/geo_out.json').then(r=>r.json())]).then(([d,g])=>{
+Promise.all([fetch('data/consistency.json').then(r=>r.json()),fetch('data/geo_out.json').then(r=>r.json()),fetch('data/links.json').then(r=>r.json()).catch(()=>null),fetch('data/names.json').then(r=>r.json()).catch(()=>null)]).then(([d,g,vl,nm])=>{VL=vl;NM=nm;buildExp();
   const GV={consistent:'consistent','minor tension':'minor',tension:'open',note:'note'};
   d.geo=g;d.tests=g.tests.map(t=>({id:'G'+t.id,cat:'Geography',sub:t.group,verdict:GV[t.verdict]||'note',origin:'',title:t.title,summary:t.summary,detail:t.detail||[],calc:[],rows:t.rows||[]})).concat(d.tests);
   d.verses=Object.assign({},g.verses,d.verses);D=d;init()}).catch(e=>{document.querySelector('main').innerHTML='<p>Could not load data.json. Open this page through a web server (for example, python3 -m http.server).</p>'});
@@ -263,7 +264,51 @@ Promise.all([fetch('data/consistency.json').then(r=>r.json()),fetch('data/geo_ou
 const LDS={'1 NEPHI':'1-ne','2 NEPHI':'2-ne','JACOB':'jacob','ENOS':'enos','JAROM':'jarom','OMNI':'omni','WORDS OF MORMON':'w-of-m','MOSIAH':'mosiah','ALMA':'alma','HELAMAN':'hel','3 NEPHI':'3-ne','4 NEPHI':'4-ne','MORMON':'morm','ETHER':'ether','MORONI':'moro'};
 function ldsURL(r){const m=String(r).toUpperCase().match(/^(.*) (\d+):(\d+)(?:-(\d+))?$/);if(!m||!LDS[m[1]])return null;const p=m[4]?`p${m[3]}-p${m[4]}`:`p${m[3]}`;return `https://www.churchofjesuschrist.org/study/scriptures/bofm/${LDS[m[1]]}/${m[2]}?lang=eng&id=${p}#p${m[3]}`}
 function vlink(r,label){const u=ldsURL(r);return u?`<a class="vlink" href="${u}" target="_blank" rel="noopener" title="Open on ChurchofJesusChrist.org">${label}</a>`:label}
-function verseHTML(refs){return refs.map(r=>`<div class="v"><b>${vlink(r,esc(fmtRef(r)))}</b>${esc(D.verses[r]||'')}</div>`).join('')}
+function verseHTML(refs){return refs.map(r=>`<div class="v"><b>${vlink(r,esc(fmtRef(r)))}</b>${linkText(r,D.verses[r]||'')}</div>`).join('')}
+// ---------------- links from names and places to the People and Map tabs
+let VL=null,NM=null,EXP=null;
+const SKIPP=new Set(['Jesus Christ']);
+function plHref(id){return '#place='+id}
+function prHref(n){return '#person='+encodeURIComponent(n)}
+function linkText(r,txt){const S=VL&&VL[r];if(!S||!txt)return esc(txt||'');let h='',i=0;
+  S.forEach(([a,b,k,t])=>{if(a<i)return;h+=esc(txt.slice(i,a))+`<a class="nlink ${k==='p'?'np':'nl'}" href="${k==='p'?prHref(t):plHref(t)}" title="${k==='p'?'See '+esc(t)+' on the People tab':'See this place on the map'}">${esc(txt.slice(a,b))}</a>`;i=b});
+  return h+esc(txt.slice(i))}
+function buildExp(){if(EXP||!NM)return;const tok={},full=[];
+  NM.people.forEach(p=>{if(SKIPP.has(p.name))return;if(/[ (]/.test(p.name)&&!/^(The |Wife of |Son of )/.test(p.name)||/^The brother/.test(p.name))full.push([p.name,'p',p.name]);p.match.forEach(t=>{if(t.includes(' '))return;(tok[t]=tok[t]||{p:[],l:[]}).p.push(p.name)})});
+  Object.entries(NM.places).forEach(([id,ts])=>ts.forEach(t=>{if(t.includes(' '))full.push([t,'l',id]);else(tok[t]=tok[t]||{p:[],l:[]}).l.push(id)}));
+  [['Captain Moroni','Moroni (chief captain)'],['King Benjamin','Benjamin'],['King Noah','Noah'],['King Limhi','Limhi'],['King Lamoni','Lamoni'],['brother of Jared','The brother of Jared'],['Jesus Christ','Jesus Christ']].forEach(([a,b])=>full.push([a,'p',b]));
+  full.sort((a,b)=>b[0].length-a[0].length);EXP={tok,full}}
+const BOOKS=/^(Nephi|Jacob|Enos|Jarom|Omni|Mosiah|Alma|Helaman|Mormon|Ether|Moroni)$/;
+const PREF_PLACE=new Set(['Zarahemla','Helam','Shem','Joshua','Antionum','Manti','Gid','Jordan','Jerusalem','Bountiful','Desolation','Ramah','Cumorah']);
+function expTarget(word,before,after,geo,names){const e=EXP.tok[word];if(!e)return null;
+  if(names)return null;  // the test about names shared by several people and places: any one link would be a guess
+  if(/\b(\d|Words of|Book of|book of|Book)\s*$/.test(before)&&BOOKS.test(word))return null;
+  if(/^\s*\d/.test(after)&&BOOKS.test(word))return null;
+  const placeCtx=/\b(land|lands|city|cities|hill|valley|waters|river|wilderness|plains|sea|borders|forest|land of the|city of the)\s+(of\s+)?(the\s+)?$/i.test(before);
+  if(placeCtx)return e.l.length?['l',e.l[0]]:null;
+  if(geo&&/“$/.test(before))return e.l.length?['l',e.l[0]]:null;
+  if(!geo&&e.p.length===1&&(/\b(descendants?|son|daughter|brother|father|servant) of\s*$|\bdescend(s|ed)? from\s*$/.test(before)||/^(['’]s\b|\s+(is a descendant|descends|was a descendant))/.test(after)))return['p',e.p[0]];
+  const acts=/^(['’]s\b|\s+(retakes|retook|marches|marched|goes|went|waits|hides|hid|pursues|pursued|thought|expects|sends|sent|leads|led|fights|fought|takes|took|says|said|calls|called|travels|meets|retreats|brings|builds|gives|names|writes|wrote|uses|puts|places)\b)/.test(after);
+  if(acts&&e.p.length&&!PREF_PLACE.has(word))return e.p.length===1?['p',e.p[0]]:null;
+  if(e.l.length&&(geo||PREF_PLACE.has(word)))return['l',e.l[0]];
+  if(e.p.length===1&&!(word==='Ether'||word==='Jacob'&&false))return['p',e.p[0]];
+  if(!e.p.length&&e.l.length)return['l',e.l[0]];
+  return null}
+function linkifyEl(root){if(!EXP)return;const geo=!!root.closest('details')&&/^t-G/.test(root.closest('details').id);const names=!!root.closest('#t-GM1');const W=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('a,button,.v,.ref,code,.calc,.id,h3,.vtag,.tag,.head1830')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const nodes=[];while(W.nextNode())nodes.push(W.currentNode);
+  const fullRe=new RegExp('\\b('+EXP.full.map(f=>f[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\w-])','g');
+  nodes.forEach(n=>{const t=n.nodeValue;if(!/[A-Z]/.test(t))return;const parts=[];let i=0;const taken=[];
+    for(const m of t.matchAll(fullRe)){const f=EXP.full.find(x=>x[0]===m[1]);taken.push([m.index,m.index+m[1].length,f[1],f[2]])}
+    for(const m of t.matchAll(/\b[A-Z][a-z]+(?:-[A-Z][a-z]+)*\b/g)){const a=m.index,b=a+m[0].length;if(taken.some(([x,y])=>a<y&&x<b))continue;
+      if(t[b]==='-'||t[a-1]==='-')continue;const tg=expTarget(m[0],t.slice(Math.max(0,a-24),a),t.slice(b,b+22),geo,names);if(tg)taken.push([a,b,tg[0],tg[1]])}
+    if(!taken.length)return;taken.sort((x,y)=>x[0]-y[0]);
+    const frag=document.createDocumentFragment();taken.forEach(([a,b,k,tg])=>{if(a<i)return;frag.append(t.slice(i,a));const el=document.createElement('a');el.className='nlink '+(k==='p'?'np':'nl');el.href=k==='p'?prHref(tg):plHref(tg);el.textContent=t.slice(a,b);el.title=k==='p'?'See '+tg+' on the People tab':'See this place on the map';frag.append(el);i=b});
+    frag.append(t.slice(i));n.replaceWith(frag)})}
+let PPLP=null;
+async function gotoPerson(n){show('people',false);history.replaceState(null,'','#people');peopleView('individuals');await (PPLP||buildIndividuals());openPerson(n)}
+function gotoPlace(id){const f=document.getElementById('mapframe');const fresh=!f.src;if(fresh)f.src='map/?place='+encodeURIComponent(id);
+  show('map',false);history.replaceState(null,'','#map');if(!fresh){try{f.contentWindow.postMessage({place:id},'*')}catch(e){}}}
+
 function vtag(v){return `<span class="tag v-${v}">${VERD[v][0]}</span>`}
 
 function peopleCount(){const P=new Set();D.lineages.forEach(f=>{f.links.forEach(l=>{P.add(l.p);P.add(l.c)});f.side.forEach(x=>P.add(x.who))});return [...P].filter(n=>!/\b(sons|daughters|children|sisters)\b/.test(n)).length}
@@ -290,7 +335,8 @@ function peopleView(p){document.querySelectorAll('#pseg button').forEach(b=>b.se
   document.getElementById('v-lineages').hidden=p!=='lineages';document.getElementById('v-keepers').hidden=p!=='keepers';document.getElementById('v-individuals').hidden=p!=='individuals';if(p==='individuals')buildIndividuals()}
 let PPL=null,TXT=null,pera='all';
 const PERAS=[['all','All'],['old','Old World'],['lehi','Lehi to Benjamin'],['zeniff','The Zeniff Colony'],['judges','Reign of the Judges'],['christ','Christ to Ammaron'],['mormon','Mormon and Moroni'],['jar','Jaredites']];
-async function buildIndividuals(){
+async function buildIndividuals(){if(PPLP)return PPLP;PPLP=_buildInd();return PPLP}
+async function _buildInd(){
   const el=document.getElementById('v-individuals');if(PPL){return}
   el.innerHTML='<p class="sum">Loading…</p>';
   const [a,b]=await Promise.all([fetch('data/people.json').then(r=>r.json()),fetch('data/text.json').then(r=>r.json())]);PPL=a.people;TXT=b;
@@ -349,7 +395,7 @@ function personBody(p){let h='';
 function wireIRefs(box){
   box.querySelectorAll('.ir').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('on');const r=b.dataset.r,id='iv-'+r.replace(/\W/g,'_');
     const ex=box.querySelector('#'+id);if(!on){ex&&ex.remove();return}
-    if(!ex){let row=b.closest('.ibk'),at=row;while(at.nextElementSibling&&at.nextElementSibling.classList.contains('v'))at=at.nextElementSibling;at.insertAdjacentHTML('afterend',`<div class="v" id="${id}"><b>${vlink(r,esc(fmtRef(r)))}</b>${esc(TXT[r]||'')}</div>`)}}));
+    if(!ex){let row=b.closest('.ibk'),at=row;while(at.nextElementSibling&&at.nextElementSibling.classList.contains('v'))at=at.nextElementSibling;at.insertAdjacentHTML('afterend',`<div class="v" id="${id}"><b>${vlink(r,esc(fmtRef(r)))}</b>${linkText(r,TXT[r]||'')}</div>`)}}));
 }
 
 function sizeMap(){if(!document.body.classList.contains('mapmode'))return;const f=document.getElementById('mapframe');
@@ -364,6 +410,8 @@ function show(v,push=true){v=ALIAS[v]||v;document.body.classList.toggle('mapmode
   if(v==='timeline')drawTimeline();window.scrollTo(0,v==='map'?document.querySelector('header').offsetHeight:0)}
 function route(){const h=location.hash.slice(1);if(!h){show('overview',false);return}
   if(h.startsWith('test-')){gotoTest(h.slice(5));return}
+  if(h.startsWith('person=')){gotoPerson(decodeURIComponent(h.slice(7)));return}
+  if(h.startsWith('place=')){gotoPlace(decodeURIComponent(h.slice(6)));return}
   if(document.getElementById('v-'+(ALIAS[h]||h)))show(h,false)}
 function gotoTest(id){document.getElementById('fver').value='';document.getElementById('fcat').value='';document.getElementById('q').value='';renderTests();
   show('tests',false);history.replaceState(null,'','#test-'+id);const el=document.getElementById('t-'+id);if(!el)return;el.open=true;
@@ -419,6 +467,7 @@ function renderTests(){
   const L=D.tests.filter(t=>(!c||t.cat===c)&&(!v||(grp[v]?grp[v].includes(t.verdict):t.verdict===v))&&(!q||JSON.stringify([t.id,t.sub,t.title,t.summary,t.detail,t.rows.map(r=>[r.label,r.v.map(fmtRef)])]).toLowerCase().includes(q)));
   document.getElementById('tcount').textContent=`${L.length} of ${D.tests.length} tests`;
   document.getElementById('tlist').innerHTML=CATS.map(cat=>{const G=L.filter(t=>t.cat===cat);return G.length?`<h2 class="grp">${cat}</h2>`+G.map(testHTML).join(''):''}).join('')||'<p>No tests match.</p>';
+  document.querySelectorAll('#tlist .sum, #tlist .body > p, #tlist .row .lab').forEach(linkifyEl);
   document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const u=location.href.split('#')[0]+'#test-'+b.dataset.link;navigator.clipboard?.writeText(u).then(()=>{b.textContent='Copied'})}));
 }
 
@@ -690,7 +739,7 @@ function buildLineages(){
 }
 function wireRefs(sel){document.querySelectorAll(sel+' .ref').forEach(s=>{s.tabIndex=0;const open=e=>{e.stopPropagation();pop(s,s.dataset.r)};s.addEventListener('click',open);s.addEventListener('keydown',k=>{if(k.key==='Enter')open(k)})})}
 let popEl;
-function pop(anchor,r){popEl?.remove();popEl=document.createElement('div');popEl.className='pop';popEl.innerHTML=`<b style="font:500 12px var(--font-mono);color:var(--accent)">${vlink(r,esc(fmtRef(r)))}</b><div>${esc(D.verses[r]||'')}</div>`;document.body.appendChild(popEl);
+function pop(anchor,r){popEl?.remove();popEl=document.createElement('div');popEl.className='pop';popEl.innerHTML=`<b style="font:500 12px var(--font-mono);color:var(--accent)">${vlink(r,esc(fmtRef(r)))}</b><div>${linkText(r,D.verses[r]||'')}</div>`;document.body.appendChild(popEl);
   const b=anchor.getBoundingClientRect();popEl.style.left=Math.max(8,Math.min(b.left,innerWidth-popEl.offsetWidth-8))+'px';popEl.style.top=(b.bottom+6+popEl.offsetHeight>innerHeight?b.top-popEl.offsetHeight-6:b.bottom+6)+'px'}
 document.addEventListener('click',()=>{popEl?.remove();popEl=null});
 
