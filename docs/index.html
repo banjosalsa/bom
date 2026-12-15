@@ -525,7 +525,7 @@ function drawTimeline(){
   const solid=c=>`<svg width="30" height="12"><rect x="1" y="1" width="28" height="10" rx="5" fill="${c}"/></svg>`,
     fade=c=>`<svg width="30" height="12"><defs><linearGradient id="lgf"><stop offset="0" stop-color="${c}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".15"/></linearGradient></defs><rect x="1" y="1" width="28" height="10" rx="5" fill="url(#lgf)"/></svg>`,
     hatch=`<svg width="30" height="12"><rect x="1" y="1" width="28" height="10" rx="5" fill="url(#hatch)" stroke="var(--warn)"/></svg>`,
-    curve=`<svg width="30" height="16"><path d="M3,3 C14,3 10,13 27,13" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round"/><circle cx="4" cy="3" r="3" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.8"/></svg>`;
+    curve=`<svg width="32" height="20" aria-hidden="true"><defs><linearGradient id="lgc" x1="0" y1="0" x2="0" y2="1"><stop offset=".15" stop-color="var(--k-prophecy, #1f9d74)"/><stop offset=".85" stop-color="var(--muted)"/></linearGradient></defs><path d="M4,4 C15,4 14,15 27,15" fill="none" stroke="url(#lgc)" stroke-width="6" stroke-linecap="round"/></svg>`;
   const LEG={leaders:[[solid('var(--muted)'),'Years in office'],[fade('var(--muted)'),'Faded end: the text gives no exact year']],
     peoples:[[solid('var(--muted)'),'Years as a separate people'],[curve,'Split off or joined another people'],[fade('var(--muted)'),'Faded end: approximate year']],
     books:[[solid('var(--accent)'),'Years the story covers'],[hatch,'Flashback: earlier years the book tells later, such as Zeniff\'s colony in Mosiah 9-22'],[fade('var(--accent)'),'Faded end: approximate year']]};
@@ -560,6 +560,7 @@ function drawGantt(wrap,rows,flows,er,leg){
   tlTicks(sc,er,phone?40:46).forEach(y=>{const X=x(y);g+=`<line x1="${X}" x2="${X}" y1="${HH-8}" y2="${H}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4" opacity=".8"/><text x="${X}" y="${HH-13}" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="var(--font-mono)">${y}</text>`});
   g+=`<line x1="0" x2="${W}" y1="${HH-5}" y2="${HH-5}" stroke="var(--line)"/>`;
   // rows
+  const gRows=g.length;
   const rowIdx={};rows.forEach((r,i)=>{const Y=yOf(i);if(r.id)rowIdx[r.id]=i;
     if(r.group){if(i)g+=`<line x1="0" x2="${W}" y1="${Y+.5}" y2="${Y+.5}" stroke="var(--line)"/>`;return}
     if(!r.undated)g+=`<line x1="0" x2="${W}" y1="${Y+RH/2}" y2="${Y+RH/2}" stroke="var(--line)" stroke-dasharray="1 5" stroke-linecap="round"/>`;
@@ -570,10 +571,17 @@ function drawGantt(wrap,rows,flows,er,leg){
       if(s.hatch)fill='url(#hatch)';
       else if(s.a){const id='tg'+(gi++),fs=s.a.includes('s'),fe=s.a.includes('e');defs+=`<linearGradient id="${id}"><stop offset="0" stop-color="${r.color}" stop-opacity="${fs?.18:1}"/><stop offset="${fs?.35:0}" stop-color="${r.color}" stop-opacity="1"/><stop offset="${fe?.65:1}" stop-color="${r.color}" stop-opacity="1"/><stop offset="1" stop-color="${r.color}" stop-opacity="${fe?.18:1}"/></linearGradient>`;fill=`url(#${id})`}
       g+=`<g class="hit" data-k="${s.k}"><rect x="${X1}" y="${Y+(RH-bh)/2}" width="${X2-X1}" height="${bh}" rx="${bh/2}" fill="${fill}" ${s.hatch?'stroke="var(--warn)" stroke-width="1"':''}/><rect class="hl" x="${X1-3}" y="${Y+(RH-bh)/2-3}" width="${X2-X1+6}" height="${bh+6}" rx="${bh/2+3}" fill="none"/><rect x="${X1-4}" y="${Y}" width="${X2-X1+8}" height="${RH}" fill="transparent"/></g>`})});
-  // flows between lanes
+  // flows between lanes: a ribbon as wide as the bars, shading from one people's color into the other's
+  let gf='';
   flows.forEach((f,j)=>{const a=rowIdx[f[0]],b=rowIdx[f[1]];if(a==null||b==null)return;if(er&&(f[2]<er.start||f[2]>er.end))return;
-    const X=x(f[2]),Y1=yOf(a)+RH/2,Y2=yOf(b)+RH/2,dx=Math.min(26,Math.abs(Y2-Y1)*.35),col=rows[b].color;
-    g+=`<g class="hit" data-k="f${D.storyline.flows.indexOf(f)}"><path d="M${X},${Y1} C${X+dx},${Y1} ${X},${Y2} ${X+dx},${Y2}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round" opacity=".75"/><circle cx="${X}" cy="${Y1}" r="3.5" fill="var(--panel)" stroke="${col}" stroke-width="2"/><path d="M${X},${Y1} C${X+dx},${Y1} ${X},${Y2} ${X+dx},${Y2}" fill="none" stroke="transparent" stroke-width="12"/></g>`});
+    const X=x(f[2]),Y1=yOf(a)+RH/2,Y2=yOf(b)+RH/2;if(Y1===Y2)return;
+    const ra=rows[a],rb=rows[b],bw=Math.min(ra.thick?14:12,rb.thick?14:12),dy=Math.abs(Y2-Y1),dx=Math.max(18,Math.min(44,dy*.45));
+    const ends=ra.segs.some(s=>Math.abs(s.e-f[2])<=2&&!ra.segs.some(t=>t.s>=s.e&&t.s-s.e<=2));
+    const sa=ra.segs.find(s=>Math.abs(s.e-f[2])<=2),xa=ends?Math.max(X-dx,sa?x(sa.s)+2:padL,padL):X,xb=ends?X+3:X+dx,id='fg'+(gi++);
+    defs+=`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${xa}" y1="${Y1}" x2="${xb}" y2="${Y2}"><stop offset=".08" stop-color="${ra.color}"/><stop offset=".92" stop-color="${rb.color}"/></linearGradient>`;
+    const d=`M${xa},${Y1} C${(xa+xb)/2},${Y1} ${(xa+xb)/2},${Y2} ${xb},${Y2}`;
+    gf+=`<g class="hit flow" data-k="f${D.storyline.flows.indexOf(f)}"><path d="${d}" fill="none" stroke="url(#${id})" stroke-width="${bw}" stroke-linecap="round" opacity=".9"/><path d="${d}" fill="none" stroke="transparent" stroke-width="${bw+8}"/></g>`});
+  g=g.slice(0,gRows)+gf+g.slice(gRows);
   const labels=rows.map(r=>r.group?`<div class="gl glg" style="height:${RH}px"><i style="background:${r.color}"></i>${esc(r.group)}</div>`:`<div class="gl" style="height:${RH}px" title="${esc(r.label)}">${r.thick?`<i style="background:${r.color}"></i>`:''}<span>${esc(r.label)}</span></div>`).join('');
   wrap.innerHTML=`<div class="gt"><div class="gtl" style="width:${LW}px;padding-top:${HH}px">${labels}</div><div class="gtc"><svg width="${W}" height="${H}" role="img" aria-label="Timeline chart"><defs>${defs}<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--warn-soft)"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--warn)" stroke-width="1.6"/></pattern></defs>${g}</svg></div></div>${leg?`<div class="tlleg">${leg.map(([sw,t])=>`<span>${sw}${esc(t)}</span>`).join('')}</div>`:''}<p class="tlaxis">Years from Lehi's departure. Judge year 1 is year 510; year 1 from the sign is year 601.${er?'':' The long quiet stretches are compressed so the busy years have room; pick an era to see it at an even scale.'}</p>`;
 }
