@@ -237,6 +237,8 @@ print("index sizes:", {k: len(v) for k, v in sorted(index.items(), key=lambda x:
 ev = set()
 edges = []
 for i, (a, rel, b, n, vs, note, st) in enumerate(g.RELS):
+    note = re.sub(r'^“([a-z])', lambda m: '“[' + m.group(1).upper() + ']', note) if note else note
+    note = note[:1].upper() + note[1:] if note else note
     edges.append(dict(id=i, a=a, b=b, rel=rel, n=n, v=vs, note=note, st=st))
     ev.update(vs)
 for d, pl, vs, sense in g.UPDOWN: ev.update(vs)

@@ -310,6 +310,7 @@ async function gotoPerson(n){show('people',false);history.replaceState(null,'','
 function gotoPlace(id){const f=document.getElementById('mapframe');const fresh=!f.src;if(fresh)f.src='map/?place='+encodeURIComponent(id);
   show('map',false);history.replaceState(null,'','#map');if(!fresh){try{f.contentWindow.postMessage({place:id},'*')}catch(e){}}}
 
+function capFirst(t){return /^“[a-z]/.test(t)?'“['+t.charAt(1).toUpperCase()+']'+t.slice(2):t.charAt(0).toUpperCase()+t.slice(1)}
 function vtag(v){return `<span class="tag v-${v}">${VERD[v][0]}</span>`}
 
 function peopleCount(){const P=new Set();D.lineages.forEach(f=>{f.links.forEach(l=>{P.add(l.p);P.add(l.c)});f.side.forEach(x=>P.add(x.who))});return [...P].filter(n=>!/\b(sons|daughters|children|sisters)\b/.test(n)).length}
@@ -701,7 +702,7 @@ function nodeInfo(i,name){const T=TREE[i],n=T.N[name],out=[];
   if(ch.length)out.push(`<p class="sum"><b>Children named:</b> ${esc(ch.map(k=>k.name).join(', '))}. Tap a child for the verses.</p>`);
   if(inf.length)out.push(`<p class="sum"><b>Inferred son:</b> ${esc(inf.map(k=>k.name).join(', '))}. Tap him for the reasoning.</p>`);
   if(ds.length)out.push(`<p class="sum"><b>Descendants named:</b> ${esc(ds.map(k=>k.name).join(', '))}.</p>`);
-  n.notes.forEach(x=>out.push(`<div class="row"><div class="lab">${esc(x.note.charAt(0).toUpperCase()+x.note.slice(1)+(/[.”)]$/.test(x.note)?'':'.'))}</div>${verseHTML(x.v)}</div>`));
+  n.notes.forEach(x=>out.push(`<div class="row"><div class="lab">${esc(capFirst(x.note)+(/[.”)]$/.test(x.note)?'':'.'))}</div>${verseHTML(x.v)}</div>`));
   document.getElementById('ti'+i).innerHTML=`<div class="tinfo-in"><h3>${esc(name)}${KEEP.has(name)?' <span class="tag v-resolved">Record Keeper</span>':''}</h3>${out.join('')||'<p class="sum">No verses beyond the links shown.</p>'}</div>`;
 }
 function buildLineages(){

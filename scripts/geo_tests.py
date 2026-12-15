@@ -1,3 +1,15 @@
+import re
+UD_LABEL = {
+    ('up', 'Nephi'): 'Up to Nephi', ('down', 'Zarahemla'): 'Down to Zarahemla',
+    ('down out of', 'Nephi'): 'Down out of Nephi', ('up out of', 'Zarahemla'): 'Up out of Zarahemla',
+    ('down', 'Desolation'): 'Down to Desolation', ('up', 'south wilderness'): 'Up into the south wilderness',
+    ('down', 'Jershon'): 'Down into Jershon', ('above', 'Minon'): 'Minon “above” Zarahemla',
+    ('up/down', 'Jerusalem (Old World)'): 'Up to and down from Jerusalem (Old World)',
+    ('down', 'the seashore'): 'Down to the seashore', ('up/down', 'mountains and hills'): 'Up and down mountains and hills',
+    ('up', 'to battle'): 'Up to battle', ('down', 'Middoni'): 'Down to Middoni',
+}
+
+
 def build_tests(ctx):
     nodes = ctx['nodes']
     L = lambda ids: ' > '.join(nodes[i]['label'] for i in ids)
@@ -36,7 +48,7 @@ def build_tests(ctx):
                 "Untestable cases: Ether 7:5 and 14:11 have armies come “up unto the land of Moron,” from the land of Nehor and from the wilderness of Akish. The text never places either one relative to Moron, so the test cannot check them.",
                 "Old World, checked against real geography: the Red Sea is south of Jerusalem, so “came down by the borders near the shore of the Red Sea” (1 Nephi 2:5) cannot mean north. It fits elevation: Jerusalem sits in the hills at roughly 2,500 ft (750 m), and the route to the Gulf of Aqaba descends through the Judean wilderness and the Dead Sea and Arabah rift to sea level. “Up to Jerusalem” also fits the common Hebrew idiom, which speakers use from any direction. 1 Nephi 3:22 and 7:22 add more of the same: “down” from the city to the family's land or tent, and “up” back to it.",
                 "Limit: no New World verse states a height, so the elevation reading is an inference from usage. It explains every verse; a pure compass reading fails at Alma 52:22 and 62:32. The approximate map does not use “up” or “down” for its north-south placements, except for the inferred relation putting Minon south of Zarahemla (“above,” Alma 2:24), which the map already marks inferred."],
-        rows=[dict(label=f"{d} {pl}: {sense}", v=vs) for d, pl, vs, sense in ctx['UPDOWN']]))
+        rows=[dict(label=f"{UD_LABEL.get((d, pl), d + ' ' + pl)}: {sense}", v=vs) for d, pl, vs, sense in ctx['UPDOWN']]))
 
     T.append(dict(
         id='D3', group='Direction', verdict='consistent',
@@ -332,4 +344,7 @@ def build_tests(ctx):
               dict(label='The land of Nephi is the Lamanite land south of the strip', v=['ALMA 22:27', 'ALMA 50:8', 'ALMA 54:6'])]))
     order = {'Direction': 0, 'Distance': 1, 'Cross-reference': 2, 'Naming': 3}
     T.sort(key=lambda t: (order[t['group']], t['id'][0] != t['group'][0], t['id']))
+    for t in T:
+        for r in t.get('rows', []):
+            r['label'] = re.sub(r'^“([a-z])', lambda m: '“[' + m.group(1).upper() + ']', r['label'])
     return T
