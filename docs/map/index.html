@@ -158,7 +158,7 @@ nav .sm{display:none}
 <header>
   <div>
     <h1><a href="#home" data-go="home" class="home-link" title="Back to the Overview">Book of Mormon Geography Web</a></h1>
-    <p>Every direction, distance, and place reference in the text, linked into one graph and tested for contradictions. Built only from the text, with no outside maps. Companion site: <a href="/bom/consistency/" target="_self">Internal Consistency and Timeline</a>.</p>
+    <p>Every direction, distance, and place reference in the text, linked into one web and tested for contradictions. Built only from the text, with no outside maps. Companion site: <a href="/bom/consistency/" target="_self">Internal Consistency and Timeline</a>.</p>
   </div>
   <div class="tiles" id="tiles"></div>
 </header>
@@ -171,9 +171,9 @@ nav .sm{display:none}
   <section class="view" id="v-home"><div class="pad"><div class="wrap home" id="home-body"></div></div></section>
   <section class="view" id="v-graph">
     <aside class="rail" id="rail-graph"></aside>
-    <div class="canvas"><div class="maphint">The layout positions places to show links, not real locations.</div><svg id="svg-graph" role="img" aria-label="Force-directed graph of places and their stated relations"></svg>
+    <div class="canvas"><div class="maphint">The layout positions places to show links, not real locations.</div><svg id="svg-graph" role="img" aria-label="Diagram of places and their stated links"></svg>
       <div class="legend" id="legend-graph"></div></div>
-    <aside class="evid" id="evid-graph"><p class="hint">Click a place to see every relation and verse that involves it. Click a link to see its evidence. Drag nodes to rearrange; scroll to zoom.</p></aside>
+    <aside class="evid" id="evid-graph"><p class="hint">Click a place to see every link and verse that involves it. Click a link to see its verses. Drag places to rearrange; scroll to zoom.</p></aside>
   </section>
   <section class="view" id="v-map">
     <aside class="rail" id="rail-map"></aside>
@@ -222,7 +222,7 @@ function tiles(){
   var ok=D.tests.filter(function(x){return x.verdict==='consistent';}).length;
   var notes=D.tests.filter(function(x){return x.verdict==='note';}), nTests=D.tests.length-notes.length;
   [['ok',s.nodes,'Places','loc','See every place, with its verses'],
-   ['ok',s.edges,'Relations','graph','See the relations as links between places'],
+   ['ok',s.edges,'Links','graph','See the links between places'],
    ['ok',ok+'/'+nTests,'Tests Consistent','tests','Read the consistency tests'],
    ['warn',tens.length,'Tensions','tests'+(first?':'+first:''),'Jump to the first tension']].forEach(function(x){
     var a=el('a','tile '+(x[0]==='warn'?'warn':''),'<b>'+x[1]+'</b><span>'+x[2]+'</span>');
@@ -260,7 +260,7 @@ function nodeEvidence(id, host){
   host.appendChild(el('h2','',esc(n.label)));
   host.appendChild(el('div','sub','<span class="sw" style="display:inline-block;background:'+REG[n.region].color+';vertical-align:-1px"></span> '+esc(REG[n.region].name)+' · '+esc(n.kind)));
   var rels=EDGES.filter(function(e){return e.a===id||e.b===id;});
-  if(!rels.length) host.appendChild(el('p','hint','No curated relations yet; see the verses below.'));
+  if(!rels.length) host.appendChild(el('p','hint','No stated links for this place; see the verses below.'));
   rels.forEach(function(e){host.appendChild(relBlock(e));});
   var ix=D.index[id]||[];
   if(ix.length){
@@ -273,7 +273,7 @@ function nodeEvidence(id, host){
 }
 function relBlock(e){
   var d=el('div','rel');
-  var tag=e.st==='inferred'?'<span class="tag inf">inferred</span>':'<span class="tag">explicit</span>';
+  var tag=e.st==='inferred'?'<span class="tag inf">inferred</span>':'<span class="tag">stated</span>';
   if(e.rel==='tension') tag='<span class="tag bad">tension</span>';
   d.innerHTML='<div class="head">'+esc(edgeTitle(e))+tag+'</div><div class="note">'+esc(e.note)+'</div>';
   e.v.forEach(function(r){d.insertAdjacentHTML('beforeend',vhtml(r));});
@@ -305,13 +305,13 @@ function buildGraph(){
     var r=el('label','row','<input type="checkbox" checked>'+esc(t[1])); r.querySelector('input').addEventListener('change',function(ev){G.hide[t[0]]=!ev.target.checked; applyGraphFilter();}); rail.appendChild(r);
   });
   rail.appendChild(el('h3','','Sizing'));
-  rail.appendChild(el('p','hint','Larger nodes have more stated relations.'));
+  rail.appendChild(el('p','hint','Larger dots are places with more stated links.'));
   var svg=d3.select('#svg-graph'), w=svg.node().clientWidth||800, h=svg.node().clientHeight||600;
   svg.append('defs').html('<marker id="ar" viewBox="0 0 10 10" refX="19" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>');
   var root=svg.append('g'); G.root=root;
   G.zoom=d3.zoom().scaleExtent([0.25,4]).on('zoom',function(ev){root.attr('transform',ev.transform);});
   svg.call(G.zoom);
-  svg.on('click',function(ev){if(ev.target===svg.node()){G.sel=null; applyGraphFilter(); document.getElementById('evid-graph').innerHTML='<p class="hint">Click a place to see its relations and verses.</p>';}});
+  svg.on('click',function(ev){if(ev.target===svg.node()){G.sel=null; applyGraphFilter(); document.getElementById('evid-graph').innerHTML='<p class="hint">Click a place to see its links and verses.</p>';}});
   var deg={}; EDGES.forEach(function(e){deg[e.a]=(deg[e.a]||0)+1; deg[e.b]=(deg[e.b]||0)+1;});
   var nodes=D.nodes.map(function(n){return {id:n.id,label:n.label,region:n.region,deg:deg[n.id]||0,x:w/2+(Math.random()-.5)*300,y:h/2+(Math.random()-.5)*300};});
   var links=EDGES.map(function(e){return {e:e,source:e.a,target:e.b};});

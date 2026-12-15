@@ -224,7 +224,7 @@ body.mapmode main{max-width:none;padding:10px 12px 12px}
     <div id="tlist"></div>
   </section>
   <section class="view" id="v-map">
-    <p class="lede maplede">An approximate map of every place the text locates, a diagram of how places connect, and every verse for each place. Select a place for its relations and verses; use the era bar under the map to see who holds each land. The map fits what the text says about direction and is not to scale.</p>
+    <p class="lede maplede">An approximate map of every place the text locates, a diagram of how places connect, and every verse for each place. Select a place for its links and verses; use the era bar under the map to see who holds each land. The map fits what the text says about direction and is not to scale.</p>
     <iframe id="mapframe" title="Approximate map, connections diagram, and verses by place" loading="lazy"></iframe>
   </section>
   <section class="view" id="v-timeline">
@@ -529,7 +529,7 @@ function drawEvents(wrap,er){
 }
 function drawJudgeScan(){
   const S=D.judgeScan,M=S.marks,wrap=document.getElementById('jswrap');
-  document.getElementById('jsnote').textContent=`Every judge-year marker from Alma 1 to 3 Nephi 2 (${S.count} of them), in verse order. A contradiction would appear as an unexplained drop. The only drops are ${S.flashbacks.length} markers inside three flashbacks that the text introduces as flashbacks (orange). Years never named on their own: ${S.missing.join(', ')}. See test D5.`;
+  document.getElementById('jsnote').textContent=`Every judge-year date from Alma 1 to 3 Nephi 2 (${S.count} of them), in verse order. A contradiction would appear as an unexplained drop. The only drops are ${S.flashbacks.length} markers inside three flashbacks that the text introduces as flashbacks (orange). Years never named on their own: ${S.missing.join(', ')}. See test D5.`;
   const W=Math.max(wrap.clientWidth||900,900),H=240,pl=36,pr=12,pt=12,pb=26,x=i=>pl+i/(M.length-1)*(W-pl-pr),y=v=>pt+(1-v/100)*(H-pt-pb);
   let g='';for(let v=0;v<=100;v+=20)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="10.5" fill="var(--muted)" font-family="IBM Plex Mono">${v}</text>`;
   const pts=M.map((m,i)=>`<circle cx="${x(i)}" cy="${y(m.y)}" r="${m.flash?3.6:2.6}" fill="${m.flash?'var(--warn)':'var(--accent)'}"><title>${fmtRef(m.ref)}: year ${m.y}${m.flash?' (flashback: '+m.flash+')':''}</title></circle>`).join('');
@@ -713,35 +713,35 @@ function buildAbout(){
   </ul>
   <h2>How the Geography Works</h2>
   <ol>
-   <li>A pattern search flags verses with direction words, borders, distances, journeys, and movement near place names. A reading of the flagged verses in order then yields ${g.edges} relations among ${g.nodes} places. The text states ${g.explicit} of them outright; the map and diagram mark the rest as inferred and draw them with long dashes.</li>
-   <li>Relations come in a few kinds: direction (A is north, south, east, or west of B), borders or near, lies within, travel time, journey, listed together, and tension. Each one links to its verses.</li>
-   <li>The tests treat the ${g.ns_constraints} north-south and ${g.ew_constraints} east-west statements as an ordering and check them for loops. They find none. The approximate map then passes an automatic check that every stated direction holds. The text gives regions no borders, so the map draws them as soft areas around their places.</li>
-   <li>Where a verse implies a direction without stating it (for example, Minon lying “above” Zarahemla toward Nephi), the map marks it inferred. Remove every inferred relation and no result changes.</li>
+   <li>A word search finds every verse with direction words, borders, distances, journeys, or movement near a place name. Reading those verses in order gives ${g.edges} links among ${g.nodes} places. The text states ${g.explicit} of them outright; the map and diagram mark the rest as inferred and draw them with long dashes.</li>
+   <li>Links come in a few kinds: direction (A is north, south, east, or west of B), borders or near, lies within, travel time, journey, listed together, and tension. Each one links to its verses.</li>
+   <li>The tests check that the ${g.ns_constraints} north-south and ${g.ew_constraints} east-west statements never chase their own tail (A north of B, B north of C, and C north of A). None do. A computer check also confirms that the approximate map honors every stated direction. The text gives regions no borders, so the map draws them as soft areas around their places.</li>
+   <li>Where a verse implies a direction without stating it (for example, Minon lying “above” Zarahemla toward Nephi), the map marks it inferred. Remove every inferred link and no result changes.</li>
   </ol>
   <h2>How the Consistency Tests Work</h2>
   <ol>
-   <li>A script pulls every numbered year, age, and duration in the book (about 330 statements) and every judge-year marker (${S.count}), and checks the order of the markers. The Timeline tab shows the result.</li>
+   <li>The tests collect every numbered year, age, and length of time in the book (about 330 statements) and every judge-year date (${S.count}), and check that the judge-year dates run in order. The Timeline tab shows the result.</li>
    <li>The tests compare every name list with the story it summarizes (the Jaredite kings, the record keepers, and the chief judges), scan all proper names for near-identical spellings, and review each name that the book uses for more than one person.</li>
-   <li>It pairs each prophecy with a dated or narrated outcome and checks each promise to tell something “hereafter” against the later text.</li>
-   <li>It compares events that the book tells more than once, such as Alma’s conversion and the arrival of Ammon’s party, and reads every cited verse in full.</li>
-   <li>It tests every original heading against the chapters it introduces (see the list below).</li>
+   <li>They pair each prophecy with a dated or narrated outcome and checks each promise to tell something “hereafter” against the later text.</li>
+   <li>They compare events that the book tells more than once, such as Alma’s conversion and the arrival of Ammon’s party, and reads every cited verse in full.</li>
+   <li>They test every original heading against the chapters it introduces (see the list below).</li>
   </ol>
   <h2>Counting Conventions</h2>
-  <p>The site places all events on one scale, counted from Lehi’s departure (year 0). Judge year <i>n</i> equals Lehi year 509 + <i>n</i> (tests D3 and D4). Year <i>n</i> from the sign equals Lehi year 600 + <i>n</i>, which the text itself confirms by giving year 9 as 609 (3 Nephi 2:6-8). The text counts “the thirtieth year of his age” and similar phrases as plain totals (test D2), and this site does the same.</p>
-  <h2>Checks Built into the Data</h2>
-  <p>The build scripts stop if any cited verse is missing, if a key word or number cited for a row does not appear in its verses, if any written sum is wrong, if a judge year drops without an explained flashback, or if the map breaks a stated direction. Every verse shown on this site comes from that same text, not from memory.</p>
+  <p>The site places all events on one scale, counted from Lehi’s departure (year 0). Judge year <i>n</i> equals Lehi year 509 + <i>n</i>, since 3 Nephi says 600 years have passed when the 91st judge year ends. Year <i>n</i> from the sign equals Lehi year 600 + <i>n</i>, which the text itself confirms by giving year 9 as 609 (3 Nephi 2:6-8). The text treats “the thirtieth year of his age” and similar phrases as plain ages, as King Mosiah’s reign shows, and this site does the same.</p>
+  <h2>Built-In Checks</h2>
+  <p>The site refuses to update if any cited verse is missing, if a key word or number cited for a test does not appear in its verses, if any written sum is wrong, if a judge year drops without an explained flashback, or if the map breaks a stated direction. Every verse shown on this site comes from that same text, not from memory.</p>
   <h2>Individuals</h2>
   <p>The Individuals list on the People tab covers every person the text names, plus a few it describes without a name, such as the brother of Jared. A verse counts as naming a person when the name appears as a person and not as a place, so “the land of Gideon” does not count for Gideon. Where several people share a name, such as the four Nephis, the list sorts each mention by its context, and every one has been checked by hand. A few mentions the text leaves open, such as the Cohor and Corihor of Ether 13:17, are not assigned to anyone. A verse counts as implied when it refers to the person without the name: a narrator’s or speaker’s “I” in that person’s own writing or sermon, Nephi’s “my father” for Lehi, or “the king” while Aaron teaches Lamoni’s father. Pronouns elsewhere in the story are not traced.</p>
   <h2>Limits</h2>
   <ul>
    <li>“Consistent” means the verses checked do not contradict each other. Many statements are loose enough (“many days,” “about”) that they could hardly conflict, and the text gives few absolute directions and very few numbers.</li>
-   <li>Approximate placements on the map and timeline are estimates within the text’s constraints, not facts the text gives.</li>
+   <li>Approximate placements on the map and timeline are estimates that stay within what the text says, not facts the text gives.</li>
    <li>Some numbers imply long lives. In 4 Nephi, Ammaron would be about 125 when he hides the records in the year 320 after Christ, since his father Amos died in year 194. On the small plates, Enos would be over 100 when he writes “I began to be old” at year 179 from Lehi’s departure, unless his father Jacob had him very late. The text does not contradict itself here, and whether such ages are realistic is a question about the world rather than the text, so this site leaves it open.</li>
   </ul>
   <h2>Original Headings</h2>
   <div id="a-headings"></div>
   <h2>Contribute</h2>
-  <p class="lede">The whole project, data and pages alike, lives in a public GitHub repository. If you spot a missed verse, a reading that seems wrong, or a test worth adding, you are welcome to open an issue or a pull request.</p>
+  <p class="lede">Everything behind this site, the pages and the data alike, lives in a public GitHub repository. If you spot a missed verse, a reading that seems wrong, or a test worth adding, you are welcome to open an issue or a pull request.</p>
   <p><a class="go" href="https://github.com/banjosalsa/bom" target="_blank" rel="noopener">Contribute on GitHub →</a></p>`;
 }
 window.addEventListener('resize',()=>{if(document.getElementById('v-timeline').classList.contains('on')){drawTimeline();drawJudgeScan()}});

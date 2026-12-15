@@ -151,7 +151,7 @@ RELS = [
  ("strip","adj","sidon_head",None,["ALMA 22:29","ALMA 50:11"],"The line “from the west sea, running by the head of the river Sidon”","explicit"),
  # ---------- Zarahemla & Sidon ----------
  ("sidon_head","in","sidon",None,["ALMA 22:29","ALMA 50:11","ALMA 56:25"],"The head of the Sidon is the Nephite/Lamanite frontier","explicit"),
- ("zarahemla","W","sidon",None,["ALMA 2:15","ALMA 2:26","ALMA 2:27","ALMA 2:34","ALMA 6:7"],"Crossing the Sidon westward to reach Zarahemla; from Zarahemla one goes “over upon the east of the river Sidon” to Gideon","explicit"),
+ ("zarahemla","W","sidon",None,["ALMA 2:15","ALMA 2:34","ALMA 6:7"],"Crossing the Sidon westward to reach Zarahemla; from Zarahemla one goes “over upon the east of the river Sidon” to Gideon","explicit"),
  ("gideon","E","sidon",None,["ALMA 6:7"],"“over upon the east of the river Sidon, into the valley of Gideon”","explicit"),
  ("amnihu","E","sidon",None,["ALMA 2:15","ALMA 2:17"],"Hill Amnihu “east of the river Sidon”","explicit"),
  ("melek","W","sidon",None,["ALMA 8:3"],"“on the west of the river Sidon, on the west by the borders of the wilderness”","explicit"),
@@ -185,7 +185,7 @@ RELS = [
  ("omner","adj","east_sea",None,["ALMA 51:26"],"“all of which were on the east borders by the seashore”","explicit"),
  ("gid","adj","east_sea",None,["ALMA 51:26"],"“all of which were on the east borders by the seashore”","explicit"),
  ("mulek_c","adj","east_sea",None,["ALMA 51:26"],"“all of which were on the east borders by the seashore”","explicit"),
- ("bountiful","N","mulek_c",None,["ALMA 51:26","ALMA 51:28","ALMA 52:2","ALMA 52:23","ALMA 52:27"],"Mulek is the last coastal city before “the borders of the land Bountiful”; Teancum retreats “down by the seashore, northward” to Bountiful","explicit"),
+ ("bountiful","N","mulek_c",None,["ALMA 52:23"],"Teancum retreats from Mulek “down by the seashore, northward” to Bountiful","explicit"),
  ("mulek_c","adj","bountiful",None,["ALMA 52:20","ALMA 52:27"],"“the plains between the two cities”; Lamanites pursue Teancum “near the city Bountiful”","explicit"),
  # ---------- West frontier ----------
  ("nephihah","E","sidon_head",None,["ALMA 56:25","ALMA 53:22"],"Lamanites in the south-west theater durst not “cross the head of Sidon, over to the city of Nephihah”","inferred"),
@@ -197,8 +197,8 @@ RELS = [
  ("neck","adj","land_north",None,["ALMA 22:32","ETHER 10:20","MORMON 2:29"],"The narrow neck is the passage between the lands","explicit"),
  ("neck","adj","land_south",None,["ALMA 22:32","ETHER 10:20","MORMON 2:29"],"The narrow neck is the passage between the lands","explicit"),
  # ---------- Bountiful / Desolation / the neck ----------
- ("desolation","N","bountiful",None,["ALMA 22:31","ALMA 52:9","ALMA 63:5","3 NEPHI 3:23"],"“the land on the northward was called Desolation, and the land on the southward was called Bountiful”","explicit"),
- ("zarahemla","S","bountiful",None,["ALMA 22:31","3 NEPHI 3:23","HELAMAN 1:23"],"Zarahemla, then “the land which was between,” then the Bountiful-Desolation line; a march from Zarahemla to Bountiful is how Coriantumr means to “obtain the north parts of the land”","explicit"),
+ ("desolation","N","bountiful",None,["ALMA 22:30","ALMA 22:31"],"“the land on the northward was called Desolation, and the land on the southward was called Bountiful”","explicit"),
+ ("zarahemla","S","bountiful",None,["ALMA 22:29","HELAMAN 1:23"],"The Nephites hold the land northward from Zarahemla “on the north, even until they came to the land which they called Bountiful”; a march from Zarahemla to Bountiful is how Coriantumr means to “obtain the north parts of the land”","explicit"),
  ("bountiful","adj","neck",None,["ALMA 52:9","ALMA 63:5","ALMA 22:32"],"“fortify the land Bountiful, and secure the narrow pass which led into the land northward”","explicit"),
  ("desolation","adj","neck",None,["ALMA 50:34","ALMA 63:5","MORMON 3:5"],"Desolation lies “by the narrow pass”","explicit"),
  ("hagoth","adj","neck",None,["ALMA 63:5"],"“on the borders of the land Bountiful, by the land Desolation... by the narrow neck”","explicit"),
@@ -216,7 +216,7 @@ RELS = [
  # ---------- Mormon-era ----------
  ("shim","in","antum",None,["MORMON 1:3"],"“the land Antum, unto a hill which shall be called Shim”","explicit"),
  ("jashon","adj","shim",None,["MORMON 2:16","MORMON 2:17"],"“the city of Jashon was near the land where Ammaron had deposited the records”","explicit"),
- ("shem","N","jashon",None,["MORMON 2:16","MORMON 2:20"],"Driven from Jashon “northward to the land which was called Shem”","explicit"),
+ ("shem","N","jashon",None,["MORMON 2:20"],"Driven from Jashon “northward to the land which was called Shem”","explicit"),
  ("joshua","adj","west_sea",None,["MORMON 2:6"],"“in the borders west by the seashore”","explicit"),
  ("desolation","adj","neck",None,["MORMON 3:5"],"A city “in the borders, by the narrow pass which led into the land southward”","explicit"),
  ("teancum_c","adj","desolation",None,["MORMON 4:3"],"City Teancum “in the borders by the seashore; and it was also near the city Desolation”","explicit"),
@@ -227,7 +227,7 @@ RELS = [
  ("jar_landing","days","moriancumer",344,["ETHER 6:11","ETHER 6:12"],"344 days on the water","explicit"),
  ("moron","adj","desolation",None,["ETHER 7:6"],"“the land of Moron... was near the land which is called Desolation by the Nephites”","explicit"),
  ("ablom","E","cumorah",None,["ETHER 9:3"],"Omer: past Shim, past the place of the Nephite destruction, “from thence eastward” to Ablom “by the seashore”","explicit"),
- ("ogath","S","ripliancum",None,["ETHER 15:8","ETHER 15:10"],"Shiz's army fled “southward” from Ripliancum to Ogath","explicit"),
+ ("ogath","S","ripliancum",None,["ETHER 15:10"],"Shiz's army fled “southward” from Ripliancum to Ogath","explicit"),
  ("shurr","adj","comnor",None,["ETHER 14:28"],"“the valley of Shurr was near the hill Comnor”","explicit"),
  # ---------- corrections / additions ----------
  ("bounty_ow","route","lemuel_ow",None,["1 NEPHI 17:4","1 NEPHI 17:1"],"The whole overland journey took “eight years in the wilderness”","explicit"),

@@ -15,8 +15,8 @@ def build_tests(ctx):
             (f"No chain of directions loops back on itself: following the statements never puts a place north of itself or east of itself." if not ctx['cyc']['ns_all'] and not ctx['cyc']['ew_all'] else f"Some chains of directions loop back on themselves: {len(ctx['cyc']['ns_all'])} north-south and {len(ctx['cyc']['ew_all'])} east-west.")
             + (f" The approximate map on the Map tab places every location so that all {ctx['nns']} north-south and all {ctx['new']} east-west statements hold at once." if ctx['viol'] == [0, 0] or tuple(ctx['viol'][:2]) == (0, 0) else f" The approximate map on the Map tab breaks {ctx['viol'][0]} north-south and {ctx['viol'][1]} east-west statements."),
             "Caveat: the text gives few absolute directions. Most are “A is north of B” pairs, so this is a test for contradictions, not a proof that the map is unique."],
-        rows=[dict(label='Desolation is north of Bountiful', v=['ALMA 22:31', '3 NEPHI 3:23']),
-              dict(label='Zarahemla is south of Bountiful', v=['3 NEPHI 3:23', 'HELAMAN 1:23']),
+        rows=[dict(label='Desolation is north of Bountiful', v=['ALMA 22:30', 'ALMA 22:31']),
+              dict(label='Zarahemla is south of Bountiful', v=['ALMA 22:29', 'HELAMAN 1:23']),
               dict(label='The Lamanite land is south of Zarahemla', v=['ALMA 22:27', 'ALMA 50:7']),
               dict(label='Antionum is east of Zarahemla and south of Jershon', v=['ALMA 31:3']),
               dict(label='Jershon is south of Bountiful, on the east sea', v=['ALMA 27:22'])]))
@@ -26,7 +26,7 @@ def build_tests(ctx):
         title='The Text Uses “Up” and “Down” Consistently',
         summary="Across about 60 verses, every journey between the Nephite lands and the land of Nephi uses the same words: toward Nephi and the southern wilderness is “up,” and toward Zarahemla, Jershon, and Desolation is “down.” No reversal turned up. The text also uses “down” for heading to the seashore in either compass direction and “up” and “down” for mountains and hills, and it uses “go up to battle” as an idiom for either side of a war. A pure compass reading fails at the seashore verses, while elevation explains every case, so the best reading is that the land of Nephi was higher ground. The Old World verses follow the same pattern: “up” to Jerusalem in the hills and “down” toward the Red Sea, which lies south.",
         detail=["A search covered every motion verb followed by “up” or “down” and a place name. Nephi and Zarahemla are the two best-attested endpoints, and the usage never flips between them.",
-                "One edge case: 3 Nephi 6:25 has a complaint “came up unto the land of Zarahemla.” The text does not state the origin, so the test cannot check it.",
+                "One unclear case: 3 Nephi 6:25 has a complaint “came up unto the land of Zarahemla.” The text does not state the origin, so the test cannot check it.",
                 "Mosiah 7:6 has Ammon go “down into the land of Nephi” from the hill north of Shilom. That is a local descent into the city, so it fits.",
                 "Mormon 4:1 and 4:4 have the Nephites go “up” out of Desolation toward the Lamanites, while Mormon 3:7, 3:8, 4:17, and 4:19 have the Lamanites “come down” on Desolation. That pattern matches the rest: the south is higher.",
                 "The rule holds even in side remarks: Alma 22:31 has the Mulekites come “up into the south wilderness” from the north, Alma 27:26 has the Ammonites go “down into the land of Jershon” from the southern border, and Alma 2:24 calls Minon “above the land of Zarahemla, in the course of the land of Nephi.”",
@@ -35,7 +35,7 @@ def build_tests(ctx):
                 "Idiom: “go up to battle” works for either side. Zeniff says the Lamanites “come up to battle” against his people (Mosiah 10:6) and that his people “go up to battle” against them (10:10). The robbers “come down” from the mountains (3 Nephi 4:1) and then “come up to battle” (4:7). The test leaves these out as idiom, not terrain.",
                 "Untestable cases: Ether 7:5 and 14:11 have armies come “up unto the land of Moron,” from the land of Nehor and from the wilderness of Akish. The text never places either one relative to Moron, so the test cannot check them.",
                 "Old World, checked against real geography: the Red Sea is south of Jerusalem, so “came down by the borders near the shore of the Red Sea” (1 Nephi 2:5) cannot mean north. It fits elevation: Jerusalem sits in the hills at roughly 2,500 ft (750 m), and the route to the Gulf of Aqaba descends through the Judean wilderness and the Dead Sea and Arabah rift to sea level. “Up to Jerusalem” also fits the common Hebrew idiom, which speakers use from any direction. 1 Nephi 3:22 and 7:22 add more of the same: “down” from the city to the family's land or tent, and “up” back to it.",
-                "Limit: no New World verse states a height, so the elevation reading is an inference from usage. It explains every verse; a pure compass reading fails at Alma 52:22 and 62:32. The constraint map does not use “up” or “down” for its north-south placements, except for the inferred relation putting Minon south of Zarahemla (“above,” Alma 2:24), which the map already marks inferred."],
+                "Limit: no New World verse states a height, so the elevation reading is an inference from usage. It explains every verse; a pure compass reading fails at Alma 52:22 and 62:32. The approximate map does not use “up” or “down” for its north-south placements, except for the inferred relation putting Minon south of Zarahemla (“above,” Alma 2:24), which the map already marks inferred."],
         rows=[dict(label=f"{d} {pl}: {sense}", v=vs) for d, pl, vs, sense in ctx['UPDOWN']]))
 
     T.append(dict(
@@ -93,7 +93,7 @@ def build_tests(ctx):
         id='N1', group='Distance', verdict='minor tension',
         title='The Neck: “A Day and a Half” or “A Day”?',
         summary="Alma 22:32 says the line between Bountiful and Desolation, east sea to west sea, is a day and a half's journey for a Nephite. Helaman 4:7 says the line the Nephites fortified from the west sea to the east is a day's journey for a Nephite.",
-        detail=["This is the only place where the text gives two numbers for what may be the same span.",
+        detail=["This is the only place where the text gives two numbers for what may be the same distance.",
                 "Ways they could both be right: (1) it is not the same line, since Helaman 4:6-7 describes a defensive line inside Bountiful, to guard “their north country,” and the Alma line is the Bountiful-Desolation boundary; (2) “a day's journey” is a round figure; (3) the two lines are at different places along a neck that narrows or widens.",
                 "Ways they conflict: if both are the Bountiful-Desolation line, 1.5 versus 1 is a 50% difference.",
                 "Verdict: not a hard contradiction, because the text never says they are the same line, but it is the one numeric tension in the geography."],
@@ -108,7 +108,7 @@ def build_tests(ctx):
                 "Supporting detail: the Lamanites who chased Limhi's people lost the trail after two days (Mosiah 22:16), wandered “many days,” and ended up at Amulon and then Helam, where they had to ask Alma “the way which led to the land of Nephi.” Helam being hard to find from Nephi fits Alma's people fleeing 8 days into unknown country.",
                 "Mosiah 7:4-5 gives forty days for Ammon's sixteen men, with the explicit reason that they “knew not the course.” A lost party taking twice as long as a guided one is no conflict.",
                 "The text gives Zeniff's party (Mosiah 9:4), Limhi's people, and Mosiah's sons only “many days.” A 21-day route is a reasonable reading of “many.”",
-                "No triangle test is possible: no pair of these places has two independent day counts."],
+                "No cross-check is possible: no pair of these places has two separate day counts."],
         rows=[dict(label='Mormon to Helam: eight days', v=['MOSIAH 23:3']),
               dict(label='First day: to the valley of Alma', v=['MOSIAH 24:20']),
               dict(label='Wilderness to Zarahemla: twelve days', v=['MOSIAH 24:25']),
@@ -236,7 +236,7 @@ def build_tests(ctx):
     T.insert(5, dict(
         id='N0', group='Distance', verdict='note',
         title='Every Travel-Time Number in the Text',
-        summary="The whole book gives only twelve numeric travel times. Only one pair of places, the two seas across the neck, gets two different numbers. That is why the text allows no triangle test of the kind “A-B plus B-C versus A-C” anywhere.",
+        summary="The whole book gives only twelve numeric travel times. Only one pair of places, the two seas across the neck, gets two different numbers. So the text never allows a cross-check of the kind “A to B plus B to C should roughly equal A to C.”",
         detail=["A search checked every verse for a number followed by “day,” “days,” or “day's” near travel words. The list: 1 Nephi 2:6 (3 days), 16:13 (4 days), Mosiah 7:4 (40 days, lost), 22:16 (2-day pursuit), 23:3 (8 days), 24:20 (one day, “traveled all day”), 24:25 (12 days), Alma 2:19-20 (a day's pursuit from Amnihu to the valley of Gideon), Alma 8:6 (3 days), Alma 22:32 (a day and a half), Helaman 4:7 (a day), Ether 6:11 (344 days at sea). Everything else is “many days” or a duration of a battle or a stay.",
                 "Mosiah 23:3, 24:20 and 24:25 chain into one route (21 days), but no other route connects the same endpoints with a number, so there is nothing to check them against.",
                 "Left out because they are not trips between two places: the storm that drives Lehi's ship back for three and then four days (1 Nephi 18:13-15), and Helaman's flight “all that day into the wilderness” with no named end (Alma 56:40)."],

@@ -6,7 +6,7 @@ def C(n): return 600 + n
 
 ERAS = [
     dict(id='lehi', name='Lehi to Benjamin', start=-5, end=480, note='Dated by the running count from Lehi on the small plates.'),
-    dict(id='zeniff', name='The Zeniff Colony', start=395, end=515, note='Mostly undated. Bars are placed from the constraints in test D12 and are approximate.'),
+    dict(id='zeniff', name='The Zeniff Colony', start=395, end=515, note='Mostly undated. Bars are approximate, placed from Alma the Elder\'s age (see “Alma the Elder\'s Age Fixes the Zeniff Colony\'s Timeline”).'),
     dict(id='judges', name='Reign of the Judges', start=505, end=605, note='Dated year by year in Alma and Helaman.'),
     dict(id='christ', name='Christ to Ammaron', start=595, end=925, note='Dated from the sign of Christ\'s birth.'),
     dict(id='mormon', name='Mormon and Moroni', start=905, end=1025, note='Dated by Mormon\'s year counts and his age.'),
