@@ -78,6 +78,7 @@ main{flex:1;min-height:0;position:relative}
 .cuekey{margin:6px 0 8px;padding:7px 9px;border:1px solid var(--line);border-radius:5px;background:var(--panel);font-size:12.5px;line-height:1.9}
 .v{margin:6px 0 0;padding:6px 8px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 4px 4px 0}
 .v b{font:500 12px var(--font-mono);color:var(--accent);display:block}
+a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
 .v span{font-size:13px}
 .chip{display:inline-block;font:500 11.5px var(--font-mono);border:1px solid var(--line);border-radius:12px;padding:1px 8px;margin:2px 3px 0 0;background:var(--bg);color:var(--ink);cursor:pointer}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
@@ -202,7 +203,10 @@ var DIR = {N:1,S:1,E:1,W:1};
 function el(t,c,h){var e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e;}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
-function vhtml(ref){return '<div class="v"><b>'+esc(ref)+'</b><span>'+esc(D.verses[ref]||'')+'</span></div>';}
+var LDS={'1 NEPHI':'1-ne','2 NEPHI':'2-ne','JACOB':'jacob','ENOS':'enos','JAROM':'jarom','OMNI':'omni','WORDS OF MORMON':'w-of-m','MOSIAH':'mosiah','ALMA':'alma','HELAMAN':'hel','3 NEPHI':'3-ne','4 NEPHI':'4-ne','MORMON':'morm','ETHER':'ether','MORONI':'moro'};
+function ldsURL(r){var m=String(r).toUpperCase().match(/^(.*) (\d+):(\d+)(?:-(\d+))?$/);if(!m||!LDS[m[1]])return null;var p=m[4]?`p${m[3]}-p${m[4]}`:`p${m[3]}`;return `https://www.churchofjesuschrist.org/study/scriptures/bofm/${LDS[m[1]]}/${m[2]}?lang=eng&id=${p}#p${m[3]}`}
+function vlink(r,label){var u=ldsURL(r);return u?`<a class="vlink" href="${u}" target="_blank" rel="noopener" title="Open on ChurchofJesusChrist.org">${label}</a>`:label}
+function vhtml(ref){return '<div class="v"><b>'+vlink(ref,esc(ref))+'</b><span>'+esc(D.verses[ref]||'')+'</span></div>';}
 function daysLabel(e){return e.n==null?'many days':(e.n+(e.n===1?' day':' days'));}
 function edgeTitle(e){
   var a=NODE[e.a].label,b=NODE[e.b].label;
@@ -267,7 +271,7 @@ function nodeEvidence(id, host){
     var det=el('details'); det.innerHTML='<summary>All '+ix.length+' verses that mention this place with a geographic cue</summary>';
     var key=el('div','hint','<span class="badge">D</span>direction <span class="badge">R</span>border/near <span class="badge">J</span>distance <span class="badge">M</span>movement');
     det.appendChild(key);
-    ix.forEach(function(p){var d=el('div','v','<b>'+esc(p[0])+' '+cueTags(p[1])+'</b><span>'+esc(D.verses[p[0]]||'')+'</span>'); det.appendChild(d);});
+    ix.forEach(function(p){var d=el('div','v','<b>'+vlink(p[0],esc(p[0]))+' '+cueTags(p[1])+'</b><span>'+esc(D.verses[p[0]]||'')+'</span>'); det.appendChild(d);});
     host.appendChild(det);
   }
 }
@@ -613,7 +617,7 @@ function buildLoc(){
       var built=false;
       d.addEventListener('toggle',function(){ if(!d.open||built) return; built=true;
         if(rels.length){inn.appendChild(el('h4','','Curated Relations')); rels.forEach(function(e){inn.appendChild(relBlock(e));});}
-        if(ix.length){inn.appendChild(el('h4','','All Verses Naming This Place with a Geographic Cue')); ix.forEach(function(p){inn.insertAdjacentHTML('beforeend','<div class="v"><b>'+esc(p[0])+' '+cueTags(p[1])+'</b><span>'+esc(D.verses[p[0]]||'')+'</span></div>');});}
+        if(ix.length){inn.appendChild(el('h4','','All Verses Naming This Place with a Geographic Cue')); ix.forEach(function(p){inn.insertAdjacentHTML('beforeend','<div class="v"><b>'+vlink(p[0],esc(p[0]))+' '+cueTags(p[1])+'</b><span>'+esc(D.verses[p[0]]||'')+'</span></div>');});}
         if(!rels.length&&!ix.length) inn.appendChild(el('p','hint','No verses indexed.'));
       });
       host.appendChild(d); secs.push({d:d,h:h});

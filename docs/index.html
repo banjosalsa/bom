@@ -87,6 +87,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 20px 60px}
 .row .lab{font-weight:600;font-size:14px}
 .v{margin:5px 0 0;padding:6px 9px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 5px 5px 0;font-size:14px}
 .v b{font:500 12px var(--font-mono);color:var(--accent);margin-right:6px}
+a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}a.vlink:hover{text-decoration-thickness:2px}
 .copy{float:right;background:none;border:1px solid var(--line);border-radius:5px;color:var(--muted);font:12px var(--font-body);padding:2px 8px;cursor:pointer;margin:8px 0 0 8px}
 .tlctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
 .seg{display:flex;flex-wrap:wrap;gap:4px}
@@ -259,7 +260,10 @@ Promise.all([fetch('data/consistency.json').then(r=>r.json()),fetch('data/geo_ou
   d.geo=g;d.tests=g.tests.map(t=>({id:'G'+t.id,cat:'Geography',sub:t.group,verdict:GV[t.verdict]||'note',origin:'',title:t.title,summary:t.summary,detail:t.detail||[],calc:[],rows:t.rows||[]})).concat(d.tests);
   d.verses=Object.assign({},g.verses,d.verses);D=d;init()}).catch(e=>{document.querySelector('main').innerHTML='<p>Could not load data.json. Open this page through a web server (for example, python3 -m http.server).</p>'});
 
-function verseHTML(refs){return refs.map(r=>`<div class="v"><b>${esc(fmtRef(r))}</b>${esc(D.verses[r]||'')}</div>`).join('')}
+const LDS={'1 NEPHI':'1-ne','2 NEPHI':'2-ne','JACOB':'jacob','ENOS':'enos','JAROM':'jarom','OMNI':'omni','WORDS OF MORMON':'w-of-m','MOSIAH':'mosiah','ALMA':'alma','HELAMAN':'hel','3 NEPHI':'3-ne','4 NEPHI':'4-ne','MORMON':'morm','ETHER':'ether','MORONI':'moro'};
+function ldsURL(r){const m=String(r).toUpperCase().match(/^(.*) (\d+):(\d+)(?:-(\d+))?$/);if(!m||!LDS[m[1]])return null;const p=m[4]?`p${m[3]}-p${m[4]}`:`p${m[3]}`;return `https://www.churchofjesuschrist.org/study/scriptures/bofm/${LDS[m[1]]}/${m[2]}?lang=eng&id=${p}#p${m[3]}`}
+function vlink(r,label){const u=ldsURL(r);return u?`<a class="vlink" href="${u}" target="_blank" rel="noopener" title="Open on ChurchofJesusChrist.org">${label}</a>`:label}
+function verseHTML(refs){return refs.map(r=>`<div class="v"><b>${vlink(r,esc(fmtRef(r)))}</b>${esc(D.verses[r]||'')}</div>`).join('')}
 function vtag(v){return `<span class="tag v-${v}">${VERD[v][0]}</span>`}
 
 function peopleCount(){const P=new Set();D.lineages.forEach(f=>{f.links.forEach(l=>{P.add(l.p);P.add(l.c)});f.side.forEach(x=>P.add(x.who))});return [...P].filter(n=>!/\b(sons|daughters|children|sisters)\b/.test(n)).length}
@@ -345,7 +349,7 @@ function personBody(p){let h='';
 function wireIRefs(box){
   box.querySelectorAll('.ir').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('on');const r=b.dataset.r,id='iv-'+r.replace(/\W/g,'_');
     const ex=box.querySelector('#'+id);if(!on){ex&&ex.remove();return}
-    if(!ex){let row=b.closest('.ibk'),at=row;while(at.nextElementSibling&&at.nextElementSibling.classList.contains('v'))at=at.nextElementSibling;at.insertAdjacentHTML('afterend',`<div class="v" id="${id}"><b>${esc(fmtRef(r))}</b>${esc(TXT[r]||'')}</div>`)}}));
+    if(!ex){let row=b.closest('.ibk'),at=row;while(at.nextElementSibling&&at.nextElementSibling.classList.contains('v'))at=at.nextElementSibling;at.insertAdjacentHTML('afterend',`<div class="v" id="${id}"><b>${vlink(r,esc(fmtRef(r)))}</b>${esc(TXT[r]||'')}</div>`)}}));
 }
 
 function sizeMap(){if(!document.body.classList.contains('mapmode'))return;const f=document.getElementById('mapframe');
@@ -686,7 +690,7 @@ function buildLineages(){
 }
 function wireRefs(sel){document.querySelectorAll(sel+' .ref').forEach(s=>{s.tabIndex=0;const open=e=>{e.stopPropagation();pop(s,s.dataset.r)};s.addEventListener('click',open);s.addEventListener('keydown',k=>{if(k.key==='Enter')open(k)})})}
 let popEl;
-function pop(anchor,r){popEl?.remove();popEl=document.createElement('div');popEl.className='pop';popEl.innerHTML=`<b style="font:500 12px var(--font-mono);color:var(--accent)">${esc(fmtRef(r))}</b><div>${esc(D.verses[r]||'')}</div>`;document.body.appendChild(popEl);
+function pop(anchor,r){popEl?.remove();popEl=document.createElement('div');popEl.className='pop';popEl.innerHTML=`<b style="font:500 12px var(--font-mono);color:var(--accent)">${vlink(r,esc(fmtRef(r)))}</b><div>${esc(D.verses[r]||'')}</div>`;document.body.appendChild(popEl);
   const b=anchor.getBoundingClientRect();popEl.style.left=Math.max(8,Math.min(b.left,innerWidth-popEl.offsetWidth-8))+'px';popEl.style.top=(b.bottom+6+popEl.offsetHeight>innerHeight?b.top-popEl.offsetHeight-6:b.bottom+6)+'px'}
 document.addEventListener('click',()=>{popEl?.remove();popEl=null});
 
