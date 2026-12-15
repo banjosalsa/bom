@@ -40,7 +40,7 @@ header p{margin:3px 0 0;color:var(--muted);max-width:62ch;font-size:14px}
 a.tile:hover,a.tile:focus-visible{border-color:var(--accent)}
 .tile b{display:block;font:600 21px var(--font-display);font-variant-numeric:tabular-nums}
 .tile span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.tile.ok b{color:var(--ok)}.tile.warn b{color:var(--warn)}.tile.bad b{color:var(--bad)}
+.tile.ok b{color:var(--ok)}.tile.acc b{color:var(--accent)}.tile.warn b{color:var(--warn)}.tile.bad b{color:var(--bad)}
 nav{display:flex;gap:2px;padding:0 20px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;z-index:5}
 nav button{background:none;border:0;border-bottom:3px solid transparent;padding:11px 14px;font:500 14px var(--font-body);color:var(--muted);cursor:pointer;white-space:nowrap}
 nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
@@ -56,8 +56,9 @@ main{max-width:1100px;margin:0 auto;padding:18px 20px 60px}
 .tag{display:inline-block;font:500 11px var(--font-mono);padding:1px 7px;border-radius:9px;white-space:nowrap;vertical-align:1px}
 .v-consistent{background:var(--ok-soft);color:var(--ok)}
 .v-resolved{background:var(--accent-soft);color:var(--accent)}
-.v-tight{background:var(--ok-soft);color:var(--ok);outline:1px dashed var(--ok)}
-.v-noteworthy{background:var(--warn-soft);color:var(--warn)}
+.v-noteworthy{background:var(--accent-soft);color:var(--accent)}
+.v-approx{background:var(--warn-soft);color:var(--warn)}
+.v-observation{background:var(--note-soft);color:var(--note)}
 .v-minor{background:var(--warn-soft);color:var(--warn)}
 .v-open{background:var(--bad-soft);color:var(--bad)}
 .v-note{background:var(--note-soft);color:var(--note)}
@@ -251,14 +252,14 @@ body.mapmode main{max-width:none;padding:10px 12px 12px}
 </main>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const VERD={consistent:['Consistent','Statements agree; nothing needs explaining.'],resolved:['Explained Difference','Looks different at first; a closer reading of the text explains it.'],tight:['Consistent but Tight','Works, but only within narrow limits that the text never states.'],noteworthy:['Noteworthy','Consistent, but implies something unusual, such as very long lives.'],minor:['Minor Issue','A spelling or wording slip, not a story conflict.'],open:['Open Tension','Two passages are hard to reconcile from the text alone.'],note:['Note','A remark about the text, not a test of the story.']};
+const VERD={consistent:['Consistent','The passages agree plainly; nothing needs explaining.'],noteworthy:['Noteworthy','The passages agree, with a wrinkle: a closer reading, narrow limits the text never states, or something unusual such as very long lives.'],minor:['Minor Tension','A small slip in a name or number, not a story conflict.'],open:['Open Tension','Two passages are hard to reconcile from the text alone.'],observation:['Observation','A remark about the text or the map, not a test of the story.']};
 const CATS=['Geography','Dates and Chronology','Names and Lineages','Storylines and Cross-References','Prophecy and Fulfillment','Original Headings','Text Notes'];
 const KINDS={record:'Records and Writers',ruler:'Rulers and Judges',war:'Wars',prophecy:'Prophecy and Signs',migration:'Journeys'};
 const fmtRef=r=>{const m=r.match(/^(.*) (\d+):(\d+)$/);if(!m)return r;let b=m[1].toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace('Of Mormon','of Mormon');return `${b} ${m[2]}:${m[3]}`};
 let D;
 Promise.all([fetch('data/consistency.json').then(r=>r.json()),fetch('data/geo_out.json').then(r=>r.json()),fetch('data/links.json').then(r=>r.json()).catch(()=>null),fetch('data/names.json').then(r=>r.json()).catch(()=>null)]).then(([d,g,vl,nm])=>{VL=vl;NM=nm;buildExp();
-  const GV={consistent:'consistent','minor tension':'minor',tension:'open',note:'note'};
-  d.geo=g;d.tests=g.tests.map(t=>({id:'G'+t.id,cat:'Geography',sub:t.group,verdict:GV[t.verdict]||'note',origin:'',title:t.title,summary:t.summary,detail:t.detail||[],calc:[],rows:t.rows||[]})).concat(d.tests);
+  const GV={consistent:'consistent','minor tension':'minor',tension:'open',note:'observation'};
+  d.geo=g;d.tests=g.tests.map(t=>({id:'G'+t.id,cat:'Geography',sub:t.group,verdict:GV[t.verdict]||'observation',origin:'',title:t.title,summary:t.summary,detail:t.detail||[],calc:[],rows:t.rows||[]})).concat(d.tests);
   d.verses=Object.assign({},g.verses,d.verses);D=d;init()}).catch(e=>{document.querySelector('main').innerHTML='<p>Could not load data.json. Open this page through a web server (for example, python3 -m http.server).</p>'});
 
 const LDS={'1 NEPHI':'1-ne','2 NEPHI':'2-ne','JACOB':'jacob','ENOS':'enos','JAROM':'jarom','OMNI':'omni','WORDS OF MORMON':'w-of-m','MOSIAH':'mosiah','ALMA':'alma','HELAMAN':'hel','3 NEPHI':'3-ne','4 NEPHI':'4-ne','MORMON':'morm','ETHER':'ether','MORONI':'moro'};
@@ -316,15 +317,17 @@ function init(){
   const T=D.tests, n=v=>T.filter(t=>v.includes(t.verdict)).length, open=T.filter(t=>t.verdict==='open');
   document.getElementById('tiles').innerHTML=[
     ['tests','',T.length,'Tests',''],
-    ['tests','consistent',n(['consistent','resolved','tight']),'Consistent','ok'],
-    ['tests','noteworthy',T.length-n(['consistent','resolved','tight'])-open.length,'Notes and Minor Tensions','warn'],
+    ['tests','consistent',n(['consistent']),'Consistent','ok'],
+    ['tests','noteworthy',n(['noteworthy']),'Noteworthy','acc'],
+    ['tests','minor',n(['minor']),n(['minor'])===1?'Minor Tension':'Minor Tensions','warn'],
     [open.length===1?'test-'+open[0].id:'tests','open',open.length,open.length===1?'Open Tension':'Open Tensions','bad'],
+    ['tests','observation',n(['observation']),'Observations',''],
     ['map',null,D.geo.nodes.length,'Places',''],
     ['people',null,D.stats.individuals||peopleCount(),'People','']
   ].map(([v,f,num,lab,c])=>`<a class="tile ${c}" href="#${v}" data-go="${v}"${f===null?'':` data-f="${f}"`}><b>${num}</b><span>${lab}</span></a>`).join('');
   document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const f=a.dataset.f,v=a.dataset.go;
     if(v.startsWith('test-')){gotoTest(v.slice(5));return}
-    if(f!==undefined&&v==='tests'){document.getElementById('fver').value=(f==='consistent'||f==='open'||f==='noteworthy')?f+'+':'';document.getElementById('fcat').value='';document.getElementById('q').value='';renderTests()}
+    if(f!==undefined&&v==='tests'){document.getElementById('fver').value=f;document.getElementById('fcat').value='';document.getElementById('q').value='';renderTests()}
     show(v)}));
   document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
   document.querySelectorAll('#pseg button').forEach(b=>b.addEventListener('click',()=>peopleView(b.dataset.p)));
@@ -431,7 +434,7 @@ function buildOverview(){
     ${go('people','People',`All ${D.stats.individuals} individuals, each with every verse that names them and their own family tree, plus every family line the text states and the chain of record keepers.`)}
   </div>
   <h2>Results</h2>
-  <p class="lede">The book has one open tension, the city of Nephihah. Everything else is consistent, explained by a closer reading, or worth noticing without being a contradiction.</p>
+  <p class="lede">The book has one open tension, the city of Nephihah, and two minor tensions: a name spelled two ways and a small gap between two travel times. Every other test comes out consistent, some with a noteworthy wrinkle.</p>
   <div class="gocards">
     ${pick('GD1','Every north-south and east-west statement fits together, and one map satisfies all of them at once.')}
     ${pick('D4','Four separate calendars (judge years, years since Mosiah, years since Lehi, and years since the sign) mark the same moment in 3 Nephi 2.')}
@@ -451,7 +454,7 @@ function buildOverview(){
 function buildTestsUI(){
   const fc=document.getElementById('fcat'),fv=document.getElementById('fver');
   fc.innerHTML='<option value="">All Categories</option>'+CATS.map(c=>`<option>${c}</option>`).join('');
-  fv.innerHTML='<option value="">All Verdicts</option><option value="consistent+">Consistent (Any Kind)</option><option value="noteworthy+">Notes and Minor Tensions</option><option value="open+">Open Tension</option>'+Object.keys(VERD).map(k=>`<option value="${k}">${VERD[k][0]}</option>`).join('');
+  fv.innerHTML='<option value="">All Verdicts</option>'+Object.keys(VERD).map(k=>`<option value="${k}">${VERD[k][0]}</option>`).join('');
   ['q','fcat','fver'].forEach(id=>document.getElementById(id).addEventListener('input',renderTests));
   renderTests();
 }
@@ -463,7 +466,7 @@ function testHTML(t){
 }
 function renderTests(){
   const q=document.getElementById('q').value.trim().toLowerCase(),c=document.getElementById('fcat').value,v=document.getElementById('fver').value;
-  const grp={'consistent+':['consistent','resolved','tight'],'noteworthy+':['noteworthy','minor','note'],'open+':['open']};
+  const grp={};
   const L=D.tests.filter(t=>(!c||t.cat===c)&&(!v||(grp[v]?grp[v].includes(t.verdict):t.verdict===v))&&(!q||JSON.stringify([t.id,t.sub,t.title,t.summary,t.detail,t.rows.map(r=>[r.label,r.v.map(fmtRef)])]).toLowerCase().includes(q)));
   document.getElementById('tcount').textContent=`${L.length} of ${D.tests.length} tests`;
   document.getElementById('tlist').innerHTML=CATS.map(cat=>{const G=L.filter(t=>t.cat===cat);return G.length?`<h2 class="grp">${cat}</h2>`+G.map(testHTML).join(''):''}).join('')||'<p>No tests match.</p>';
@@ -491,7 +494,7 @@ function buildTimeline(){
   let lastW=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)<40)return;lastW=innerWidth;clearTimeout(window._tlr);window._tlr=setTimeout(()=>{if(tlview!=='events'&&tlview!=='jaredites'){const k=document.querySelector('#tlwrap .hit.on')?.dataset.k,keep=document.getElementById('tlinfo').innerHTML;drawTimeline();document.getElementById('tlinfo').innerHTML=keep;if(k)document.querySelector(`#tlwrap .hit[data-k="${k}"]`)?.classList.add('on')}},200)});
 }
 function tlCard(title,sub,txt,v,ap){const info=document.getElementById('tlinfo');
-  info.innerHTML=`<div class="card tlcard"><div class="top"><h3>${esc(title)}</h3>${ap?'<span class="tag v-noteworthy">Approximate</span>':''}</div>${sub?`<p class="yrs">${esc(sub)}</p>`:''}${txt?`<p class="sum">${esc(txt)}</p>`:''}${verseHTML(v||[])}</div>`;
+  info.innerHTML=`<div class="card tlcard"><div class="top"><h3>${esc(title)}</h3>${ap?'<span class="tag v-approx">Approximate</span>':''}</div>${sub?`<p class="yrs">${esc(sub)}</p>`:''}${txt?`<p class="sum">${esc(txt)}</p>`:''}${verseHTML(v||[])}</div>`;
   const r=info.getBoundingClientRect();if(r.top>innerHeight-80||r.bottom<0)info.scrollIntoView({behavior:'smooth',block:'nearest'})}
 function drawTimeline(){
   const wrap=document.getElementById('tlwrap'),note=document.getElementById('tlnote'),info=document.getElementById('tlinfo');

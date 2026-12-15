@@ -10,7 +10,7 @@ A study of every direction, distance, and place reference in the Book of Mormon,
 - No direction loops: 23 north-south and 18 east-west statements are jointly satisfiable, and the hand-placed map satisfies all of them.
 - "Up" is always toward Nephi (south) and "down" toward Zarahemla (north) across about 60 verses, so the usage is consistent. The text also goes "down" to the seashore in either compass direction (Alma 52:22-23, 62:32) and "up" and "down" mountains, so the words follow elevation: the land of Nephi was higher ground. The Old World usage ("up" to Jerusalem, "down" toward the Red Sea, which is south) follows elevation too. "Go up to battle" is an idiom that either side uses.
 - Only twelve numeric travel times exist in the whole book; only one pair of places gets two different numbers.
-- 20 tests: 18 consistent, 1 unresolved tension, 1 minor tension. Five further entries are notes on open points, not tests.
+- 25 entries: 18 consistent, 1 minor tension (the width of the neck), 1 open tension (Nephihah), and 5 observations.
   - Tension: Nephihah. Alma 51:25 says Amalickiah would not attack it, 51:26 lists it among cities he took, and Alma 59 has it still Nephite until it falls in the thirtieth year.
   - Minor: the neck's width, a day and a half (Alma 22:32) versus a day (Helaman 4:7), possibly two different lines.
 
@@ -41,7 +41,9 @@ Run from the repo root:
 
 The non-geography half of the site: tests of dates, names, storylines, prophecies, and the original book headings, plus the timelines and every family line the text states, using the same text-only rule.
 
-- 59 tests: 54 consistent (including 3 explained differences and 2 that fit only within tight limits), 2 noteworthy (implied long lifespans in 4 Nephi and the small plates), 1 minor spelling issue (Shiblon/Shiblom), and 2 notes. Nephihah and the hill Ramah are covered by the geography tests.
+- 59 entries: 49 consistent, 7 noteworthy (3 differences a closer reading explains, 2 fits within narrow limits, and the long lifespans in 4 Nephi and the small plates), 1 minor tension (Shiblon/Shiblom), and 2 observations. Nephihah and the hill Ramah are covered by the geography tests.
+
+Every entry gets one of five verdicts: Consistent, Noteworthy (agrees, with a wrinkle), Minor Tension, Open Tension, or Observation (a remark about the text, not a test).
 - The build checks every cited verse, every key word, every written sum, every lineage link, and the order of all 164 judge-year markers.
 
 Rebuild from the repo root:

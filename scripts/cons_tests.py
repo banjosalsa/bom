@@ -1,6 +1,6 @@
 # Consistency tests for the Internal Consistency and Timeline site.
 # Each row cites verses; “kw” lists words that must appear in the cited text (checked by build_consistency.py).
-# verdicts: consistent | tight | resolved | noteworthy | minor | open | note
+# verdicts: consistent | noteworthy | minor | open | observation
 # origin: internal bookkeeping only; never shown on the site.
 
 T = []
@@ -116,7 +116,7 @@ add(id='D10', cat='Dates and Chronology', verdict='consistent', origin='new',
           dict(label='400 years since the Lord\'s coming', v=['MORMON 8:6'], kw=['four hundred years']),
           dict(label='More than 420 years since the sign', v=['MORONI 10:1'], kw=['four hundred and twenty'])])
 
-add(id='D11', cat='Dates and Chronology', verdict='resolved', origin='new',
+add(id='D11', cat='Dates and Chronology', verdict='noteworthy', origin='new',
     title='When Did the Sons of Mosiah Leave?',
     summary='Mosiah tells of their departure before the people choose judges. Alma 17:6 says they left “in the first year of the judges.” Both describe the year of transition, and the 14-year mission matches.',
     detail=['Mosiah 28:9 has them leave, and Mosiah 29:3 notes that “Aaron had gone up” while Mosiah was proposing judges. Mosiah 29:44-46 then puts the founding of the judges and Mosiah\'s death in the same year, 509, so the handover and the departure fall in one year.',
@@ -125,7 +125,7 @@ add(id='D11', cat='Dates and Chronology', verdict='resolved', origin='new',
           dict(label='“In the first year of the judges”', v=['ALMA 17:6'], kw=['first year of the judges']),
           dict(label='Fourteen years; the 14th year ends', v=['ALMA 17:4', 'ALMA 16:21'], kw=['fourteen'])])
 
-add(id='D12', cat='Dates and Chronology', verdict='tight', origin='new',
+add(id='D12', cat='Dates and Chronology', verdict='noteworthy', origin='new',
     title='Alma the Elder\'s Age Fixes the Zeniff Colony\'s Timeline',
     summary='Alma is “a young man” at Abinadi\'s trial and dies at 82, around year 509, so he was born near 427. For him to be young (under about 30) when Abinadi died, about 20 years or more must pass between Abinadi\'s death and Ammon\'s arrival around year 479. The text never states those years, but nothing in it rules them out.',
     detail=['Fixed points: Mosiah begins to reign around 476, Benjamin lives three more years, and Ammon\'s party leaves after Mosiah\'s three peaceful years, so around 479.',
@@ -173,7 +173,7 @@ add(id='D15', cat='Dates and Chronology', verdict='consistent', origin='new',
           dict(label='No contention for three years', v=['MOSIAH 6:7'], kw=['three years']),
           dict(label='After three years of peace, Mosiah sends Ammon', v=['MOSIAH 7:1', 'MOSIAH 7:2'], kw=['three years', 'sixteen'])])
 
-add(id='D16', cat='Dates and Chronology', verdict='tight', origin='new',
+add(id='D16', cat='Dates and Chronology', verdict='noteworthy', origin='new',
     title='Captain Moroni and His Son Moronihah',
     summary='Moroni is 25 when he takes command in the 18th year, so he was born around year minus 7. He gives the army to his son Moronihah after the 31st year, when Moroni is about 38. That makes Moronihah about 20, young but in line with the book\'s other young commanders.',
     detail=['The book has teenage and young commanders elsewhere: Mormon leads an army in his 16th year, and Helaman\'s stripling soldiers are young men. Moroni dies in the 36th year, at about 43.'],
@@ -305,7 +305,7 @@ add(id='N10', cat='Names and Lineages', verdict='consistent', origin='new',
           dict(label='“A descendant of Manasseh, who was the son of Joseph”', v=['ALMA 10:3'], kw=['Manasseh'])])
 
 # ====================================================================== STORYLINES AND CROSS-REFERENCES
-add(id='S1', cat='Storylines and Cross-References', verdict='resolved', origin='prior',
+add(id='S1', cat='Storylines and Cross-References', verdict='noteworthy', origin='prior',
     title='Alma\'s Conversion Told Three Times',
     summary='Mosiah 27 says the priests fasted “two days and two nights” before Alma recovered. Alma himself later says he was helpless “three days and three nights.” The fast is the priests\' vigil, which begins after his companions carry him home, not the whole time he lies helpless.',
     detail=['Mosiah 27:19-22 has Alma carried “helpless” back to his father, who then gathers the priests to fast. The two-day fast begins partway through the three days.'],
@@ -313,7 +313,7 @@ add(id='S1', cat='Storylines and Cross-References', verdict='resolved', origin='
           dict(label='Alma: three days and three nights', v=['ALMA 36:10', 'ALMA 36:16'], kw=['three days and three nights']),
           dict(label='Alma to Shiblon: three days and three nights', v=['ALMA 38:8'], kw=['three days and three nights'])])
 
-add(id='S2', cat='Storylines and Cross-References', verdict='resolved', origin='prior',
+add(id='S2', cat='Storylines and Cross-References', verdict='noteworthy', origin='prior',
     title='Limhi\'s Explorers and the 24 Plates',
     summary='Limhi tells Ammon about 43 explorers who “found not” Zarahemla but brought back 24 gold plates. The narrator\'s later retelling says they “supposed” the ruined land was Zarahemla. Five passages across three books keep the count at 24 plates.',
     detail=['“Found not” is Limhi speaking after Ammon\'s arrival, when he knew Zarahemla still stood. “Supposed” is what the explorers believed on their return. These describe different moments, not conflicting facts.',
@@ -561,7 +561,7 @@ add(id='H8', cat='Original Headings', verdict='consistent', origin='prior',
           dict(label='All gone save three by year 100', v=['4 NEPHI 1:14'], kw=['three who should tarry']),
           dict(label='Nephi “that kept this last record” dies after 110', v=['4 NEPHI 1:18', '4 NEPHI 1:19'], kw=['died'])])
 
-add(id='H9', cat='Original Headings', verdict='note', origin='prior',
+add(id='H9', cat='Original Headings', verdict='observation', origin='prior',
     title='The Title Page\'s “By the Hand of Mormon”',
     summary='The title page describes the book as an account “by the hand of Mormon,” sealed by Moroni, with an abridgment of Ether. The sealing and the Ether abridgment match the text, but large parts are not Mormon\'s: Mormon inserts the small plates whole, and Moroni writes the last books.',
     detail=['This is a mismatch in how the book describes itself, not a contradiction in its story. Words of Mormon explains the insertion.'],
@@ -569,7 +569,7 @@ add(id='H9', cat='Original Headings', verdict='note', origin='prior',
           dict(label='Moroni abridges Ether', v=['ETHER 1:1', 'ETHER 1:2'], kw=['Moroni']),
           dict(label='Moroni seals the records', v=['MORONI 10:2'], kw=['seal'])])
 
-add(id='X1', cat='Text Notes', verdict='note', origin='prior',
+add(id='X1', cat='Text Notes', verdict='observation', origin='prior',
     title='A Missing Word in Helaman 3:3',
     summary='The verse reads “the forty and sixth, yea,” with no “year.” This is a slip in the wording, not in the story: Helaman 3:18 then closes the 46th year as expected.',
     rows=[dict(label='“The forty and sixth, yea”', v=['HELAMAN 3:3'], kw=['forty and sixth']),
