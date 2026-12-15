@@ -117,7 +117,13 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 .tl-stop{position:absolute;transform:translateX(-50%);background:none;border:0;font:500 11.5px var(--font-body);color:var(--muted);cursor:pointer;white-space:nowrap;padding:2px 4px}
 .tl-stop:first-child{transform:none} .tl-stop:last-child{transform:translateX(-100%)}
 .tl-stop.on{color:var(--accent);font-weight:600}
-@media (max-width:640px){.tl-stops{height:38px}.tl-stop{font-size:11px;padding:2px 2px}.tl-stop:nth-child(even){top:16px}}
+@media (max-width:640px){
+  .tl-stops{height:auto;display:flex;gap:6px;overflow-x:auto;padding:8px 2px 2px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tl-stops::-webkit-scrollbar{display:none}
+  .tl-stop,.tl-stop:first-child,.tl-stop:last-child{position:static;transform:none;flex:none;font-size:12.5px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+  .tl-stop.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  #tl{display:none}
+}
 .enote{border-top:1px solid var(--line);padding:8px 0}
 .eh{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .nb{cursor:default}
@@ -137,6 +143,10 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 #svg-map .journey{fill:none;stroke:var(--journey);stroke-width:2.6;stroke-dasharray:9 6;animation:march 1.4s linear infinite}
 #svg-map .journey.jdash{stroke-dasharray:3 6}
 @keyframes march{to{stroke-dashoffset:-30}}
+.selring{fill:none;stroke:var(--accent);stroke-width:4}
+.selpulse{fill:none;stroke:var(--accent);stroke-width:2;transform-origin:center;transform-box:fill-box;animation:selp 1.6s ease-out infinite}
+@keyframes selp{from{transform:scale(1);opacity:.7}to{transform:scale(2.1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.selpulse{animation:none;opacity:0}}
 @media (prefers-reduced-motion:reduce){#svg-map .journey{animation:none}}
 @media (max-width:640px){
   header p{display:none} .tiles{gap:6px} .tile{min-width:0;padding:3px 8px} .tile b{font-size:16px} .tile span{font-size:9.5px}
@@ -144,7 +154,6 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
   #v-map .canvas,#v-graph .canvas{flex:none;height:72vh}
   #v-map .evid,#v-graph .evid{position:static;width:auto;box-shadow:none;border-left:0;border-top:1px solid var(--line);overflow:visible}
   .maphint{max-width:calc(100% - 24px);font-size:10.5px;padding:3px 7px;z-index:2}
-  .tl-stop{font-size:10px;padding:2px 1px}
 }
 @media (max-width:900px){.evid{position:absolute;right:0;top:0;bottom:0;width:min(380px,92vw);box-shadow:-6px 0 18px rgba(0,0,0,.18)} .rail{width:170px}}
 @media (max-width:640px){.rail{display:none} header{padding:10px 16px}.tiles{margin-left:0}}
@@ -217,8 +226,9 @@ function edgeTitle(e){
 fetch('../data/geo_out.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
   D=d; d.nodes.forEach(function(n){NODE[n.id]=n;}); EDGES=d.edges; REG=d.regions;
   tiles(); buildHome(); buildGraph(); buildMap(); buildLoc(); buildTests(); buildAbout(); route();
-  var pq=new URLSearchParams(location.search).get('place'); if(pq&&NODE[pq]){show('map'); selectNode(pq);}
-  window.addEventListener('message',function(e){if(e.data&&e.data.place&&NODE[e.data.place]){show('map'); selectNode(e.data.place);}});
+  function goPlace(id){show('map'); var E=M.era>0?D.map.eras[M.era-1]:null; if(E&&E.show.indexOf(id)<0){document.getElementById('tl').value=0; setEra(0);} selectNode(id);}
+  var pq=new URLSearchParams(location.search).get('place'); if(pq&&NODE[pq]) goPlace(pq);
+  window.addEventListener('message',function(e){if(e.data&&e.data.place&&NODE[e.data.place]) goPlace(e.data.place);});
 }).catch(function(e){document.body.insertAdjacentHTML('beforeend','<p style="padding:20px">The page could not load the data file: '+esc(e.message)+'</p>');});
 
 function tiles(){
@@ -491,6 +501,7 @@ function buildMap(){
       .on('click',function(ev){ev.stopPropagation(); selectNode(w[0]);});
   });
   // region membership for city coloring
+  M.gSel=root.append('g').style('pointer-events','none');
   M.inReg={}; MP.regions.forEach(function(r){r.ids.forEach(function(i){(M.inReg[i]=M.inReg[i]||[]).push(r.id);}); (M.inReg[r.link]=M.inReg[r.link]||[]).push(r.id);});
   rail.appendChild(el('h3','','About This Map')); rail.appendChild(el('p','hint','North is up. Not to scale. Places were placed by hand so that all '+MP.checked+' stated north/south/east/west relations hold ('+MP.violations+' broken). The text gives no borders, so regions are soft areas around their places.'));
   buildTimeline(); paintMap(false); eraPanel();
@@ -511,7 +522,7 @@ function buildTimeline(){
 function setEra(i){M.era=i; M.sel=null; paintMap(true); eraPanel();}
 function eraPanel(){
   var host=document.getElementById('evid-map'), E=M.era>0?D.map.eras[M.era-1]:null; host.innerHTML='';
-  Array.prototype.forEach.call(document.querySelectorAll('.tl-stop'),function(b,i){b.classList.toggle('on',i===M.era);});
+  Array.prototype.forEach.call(document.querySelectorAll('.tl-stop'),function(b,i){b.classList.toggle('on',i===M.era); if(i===M.era){var h=b.parentNode; if(h.scrollWidth>h.clientWidth) h.scrollTo({left:b.offsetLeft-(h.clientWidth-b.offsetWidth)/2,behavior:'smooth'});}});
   document.getElementById('tl-title').textContent=E?E.label:'All Eras';
   document.getElementById('tl-when').textContent=E?E.when:'Every place at once';
   if(!E){
@@ -555,7 +566,7 @@ function paintMap(anim){
     var p=g.select('.rfill').style('fill',col).style('stroke',side==='contested'?'var(--contested)':col);
     T(p).style('fill-opacity',E?(side?(side==='contested'?.85:.34):.08):.2).style('stroke-opacity',E?(side?.7:.25):.5);
     T(g).style('opacity',(vis?1:.18)*(match?1:.25)).style('stroke-width',null);
-    p.style('stroke-width',M.sel===r.link?2.6:1.1);
+    if(M.sel===r.link) p.style('stroke','var(--accent)').style('stroke-opacity',1).style('stroke-width',3.2); else p.style('stroke-width',1.1);
   });
   M.gW.style('display',L.water?null:'none');
   M.gA.style('display',L.arrows?null:'none');
@@ -570,6 +581,12 @@ function paintMap(anim){
     g.select('.sym').style('fill',n.mark==='valley'?'none':fill).style('stroke',n.mark==='valley'?fill:(M.sel===n.id?'var(--ink)':'var(--land)')).style('stroke-width',n.mark==='valley'?2.2:(M.sel===n.id?3:1.6));
     g.select('.lostx').style('display',lost.has(n.id)?null:'none');
   });
+  M.gSel.selectAll('*').remove();
+  if(M.sel&&NODE[M.sel]&&NODE[M.sel].px!=null&&(NODE[M.sel].px>=0||insetOn)){
+    var sp=P(M.sel), sg=M.gSel.append('g').attr('transform','translate('+sp[0]+','+sp[1]+')');
+    sg.append('circle').attr('class','selpulse').attr('r',20);
+    sg.append('circle').attr('class','selring').attr('r',20);
+  }
   M.svg.selectAll('.wl').each(function(){var s=d3.select(this), id=this.getAttribute('data-id'); s.style('display',(NODE[id].px>=0||insetOn)&&L.labels?null:'none'); T(s).style('opacity',(!E||show.has(id))?1:.2);});
   // journeys
   M.gJ.selectAll('*').remove();
