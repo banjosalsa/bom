@@ -661,7 +661,7 @@ function buildHome(){
    '<h2>Project Overview</h2>'+
    '<p>A study of every direction, distance, and place reference in the Book of Mormon, linked into one web and tested for contradictions. It draws only on the text, with no outside maps, no commentary, and no real-world locations.</p>'+
    '<h2>Internal Consistency Testing</h2>'+
-   '<p>Does the text contradict itself about where things are? For example, if one verse puts A three days from B, another puts B one day from C, and a third puts A ten days from C, those statements cannot all be true. This project collects the verses that locate places, links them into a web of '+s.nodes+' places and '+s.edges+' relations, and checks them against each other.</p>'+
+   '<p>Does the text contradict itself about where things are? For example, if one verse puts A three days from B, another puts B one day from C, and a third puts A ten days from C, those statements cannot all be true. The verses that locate places form a web of '+s.nodes+' places and '+s.edges+' relations, and the tests check them against each other.</p>'+
    '<h2>Results</h2><ul>'+
    '<li><b>Directions never go in circles.</b> The text gives '+s.ns_constraints+' north-south and '+s.ew_constraints+' east-west statements. A circular chain (A north of B, B north of C, C north of A) would be impossible, and none exists. One hand-placed map fits all of them at once.</li>'+
    '<li><b>The text uses &ldquo;up&rdquo; and &ldquo;down&rdquo; consistently.</b> Across about 60 verses, going toward Nephi is always &ldquo;up&rdquo; and going toward Zarahemla is always &ldquo;down.&rdquo; The text&rsquo;s other uses of the words, such as going &ldquo;down&rdquo; to the seashore in either direction and &ldquo;up&rdquo; into the mountains, point to elevation: the land of Nephi was higher ground.</li>'+
@@ -672,25 +672,25 @@ function buildHome(){
    (NT.length?'<li><b>'+NT.length+' notes on open points.</b> These entries record observations that have no pass-or-fail result, such as '+link(NT[0].id,NT[0].title.charAt(0).toLowerCase()+NT[0].title.slice(1))+'.</li>':'')+
    '</ul>'+
    '<h2>Limitations</h2>'+
-   '<p>Passing a test means the project found no contradiction, not that the text pins down the geography uniquely. The text gives few absolute directions and very few numbers. Relations come from close reading, so a relation the reading overlooked goes untested. Of the '+s.edges+' relations, the text states '+s.explicit+' outright; the project infers the rest and marks them as such. Positions on the Connections Diagram and the Approximate Map are not real locations.</p>'+
+   '<p>Passing a test means the verses do not contradict each other, not that the text pins down the geography uniquely. The text gives few absolute directions and very few numbers. Relations come from close reading, so a relation the reading overlooked goes untested. Of the '+s.edges+' relations, the text states '+s.explicit+' outright; the map infers the rest and marks them as such. Positions on the Connections Diagram and the Approximate Map are not real locations.</p>'+
    '<h2>Explore</h2><div class="gocards">'+
    [['graph','Connections Diagram','Every place and the relations between them. Click a place or a link to see its verses.'],
     ['map','Approximate Map & Timeline','A hand-placed sketch that fits every stated direction, with a timeline of seven eras.'],
     ['loc','Verses by Location','Each place with the verses that name it alongside a direction, distance, border, or movement cue.'],
     ['tests','Consistency Tests','All '+N+' tests and '+NT.length+' notes, with the evidence for each.'],
-    ['about','Method','How the project built the relations, and the limits.']].map(function(x){
+    ['about','Method','How the relations come from the text, and the limits.']].map(function(x){
       return '<button type="button" class="gocard" data-go="'+x[0]+'"><b>'+esc(x[1])+'</b>'+esc(x[2])+'</button>';}).join('')+
    '</div>';
 }
 function buildAbout(){
   var s=D.stats, host=document.getElementById('about-body');
   host.innerHTML='<h2>Method</h2><ol class="method">'+
-   '<li><b>Source.</b> The project used only the Book of Mormon text. No outside maps, commentary, or real-world locations.</li>'+
-   '<li><b>Extraction.</b> A pattern pass flagged verses with direction words, borders, distances, journeys, and movement near place names. The project then read the flagged verses in order and curated '+s.edges+' relations among '+s.nodes+' places. The text states '+s.explicit+' outright; the project marks the rest <i>inferred</i> and draws them with long dashes.</li>'+
+   '<li><b>Source.</b> The Book of Mormon text alone. No outside maps, commentary, or real-world locations.</li>'+
+   '<li><b>Extraction.</b> A pattern pass flagged verses with direction words, borders, distances, journeys, and movement near place names. A reading of the flagged verses in order then yielded '+s.edges+' relations among '+s.nodes+' places. The text states '+s.explicit+' outright; the map marks the rest <i>inferred</i> and draws them with long dashes.</li>'+
    '<li><b>Relation types.</b> Direction (A is north, south, east, or west of B), borders/near, contains, travel time, journey, listed-together, and tension. Each relation links to its verses.</li>'+
-   '<li><b>Tests.</b> The project treated direction statements as a strict ordering on two axes and checked them for loops: '+s.ns_constraints+' north-south and '+s.ew_constraints+' east-west statements, no loops. The Map places every location by hand, and an automatic check confirms that every stated direction holds; the text gives regions no borders, so the map draws them as soft areas around their places. The timeline shows which places each era names, who holds them, and the journeys, with verses. The project collected every numeric travel time in the book (twelve of them); only one pair of places gets two different numbers. The rest are cross-reference checks written up by hand, with the evidence attached.</li>'+
-   '<li><b>Limits.</b> The text gives few absolute directions and very few numbers, so passing the tests means the project found no contradiction, not that the text determines the geography uniquely. The project curated place lists by reading, so an overlooked relation would go untested. The verse index lists every verse that names a place with a cue, so you can check for yourself.</li>'+
-   '<li><b>Inferred relations.</b> Where a verse implies but does not state a direction (for example Minon being "above" Zarahemla toward Nephi), the project marks it inferred. Remove them and no result changes: the loop test passes with explicit relations alone.</li></ol>';
+   '<li><b>Tests.</b> The tests treat direction statements as a strict ordering on two axes and check them for loops: '+s.ns_constraints+' north-south and '+s.ew_constraints+' east-west statements, no loops. The Map places every location by hand, and an automatic check confirms that every stated direction holds; the text gives regions no borders, so the map draws them as soft areas around their places. The timeline shows which places each era names, who holds them, and the journeys, with verses. The book gives twelve numeric travel times; only one pair of places gets two different numbers. The rest are cross-reference checks written up by hand, with the evidence attached.</li>'+
+   '<li><b>Limits.</b> The text gives few absolute directions and very few numbers, so passing the tests means the verses do not contradict each other, not that the text determines the geography uniquely. The verse index lists every verse that names a place with a cue, so you can check for yourself.</li>'+
+   '<li><b>Inferred relations.</b> Where a verse implies but does not state a direction (for example Minon being "above" Zarahemla toward Nephi), the map marks it inferred. Remove them and no result changes: the loop test passes with explicit relations alone.</li></ol>';
 }
 })();
 </script>

@@ -59,7 +59,7 @@ add(id='D4', cat='Dates and Chronology', verdict='consistent', origin='new',
 
 add(id='D5', cat='Dates and Chronology', verdict='consistent', origin='prior',
     title='About Ninety Years of Judge Dates in Strict Order',
-    summary='From Alma 1 to 3 Nephi 2, the text marks the judge years more than 160 times. The project found no repeated or reversed year, apart from flashbacks that the text itself introduces.',
+    summary='From Alma 1 to 3 Nephi 2, the text marks the judge years more than 160 times. No year repeats or runs backward, apart from flashbacks that the text itself introduces.',
     detail=['The build script pulls every judge-year marker in verse order and checks that the numbers never go down (see the Timeline tab). The only backward steps are three flashbacks, each introduced as one: the sons of Mosiah\'s 14-year mission (Alma 17:6, placed right after the 14th year closes), a look back at years 1 through 15 (Alma 28:10), and Helaman\'s letter covering years 26 through 29, which Moroni receives in the 30th year (Alma 56:1).',
             'The text never names ten of the years on their own: 3 and 4 (Alma 1:33 runs “until the fifth year”), 12 and 13 (Alma 16:12 covers them as “three years”), 32 through 34 (between Alma 62:39 and 62:52), 55, 59, and 70. Skipping years in a summary is not a contradiction, and no year number is ever reused out of order.'],
     rows=[dict(label='First year of the judges', v=['ALMA 1:1'], kw=['first year']),
