@@ -715,7 +715,7 @@ function buildAbout(){
   <ol>
    <li>A pattern search flags verses with direction words, borders, distances, journeys, and movement near place names. A reading of the flagged verses in order then yields ${g.edges} relations among ${g.nodes} places. The text states ${g.explicit} of them outright; the map and diagram mark the rest as inferred and draw them with long dashes.</li>
    <li>Relations come in a few kinds: direction (A is north, south, east, or west of B), borders or near, lies within, travel time, journey, listed together, and tension. Each one links to its verses.</li>
-   <li>The tests treat the ${g.ns_constraints} north-south and ${g.ew_constraints} east-west statements as an ordering and checks them for loops. It finds none. A hand-placed map then passes an automatic check that every stated direction holds. The text gives regions no borders, so the map draws them as soft areas around their places.</li>
+   <li>The tests treat the ${g.ns_constraints} north-south and ${g.ew_constraints} east-west statements as an ordering and check them for loops. They find none. The approximate map then passes an automatic check that every stated direction holds. The text gives regions no borders, so the map draws them as soft areas around their places.</li>
    <li>Where a verse implies a direction without stating it (for example, Minon lying “above” Zarahemla toward Nephi), the map marks it inferred. Remove every inferred relation and no result changes.</li>
   </ol>
   <h2>How the Consistency Tests Work</h2>

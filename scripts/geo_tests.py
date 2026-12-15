@@ -8,11 +8,12 @@ def build_tests(ctx):
     T.append(dict(
         id='D1', group='Direction', verdict='consistent',
         title='North/South and East/West Statements Form No Loop',
-        summary=f"The book gives {ctx['nns']} north-south and {ctx['new']} east-west statements. Treated as an ordering (A is north of B), they contain no cycle, with or without the weaker inferred ones, and one map satisfies all of them at once.",
+        summary=f"The book gives {ctx['nns']} north-south and {ctx['new']} east-west statements. None of them contradict each other, with or without the weaker inferred ones, and one map satisfies all of them at once.",
         detail=[
             f"The longest north-to-south chain the text supports is: {L(ns_chain[0])}.",
             f"The longest west-to-east chain is: {L(ew_chain[0])}.",
-            f"Cycles found: north-south {len(ctx['cyc']['ns_all'])}, east-west {len(ctx['cyc']['ew_all'])}. A hand-placed map was then checked against all {ctx['nns']} north-south and {ctx['new']} east-west statements. It breaks {ctx['viol'][0]} north-south and {ctx['viol'][1]} east-west ones (see the Map tab).",
+            (f"No chain of directions loops back on itself: following the statements never puts a place north of itself or east of itself." if not ctx['cyc']['ns_all'] and not ctx['cyc']['ew_all'] else f"Some chains of directions loop back on themselves: {len(ctx['cyc']['ns_all'])} north-south and {len(ctx['cyc']['ew_all'])} east-west.")
+            + (f" The approximate map on the Map tab places every location so that all {ctx['nns']} north-south and all {ctx['new']} east-west statements hold at once." if ctx['viol'] == [0, 0] or tuple(ctx['viol'][:2]) == (0, 0) else f" The approximate map on the Map tab breaks {ctx['viol'][0]} north-south and {ctx['viol'][1]} east-west statements."),
             "Caveat: the text gives few absolute directions. Most are “A is north of B” pairs, so this is a test for contradictions, not a proof that the map is unique."],
         rows=[dict(label='Desolation is north of Bountiful', v=['ALMA 22:31', '3 NEPHI 3:23']),
               dict(label='Zarahemla is south of Bountiful', v=['3 NEPHI 3:23', 'HELAMAN 1:23']),
