@@ -198,7 +198,7 @@ RELS = [
  ("neck","adj","land_south",None,["ALMA 22:32","ETHER 10:20","MORMON 2:29"],"The narrow neck is the passage between the lands","explicit"),
  # ---------- Bountiful / Desolation / the neck ----------
  ("desolation","N","bountiful",None,["ALMA 22:30","ALMA 22:31"],"“the land on the northward was called Desolation, and the land on the southward was called Bountiful”","explicit"),
- ("zarahemla","S","bountiful",None,["ALMA 22:29","HELAMAN 1:23"],"The Nephites hold the land northward from Zarahemla “on the north, even until they came to the land which they called Bountiful”; a march from Zarahemla to Bountiful is how Coriantumr means to “obtain the north parts of the land”","explicit"),
+ ("zarahemla","S","bountiful",None,["HELAMAN 1:22","HELAMAN 1:23"],"Coriantumr takes Zarahemla, then marches “towards the city of Bountiful” so “that he might obtain the north parts of the land”","explicit"),
  ("bountiful","adj","neck",None,["ALMA 52:9","ALMA 63:5","ALMA 22:32"],"“fortify the land Bountiful, and secure the narrow pass which led into the land northward”","explicit"),
  ("desolation","adj","neck",None,["ALMA 50:34","ALMA 63:5","MORMON 3:5"],"Desolation lies “by the narrow pass”","explicit"),
  ("hagoth","adj","neck",None,["ALMA 63:5"],"“on the borders of the land Bountiful, by the land Desolation... by the narrow neck”","explicit"),

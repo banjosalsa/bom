@@ -16,7 +16,7 @@ def build_tests(ctx):
             + (f" The approximate map on the Map tab places every location so that all {ctx['nns']} north-south and all {ctx['new']} east-west statements hold at once." if ctx['viol'] == [0, 0] or tuple(ctx['viol'][:2]) == (0, 0) else f" The approximate map on the Map tab breaks {ctx['viol'][0]} north-south and {ctx['viol'][1]} east-west statements."),
             "Caveat: the text gives few absolute directions. Most are “A is north of B” pairs, so this is a test for contradictions, not a proof that the map is unique."],
         rows=[dict(label='Desolation is north of Bountiful', v=['ALMA 22:30', 'ALMA 22:31']),
-              dict(label='Zarahemla is south of Bountiful', v=['ALMA 22:29', 'HELAMAN 1:23']),
+              dict(label='Zarahemla is south of Bountiful', v=['HELAMAN 1:22', 'HELAMAN 1:23']),
               dict(label='The Lamanite land is south of Zarahemla', v=['ALMA 22:27', 'ALMA 50:7']),
               dict(label='Antionum is east of Zarahemla and south of Jershon', v=['ALMA 31:3']),
               dict(label='Jershon is south of Bountiful, on the east sea', v=['ALMA 27:22'])]))
