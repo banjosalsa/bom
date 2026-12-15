@@ -569,7 +569,7 @@ add(id='H9', cat='Original Headings', verdict='observation', origin='prior',
           dict(label='Moroni abridges Ether', v=['ETHER 1:1', 'ETHER 1:2'], kw=['Moroni']),
           dict(label='Moroni seals the records', v=['MORONI 10:2'], kw=['seal'])])
 
-add(id='X1', cat='Text Notes', verdict='observation', origin='prior',
+add(id='X1', cat='Text Observations', verdict='observation', origin='prior',
     title='A Missing Word in Helaman 3:3',
     summary='The verse reads “the forty and sixth, yea,” with no “year.” This is a slip in the wording, not in the story: Helaman 3:18 then closes the 46th year as expected.',
     rows=[dict(label='“The forty and sixth, yea”', v=['HELAMAN 3:3'], kw=['forty and sixth']),
