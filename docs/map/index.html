@@ -13,21 +13,21 @@
   --bg:#f3f5f6; --panel:#ffffff; --ink:#18262e; --muted:#5b6b74; --line:#d5dde1;
   --accent:#1d6a87; --accent-soft:#dcecf2;
   --ok:#2c7a4b; --ok-soft:#dff0e5; --warn:#a8641a; --warn-soft:#f7e8d3; --bad:#b3372c; --bad-soft:#f6dcd9;
-  --edge:#8b9aa3; --land:#ece6d6; --sea:#d3e3eb; --coast:#b6aa8c; --water:#2f86ad; --journey:#8a2f9a; --nephite:#2b7a86; --lamanite:#b4571f; --jaredite:#8b6a12; --mulekite:#6d5a9e; --contested:#c98f16; --wild:#5f7d4c; --lost:#6b6b6b; --font-display:'Newsreader',Georgia,serif; --font-body:'IBM Plex Sans',system-ui,sans-serif; --font-mono:'IBM Plex Mono',ui-monospace,monospace;
+  --edge:#8b9aa3; --land:#efe8d6; --sea:#d9e7ee; --sea2:#c3d8e3; --coast:#b6aa8c; --water:#2f86ad; --journey:#8a2f9a; --nephite:#2b7a86; --lamanite:#b4571f; --jaredite:#8b6a12; --mulekite:#6d5a9e; --contested:#c98f16; --wild:#5f7d4c; --lost:#6b6b6b; --font-display:'Newsreader',Georgia,serif; --font-body:'IBM Plex Sans',system-ui,sans-serif; --font-mono:'IBM Plex Mono',ui-monospace,monospace;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0f1a20; --panel:#16252d; --ink:#e4edf1; --muted:#93a5af; --line:#2a3d47;
     --accent:#6cc0de; --accent-soft:#1d3a47;
     --ok:#6cc58c; --ok-soft:#1c3a29; --warn:#e0a35a; --warn-soft:#3d2d16; --bad:#ee8a7f; --bad-soft:#431f1b;
-    --edge:#6d808b; --land:#28322f; --sea:#0f2530; --coast:#4c5a50; --water:#5fb3d6; --journey:#d98be8; --nephite:#5cc0cc; --lamanite:#e08850; --jaredite:#d4b04a; --mulekite:#a993e0; --contested:#e6b244; --wild:#9cbf86; --lost:#9a9a9a; color-scheme:dark;
+    --edge:#6d808b; --land:#28322f; --sea:#0f2530; --sea2:#0b1d26; --coast:#4c5a50; --water:#5fb3d6; --journey:#d98be8; --nephite:#5cc0cc; --lamanite:#e08850; --jaredite:#d4b04a; --mulekite:#a993e0; --contested:#e6b244; --wild:#9cbf86; --lost:#9a9a9a; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0f1a20; --panel:#16252d; --ink:#e4edf1; --muted:#93a5af; --line:#2a3d47;
   --accent:#6cc0de; --accent-soft:#1d3a47;
   --ok:#6cc58c; --ok-soft:#1c3a29; --warn:#e0a35a; --warn-soft:#3d2d16; --bad:#ee8a7f; --bad-soft:#431f1b;
-  --edge:#6d808b; --land:#28322f; --sea:#0f2530; --coast:#4c5a50; --water:#5fb3d6; --journey:#d98be8; --nephite:#5cc0cc; --lamanite:#e08850; --jaredite:#d4b04a; --mulekite:#a993e0; --contested:#e6b244; --wild:#9cbf86; --lost:#9a9a9a; color-scheme:dark;
+  --edge:#6d808b; --land:#28322f; --sea:#0f2530; --sea2:#0b1d26; --coast:#4c5a50; --water:#5fb3d6; --journey:#d98be8; --nephite:#5cc0cc; --lamanite:#e08850; --jaredite:#d4b04a; --mulekite:#a993e0; --contested:#e6b244; --wild:#9cbf86; --lost:#9a9a9a; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -132,6 +132,7 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 #svg-map .lbl.wl{stroke:var(--land)}
 #svg-map .lbl.faint{opacity:.6;font-size:11px}
 #svg-map .lbl.rlbl{font:600 10.5px var(--font-body);letter-spacing:.06em;text-transform:uppercase;fill:var(--muted)}
+#svg-map .lbl.compassn{font:600 12px var(--font-display);fill:var(--muted);stroke:none}
 #svg-map .lbl.jl{font:600 11px var(--font-body);fill:var(--journey)}
 #svg-map .lostx{stroke:var(--bad);stroke-width:2.4}
 #svg-map .journey{fill:none;stroke:var(--journey);stroke-width:2.6;stroke-dasharray:9 6;animation:march 1.4s linear infinite}
@@ -403,10 +404,13 @@ function buildMap(){
   rail.appendChild(el('div','hint','<svg width="150" height="62" aria-hidden="true" style="color:var(--ink)"><circle cx="8" cy="9" r="5.5" fill="currentColor"/><text x="20" y="13" font-size="12" fill="currentColor">city</text><path d="M78 3.5L83.5 13.5H72.5Z" fill="currentColor"/><text x="90" y="13" font-size="12" fill="currentColor">hill</text><path d="M3 26L8 34L13 26" fill="none" stroke="currentColor" stroke-width="2"/><text x="20" y="34" font-size="12" fill="currentColor">valley</text><rect x="74" y="25" width="8" height="8" fill="currentColor"/><text x="90" y="34" font-size="12" fill="currentColor">place</text><text x="3" y="55" font-size="12" font-style="italic" fill="currentColor">Land name</text></svg>'));
 
   var svg=d3.select('#svg-map'); M.svg=svg;
-  svg.attr('viewBox','0 10 1000 1190').attr('preserveAspectRatio','xMidYMid meet');
+  svg.attr('viewBox','0 -40 1000 1250').attr('preserveAspectRatio','xMidYMid meet');
   svg.append('defs').html(
     '<pattern id="pat-contested" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" style="fill:var(--contested);fill-opacity:.22"/><rect width="4" height="9" style="fill:var(--contested);fill-opacity:.7"/></pattern>'+
-    '<pattern id="pat-wild" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="1.3" height="7" style="fill:var(--wild);fill-opacity:.55"/></pattern>'+
+    '<pattern id="pat-wild" width="22" height="20" patternUnits="userSpaceOnUse"><g style="fill:var(--wild);fill-opacity:.55"><path d="M5 3L8.6 10H1.4Z"/><rect x="4.4" y="10" width="1.2" height="2.4"/><path d="M16 13L19.6 20H12.4Z"/><rect x="15.4" y="20" width="1.2" height="0"/></g></pattern>'+
+    '<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>'+
+    '<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .09 0"/></filter>'+
+    '<radialGradient id="seagrad" cx="50%" cy="50%" r="50%"><stop offset="0" style="stop-color:var(--sea)"/><stop offset="1" style="stop-color:var(--sea2)"/></radialGradient>'+
     '<linearGradient id="sidon-fade" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--water)"/><stop offset=".78" style="stop-color:var(--water)"/><stop offset="1" style="stop-color:var(--water);stop-opacity:0"/></linearGradient>'+
     '<marker id="jarw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--journey)"/></marker>'+
     '<marker id="darw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>'+
@@ -416,7 +420,8 @@ function buildMap(){
   svg.on('click',function(ev){ if(ev.target===svg.node()||ev.target.classList.contains('sea')){M.sel=null; paintMap(false); eraPanel();} });
   var closed=d3.line().curve(d3.curveCatmullRomClosed.alpha(.5)), open=d3.line().curve(d3.curveCatmullRom.alpha(.5));
 
-  root.append('rect').attr('class','sea').attr('x',-3000).attr('y',-2000).attr('width',7000).attr('height',5000).style('fill','var(--sea)');
+  root.append('rect').attr('class','sea').attr('x',-3000).attr('y',-2000).attr('width',7000).attr('height',5000).style('fill','var(--sea2)');
+  root.append('rect').attr('class','sea').attr('x',-700).attr('y',-300).attr('width',2400).attr('height',1800).style('fill','url(#seagrad)');
   // insets
   var gI=root.append('g'); M.gI=gI;
   [[40,530,'Old World (inset, not placed relative to the map)'],[590,110,'Jaredite origins (inset)']].forEach(function(b){
@@ -426,18 +431,26 @@ function buildMap(){
   gI.append('path').attr('d','M-322 120 Q-334 260 -318 420 Q-306 500 -296 545').style('fill','none').style('stroke','var(--water)').style('stroke-width',16).style('stroke-opacity',.35).style('stroke-linecap','round');
   gI.append('ellipse').attr('cx',-40).attr('cy',540).attr('rx',60).attr('ry',18).style('fill','var(--sea)').style('stroke','var(--water)');
   // landmass and tints
-  var coastD=closed(MP.coast);
+  function wobble(pts){var out=[],n=pts.length;for(var k=0;k<n;k++){var a=pts[k],b=pts[(k+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,steps=Math.max(1,Math.round(L/14));
+      for(var j=0;j<steps;j++){var t=j/steps,x=a[0]+dx*t,y=a[1]+dy*t,w=j?(Math.sin(x*.13+y*.07)*2.6+Math.sin(x*.041-y*.11)*2.2):0; out.push([x-dy/L*w,y+dx/L*w]);}}return out;}
+  var coastD=closed(wobble(MP.coast));
   svg.select('#landclip-p').attr('d',coastD);
-  root.append('path').attr('d',coastD).style('fill','var(--land)').style('stroke','var(--coast)').style('stroke-width',1.6);
+  [[40,.04],[26,.06],[14,.08],[6,.12]].forEach(function(h){root.append('path').attr('d',coastD).style('fill','none').style('stroke','var(--water)').style('stroke-opacity',h[1]).style('stroke-width',h[0]).style('stroke-linejoin','round').style('pointer-events','none');});
+  root.append('path').attr('d',coastD).style('fill','var(--land)');
+  root.append('path').attr('d',coastD).attr('clip-path','url(#landclip)').style('fill','none').style('stroke','var(--coast)').style('stroke-opacity',.35).style('stroke-width',14).style('pointer-events','none');
+  root.append('rect').attr('x',0).attr('y',0).attr('width',1000).attr('height',1200).attr('clip-path','url(#landclip)').attr('filter','url(#grain)').style('pointer-events','none');
+  root.append('path').attr('d',coastD).style('fill','none').style('stroke','var(--coast)').style('stroke-width',1.3).style('pointer-events','none');
   M.tN=root.append('rect').attr('x',0).attr('y',0).attr('width',1000).attr('height',MP.neck_y).attr('clip-path','url(#landclip)').style('fill-opacity',0).style('pointer-events','none');
   M.tS=root.append('rect').attr('x',0).attr('y',MP.neck_y).attr('width',1000).attr('height',1200-MP.neck_y).attr('clip-path','url(#landclip)').style('fill-opacity',0).style('pointer-events','none');
   // regions
-  function blob(r){var pts=[]; r.pts.forEach(function(p){for(var a=0;a<14;a++){pts.push([p[0]+r.pad*Math.cos(a*Math.PI/7),p[1]+r.pad*Math.sin(a*Math.PI/7)]);}}); return closed(d3.polygonHull(pts));}
-  var gR=root.append('g'); M.gR=gR;
+  var smooth=d3.line().curve(d3.curveBasisClosed);
+  function blob(r){var pts=[]; r.pts.forEach(function(p){for(var a=0;a<24;a++){pts.push([p[0]+r.pad*Math.cos(a*Math.PI/12),p[1]+r.pad*Math.sin(a*Math.PI/12)]);}}); return smooth(d3.polygonHull(pts));}
+  var gR=root.append('g').attr('clip-path','url(#landclip)'); M.gR=gR;
   M.regSel=gR.selectAll('g').data(MP.regions).enter().append('g').attr('class','reg').style('cursor','pointer')
     .on('click',function(ev,r){ev.stopPropagation(); selectNode(r.link);});
-  M.regSel.append('path').attr('class','rfill').attr('d',blob).style('stroke-width',1.1);
+  M.regSel.append('path').attr('class','rfill').attr('d',blob).attr('filter','url(#soft)').style('stroke','none');
   M.regSel.filter(function(r){return r.wild;}).append('path').attr('d',blob).style('fill','url(#pat-wild)').style('pointer-events','none');
+  M.regSel.append('path').attr('class','rline').attr('d',blob).style('fill','transparent').style('stroke','none');
   M.regSel.append('title').text(function(r){return r.label||NODE[r.link].label;});
   M.regSel.filter(function(r){return !!r.lxy;})
     .append('text').attr('class','lbl rlbl').attr('text-anchor','middle')
@@ -446,22 +459,34 @@ function buildMap(){
   // water, strip, neck, lines
   var gW=root.append('g'); M.gW=gW;
   var strip=gW.append('g').style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode('strip');});
-  strip.append('path').attr('d',open(MP.strip)).style('fill','none').style('stroke','var(--wild)').style('stroke-width',18).style('stroke-opacity',.3).style('stroke-linecap','round');
-  strip.append('path').attr('d',open(MP.strip)).style('fill','none').style('stroke','var(--wild)').style('stroke-width',1.2).style('stroke-dasharray','3 4');
+  strip.attr('clip-path','url(#landclip)');
+  strip.append('path').attr('d',open(MP.strip)).attr('filter','url(#soft)').style('fill','none').style('stroke','var(--wild)').style('stroke-width',26).style('stroke-opacity',.34);
+  strip.append('path').attr('d',open(MP.strip)).style('fill','none').style('stroke','url(#pat-wild)').style('stroke-width',20);
+  strip.append('path').attr('d',open(MP.strip)).style('fill','none').style('stroke','transparent').style('stroke-width',22);
   var sid=gW.append('g').style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode('sidon');});
-  sid.append('path').attr('d',open(MP.sidon)).style('fill','none').style('stroke','url(#sidon-fade)').style('stroke-width',5).style('stroke-linecap','round');
+  (function(){var tmp=sid.append('path').attr('d',open(MP.sidon)).style('fill','none').style('stroke','none'), node=tmp.node(), L=node.getTotalLength(), left=[], right=[];
+    for(var k=0;k<=60;k++){var l=L*k/60, a=node.getPointAtLength(Math.max(0,l-1)), b=node.getPointAtLength(Math.min(L,l+1)), q=node.getPointAtLength(l), dx=b.x-a.x, dy=b.y-a.y, n=Math.hypot(dx,dy)||1, w=1.2+3.4*Math.pow(k/60,.8);
+      left.push([q.x-dy/n*w,q.y+dx/n*w]); right.unshift([q.x+dy/n*w,q.y-dx/n*w]);}
+    sid.append('path').attr('d',d3.line().curve(d3.curveCatmullRom)(left.concat(right))+'Z').style('fill','url(#sidon-fade)');})();
   sid.append('path').attr('d',open(MP.sidon)).style('fill','none').style('stroke','transparent').style('stroke-width',16);
   gW.append('circle').attr('cx',P('sidon_head')[0]).attr('cy',P('sidon_head')[1]).attr('r',5).style('fill','var(--water)').style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode('sidon_head');});
   MP.lines.forEach(function(L){
     var g=gW.append('g').attr('class','mline');
     g.append('path').attr('d',d3.line()(L.pts)).style('stroke','var(--ink)').style('stroke-opacity',.55).style('stroke-width',1.4).style('stroke-dasharray','6 4');
   });
-  var lk=P('ripliancum'); gW.append('ellipse').attr('cx',lk[0]).attr('cy',lk[1]).attr('rx',46).attr('ry',18).style('fill','var(--sea)').style('stroke','var(--water)').style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode('ripliancum');});
-  gW.append('ellipse').attr('cx',525).attr('cy',195).attr('rx',135).attr('ry',85).style('fill','none').style('stroke','var(--water)').style('stroke-dasharray','2 5').style('stroke-width',1.6).style('pointer-events','none');
-  [['West sea',38,760,-90,'west_sea'],['East sea',962,760,90,'east_sea'],['sea north (Helaman 3:8)',520,26,0,null],['sea south (Helaman 3:8)',500,1188,0,null]].forEach(function(s){
+  var lk=P('ripliancum'); gW.append('path').attr('d',closed([[-46,2],[-36,-12],[-12,-18],[14,-15],[38,-17],[48,-4],[40,11],[16,16],[-8,13],[-30,17]].map(function(q){return [lk[0]+q[0],lk[1]+q[1]];}))).style('fill','var(--sea)').style('stroke','var(--water)').style('stroke-opacity',.7).style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode('ripliancum');});
+  gW.append('ellipse').attr('cx',525).attr('cy',195).attr('rx',135).attr('ry',85).style('fill','var(--water)').style('fill-opacity',.06).style('stroke','var(--water)').style('stroke-opacity',.5).style('stroke-dasharray','1 5').style('stroke-linecap','round').style('stroke-width',1.8).style('pointer-events','none');
+  [['West sea',38,760,-90,'west_sea'],['East sea',962,760,90,'east_sea'],['sea north (Helaman 3:8)',760,14,0,null],['sea south (Helaman 3:8)',500,1200,0,null]].forEach(function(s){
     var t=gW.append('text').attr('class','lbl water'+(s[4]?'':' faint')).attr('text-anchor','middle').attr('transform','translate('+s[1]+','+s[2]+') rotate('+s[3]+')').text(s[0]);
     if(s[4]) t.style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode(s[4]);});
   });
+  var cr=root.append('g').attr('class','compass').attr('transform','translate(930,120)').style('pointer-events','none');
+  cr.append('circle').attr('r',26).style('fill','none').style('stroke','var(--coast)').style('stroke-width',1);
+  cr.append('circle').attr('r',21).style('fill','none').style('stroke','var(--coast)').style('stroke-width',.6).style('stroke-dasharray','1 3');
+  cr.append('path').attr('d','M0 -34L6 0L0 34L-6 0Z').style('fill','var(--coast)');
+  cr.append('path').attr('d','M0 -34L6 0L-6 0Z').style('fill','var(--ink)').style('fill-opacity',.75);
+  cr.append('path').attr('d','M-24 0L0 -4L24 0L0 4Z').style('fill','var(--coast)').style('fill-opacity',.7);
+  cr.append('text').attr('class','lbl compassn').attr('text-anchor','middle').attr('y',-40).text('N');
   // stated-direction arrows
   M.gA=root.append('g');
   EDGES.filter(function(e){return DIR[e.rel]&&NODE[e.a].px!=null&&NODE[e.b].px!=null&&(NODE[e.a].px>=0)===(NODE[e.b].px>=0);}).forEach(function(e){
@@ -485,13 +510,13 @@ function buildMap(){
     else if(n.mark==='place') g.append('rect').attr('class','sym').attr('x',-4.5).attr('y',-4.5).attr('width',9).attr('height',9);
     if(n.mark==='city') g.append('path').attr('class','lostx').attr('d','M-9 -9L9 9M9 -9L-9 9');
     var cls=n.mark==='land'?'lbl land':n.mark==='feature'?'lbl feat':n.mark==='macro'?'lbl macro':'lbl';
-    var t=g.append('text').attr('class',cls).attr('text-anchor','middle').attr('dy',['city','hill','place','valley'].indexOf(n.mark)>=0?-11:4)
+    var t=g.append('text').attr('class',cls).attr('text-anchor','middle').attr('dy',n.id==='hagoth'?20:n.id==='neck'?-12:['city','hill','place','valley'].indexOf(n.mark)>=0?-11:4)
       .text(n.mark==='macro'?(n.id==='land_north'?'LAND NORTHWARD · called Mulek':'LAND SOUTHWARD · called Lehi'):shortLabel(n));
   });
   // water-node labels (Sidon, head, lakes)
-  [['sidon',548,655,'River Sidon',-62],['sidon_head',466,925,'head of Sidon',0],['ripliancum',470,134,'Ripliancum',0],['irreantum',-40,544,'Irreantum',0],['redsea',-300,330,'Red Sea',-80],['many_waters',525,108,'many waters',0]].forEach(function(w){
+  [['sidon',548,655,'River Sidon',-62],['sidon_head',454,918,'head of Sidon',0],['ripliancum',470,134,'Ripliancum',0],['irreantum',-40,544,'Irreantum',0],['redsea',-300,330,'Red Sea',-80],['many_waters',525,108,'many waters',0]].forEach(function(w){
     gM.append('text').attr('class','lbl water wl').attr('data-id',w[0]).attr('text-anchor','middle')
-      .attr('transform','translate('+w[1]+','+(w[2]+(w[0]==='sidon_head'?20:0))+') rotate('+w[4]+')').text(w[3]).style('cursor','pointer')
+      .attr('transform','translate('+w[1]+','+w[2]+') rotate('+w[4]+')').attr('text-anchor',w[0]==='sidon_head'?'end':'middle').text(w[3]).style('cursor','pointer')
       .on('click',function(ev){ev.stopPropagation(); selectNode(w[0]);});
   });
   // region membership for city coloring
@@ -553,7 +578,7 @@ function paintMap(anim){
   var E=M.era>0?D.map.eras[M.era-1]:null, show=E?new Set(E.show):null, lost=new Set(E?E.lost:[]), q=M.q, L=M.layers;
   function T(s){return anim?s.transition().duration(650):s;}
   var insetOn=L.inset||(E&&(E.id==='jared'||E.id==='lehi'));
-  T(M.svg).attr('viewBox',insetOn?'-360 10 1370 1190':'0 10 1000 1190');
+  T(M.svg).attr('viewBox',insetOn?'-360 -40 1370 1250':'0 -40 1000 1250');
   M.gI.style('display',insetOn?null:'none');
   [['north',M.tN],['south',M.tS]].forEach(function(x){var s=E&&E.control['M_'+x[0]]; x[1].style('fill',s?sideFill(s):'transparent'); T(x[1]).style('fill-opacity',s?(s==='contested'?.5:.2):0);});
   M.gR.style('display',L.regions?null:'none');
@@ -562,10 +587,10 @@ function paintMap(anim){
     var vis=!E||!!side||show.has(r.link)||r.ids.some(function(i){return show.has(i);});
     var col=E?(side?sideFill(side):'var(--muted)'):REG[NODE[r.link].region].color;
     var match=!q||(r.label+' '+NODE[r.link].label).toLowerCase().indexOf(q)>=0;
-    var p=g.select('.rfill').style('fill',col).style('stroke',side==='contested'?'var(--contested)':col);
-    T(p).style('fill-opacity',E?(side?(side==='contested'?.85:.34):.08):.2).style('stroke-opacity',E?(side?.7:.25):.5);
+    var p=g.select('.rfill').style('fill',col);
+    T(p).style('fill-opacity',E?(side?(side==='contested'?.85:.42):.08):.3);
     T(g).style('opacity',(vis?1:.18)*(match?1:.25)).style('stroke-width',null);
-    if(M.sel===r.link) p.style('stroke','var(--accent)').style('stroke-opacity',1).style('stroke-width',3.2); else p.style('stroke-width',1.1);
+    g.select('.rline').style('stroke',M.sel===r.link?'var(--accent)':'none').style('stroke-width',2.6);
   });
   M.gW.style('display',L.water?null:'none');
   M.gA.style('display',L.arrows?null:'none');

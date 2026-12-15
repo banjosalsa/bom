@@ -113,7 +113,7 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 .gl span{line-height:1.15}
 @media (max-width:640px){.gl{white-space:normal;font-size:12px;padding:0 6px 0 10px}.gl.glg{font-size:10px}}
 .gl i{flex:none;width:9px;height:9px;border-radius:50%}
-.gl.glg{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.gl.glg{border-top:1px solid var(--line);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .gtc{overflow-x:auto;flex:1;-webkit-overflow-scrolling:touch}
 .gtc .hit{cursor:pointer}.gtc .hit .hl{stroke:none}.gtc .hit:hover .hl,.gtc .hit.on .hl{stroke:var(--ink);stroke-width:1.5}
 .tlleg{display:flex;flex-wrap:wrap;gap:6px 18px;padding:9px 12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink)}
@@ -197,6 +197,7 @@ body.mapmode main{max-width:none;padding:10px 12px 12px}
 .method h2{font-size:20px;margin:24px 0 6px}.method h2:first-child{margin-top:4px}.method p,.method li{max-width:78ch}
 .pop{position:fixed;z-index:20;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:10px 12px;font-size:14px}
 @media (max-width:640px){nav{padding:0 4px;gap:0}nav button{padding:11px 8px;font-size:13.5px}header h1{font-size:21px}.tiles{margin-left:0}main{padding:14px 12px 50px}}
+.jsax{font:500 10.5px var(--font-body);fill:var(--muted)}
 </style>
 </head>
 <body>
@@ -507,7 +508,7 @@ function drawTimeline(){
     leaders:'Kings, chief judges, chief captains, and record keepers, with the years each served. A faded end means the text gives no exact year.',
     peoples:'Each row is a people, drawn for the years it exists as a separate people. The curves show where peoples split off or join together.',
     books:'Each book of the Book of Mormon and the years its story covers. Hatched stretches are flashbacks, told later in the book than they happened.',
-    jaredites:'The text gives no years for the Jaredites. Each box is one generation in the king line from Ether 1, in order from Jared to Ether. See test N1 and the Jaredite tree on the People tab.'};
+    jaredites:'The text gives no years for the Jaredites. Each box is one generation in the king line from Ether 1, in order from Jared to Ether. The People tab has the Jaredite family tree.'};
   note.textContent=NOTES[tlview]+(er&&tlview!=='jaredites'?' '+er.note:'');
   if(tlview==='jaredites'){
     wrap.innerHTML=`<div class="jar">${D.jaredites.map((j,i)=>`<button data-j="${i}"><i>Generation ${i+1}</i><b>${esc(j.name)}</b>${esc(j.note)}</button>`).join('')}</div>`;
@@ -553,14 +554,15 @@ function drawGantt(wrap,rows,flows,er,leg){
   const H=HH+rows.length*RH+8,yOf=i=>HH+i*RH;
   let g='',defs='',gi=0;
   // era bands
-  if(!er)BANDS.forEach(([id,a,b],j)=>{const X1=x(a),X2=x(b),nm=D.eras.find(e=>e.id===id).name;g+=`<rect x="${X1}" y="0" width="${X2-X1}" height="${H}" fill="${j%2?'var(--bg)':'transparent'}"/>`;
+  if(!er)BANDS.forEach(([id,a,b],j)=>{const X1=x(a),X2=x(b),nm=D.eras.find(e=>e.id===id).name;g+=`<rect x="${X1}" y="0" width="${X2-X1}" height="${H}" fill="${j%2?'color-mix(in srgb,var(--accent) 5%,transparent)':'transparent'}"/>`+(j?`<line x1="${X1}" x2="${X1}" y1="4" y2="${H}" stroke="var(--line)" stroke-width="1.2"/>`:'');
     g+=`<text x="${(X1+X2)/2}" y="15" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--muted)">${esc(tw(nm,11.5)<X2-X1-8?nm:nm.split(' ')[0])}</text>`});
   else g+=`<text x="${padL}" y="15" font-size="11.5" font-weight="600" fill="var(--muted)">${esc(er.name)}</text>`;
-  tlTicks(sc,er,phone?40:46).forEach(y=>{const X=x(y);g+=`<line x1="${X}" x2="${X}" y1="${HH-8}" y2="${H}" stroke="var(--line)" stroke-width="1"/><text x="${X}" y="${HH-13}" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="var(--font-mono)">${y}</text>`});
+  tlTicks(sc,er,phone?40:46).forEach(y=>{const X=x(y);g+=`<line x1="${X}" x2="${X}" y1="${HH-8}" y2="${H}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4" opacity=".8"/><text x="${X}" y="${HH-13}" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="var(--font-mono)">${y}</text>`});
   g+=`<line x1="0" x2="${W}" y1="${HH-5}" y2="${HH-5}" stroke="var(--line)"/>`;
   // rows
   const rowIdx={};rows.forEach((r,i)=>{const Y=yOf(i);if(r.id)rowIdx[r.id]=i;
-    if(r.group){g+=`<rect x="0" y="${Y}" width="${W}" height="${RH}" fill="var(--panel)" opacity=".55"/>`;return}
+    if(r.group){if(i)g+=`<line x1="0" x2="${W}" y1="${Y+.5}" y2="${Y+.5}" stroke="var(--line)"/>`;return}
+    if(!r.undated)g+=`<line x1="0" x2="${W}" y1="${Y+RH/2}" y2="${Y+RH/2}" stroke="var(--line)" stroke-dasharray="1 5" stroke-linecap="round"/>`;
     if(r.undated){g+=`<g class="hit" data-k="${r.k}"><text x="${padL}" y="${Y+RH/2+4}" font-size="11.5" font-style="italic" fill="var(--muted)">No years given (Jaredite history before Lehi)</text></g>`;return}
     const bh=r.thick?14:12;
     r.segs.forEach(s=>{if(er&&(s.e<=er.start||s.s>=er.end))return;let X1=x(s.s),X2=x(s.e);if(X2-X1<7){const m=(X1+X2)/2;X1=m-3.5;X2=m+3.5}
@@ -586,11 +588,19 @@ function drawEvents(wrap,er){
 }
 function drawJudgeScan(){
   const S=D.judgeScan,M=S.marks,wrap=document.getElementById('jswrap');
-  document.getElementById('jsnote').textContent=`Every judge-year date from Alma 1 to 3 Nephi 2 (${S.count} of them), in verse order. A contradiction would appear as an unexplained drop. The only drops are ${S.flashbacks.length} markers inside three flashbacks that the text introduces as flashbacks (orange). Years never named on their own: ${S.missing.join(', ')}. See test D5.`;
-  const W=Math.max(wrap.clientWidth||900,900),H=240,pl=36,pr=12,pt=12,pb=26,x=i=>pl+i/(M.length-1)*(W-pl-pr),y=v=>pt+(1-v/100)*(H-pt-pb);
-  let g='';for(let v=0;v<=100;v+=20)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="10.5" fill="var(--muted)" font-family="IBM Plex Mono">${v}</text>`;
-  const pts=M.map((m,i)=>`<circle cx="${x(i)}" cy="${y(m.y)}" r="${m.flash?3.6:2.6}" fill="${m.flash?'var(--warn)':'var(--accent)'}"><title>${fmtRef(m.ref)}: year ${m.y}${m.flash?' (flashback: '+m.flash+')':''}</title></circle>`).join('');
-  wrap.innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="Judge-year markers in verse order">${g}<text x="${W-pr}" y="${H-6}" text-anchor="end" font-size="10.5" fill="var(--muted)">Verse Order, Alma 1 to 3 Nephi 2 →</text>${pts}</svg>`;
+  document.getElementById('jsnote').innerHTML=`Every judge-year date from Alma 1 to 3 Nephi 2 (${S.count} of them), in verse order. A contradiction would show up as an unexplained drop. The only drops are ${S.flashbacks.length} dates inside three flashbacks that the text introduces as flashbacks (orange). Years never named on their own: ${S.missing.join(', ')}. The test “<a href="#test-D5">About Ninety Years of Judge Dates in Strict Order</a>” covers it in full.`;
+  testLinks('#jsnote');
+  const draw=()=>{
+    const W=Math.max(wrap.clientWidth||900,320),H=W<560?200:250,pl=34,pr=14,pt=14,pb=30,x=i=>pl+i/(M.length-1)*(W-pl-pr),y=v=>pt+(1-v/100)*(H-pt-pb);
+    let g='';for(let v=0;v<=100;v+=20)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" ${v?'stroke-dasharray="2 4"':''}/><text x="${pl-8}" y="${y(v)+3.5}" text-anchor="end" class="jsax">${v}</text>`;
+    const main=M.map((m,i)=>[m,i]).filter(([m])=>!m.flash);
+    const line='M'+main.map(([m,i])=>`${x(i).toFixed(1)},${y(m.y).toFixed(1)}`).join('L');
+    const area=line+`L${x(main[main.length-1][1]).toFixed(1)},${y(0)}L${x(main[0][1]).toFixed(1)},${y(0)}Z`;
+    const pts=M.map((m,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(m.y).toFixed(1)}" r="${m.flash?3.8:2.4}" fill="${m.flash?'var(--warn)':'var(--accent)'}" ${m.flash?'stroke="var(--panel)" stroke-width="1.2"':''}><title>${fmtRef(m.ref)}: year ${m.y}${m.flash?' (flashback: '+m.flash+')':''}</title></circle>`).join('');
+    wrap.innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="Judge-year dates in verse order"><defs><linearGradient id="jsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".16"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>${g}<path d="${area}" fill="url(#jsg)"/><path d="${line}" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-opacity=".55" stroke-linejoin="round"/>${pts}<text x="${pl}" y="${H-8}" class="jsax">Judge year ↑</text><text x="${W-pr}" y="${H-8}" text-anchor="end" class="jsax">Verse order, Alma 1 to 3 Nephi 2 →</text></svg>`;
+  };
+  draw();
+  if(!wrap._ro&&window.ResizeObserver){let lw=0;wrap._ro=new ResizeObserver(()=>{const w=wrap.clientWidth;if(w&&Math.abs(w-lw)>20){lw=w;draw()}});wrap._ro.observe(wrap)}
 }
 
 // ---------------- lineages
@@ -600,7 +610,7 @@ function buildKeepers(){
   const N3=D.tests.find(x=>x.id==='N3');
   document.getElementById('v-keepers').innerHTML=`
   <h2 class="grp" style="margin-top:4px">The Chain of Record Keepers</h2>
-  <p class="lede">Every handoff of the records from Nephi to Moroni, with the verse that records it. Select a reference to read the verse. Test <a href="#test-N3">N3</a> gives the full reasoning, and test <a href="#test-H8">H8</a> covers the one open link, the writer of 4 Nephi.</p>
+  <p class="lede">Every handoff of the records from Nephi to Moroni, with the verse that records it. Select a reference to read the verse. The test “<a href="#test-N3">The Record-Keeper Chain Has No Gaps</a>” gives the full reasoning, and “<a href="#test-H8">Who Wrote 4 Nephi?</a>” covers the one open link.</p>
   <ol class="steps">${N3.rows.map(r=>`<li><b>${esc(r.label)}</b><br><span style="font-size:13px">${refLinks(r.v)}</span></li>`).join('')}</ol>`;
   wireRefs('#v-keepers');testLinks('#v-keepers');
 }
@@ -718,10 +728,10 @@ function buildLineages(){
   <p class="lkey"><span><i class="kb keep"></i>Record keeper</span><span><i class="kb"></i>Person</span><span><i class="kb grp"></i>Unnamed group</span><span><i class="kl"></i>Parent and child</span><span><i class="kl dot"></i>Generations not named</span><span><i class="kl dashdot"></i>Inferred son: brother of a named son</span><span><i class="kl dash"></i>Brothers, father not named</span><span><i class="nd"></i>Has notes</span></p></div>
   <div id="lfam">${L.map((f,i)=>`<section class="card fam" data-i="${i}" hidden><div class="top"><h3>${esc(f.name)}</h3><span class="tag v-resolved">${f.links.length} ${f.links.length===1?'link':'links'}</span></div><p class="sum">${esc(f.note)}</p><div class="treewrap" id="tw${i}"></div><div class="tinfo" id="ti${i}"></div></section>`).join('')}
   <section class="card fam" data-i="t1" hidden><h3>The Jaredite King List Against the Story</h3>
-  <p class="sum">Each link in Ether 1 (left) beside the verse in Ether 6-11 that tells the same link as story (right). See test <a href="#test-N1">N1</a>.</p>
+  <p class="sum">Each link in Ether 1 (left) beside the verse in Ether 6-11 that tells the same link as story (right). The test “<a href="#test-N1">The Jaredite King List Matches the Jaredite Story</a>” walks through it.</p>
   <div class="tblwrap"><table><thead><tr><th>Link (Child ← Parent)</th><th>King List</th><th>Story</th></tr></thead><tbody>${N1.rows.map(r=>`<tr><td>${esc(r.label)}</td><td>${refLinks([r.v[0]])}</td><td>${refLinks([r.v[1]])}</td></tr>`).join('')}</tbody></table></div></section>
   <section class="card fam" data-i="t2" hidden><h3>Same Name, Different People</h3>
-  <p class="sum">Names the book reuses for different people, with the verses that tell them apart. See test <a href="#test-N4">N4</a>.</p>
+  <p class="sum">Names the book reuses for different people, with the verses that tell them apart. The test “<a href="#test-N4">Same Name, Different People, Never Confused</a>” has the details.</p>
   <div class="tblwrap"><table><thead><tr><th>Name</th><th>Verses</th></tr></thead><tbody>${N4.rows.map(r=>`<tr><td>${esc(r.label)}</td><td>${refLinks(r.v)}</td></tr>`).join('')}</tbody></table></div></section></div>`;
   L.forEach((f,i)=>buildFamily(f,i,true));
   wireRefs('#v-lineages');testLinks('#v-lineages');
