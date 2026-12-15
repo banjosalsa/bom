@@ -31,7 +31,7 @@ def chk(refs, kws, where):
         if r not in V: errs.append(f'{where}: missing verse {r}'); continue
         used.add(r); txt += ' ' + V[r]
     for k in kws or []:
-        if k.lower() not in txt.lower(): errs.append(f'{where}: keyword "{k}" not in {refs}')
+        if k.lower() not in txt.lower(): errs.append(f'{where}: keyword “{k}” not in {refs}')
 
 for t in T:
     for i, row in enumerate(t['rows']):
@@ -72,7 +72,7 @@ for b, c, n, t, r in order:
         if re.match(r'\s*(of (his|my|their|her) (age|life)|of my reign)', tail): continue
         val = (TENS[m.group(1).lower()] if m.group(1) else 0) + ORD[m.group(2).lower()]
         marks.append(dict(ref=r, y=val))
-FLASH = {'ALMA 17:6': 'Sons of Mosiah, set up as a flashback', 'ALMA 28:10': '"From the first year to the fifteenth"',
+FLASH = {'ALMA 17:6': 'Sons of Mosiah, set up as a flashback', 'ALMA 28:10': '“From the first year to the fifteenth”',
          'ALMA 56:7': 'Helaman\'s letter', 'ALMA 56:9': 'Helaman\'s letter', 'ALMA 56:20': 'Helaman\'s letter', 'ALMA 57:5': 'Helaman\'s letter',
          'ALMA 57:6': 'Helaman\'s letter', 'ALMA 58:38': 'Helaman\'s letter'}
 hi = 0; reversals = []

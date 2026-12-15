@@ -13,7 +13,7 @@ def build_tests(ctx):
             f"The longest north-to-south chain the text supports is: {L(ns_chain[0])}.",
             f"The longest west-to-east chain is: {L(ew_chain[0])}.",
             (f"No chain of directions loops back on itself: following the statements never puts a place north of itself or east of itself." if not ctx['cyc']['ns_all'] and not ctx['cyc']['ew_all'] else f"Some chains of directions loop back on themselves: {len(ctx['cyc']['ns_all'])} north-south and {len(ctx['cyc']['ew_all'])} east-west.")
-            + (f" The approximate map on the Map tab places every location so that all {ctx['nns']} north-south and all {ctx['new']} east-west statements hold at once." if ctx['viol'] == [0, 0] or tuple(ctx['viol'][:2]) == (0, 0) else f" The approximate map on the Map tab breaks {ctx['viol'][0]} north-south and {ctx['viol'][1]} east-west statements."),
+            + (f" The approximate map on the Map tab places every location so that all {ctx['nns']} north-south and all {ctx['new']} east-west statements hold at once.“ if ctx['viol'] == [0, 0] or tuple(ctx['viol'][:2]) == (0, 0) else f” The approximate map on the Map tab breaks {ctx['viol'][0]} north-south and {ctx['viol'][1]} east-west statements."),
             "Caveat: the text gives few absolute directions. Most are “A is north of B” pairs, so this is a test for contradictions, not a proof that the map is unique."],
         rows=[dict(label='Desolation is north of Bountiful', v=['ALMA 22:30', 'ALMA 22:31']),
               dict(label='Zarahemla is south of Bountiful', v=['HELAMAN 1:22', 'HELAMAN 1:23']),
@@ -48,14 +48,14 @@ def build_tests(ctx):
                 "One close-reading point: Alma 43:22 says the Lamanites went “by the head of the river Sidon,” yet in 43:35 they still have to cross it. That would be odd if “head” meant the river's source, which they would simply walk around. But Alma 56:25 speaks of crossing “the head of Sidon,” so the text uses “head” for the upper river region, which people can cross. Read that way the accounts agree.",
                 "Alma 43:31-35 adds a hill on the east bank. Moroni hides part of his army east and south of the hill Riplah and the rest “on the west of the river Sidon.” The Lamanites pass Riplah, then begin to cross the river toward Manti, and Lehi's men close in “on the east of the river Sidon” (43:53)."],
         rows=[dict(label='Hill Amnihu is east of the Sidon, and the Nephites cross the river back to Zarahemla', v=['ALMA 2:15', 'ALMA 2:26', 'ALMA 2:27']),
-              dict(label='Zarahemla to Gideon is "over upon the east of the river Sidon"', v=['ALMA 6:7']),
+              dict(label='Zarahemla to Gideon is “over upon the east of the river Sidon”', v=['ALMA 6:7']),
               dict(label='Melek is on the west of the Sidon', v=['ALMA 8:3']),
               dict(label='Gideon south to Manti', v=['ALMA 17:1']),
-              dict(label='Raiders cross the Sidon "beyond the borders of Manti"; Zoram meets them on the east side', v=['ALMA 16:6', 'ALMA 16:7']),
+              dict(label='Raiders cross the Sidon “beyond the borders of Manti”; Zoram meets them on the east side', v=['ALMA 16:6', 'ALMA 16:7']),
               dict(label='Lamanites go round the head of the Sidon to reach Manti; Moroni waits on the west bank, Lehi on the east', v=['ALMA 43:22', 'ALMA 43:27', 'ALMA 43:32', 'ALMA 43:35', 'ALMA 43:53']),
               dict(label='Hill Riplah: the Lamanites pass it, then cross the river', v=['ALMA 43:31', 'ALMA 43:34', 'ALMA 43:35']),
-              dict(label='"cross the head of Sidon, over to the city of Nephihah"', v=['ALMA 56:25']),
-              dict(label='The strip runs "through the borders of Manti, by the head of the river Sidon"', v=['ALMA 22:27'])]))
+              dict(label='“cross the head of Sidon, over to the city of Nephihah”', v=['ALMA 56:25']),
+              dict(label='The strip runs “through the borders of Manti, by the head of the river Sidon”', v=['ALMA 22:27'])]))
 
     T.append(dict(
         id='D4', group='Direction', verdict='consistent',
@@ -68,10 +68,10 @@ def build_tests(ctx):
                 "Helaman 3:8 speaks of a “sea south” and a “sea north” as well as the west and east seas. Everywhere else only the east and west seas bound the land. That is a figure of speech for the whole land, or a mention of waters the text never places; either way it does not conflict with the two lines."],
         rows=[dict(label='Narrow strip of wilderness, sea east to sea west, south of Zarahemla', v=['ALMA 22:27', 'ALMA 50:11']),
               dict(label='Narrow neck: Bountiful (south) and Desolation (north)', v=['ALMA 22:31', 'ALMA 22:32']),
-              dict(label='Narrow pass "by the sea, on the west and on the east"', v=['ALMA 50:34']),
+              dict(label='Narrow pass “by the sea, on the west and on the east”', v=['ALMA 50:34']),
               dict(label='Hagoth builds his ship at the neck and launches it into the west sea', v=['ALMA 63:5']),
-              dict(label='The Jaredites build a great city "by the narrow neck... where the sea divides the land"', v=['ETHER 10:20']),
-              dict(label='Mormon: city Desolation "by the narrow pass which led into the land southward"', v=['MORMON 3:5'])]))
+              dict(label='The Jaredites build a great city “by the narrow neck... where the sea divides the land”', v=['ETHER 10:20']),
+              dict(label='Mormon: city Desolation “by the narrow pass which led into the land southward”', v=['MORMON 3:5'])]))
 
     T.append(dict(
         id='D5', group='Direction', verdict='consistent',
@@ -82,7 +82,7 @@ def build_tests(ctx):
                 "This is under-determined, not contradictory: the text does not say whether those cities are inside Jershon or a separate band.",
                 "Alma 50:15 builds Lehi “on the north” without saying north of what. Alma 62:30-32 settles the order: Moroni goes from Nephihah to the land of Lehi and pursues the Lamanites until they flee “down upon the borders by the seashore” to the land of Moroni. The map marks Lehi north of Moroni as inferred."],
         rows=[dict(label='City Moroni by the east sea, on the south by the Lamanite line', v=['ALMA 50:13']),
-              dict(label='Nephihah between Moroni and Aaron; Lehi built "on the north"', v=['ALMA 50:14', 'ALMA 50:15']),
+              dict(label='Nephihah between Moroni and Aaron; Lehi built “on the north”', v=['ALMA 50:14', 'ALMA 50:15']),
               dict(label='Six cities on the east borders by the seashore', v=['ALMA 51:26']),
               dict(label='Mulek, then the borders of Bountiful', v=['ALMA 51:28', 'ALMA 52:2', 'ALMA 52:23']),
               dict(label='Jershon joins Bountiful from the south; Antionum is south of Jershon', v=['ALMA 27:22', 'ALMA 31:3']),
@@ -148,11 +148,11 @@ def build_tests(ctx):
         detail=["Alma 22:31 states the migration south in its first clause. The “they” follows directly from “the people of Zarahemla... the place of their first landing,” so it refers to them.",
                 "Omni 1:16 says they were brought “into the land where Mosiah discovered them; and they had dwelt there from that time forth.” Read against Alma 22:31, “the land” is the land in general and the dwelling is from their arrival in it, with the move south left out.",
                 "This also explains Omni 1:21: the people of Zarahemla were the ones who “discovered” the last Jaredite, Coriantumr, which fits their having landed in the north."],
-        rows=[dict(label='"the place of their first landing" (north, by Desolation)', v=['ALMA 22:30']),
-              dict(label='"they came from there up into the south wilderness"', v=['ALMA 22:31']),
-              dict(label='"the Lord did bring Mulek into the land north"', v=['HELAMAN 6:10']),
-              dict(label='"into the land where Mosiah discovered them; and they had dwelt there from that time forth"', v=['OMNI 1:16']),
-              dict(label='Coriantumr "was discovered by the people of Zarahemla"', v=['OMNI 1:21'])]))
+        rows=[dict(label='“the place of their first landing” (north, by Desolation)', v=['ALMA 22:30']),
+              dict(label='“they came from there up into the south wilderness”', v=['ALMA 22:31']),
+              dict(label='“the Lord did bring Mulek into the land north”', v=['HELAMAN 6:10']),
+              dict(label='“into the land where Mosiah discovered them; and they had dwelt there from that time forth”', v=['OMNI 1:16']),
+              dict(label='Coriantumr “was discovered by the people of Zarahemla”', v=['OMNI 1:21'])]))
 
     T.append(dict(
         id='X2', group='Cross-reference', verdict='consistent',
@@ -160,11 +160,11 @@ def build_tests(ctx):
         summary="The land northward is a land of “many waters,” “large bodies of water,” and “many rivers,” with cement houses because timber is scarce, from Mosiah through Mormon.",
         detail=["Limhi's scouts (Mosiah 8:8) describe a land among many waters. Alma 50:29 calls the land northward “covered with large bodies of water.” Helaman 3:4 says the migrants reached “large bodies of water and many rivers.” Mormon 6:4 puts Cumorah in “a land of many waters, rivers, and fountains.”",
                 "Helaman 3:5-11 explains the timber and cement detail in the same land, and Helaman 3:10 says people shipped timber north, which fits a land reachable by sea."],
-        rows=[dict(label='Scouts: "a land among many waters"', v=['MOSIAH 8:8']),
-              dict(label='Land northward "covered with large bodies of water"', v=['ALMA 50:29']),
-              dict(label='"large bodies of water and many rivers"; cement houses', v=['HELAMAN 3:4', 'HELAMAN 3:7']),
+        rows=[dict(label='Scouts: “a land among many waters”', v=['MOSIAH 8:8']),
+              dict(label='Land northward “covered with large bodies of water”', v=['ALMA 50:29']),
+              dict(label='“large bodies of water and many rivers”; cement houses', v=['HELAMAN 3:4', 'HELAMAN 3:7']),
               dict(label='Timber shipped north', v=['HELAMAN 3:10']),
-              dict(label='Cumorah: "a land of many waters, rivers, and fountains"', v=['MORMON 6:4'])]))
+              dict(label='Cumorah: “a land of many waters, rivers, and fountains”', v=['MORMON 6:4'])]))
 
     T.append(dict(
         id='X3', group='Cross-reference', verdict='consistent',
@@ -172,9 +172,9 @@ def build_tests(ctx):
         summary="Ether 9 and 10 have flocks fleeing south from serpents and the Jaredites keeping the land southward “for a wilderness, to get game.” Alma 22:31 describes Bountiful as a wilderness full of wild animals, “a part of which had come from the land northward for food.”",
         detail=["Two authors, about the same stretch of land, separated by many centuries of narrative, agree on the detail that animals moved south from the north.",
                 "Ether 9:31 even says this southern land was “called by the Nephites Zarahemla,” which agrees with Zarahemla being south."],
-        rows=[dict(label='Flocks flee towards the land southward, "called by the Nephites Zarahemla"', v=['ETHER 9:31', 'ETHER 9:32']),
-              dict(label='Land southward kept "for a wilderness, to get game"', v=['ETHER 10:19', 'ETHER 10:21']),
-              dict(label='Bountiful: a wilderness "filled with all manner of wild animals," some from the north', v=['ALMA 22:31'])]))
+        rows=[dict(label='Flocks flee toward the land southward, “called by the Nephites Zarahemla”', v=['ETHER 9:31', 'ETHER 9:32']),
+              dict(label='Land southward kept “for a wilderness, to get game”', v=['ETHER 10:19', 'ETHER 10:21']),
+              dict(label='Bountiful: a wilderness “filled with all manner of wild animals,” some from the north', v=['ALMA 22:31'])]))
 
     T.append(dict(
         id='X4', group='Cross-reference', verdict='consistent',
@@ -182,8 +182,8 @@ def build_tests(ctx):
         summary="Mosiah 8:8 says Limhi's scouts “found not the land of Zarahemla.” Mosiah 21:26 says they found the bones land and, “having supposed it to be the land of Zarahemla,” went home.",
         detail=["Mosiah 8:8 is Limhi speaking after Ammon has arrived, so by then he knows the scouts missed Zarahemla. Mosiah 21:26 is the narrator explaining what the scouts believed at the time. Both statements are true together, so this is not a tension.",
                 "It also shows the scouts lost their way, which fits Mosiah 21:25."],
-        rows=[dict(label='"found not the land of Zarahemla"', v=['MOSIAH 8:8']),
-              dict(label='"having supposed it to be the land of Zarahemla"', v=['MOSIAH 21:26'])]))
+        rows=[dict(label='“found not the land of Zarahemla”', v=['MOSIAH 8:8']),
+              dict(label='“having supposed it to be the land of Zarahemla”', v=['MOSIAH 21:26'])]))
 
     T.append(dict(
         id='X5', group='Cross-reference', verdict='consistent',
@@ -217,7 +217,7 @@ def build_tests(ctx):
                 "“Jerusalem” is also a Lamanite city near the borders of Mormon (Alma 21:1-2). “Bountiful” is both the land by the sea at the neck and the first stop by the sea in the Old World (1 Nephi 17:5). “Gideon,” “Manti,” “Nephi,” “Moroni,” “Aaron,” “Noah,” “Teancum,” “Mormon,” and “Helam” are people as well as places.",
                 "More reused names: “Onidah” is a hill in Antionum (Alma 32:4) and a Lamanite place of arms (Alma 47:5); “Gilgal” is a Jaredite valley (Ether 13:27) and a Nephite city (3 Nephi 9:6); “Laman” is a river in the Old World (1 Nephi 2:8) and a city (3 Nephi 9:10); and “Jordan” is the Old World river (1 Nephi 10:9) and a Nephite city (Mormon 5:3)."],
         rows=[dict(label='Land south called Lehi, land north called Mulek', v=['HELAMAN 6:10']),
-              dict(label='City Lehi, "in the north by the borders of the seashore"', v=['ALMA 50:15']),
+              dict(label='City Lehi, “in the north by the borders of the seashore”', v=['ALMA 50:15']),
               dict(label='City Mulek on the east borders by the seashore', v=['ALMA 51:26']),
               dict(label='Lamanite city Jerusalem, joining the borders of Mormon', v=['ALMA 21:1', 'ALMA 21:2']),
               dict(label='Old World Bountiful by the sea Irreantum', v=['1 NEPHI 17:5']),
@@ -232,7 +232,7 @@ def build_tests(ctx):
                 "The hill north of Shilom is the same hill in Mosiah 7:5, 7:16 and 11:13."],
         rows=[dict(label='Hill north of Shilom (Ammon pitches his tents there)', v=['MOSIAH 7:5', 'MOSIAH 7:16']),
               dict(label="Noah's tower on the hill north of Shilom; overlooks Shilom and Shemlon", v=['MOSIAH 11:12', 'MOSIAH 11:13']),
-              dict(label='Lamanite host "on the south of the land of Shilom" and later "upon the north"', v=['MOSIAH 9:14', 'MOSIAH 10:8'])]))
+              dict(label='Lamanite host “on the south of the land of Shilom” and later “upon the north”', v=['MOSIAH 9:14', 'MOSIAH 10:8'])]))
     T.insert(5, dict(
         id='N0', group='Distance', verdict='note',
         title='Every Travel-Time Number in the Text',
@@ -261,11 +261,11 @@ def build_tests(ctx):
         rows=[dict(label='Nephihah founded between Moroni and Aaron', v=['ALMA 50:13', 'ALMA 50:14']),
               dict(label='Moroni falls; its people flee to Nephihah; Lehi prepares', v=['ALMA 51:23', 'ALMA 51:24']),
               dict(label='Amalickiah will not go against Nephihah; keeps to the seashore; garrisons each city', v=['ALMA 51:25']),
-              dict(label='"And thus he went on": Nephihah listed first among cities taken', v=['ALMA 51:26', 'ALMA 51:27']),
+              dict(label='“And thus he went on”: Nephihah listed first among cities taken', v=['ALMA 51:26', 'ALMA 51:27']),
               dict(label='The other listed cities later shown in Lamanite hands', v=['ALMA 52:2', 'ALMA 55:7', 'ALMA 55:33', 'ALMA 62:30', 'ALMA 62:32']),
-              dict(label='Western Lamanites "durst not" cross over to Nephihah', v=['ALMA 56:20', 'ALMA 56:25']),
+              dict(label='Western Lamanites “durst not” cross over to Nephihah', v=['ALMA 56:20', 'ALMA 56:25']),
               dict(label='Nephihah peopled by refugees of Moroni, Lehi, Morianton; Moroni expects it to hold; it falls', v=['ALMA 59:5', 'ALMA 59:9', 'ALMA 59:11']),
-              dict(label='Moroni retakes it; Lamanites flee to Moroni "by the seashore"', v=['ALMA 62:14', 'ALMA 62:25', 'ALMA 62:26'])]))
+              dict(label='Moroni retakes it; Lamanites flee to Moroni “by the seashore”', v=['ALMA 62:14', 'ALMA 62:25', 'ALMA 62:26'])]))
 
     T.append(dict(
         id='X8', group='Cross-reference', verdict='consistent',
@@ -300,7 +300,7 @@ def build_tests(ctx):
         detail=["For the two accounts to fit, the road between Gideon and Manti must lie on the way from the southern wilderness to Zarahemla. That is exactly what the rest of the text says: Manti is at the strip by the head of the Sidon (Alma 22:27), and Gideon lies east of Zarahemla across the river (Alma 6:7), with Manti to its south (Alma 17:1).",
                 "The writer refers back to the earlier spot without restating it, across a long flashback."],
         rows=[dict(label='Alma journeying southward from Gideon to Manti meets them', v=['ALMA 17:1']),
-              dict(label='They reach the southern border; Ammon goes on and meets Alma "over in the place of which has been spoken"', v=['ALMA 27:14', 'ALMA 27:16']),
+              dict(label='They reach the southern border; Ammon goes on and meets Alma “over in the place of which has been spoken”', v=['ALMA 27:14', 'ALMA 27:16']),
               dict(label='Alma brings them back to Zarahemla', v=['ALMA 27:20'])]))
 
     T.append(dict(
@@ -309,7 +309,7 @@ def build_tests(ctx):
         summary="Helaman 5:15 has Nephi and Lehi preach at Bountiful, then Gid, then Mulek. Elsewhere Mulek is the city next to Bountiful (Alma 51:28, 52:20), so the preachers went past Mulek or took another road.",
         detail=["Not a contradiction: traveling preachers need not go in map order, and the text never says which of Gid and Mulek is farther north. The test includes it because Alma 51:26 lists the cities as the Lamanites took them heading north, and there Gid comes before Mulek."],
         rows=[dict(label='Bountiful, then Gid, then Mulek', v=['HELAMAN 5:14', 'HELAMAN 5:15']),
-              dict(label='Mulek is last before Bountiful; "plains between the two cities"', v=['ALMA 51:26', 'ALMA 51:28', 'ALMA 52:20'])]))
+              dict(label='Mulek is last before Bountiful; “plains between the two cities”', v=['ALMA 51:26', 'ALMA 51:28', 'ALMA 52:20'])]))
 
     T.append(dict(
         id='M4', group='Naming', verdict='note',
@@ -326,8 +326,8 @@ def build_tests(ctx):
         detail=["Alma 22:27, 50:8, 50:11, and 54:6 all use “the land of Nephi” for the Lamanite kingdom south of the strip. Alma 51:26-28 and 52:20-27 fix Mulek beside Bountiful, far north of that line.",
                 "Readings, none stated in the text: (1) the phrase means the lands of the Nephites, which Mulek was before the Lamanites took it; (2) it means the Lamanite strongholds in general, most of which lay in the land of Nephi; (3) it is a slip.",
                 "Verdict: a naming quirk, not a location conflict. Every other verse about Mulek agrees on where it was."],
-        rows=[dict(label='Mulek, "one of the strongest holds of the Lamanites in the land of Nephi"', v=['ALMA 53:6']),
-              dict(label='Ammoron leaves the east-coast front "out of the land of Zarahemla"', v=['ALMA 52:12']),
+        rows=[dict(label='Mulek, “one of the strongest holds of the Lamanites in the land of Nephi”', v=['ALMA 53:6']),
+              dict(label='Ammoron leaves the east-coast front “out of the land of Zarahemla”', v=['ALMA 52:12']),
               dict(label='Mulek is the last city before Bountiful', v=['ALMA 51:28', 'ALMA 52:20']),
               dict(label='The land of Nephi is the Lamanite land south of the strip', v=['ALMA 22:27', 'ALMA 50:8', 'ALMA 54:6'])]))
     order = {'Direction': 0, 'Distance': 1, 'Cross-reference': 2, 'Naming': 3}
