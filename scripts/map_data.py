@@ -117,6 +117,7 @@ REGIONS = [
  dict(id='r_david', label='David', link='david', members=['david'], pad=22),
  dict(id='r_moron', label='Moron', link='moron', members=['moron'], pad=26),
  dict(id='r_corihor', label='Corihor', link='corihor', members=['corihor'], pad=24),
+ dict(id='r_akish', label='Wilderness of Akish', link='akish', members=['akish',(612,392),(668,410)], pad=26, wild=True),
  dict(id='r_cumorah', label='Land of Cumorah', link='cumorah', members=['cumorah','ogath',(600,265)], pad=24),
 ]
 
@@ -129,7 +130,7 @@ ERAS = [
  dict(id='jared', label='Jaredites', when='Ether: from the tower to Coriantumr',
   show=['nimrod','moriancumer','jar_landing','moron','corihor','shurr','comnor','agosh','akish','jar_east_shore','ablom','ripliancum','ogath','cumorah',
         'shim','neck','land_north','land_south','many_waters','desolation','east_sea','west_sea'],
-  control={'M_north':'jaredite','M_south':'wild','r_moron':'jaredite','r_corihor':'jaredite','r_cumorah':'jaredite'},
+  control={'M_north':'jaredite','M_south':'wild','r_moron':'jaredite','r_corihor':'jaredite','r_cumorah':'jaredite','r_akish':'wild'},
   notes=[("Barges from the seashore at Moriancumer: 344 days on the water", ['ETHER 2:13','ETHER 6:11']),
          ("Moron, where the kings dwelt, is near the land the Nephites later called Desolation", ['ETHER 7:6']),
          ("Lib builds a great city by the narrow neck; the Jaredites keep the land southward as a wilderness for game", ['ETHER 10:20','ETHER 10:21']),
