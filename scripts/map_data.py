@@ -9,7 +9,7 @@ POS = {
  # ---------- land northward ----------
  'land_north': (600, 80), 'many_waters': (545, 175), 'bones_land': (300, 300),
  'ripliancum': (470, 130), 'ogath': (485, 200), 'cumorah': (560, 240), 'ablom': (800, 225),
- 'shurr': (705, 140), 'comnor': (650, 160), 'corihor': (595, 178), 'agosh': (700, 365), 'akish': (640, 402), 'jar_east_shore': (795, 330),
+ 'shurr': (705, 140), 'comnor': (650, 160), 'corihor': (595, 178), 'agosh': (700, 365), 'akish': (325, 380), 'jar_east_shore': (795, 330),
  'jar_landing': (255, 115), 'jacobugath': (420, 70),
  'shem': (340, 250), 'jashon': (385, 325), 'shim': (435, 290), 'antum': (420, 300),
  'jordan': (600, 300), 'boaz': (520, 360),
@@ -117,7 +117,7 @@ REGIONS = [
  dict(id='r_david', label='David', link='david', members=['david'], pad=22),
  dict(id='r_moron', label='Moron', link='moron', members=['moron'], pad=26),
  dict(id='r_corihor', label='Corihor', link='corihor', members=['corihor'], pad=24),
- dict(id='r_akish', label='Wilderness of Akish', link='akish', members=['akish',(612,392),(668,410)], pad=26, wild=True),
+ dict(id='r_akish', label='Wilderness of Akish', link='akish', members=['akish',(298,370),(348,392)], pad=24, wild=True),
  dict(id='r_cumorah', label='Land of Cumorah', link='cumorah', members=['cumorah','ogath',(600,265)], pad=24),
 ]
 
