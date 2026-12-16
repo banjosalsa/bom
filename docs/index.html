@@ -506,7 +506,7 @@ function drawTimeline(){
   const er=D.eras.find(e=>e.id===era);
   const NOTES={events:'Every dated event in the text, in order. Tap an event for its verses.',
     leaders:'Kings, chief judges, chief captains, and record keepers, with the years each served. A faded end means the text gives no exact year.',
-    peoples:'Each row is a people, drawn for the years it exists as a separate people. The curves show where peoples split off or join together.',
+    peoples:'Each row is a people, drawn for the years it exists as a separate people. The curves show where peoples split off or join together. Widths are rough and follow the text only where it compares sizes: the Lamanites are more than twice the Nephites and the people of Zarahemla together (Mosiah 25:3), while Alma\'s group is about 450 people (Mosiah 18:35) and Zeniff\'s colony is a small band.',
     books:'Each book of the Book of Mormon and the years its story covers. Hatched stretches are flashbacks, told later in the book than they happened.',
     jaredites:'The text gives no years for the Jaredites. Each box is one generation in the king line from Ether 1, in order from Jared to Ether. The People tab has the Jaredite family tree.'};
   note.textContent=NOTES[tlview]+(er&&tlview!=='jaredites'?' '+er.note:'');
@@ -518,16 +518,19 @@ function drawTimeline(){
   if(tlview==='leaders'){const G=D.leaders.groups;
     G.forEach(([g,name,col])=>{const rs=D.leaders.rows.map((r,i)=>({...r,i})).filter(r=>r.g===g);rows.push({group:name,color:col});
       rs.forEach(r=>rows.push({label:r.name,color:col,segs:[{s:r.s,e:r.e,a:r.a,k:'l'+r.i}]}))})}
+  // bar widths follow the only size comparisons the text gives: Mosiah 25:2-3 and 18:35
+  const PSIZE={lamanites:19,family:6,colony:6,almas:6};
   if(tlview==='peoples'){const order=['mulekites','family','nephites','colony','almas','robbers','one','ammonites','lamanites'];
-    order.forEach(id=>{const i=SL.lanes.findIndex(l=>l.id===id),l=SL.lanes[i];rows.push({label:l.name,color:l.color,id,segs:l.segs.map(([s,e,a])=>({s,e,a,k:'n'+i})),thick:true})});flows=SL.flows}
+    order.forEach(id=>{const i=SL.lanes.findIndex(l=>l.id===id),l=SL.lanes[i];rows.push({label:l.name,color:l.color,id,segs:l.segs.map(([s,e,a])=>({s,e,a,k:'n'+i})),thick:true,bh:PSIZE[id]||12})});flows=SL.flows}
   if(tlview==='books'){SL.books.forEach((b,i)=>{if(b.s==='jar'){rows.push({label:b.name,color:'var(--accent)',undated:true,k:'b'+i});return}
     rows.push({label:b.name,color:'var(--accent)',segs:[{s:b.s,e:b.e,a:b.approx?'se':'',k:'b'+i},...(b.flash||[]).map(f=>({s:f[0],e:f[1],a:'',k:'b'+i,hatch:true}))]})})}
   const solid=c=>`<svg width="30" height="12"><rect x="1" y="1" width="28" height="10" rx="5" fill="${c}"/></svg>`,
     fade=c=>`<svg width="30" height="12"><defs><linearGradient id="lgf"><stop offset="0" stop-color="${c}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".15"/></linearGradient></defs><rect x="1" y="1" width="28" height="10" rx="5" fill="url(#lgf)"/></svg>`,
     hatch=`<svg width="30" height="12"><rect x="1" y="1" width="28" height="10" rx="5" fill="url(#hatch)" stroke="var(--warn)"/></svg>`,
-    curve=`<svg width="32" height="20" aria-hidden="true"><defs><linearGradient id="lgc" x1="0" y1="0" x2="0" y2="1"><stop offset=".15" stop-color="var(--k-prophecy, #1f9d74)"/><stop offset=".85" stop-color="var(--muted)"/></linearGradient></defs><path d="M4,4 C15,4 14,15 27,15" fill="none" stroke="url(#lgc)" stroke-width="6" stroke-linecap="round"/></svg>`;
+    sizes=`<svg width="34" height="20" aria-hidden="true"><rect x="1" y="1" width="32" height="4" rx="2" fill="var(--muted)"/><rect x="1" y="8" width="32" height="11" rx="5.5" fill="var(--muted)"/></svg>`,
+    curve=`<svg width="32" height="20" aria-hidden="true"><defs><linearGradient id="lgc" x1="0" y1="0" x2="0" y2="1"><stop offset=".15" stop-color="var(--k-prophecy, #1f9d74)"/><stop offset=".85" stop-color="var(--muted)"/></linearGradient></defs><path d="M4,4 C15,4 14,15 27,15" fill="none" stroke="url(#lgc)" stroke-width="4" stroke-linecap="round"/></svg>`;
   const LEG={leaders:[[solid('var(--muted)'),'Years in office'],[fade('var(--muted)'),'Faded end: the text gives no exact year']],
-    peoples:[[solid('var(--muted)'),'Years as a separate people'],[curve,'Split off or joined another people'],[fade('var(--muted)'),'Faded end: approximate year']],
+    peoples:[[solid('var(--muted)'),'Years as a separate people'],[sizes,'Width: smaller or larger group, only where the text compares sizes'],[curve,'Split off or joined another people'],[fade('var(--muted)'),'Faded end: approximate year']],
     books:[[solid('var(--accent)'),'Years the story covers'],[hatch,'Flashback: earlier years the book tells later, such as Zeniff\'s colony in Mosiah 9-22'],[fade('var(--accent)'),'Faded end: approximate year']]};
   drawGantt(wrap,rows,flows,er,LEG[tlview]);
   const sel=k=>{const t=k[0],n=+k.slice(1);
@@ -563,10 +566,10 @@ function drawGantt(wrap,rows,flows,er,leg){
   const rowIdx={};rows.forEach((r,i)=>{if(r.id)rowIdx[r.id]=i});
   const live=s=>!(er&&(s.e<=er.start||s.s>=er.end));
   const cut={};const cutAt=(ri,si,side,xv)=>{const k=ri+':'+si;(cut[k]=cut[k]||{})[side]=xv};
-  const ribbons=[];
+  const ribbons=[],RW=6;
   flows.forEach(f=>{const a=rowIdx[f[0]],b=rowIdx[f[1]];if(a==null||b==null)return;if(er&&(f[2]<er.start||f[2]>er.end))return;
     const ra=rows[a],rb=rows[b],X=x(f[2]),Y1=yOf(a)+RH/2,Y2=yOf(b)+RH/2;if(Y1===Y2)return;
-    const dx=Math.max(20,Math.min(46,Math.abs(Y2-Y1)*.45));
+    const dx=Math.max(10,Math.min(20,Math.abs(Y2-Y1)*.16));
     const si=ra.segs.findIndex(s=>live(s)&&Math.abs(s.e-f[2])<=2&&!ra.segs.some(t=>t!==s&&t.s>=s.e-1&&t.s-s.e<=2));
     const ti=rb.segs.findIndex(s=>live(s)&&Math.abs(s.s-f[2])<=2);
     let xa,xb;
@@ -574,7 +577,7 @@ function drawGantt(wrap,rows,flows,er,leg){
     else if(si>=0){xa=X;xb=X+dx;cutAt(a,si,'e',xa)}
     else if(ti>=0){xa=Math.max(X-dx,padL);xb=Math.max(X,xa+12);cutAt(b,ti,'s',xb)}
     else{xa=X;xb=X+dx}
-    ribbons.push({f,xa,xb,si,ti,Y1,Y2,ca:ra.color,cb:rb.color,bw:Math.min(ra.thick?14:12,rb.thick?14:12),ja:si>=0,jb:ti>=0})});
+    ribbons.push({f,xa,xb,si,ti,Y1,Y2,ca:ra.color,cb:rb.color,bw:RW,ja:si>=0,jb:ti>=0})});
   const drawn=(ri,yr)=>{const r=rows[ri];let o=null;r.segs.forEach((s,si)=>{if(!live(s)||yr<s.s-2||yr>s.e+2)return;const c=cut[ri+':'+si]||{};o=[c.s!=null?c.s:x(s.s),c.e!=null?c.e:x(s.e)]});return o};
   ribbons.forEach(R=>{const a=rowIdx[R.f[0]],b=rowIdx[R.f[1]];
     if(!R.ja){const sp=drawn(a,R.f[2]);if(sp&&R.xa<sp[0]+14){const sh=sp[0]+14-R.xa;R.xa+=sh;R.xb+=sh;if(R.jb)cutAt(b,R.ti,'s',R.xb)}}
@@ -586,14 +589,14 @@ function drawGantt(wrap,rows,flows,er,leg){
   rows.forEach((r,i)=>{const Y=yOf(i);
     if(r.group){if(i)g+=`<line x1="0" x2="${W}" y1="${Y+.5}" y2="${Y+.5}" stroke="var(--line)"/>`;return}
     if(r.undated){g+=`<g class="hit" data-k="${r.k}"><text x="${padL}" y="${Y+RH/2+4}" font-size="11.5" font-style="italic" fill="var(--muted)">No years given (Jaredite history before Lehi)</text></g>`;return}
-    const bh=r.thick?14:12;
+    const bh=r.bh||(r.thick?14:12),sq=bh<=RW+1;
     r.segs.forEach((s,si)=>{if(!live(s))return;let X1=x(s.s),X2=x(s.e);if(X2-X1<7){const m=(X1+X2)/2;X1=m-3.5;X2=m+3.5}
       const c=cut[i+':'+si]||{};if(c.s!=null)X1=c.s;if(c.e!=null)X2=c.e;if(X2-X1<4)X2=X1+4;
       let fill=r.color;const fs=s.a&&s.a.includes('s')&&c.s==null,fe=s.a&&s.a.includes('e')&&c.e==null;
       if(s.hatch)fill='url(#hatch)';
       else if(fs||fe){const id='tg'+(gi++);defs+=`<linearGradient id="${id}"><stop offset="0" stop-color="${r.color}" stop-opacity="${fs?.18:1}"/><stop offset="${fs?.35:0}" stop-color="${r.color}" stop-opacity="1"/><stop offset="${fe?.65:1}" stop-color="${r.color}" stop-opacity="1"/><stop offset="1" stop-color="${r.color}" stop-opacity="${fe?.18:1}"/></linearGradient>`;fill=`url(#${id})`}
       const y0=Y+(RH-bh)/2;
-      g+=`<g class="hit" data-k="${s.k}"><path d="${pill(X1,X2,y0,bh,c.s==null,c.e==null)}" fill="${fill}" ${s.hatch?'stroke="var(--warn)" stroke-width="1"':''}/><rect class="hl" x="${X1-3}" y="${y0-3}" width="${X2-X1+6}" height="${bh+6}" rx="${bh/2+3}" fill="none"/><rect x="${X1-4}" y="${Y}" width="${X2-X1+8}" height="${RH}" fill="transparent"/></g>`})});
+      g+=`<g class="hit" data-k="${s.k}"><path d="${pill(X1,X2,y0,bh,c.s==null||!sq,c.e==null||!sq)}" fill="${fill}" ${s.hatch?'stroke="var(--warn)" stroke-width="1"':''}/><rect class="hl" x="${X1-3}" y="${y0-3}" width="${X2-X1+6}" height="${bh+6}" rx="${bh/2+3}" fill="none"/><rect x="${X1-4}" y="${Y}" width="${X2-X1+8}" height="${RH}" fill="transparent"/></g>`})});
   // ribbons: as wide as the bars, shading from one people's color into the other's; drawn under the bars
   let gf='';
   ribbons.forEach(R=>{const id='fg'+(gi++),ea=R.ja?1.5:8,eb=R.jb?1.5:8,m=(R.xa+R.xb)/2;
