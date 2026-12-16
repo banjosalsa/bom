@@ -105,7 +105,7 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 .sw.sq{border-radius:3px}
 .mapc{display:flex;flex-direction:column}
 .mapc svg{flex:1;min-height:0}
-.maphint{position:absolute;left:12px;top:10px;max-width:430px;font-size:11.5px;color:var(--muted);background:color-mix(in srgb,var(--panel) 88%,transparent);padding:5px 9px;border-radius:6px;border:1px solid var(--line)}
+.maphint{pointer-events:none;position:absolute;left:12px;top:10px;max-width:430px;font-size:11.5px;color:var(--muted);background:color-mix(in srgb,var(--panel) 88%,transparent);padding:5px 9px;border-radius:6px;border:1px solid var(--line)}
 .timeline{flex:none;background:var(--panel);border-top:1px solid var(--line);padding:8px 16px 30px;position:relative}
 .tl-top{display:flex;align-items:center;gap:10px;margin-bottom:4px}
 .tl-top>div{flex:1;min-width:0}
@@ -147,12 +147,16 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 @media (prefers-reduced-motion:reduce){#svg-map .journey{animation:none}}
 @media (max-width:640px){
   header p{display:none} .tiles{gap:6px} .tile{min-width:0;padding:3px 8px} .tile b{font-size:16px} .tile span{font-size:9.5px}
-  #v-map.on,#v-graph.on{flex-direction:column;overflow-y:auto}
-  #v-map .canvas,#v-graph .canvas{flex:none;height:72vh}
-  #v-map .evid,#v-graph .evid{position:static;width:auto;box-shadow:none;border-left:0;border-top:1px solid var(--line);overflow:visible}
   .maphint{max-width:calc(100% - 24px);font-size:10.5px;padding:3px 7px;z-index:2}
 }
 @media (max-width:900px){.evid{position:absolute;right:0;top:0;bottom:0;width:min(380px,92vw);box-shadow:-6px 0 18px rgba(0,0,0,.18)} .rail{width:170px}}
+/* up to tablet width the map and graph stack: the panel goes below the picture instead of covering part of it */
+@media (max-width:900px){
+  #v-map.on,#v-graph.on{flex-direction:column;overflow-y:auto}
+  #v-map .rail,#v-graph .rail{display:none}
+  #v-map .canvas,#v-graph .canvas{flex:none;height:72vh}
+  #v-map .evid,#v-graph .evid{position:static;width:auto;box-shadow:none;border-left:0;border-top:1px solid var(--line);overflow:visible}
+}
 @media (max-width:640px){.rail{display:none} header{padding:10px 16px}.tiles{margin-left:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 header{display:none!important}#v-home,#v-tests,#v-about{display:none!important}
@@ -518,6 +522,8 @@ function buildMap(){
   M.mkSel=gM.selectAll('g').data(items).enter().append('g').attr('class',function(n){return 'mk mk-'+n.mark;})
     .attr('transform',function(n){return 'translate('+n.px+','+n.py+')';}).style('cursor','pointer')
     .on('click',function(ev,n){ev.stopPropagation(); selectNode(n.id);});
+  // a generous invisible tap target around each place, since the dots are small on a phone
+  M.mkSel.append('circle').attr('class','tap').attr('r',13).style('fill','transparent');
   M.mkSel.each(function(n){
     var g=d3.select(this);
     if(n.mark==='city') g.append('circle').attr('class','sym').attr('r',6.5);
