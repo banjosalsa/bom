@@ -269,7 +269,7 @@ RELS = [
  ("akish","route","agosh",None,["ETHER 14:14","ETHER 14:15"],"Coriantumr flees to the wilderness of Akish, and Lib pursues him to the plains of Agosh","explicit"),
  ("jar_east_shore","E","agosh",None,["ETHER 14:16","ETHER 14:17","ETHER 14:26"],"After Agosh, Shiz pursues Coriantumr “eastward, even to the borders by the seashore”","inferred"),
  ("corihor","route","jar_east_shore",None,["ETHER 14:26","ETHER 14:27"],"After three days of battle by the seashore, Shiz's people flee to the land of Corihor","explicit"),
- ("corihor","adj","shurr",None,["ETHER 14:28"],"Shiz camps in the valley of Corihor while Coriantumr camps in the valley of Shurr, near the hill Comnor","inferred"),
+ ("corihor","adj","shurr",None,["ETHER 14:28","ETHER 14:29","ETHER 14:31"],"Shiz camps in the valley of Corihor while Coriantumr camps in the valley of Shurr, near the hill Comnor. Coriantumr gathers his armies on the hill and calls Shiz's armies out to fight there, and afterward they return to their camp, which reads most naturally with the hill between the two camps. The map places it there; the text gives no direction","inferred"),
  ("ripliancum","route","comnor",None,["ETHER 14:28","ETHER 15:7","ETHER 15:8"],"After the battles at Comnor, Coriantumr flees again and comes to the waters of Ripliancum","inferred"),
 ]
 
