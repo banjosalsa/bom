@@ -98,6 +98,7 @@ for t in T:
         if not hh: print('no heading for', t['id'], b, c); sys.exit(1)
         t['heading_text'] = hh[0]
 
+used |= {m['ref'] for m in marks}  # the judge-year chart shows each dated verse when tapped
 out = dict(tests=T, verses={r: V[r] for r in sorted(used)}, timeline=E, eras=ERAS, jaredites=[dict(name=a, v=b, note=c) for a, b, c in JAR],
            storyline=dict(peoples=SL.PEOPLES, chars=SL.CHARS, books=SL.BOOKS, jaredites=SL.JAREDITES, lanes=LD.LANES, flows=LD.FLOWS),
            leaders=dict(groups=LD.GROUPS, rows=LD.L),

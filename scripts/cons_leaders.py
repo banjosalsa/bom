@@ -8,6 +8,7 @@ def C(n): return 600 + n
 GROUPS = [
     ('kings', 'Nephite Kings', '#6d5a9e'),
     ('colony', 'Kings of Zeniff\'s Colony', '#ba7517'),
+    ('lamanite', 'Lamanite Kings', '#a03a3a'),
     ('judges', 'Chief Judges', '#1d6a87'),
     ('military', 'Chief Captains', '#b4571f'),
     ('keepers', 'Record Keepers', '#2c7a4b'),
@@ -25,9 +26,20 @@ add('kings', 'Benjamin', 390, 476, ['OMNI 1:23', 'OMNI 1:25', 'MOSIAH 6:4'], 'Re
 add('kings', 'Mosiah II', 476, J(0), ['MOSIAH 6:4', 'MOSIAH 29:46'], 'Begins to reign at 30 and reigns 33 years; the reign of the judges follows.')
 
 # Zeniff's colony
-add('colony', 'Zeniff', 421, 445, ['MOSIAH 9:14', 'MOSIAH 10:3', 'MOSIAH 10:22'], 'Reigns more than 22 years in the land of Nephi. Placement follows test D12.', 'se')
+add('colony', 'Zeniff', 421, 445, ['MOSIAH 9:14', 'MOSIAH 10:3', 'MOSIAH 10:22'], 'Reigns more than 22 years in the land of Nephi. The years follow from the age of Alma the Elder, worked out in the Tests tab.', 'se')
 add('colony', 'Noah', 445, 456, ['MOSIAH 11:1', 'MOSIAH 19:20'], 'Reigns until his own people burn him.', 'se')
 add('colony', 'Limhi', 456, 480, ['MOSIAH 19:26', 'MOSIAH 22:11'], 'Reigns under Lamanite tribute until his people escape to Zarahemla.', 'se')
+
+# Lamanite kings. The text rarely dates them; most ends are tied to a Nephite year only by the story around them.
+add('lamanite', 'Laman', 421, 443, ['MOSIAH 9:10', 'MOSIAH 9:11', 'MOSIAH 10:6'], 'Gives Zeniff the land, then turns on him after twelve years; dies about the 22nd year of the colony. The text does not say when his reign began.', 'se')
+add('lamanite', 'Laman (son of Laman)', 443, 480, ['MOSIAH 10:6', 'MOSIAH 20:13', 'MOSIAH 24:3'], 'Takes his father\'s name and rules through the years of Noah, Limhi, and Alma\'s people in Helam. The text gives no end.', 'se')
+add('lamanite', "Lamoni's father", J(1), J(13), ['ALMA 20:8', 'ALMA 22:1', 'ALMA 24:4'], 'King “over all the land” when the sons of Mosiah arrive; dies the year the Lamanites prepare to attack his converted people. Neither year is stated.', 'se')
+add('lamanite', 'Anti-Nephi-Lehi', J(13), J(15), ['ALMA 24:3', 'ALMA 27:14'], 'Receives the kingdom from his father and leads the converted people until they leave for Zarahemla.', 'se')
+add('lamanite', 'Unnamed king slain by Amalickiah', J(15), J(19), ['ALMA 47:1', 'ALMA 47:22'], 'King of the unconverted Lamanites, killed through Amalickiah\'s servants. The text gives neither his name nor his years.', 's')
+add('lamanite', 'Amalickiah', J(19), J(25), ['ALMA 47:35', 'ALMA 51:34', 'ALMA 51:37'], 'Wins the throne by fraud; Teancum kills him on the last night of the 25th year.', 's')
+add('lamanite', 'Ammoron', J(26), J(31), ['ALMA 52:3', 'ALMA 62:36', 'ALMA 62:39'], 'Appointed king after his brother; Teancum kills him in the 31st year.')
+add('lamanite', 'Tubaloth', J(31), J(42), ['HELAMAN 1:16', 'HELAMAN 1:17'], 'Son of Ammoron, king when Coriantumr takes Zarahemla in the 41st year. The text does not say when his reign began or ended.', 'se')
+add('lamanite', 'Aaron', C(330), C(385), ['MORMON 2:9', 'MORONI 9:17'], 'Leads 44,000 against Mormon in year 330 after the sign; still leads an army in Mormon\'s last letter. The text gives no other years.', 'se')
 
 # Chief judges
 add('judges', 'Alma the Younger', J(0), J(9), ['MOSIAH 29:44', 'ALMA 4:20'], 'The first chief judge; gives the seat to Nephihah at the start of the ninth year.')
@@ -83,7 +95,7 @@ LANES = [
     dict(id='nephites', name='Nephites', color='#1D9E75', segs=[(20, C(34), ''), (C(231), C(385), '')],
          note='Nephi leads his followers away after Lehi dies. After Christ\'s visit there are no “-ites” until the people divide again in year 231 after the sign. The Nephite nation ends at Cumorah.', v=['2 NEPHI 5:6', '4 NEPHI 1:17', '4 NEPHI 1:36', 'MORMON 6:5']),
     dict(id='colony', name='Zeniff\'s Colony', color='#BA7517', segs=[(420, 480, 'se')],
-         note='Zeniff leads a group back to the land of Nephi. Three kings later, Limhi\'s people escape to Zarahemla. Placement follows test D12.', v=['MOSIAH 9:1', 'MOSIAH 9:3', 'MOSIAH 22:13']),
+         note='Zeniff leads a group back to the land of Nephi. Three kings later, Limhi\'s people escape to Zarahemla. The years follow from the age of Alma the Elder, worked out in the Tests tab.', v=['MOSIAH 9:1', 'MOSIAH 9:3', 'MOSIAH 22:13']),
     dict(id='almas', name='Alma\'s People', color='#D4537E', segs=[(455, 481, 'se')],
          note='About 450 believers flee King Noah with Alma, settle Helam, fall into bondage under Amulon, and escape to Zarahemla.', v=['MOSIAH 18:34', 'MOSIAH 18:35', 'MOSIAH 23:19', 'MOSIAH 24:25']),
     dict(id='ammonites', name='People of Ammon', color='#993556', segs=[(J(14), J(42), 'e')],
