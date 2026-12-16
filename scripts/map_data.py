@@ -98,7 +98,10 @@ REGIONS = [
  dict(id='r_bountiful', label='Land Bountiful', link='bountiful', members=[(447,512),(560,515),(700,540),(820,575),(260,575),(380,535),(680,575)], pad=16),
  dict(id='r_desolation', label='Land Desolation', link='desolation', members=['desolation','teancum_c',(450,430),(560,428)], pad=18),
  dict(id='r_jershon', label='Jershon', link='jershon', members=['jershon',(690,650),(760,730)], pad=24),
- dict(id='r_antionum', label='Antionum', link='antionum', members=['antionum'], pad=30),
+ # Alma 31:3 (year 17): Antionum borders the Lamanite-held wilderness to its south. In year 20 Moroni clears it and builds
+ # the cities of Moroni and Nephihah there (Alma 50:7-14), so only the Alma era draws Antionum reaching that wilderness.
+ dict(id='r_antionum', label='Antionum', link='antionum', members=['antionum'], pad=30,
+      era_members={'alma': ['antionum', (760, 892), (744, 906)]}),
  dict(id='r_sw', label='South-west frontier', link='judea', members=['judea','antiparah','cumeni','zeezrom'], pad=26),
  dict(id='r_nephi_land', label='Land of Nephi (Lamanite kingdom)', link='nephi', members=[(180,1000),(400,985),(600,980),(840,985),(820,1100),(560,1130),(260,1110)], pad=14, lxy=(650,1142)),
  dict(id='r_lehinephi', label='Lehi-Nephi & Shilom', link='nephi', members=['nephi','shilom','hill_shilom'], pad=24),

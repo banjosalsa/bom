@@ -319,11 +319,6 @@ function init(){
   const T=D.tests, n=v=>T.filter(t=>v.includes(t.verdict)).length, open=T.filter(t=>t.verdict==='open');
   document.getElementById('tiles').innerHTML=[
     ['tests','',T.length,'Tests',''],
-    ['tests','consistent',n(['consistent']),'Consistent','ok'],
-    ['tests','noteworthy',n(['noteworthy']),'Noteworthy','acc'],
-    ['tests','minor',n(['minor']),n(['minor'])===1?'Minor Tension':'Minor Tensions','warn'],
-    [open.length===1?'test-'+open[0].id:'tests','open',open.length,open.length===1?'Open Tension':'Open Tensions','bad'],
-    ['tests','observation',n(['observation']),'Observations',''],
     ['map',null,D.geo.nodes.length,'Places',''],
     ['people',null,D.stats.individuals||peopleCount(),'People','']
   ].map(([v,f,num,lab,c])=>`<a class="tile ${c}" href="#${v}" data-go="${v}"${f===null?'':` data-f="${f}"`}><b>${num}</b><span>${lab}</span></a>`).join('');

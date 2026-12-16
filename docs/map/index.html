@@ -446,6 +446,7 @@ function buildMap(){
   // regions
   var smooth=d3.line().curve(d3.curveBasisClosed);
   function blob(r){var pts=[]; r.pts.forEach(function(p){for(var a=0;a<24;a++){pts.push([p[0]+r.pad*Math.cos(a*Math.PI/12),p[1]+r.pad*Math.sin(a*Math.PI/12)]);}}); return smooth(d3.polygonHull(pts));}
+  M.blob=blob;
   var gR=root.append('g').attr('clip-path','url(#landclip)'); M.gR=gR;
   M.regSel=gR.selectAll('g').data(MP.regions).enter().append('g').attr('class','reg').style('cursor','pointer')
     .on('click',function(ev,r){ev.stopPropagation(); selectNode(r.link);});
@@ -588,6 +589,7 @@ function paintMap(anim){
     var vis=!E||!!side||show.has(r.link)||r.ids.some(function(i){return show.has(i);});
     var col=E?(side?sideFill(side):'var(--muted)'):REG[NODE[r.link].region].color;
     var match=!q||(r.label+' '+NODE[r.link].label).toLowerCase().indexOf(q)>=0;
+    if(r.alt){var key=E&&r.alt[E.id]?E.id:'',d=M.blob(key?{pts:r.alt[key],pad:r.pad}:r); if(g.attr('data-shape')!==key){g.attr('data-shape',key); g.selectAll('path').each(function(){if(this.getAttribute('d')) T(d3.select(this)).attr('d',d);});}}
     var p=g.select('.rfill').style('fill',col);
     T(p).style('fill-opacity',E?(side?(side==='contested'?.85:.42):.08):.3);
     T(g).style('opacity',(vis?1:.18)*(match?1:.25)).style('stroke-width',null);

@@ -283,7 +283,8 @@ for r in MD.REGIONS:
         else:
             assert m in MD.POS, m; pts.append(list(MD.POS[m]))
     assert r['link'] in nodes, r['link']
-    regions_out.append(dict(id=r['id'], label=r['label'], link=r['link'], pts=pts, ids=[m for m in r['members'] if isinstance(m, str)], pad=r['pad'], wild=r.get('wild', False), lxy=r.get('lxy')))
+    alt = {e: [list(MD.POS[m]) if isinstance(m, str) else list(m) for m in ms] for e, ms in r.get('era_members', {}).items()}
+    regions_out.append(dict(id=r['id'], label=r['label'], link=r['link'], pts=pts, ids=[m for m in r['members'] if isinstance(m, str)], pad=r['pad'], wild=r.get('wild', False), lxy=r.get('lxy'), alt=alt or None))
 eras_out = []
 era_refs = set()
 for e in MD.ERAS:
