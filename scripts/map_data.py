@@ -7,13 +7,13 @@
 
 POS = {
  # ---------- land northward ----------
- 'land_north': (600, 80), 'many_waters': (545, 175), 'bones_land': (300, 300),
- 'ripliancum': (470, 130), 'ogath': (485, 200), 'cumorah': (560, 240), 'ablom': (800, 225),
- 'shurr': (705, 140), 'comnor': (650, 160), 'corihor': (595, 178), 'agosh': (700, 365), 'akish': (325, 380), 'jar_east_shore': (795, 330),
+ 'land_north': (600, 80), 'many_waters': (545, 230), 'bones_land': (470, 350),
+ 'ripliancum': (480, 205), 'ogath': (515, 262), 'cumorah': (565, 298), 'ablom': (805, 285),
+ 'shurr': (712, 112), 'comnor': (655, 130), 'corihor': (598, 148), 'agosh': (700, 365), 'akish': (345, 392), 'jar_east_shore': (795, 330),
  'jar_landing': (255, 115), 'jacobugath': (420, 70),
- 'shem': (340, 250), 'jashon': (385, 325), 'shim': (435, 290), 'antum': (420, 300),
- 'jordan': (600, 300), 'boaz': (520, 360),
- 'moron': (395, 410), 'mulek_landing': (455, 395),
+ 'shem': (355, 262), 'jashon': (400, 330), 'shim': (470, 312), 'antum': (440, 315),
+ 'jordan': (612, 340), 'boaz': (545, 385),
+ 'moron': (425, 420), 'mulek_landing': (655, 410),
  'desolation': (505, 448), 'teancum_c': (595, 442),
  'neck': (500, 488),
  # ---------- Bountiful band ----------
@@ -24,16 +24,16 @@ POS = {
  'zarahemla': (470, 722), 'sidom': (428, 700), 'minon': (472, 820),
  'gideon': (603, 765), 'amnihu': (582, 680),
  'melek': (360, 772), 'ammonihah': (350, 668), 'noah_l': (420, 640), 'hermounts': (262, 648),
- 'manti': (420, 905), 'south_wild': (575, 968), 'riplah': (532, 878),
+ 'manti': (420, 905), 'south_wild': (575, 968), 'riplah': (522, 882),
  'east_wild': (800, 762), 'strip': (500, 946),
  'angola': (420, 615), 'david': (330, 590), 'joshua': (215, 600),
  # ---------- east coast ----------
- 'mulek_c': (790, 622), 'gid': (802, 680), 'omner': (815, 738), 'morianton': (790, 800),
+ 'mulek_c': (835, 622), 'gid': (828, 682), 'omner': (845, 738), 'morianton': (790, 800),
  'lehi_c': (842, 822), 'moroni_c': (846, 905), 'nephihah': (760, 895), 'aaron': (680, 885),
  'jershon': (722, 690), 'antionum': (758, 852), 'siron': (705, 948),
  'east_sea': (935, 760), 'west_sea': (65, 760),
  # ---------- south-west frontier ----------
- 'judea': (300, 860), 'zeezrom': (362, 893), 'cumeni': (330, 918), 'antiparah': (228, 900),
+ 'judea': (210, 866), 'zeezrom': (345, 893), 'cumeni': (285, 918), 'antiparah': (160, 905),
  # ---------- land of Nephi ----------
  'nephi': (560, 1052), 'shilom': (645, 1048), 'hill_shilom': (645, 1008), 'shemlon': (715, 1080),
  'mormon': (492, 998), 'jeru_l': (432, 1042), 'helam': (360, 1002), 'valley_alma': (332, 968),
@@ -96,12 +96,12 @@ REGIONS = [
  dict(id='r_south_wild', label='South wilderness', link='south_wild', members=['south_wild',(530,960),(640,972)], pad=24, wild=True),
  dict(id='r_east_wild', label='East wilderness', link='east_wild', members=['east_wild','morianton','lehi_c','moroni_c','nephihah',(820,760)], pad=24, wild=True),
  dict(id='r_bountiful', label='Land Bountiful', link='bountiful', members=[(447,512),(560,515),(700,540),(820,575),(260,575),(380,535),(680,575)], pad=16),
- dict(id='r_desolation', label='Land Desolation', link='desolation', members=['desolation','teancum_c',(450,430),(560,428)], pad=18),
- dict(id='r_jershon', label='Jershon', link='jershon', members=['jershon',(690,650),(760,730)], pad=24),
+ dict(id='r_desolation', label='Land Desolation', link='desolation', members=['desolation','teancum_c',(450,430),(560,428),(500,395)], pad=18),
+ dict(id='r_jershon', label='Jershon', link='jershon', members=['jershon',(690,650),(760,730),(838,700)], pad=24),
  # Alma 31:3 (year 17): Antionum borders the Lamanite-held wilderness to its south. In year 20 Moroni clears it and builds
  # the cities of Moroni and Nephihah there (Alma 50:7-14), so only the Alma era draws Antionum reaching that wilderness.
- dict(id='r_antionum', label='Antionum', link='antionum', members=['antionum'], pad=30,
-      era_members={'alma': ['antionum', (760, 892), (744, 906)]}),
+ dict(id='r_antionum', label='Antionum', link='antionum', members=['antionum',(812,866)], pad=28,
+      era_members={'alma': ['antionum', (812, 866), (760, 892), (744, 906)]}),
  dict(id='r_sw', label='South-west frontier', link='judea', members=['judea','antiparah','cumeni','zeezrom'], pad=26),
  dict(id='r_nephi_land', label='Land of Nephi (Lamanite kingdom)', link='nephi', members=[(180,1000),(400,985),(600,980),(840,985),(820,1100),(560,1130),(260,1110)], pad=14, lxy=(650,1142)),
  dict(id='r_lehinephi', label='Lehi-Nephi & Shilom', link='nephi', members=['nephi','shilom','hill_shilom'], pad=24),
@@ -117,8 +117,8 @@ REGIONS = [
  dict(id='r_david', label='David', link='david', members=['david'], pad=22),
  dict(id='r_moron', label='Moron', link='moron', members=['moron'], pad=26),
  dict(id='r_corihor', label='Corihor', link='corihor', members=['corihor'], pad=24),
- dict(id='r_akish', label='Wilderness of Akish', link='akish', members=['akish',(298,370),(348,392)], pad=24, wild=True),
- dict(id='r_cumorah', label='Land of Cumorah', link='cumorah', members=['cumorah','ogath',(600,265)], pad=24),
+ dict(id='r_akish', label='Wilderness of Akish', link='akish', members=['akish',(322,386),(368,400)], pad=22, wild=True),
+ dict(id='r_cumorah', label='Land of Cumorah', link='cumorah', members=['cumorah','ogath',(600,320)], pad=24),
 ]
 
 SIDES = {'nephite':'Nephite', 'lamanite':'Lamanite', 'jaredite':'Jaredite', 'mulekite':'People of Zarahemla',

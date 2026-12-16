@@ -207,10 +207,11 @@ RELS = [
  ("bountiful","in","land_south",None,["ALMA 22:31","3 NEPHI 3:23","3 NEPHI 3:24"],"Bountiful is the northern part of the land southward","explicit"),
  ("desolation","in","land_north",None,["ALMA 22:30","ALMA 22:31"],"Desolation is the southern edge of the land northward","explicit"),
  ("many_waters","in","land_north",None,["ALMA 50:29","HELAMAN 3:4","MOSIAH 8:8"],"Northern land of “large bodies of water,” “many rivers,” “a land among many waters”","explicit"),
- ("bones_land","adj","desolation",None,["ALMA 22:30"],"Desolation “bordered” the land of the destroyed people's bones","explicit"),
+ ("bones_land","adj","desolation",None,["ALMA 22:30"],"The land Desolation was “so far northward that it came into the land which had been peopled and been destroyed, of whose bones we have spoken,” so the bones land begins at the north edge of Desolation","explicit"),
+ ("bones_land","adj","cumorah",None,["MOSIAH 8:8","MORMON 6:4","ETHER 15:11"],"Limhi's scouts found the bones in “a land among many waters”; Cumorah, the hill Ramah where the Jaredites fell, is “in a land of many waters, rivers, and fountains.” The map puts the bones land between Desolation and Cumorah; the text gives no direction","inferred"),
  ("bones_land","in","land_north",None,["OMNI 1:22","MOSIAH 21:26"],"“their bones lay scattered in the land northward”","explicit"),
  ("bones_land","route","nephi",None,["MOSIAH 8:8","MOSIAH 21:25","MOSIAH 21:26"],"Limhi's 43 scouts, lost in the wilderness, found the bones land and returned to Nephi","explicit"),
- ("mulek_landing","adj","desolation",None,["ALMA 22:30"],"The bones land “was discovered by the people of Zarahemla, it being the place of their first landing”","explicit"),
+ ("mulek_landing","adj","desolation",None,["ALMA 22:30"],"The bones land “was discovered by the people of Zarahemla, it being the place of their first landing.” A landing is on a coast, so the map puts it on the shore of Desolation; the text does not say which sea","explicit"),
  ("mulek_landing","route","zarahemla",None,["ALMA 22:30","ALMA 22:31","OMNI 1:16"],"From their first landing in the north: “they came from there up into the south wilderness”","explicit"),
  ("mulek_landing","in","land_north",None,["HELAMAN 6:10"],"“the Lord did bring Mulek into the land north”","explicit"),
  # ---------- Mormon-era ----------

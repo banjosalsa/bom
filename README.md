@@ -6,7 +6,7 @@ A study of every direction, distance, and place reference in the Book of Mormon,
 
 ## Result
 
-- 86 places and 138 curated relations, each linked to its verses.
+- 86 places and 139 curated relations, each linked to its verses.
 - No direction loops: 23 north-south and 18 east-west statements are jointly satisfiable, and the hand-placed map satisfies all of them.
 - "Up" is always toward Nephi (south) and "down" toward Zarahemla (north) across about 60 verses, so the usage is consistent. The text also goes "down" to the seashore in either compass direction (Alma 52:22-23, 62:32) and "up" and "down" mountains, so the words follow elevation: the land of Nephi was higher ground. The Old World usage ("up" to Jerusalem, "down" toward the Red Sea, which is south) follows elevation too. "Go up to battle" is an idiom that either side uses.
 - Only twelve numeric travel times exist in the whole book; only one pair of places gets two different numbers.

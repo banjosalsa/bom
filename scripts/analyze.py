@@ -189,7 +189,7 @@ PAT = {
  'many_waters': r"many waters|large bodies of water|many rivers",
  'jacobugath': r"Jacobugath", 'antum': r"\bAntum\b", 'jordan': r"city of Jordan", 'shim': r"hill (?:of )?Shim|hill Shim|hill which shall be called Shim", 'jashon': r"Jashon", 'shem': r"(?:land|city) (?:which was called |of )?Shem\b|land Shem", 'angola': r"Angola",
  'david': r"land of David", 'joshua': r"land of Joshua", 'teancum_c': r"city (?:of )?Teancum|city Teancum", 'boaz': r"city Boaz", 'cumorah': r"Cumorah|hill Ramah",
- 'nimrod': r"valley (?:of )?Nimrod|valley Nimrod", 'moriancumer': r"Moriancumer", 'moron': r"land of Moron", 'ablom': r"Ablom", 'ripliancum': r"Ripliancum", 'ogath': r"Ogath",
+ 'nimrod': r"valley (?:of )?Nimrod|valley Nimrod", 'moriancumer': r"Moriancumer", 'moron': r"land of Moron\b", 'ablom': r"Ablom", 'ripliancum': r"Ripliancum", 'ogath': r"Ogath",
  'corihor': r"land of Corihor|valley of Corihor", 'shurr': r"valley of Shurr", 'comnor': r"hill Comnor", 'agosh': r"Agosh",
  'riplah': r"Riplah", 'siron': r"\bSiron\b", 'akish': r"wilderness of Akish",
 }

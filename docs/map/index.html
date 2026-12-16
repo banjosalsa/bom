@@ -495,7 +495,7 @@ function buildMap(){
     g.append('path').attr('d',d3.line()(L.pts)).style('stroke','var(--ink)').style('stroke-opacity',.55).style('stroke-width',1.4).style('stroke-dasharray','6 4');
   });
   var lk=P('ripliancum'); gW.append('path').attr('d',closed([[-46,2],[-36,-12],[-12,-18],[14,-15],[38,-17],[48,-4],[40,11],[16,16],[-8,13],[-30,17]].map(function(q){return [lk[0]+q[0],lk[1]+q[1]];}))).style('fill','var(--sea)').style('stroke','var(--water)').style('stroke-opacity',.7).style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode('ripliancum');});
-  gW.append('ellipse').attr('cx',525).attr('cy',195).attr('rx',135).attr('ry',85).style('fill','var(--water)').style('fill-opacity',.06).style('stroke','var(--water)').style('stroke-opacity',.5).style('stroke-dasharray','1 5').style('stroke-linecap','round').style('stroke-width',1.8).style('pointer-events','none');
+  gW.append('ellipse').attr('cx',P('many_waters')[0]).attr('cy',P('many_waters')[1]+22).attr('rx',140).attr('ry',88).style('fill','var(--water)').style('fill-opacity',.06).style('stroke','var(--water)').style('stroke-opacity',.5).style('stroke-dasharray','1 5').style('stroke-linecap','round').style('stroke-width',1.8).style('pointer-events','none');
   [['West sea',38,760,-90,'west_sea'],['East sea',962,760,90,'east_sea'],['sea north (Helaman 3:8)',760,14,0,null],['sea south (Helaman 3:8)',500,1200,0,null]].forEach(function(s){
     var t=gW.append('text').attr('class','lbl water'+(s[4]?'':' faint')).attr('text-anchor','middle').attr('transform','translate('+s[1]+','+s[2]+') rotate('+s[3]+')').text(s[0]);
     if(s[4]) t.style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode(s[4]);});
@@ -532,11 +532,11 @@ function buildMap(){
     else if(n.mark==='place') g.append('rect').attr('class','sym').attr('x',-4.5).attr('y',-4.5).attr('width',9).attr('height',9);
     if(n.mark==='city') g.append('path').attr('class','lostx').attr('d','M-9 -9L9 9M9 -9L-9 9');
     var cls=n.mark==='land'?'lbl land':n.mark==='feature'?'lbl feat':n.mark==='macro'?'lbl macro':'lbl';
-    var t=g.append('text').attr('class',cls).attr('text-anchor','middle').attr('dy',n.id==='hagoth'||n.id==='corihor'?20:n.id==='neck'?-12:['city','hill','place','valley'].indexOf(n.mark)>=0?-11:4)
+    var t=g.append('text').attr('class',cls).attr('text-anchor','middle').attr('dy',n.id==='hagoth'?20:n.id==='neck'?-12:['city','hill','place','valley'].indexOf(n.mark)>=0?-11:4)
       .text(n.mark==='macro'?(n.id==='land_north'?'LAND NORTHWARD · called Mulek':'LAND SOUTHWARD · called Lehi'):shortLabel(n));
   });
   // water-node labels (Sidon, head, lakes)
-  [['sidon',548,655,'River Sidon',-62],['sidon_head',454,918,'head of Sidon',0],['ripliancum',470,134,'Ripliancum',0],['irreantum',-40,544,'Irreantum',0],['redsea',-300,330,'Red Sea',-80],['many_waters',525,108,'many waters',0]].forEach(function(w){
+  [['sidon',548,655,'River Sidon',-62],['sidon_head',454,918,'head of Sidon',0],['ripliancum',P('ripliancum')[0],P('ripliancum')[1]+4,'Ripliancum',0],['irreantum',-40,544,'Irreantum',0],['redsea',-300,330,'Red Sea',-80],['many_waters',P('many_waters')[0],P('many_waters')[1]-72,'many waters',0]].forEach(function(w){
     gM.append('text').attr('class','lbl water wl').attr('data-id',w[0]).attr('text-anchor','middle')
       .attr('transform','translate('+w[1]+','+w[2]+') rotate('+w[4]+')').attr('text-anchor',w[0]==='sidon_head'?'end':'middle').text(w[3]).style('cursor','pointer')
       .on('click',function(ev){ev.stopPropagation(); selectNode(w[0]);});
@@ -652,7 +652,13 @@ function paintMap(anim){
       var path=g.append('path').attr('class','journey'+(p.dashed||p.sea?' jdash':'')).attr('d',ln(pts)).attr('marker-end','url(#jarw)');
       g.append('title').text(p.label+' ('+p.refs.join(', ')+')');
       var node=path.node(), len=node.getTotalLength(), mid=node.getPointAtLength(len/2);
-      g.append('text').attr('class','lbl jl').attr('x',mid.x).attr('y',mid.y-7).attr('text-anchor','middle').text(p.label);
+      var jt=g.append('text').attr('class','lbl jl').attr('x',mid.x).attr('y',mid.y-7).attr('text-anchor','middle').text(p.label);
+      // keep the route name off place names: try spots along the route until one is clear
+      (function(){var taken=[];M.svg.selectAll('.mk text, .reg text, .jl').each(function(){if(this===jt.node()||this.style.display==='none')return; var b=this.getBoundingClientRect(); if(b.width)taken.push(b);});
+        var hit=function(b){return taken.some(function(t){return b.left<t.right+2&&b.right+2>t.left&&b.top<t.bottom+1&&b.bottom+1>t.top;});};
+        var tries=[.5,.38,.62,.28,.72,.2,.8], offs=[-7,15];
+        for(var i=0;i<tries.length;i++){for(var j=0;j<offs.length;j++){var q=node.getPointAtLength(len*tries[i]); jt.attr('x',q.x).attr('y',q.y+offs[j]); if(!hit(jt.node().getBoundingClientRect())) return;}}
+        jt.attr('x',mid.x).attr('y',mid.y-7);})();
       if(anim){g.style('opacity',0).transition().delay(300).duration(500).style('opacity',1);}
     });
   }
