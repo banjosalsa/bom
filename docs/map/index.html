@@ -123,6 +123,7 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 .nb{cursor:default}
 .jsw{display:inline-block;width:22px;border-top:2.5px dashed var(--journey);flex:none}
 .chip.back{margin-bottom:10px}
+#evid-map .rlist,.panel .rlist,.rlist{margin:6px 0 8px;padding-left:18px}.rlist li{margin:4px 0}.rlist li .note{display:block;margin-top:1px}
 #svg-map .lbl{font:500 11px var(--font-body);fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
 #svg-map .lbl.small{font-size:12px;fill:var(--muted);stroke:none}
 #svg-map .lbl.land{font:italic 500 12px var(--font-display)}
@@ -273,10 +274,13 @@ function nodeEvidence(id, host){
   host.appendChild(el('div','sub','<span class="sw" style="display:inline-block;background:'+REG[n.region].color+';vertical-align:-1px"></span> '+esc(REG[n.region].name)+' · '+esc(n.kind)));
   var rels=EDGES.filter(function(e){return e.a===id||e.b===id;});
   if(!rels.length) host.appendChild(el('p','hint','No stated links for this place; see the verses below.'));
-  rels.forEach(function(e){host.appendChild(relBlock(e));});
+  // links that rest on exactly the same verses share one card, so a verse is quoted once
+  var groups=[],gk={};
+  rels.forEach(function(e){var k=e.v.slice().sort().join('|')+'#'+(e.rel==='tension'?'t':e.st==='inferred'?'i':'s'); if(!(k in gk)){gk[k]=groups.length; groups.push([]);} groups[gk[k]].push(e);});
+  groups.forEach(function(gr){host.appendChild(gr.length>1?relGroupBlock(gr):relBlock(gr[0]));});
   var ix=D.index[id]||[];
   if(ix.length){
-    var det=el('details'); det.innerHTML='<summary>All '+ix.length+' verses that mention this place with a geographic cue</summary>';
+    var det=el('details'); det.innerHTML='<summary>'+(ix.length===1?'The one verse':'All '+ix.length+' verses')+' that '+(ix.length===1?'mentions':'mention')+' this place with a geographic cue</summary>';
     var key=el('div','hint','<span class="badge">D</span>direction <span class="badge">R</span>border/near <span class="badge">J</span>distance <span class="badge">M</span>movement');
     det.appendChild(key);
     ix.forEach(function(p){var d=el('div','v','<b>'+vlink(p[0],esc(p[0]))+' '+cueTags(p[1])+'</b><span>'+esc(D.verses[p[0]]||'')+'</span>'); det.appendChild(d);});
@@ -289,6 +293,16 @@ function relBlock(e){
   if(e.rel==='tension') tag='<span class="tag bad">tension</span>';
   d.innerHTML='<div class="head">'+esc(edgeTitle(e))+tag+'</div><div class="note">'+esc(e.note)+'</div>';
   e.v.forEach(function(r){d.insertAdjacentHTML('beforeend',vhtml(r));});
+  return d;
+}
+function refCase(r){return r.replace(/^([1-4] )?([A-Z]+(?: OF [A-Z]+)?)/,function(m,n,b){return (n||'')+b.toLowerCase().replace(/\b[a-z]/g,function(c){return c.toUpperCase();}).replace(/ Of /,' of ');});}
+function relGroupBlock(gr){
+  var e0=gr[0], d=el('div','rel');
+  var tag=e0.st==='inferred'?'<span class="tag inf">inferred</span>':'<span class="tag">stated</span>';
+  var me=NODE[e0.a]&&gr.every(function(e){return e.a===e0.a;})?e0.a:(gr.every(function(e){return e.b===e0.b;})?e0.b:null);
+  var line=function(e){if(!me||e.rel==='days') return edgeTitle(e); var t=(e.a===me?REL_NAME[e.rel]+' '+NODE[e.b].label:NODE[e.a].label+' '+REL_NAME[e.rel]); return t.charAt(0).toUpperCase()+t.slice(1);};
+  d.innerHTML='<div class="head">'+esc(NODE[me]?NODE[me].label+' · ':'')+e0.v.map(function(r){return vlink(r,esc(refCase(r)));}).join(', ')+tag+'</div><ul class="rlist">'+gr.map(function(e){return '<li><b>'+esc(line(e))+'</b><span class="note">'+esc(e.note)+'</span></li>';}).join('')+'</ul>';
+  e0.v.forEach(function(r){d.insertAdjacentHTML('beforeend',vhtml(r));});
   return d;
 }
 function edgeEvidence(e, host){host.innerHTML=''; host.appendChild(el('h2','','Link')); host.appendChild(relBlock(e));}
@@ -622,6 +636,12 @@ function paintMap(anim){
     var ln=d3.line().curve(d3.curveCatmullRom.alpha(.5));
     E.paths.forEach(function(p){
       var pts=p.nodes.map(pt); if(!insetOn&&pts.some(function(x){return x[0]<0;})) return;
+      if(!p.sea&&pts.every(function(x){return x[0]>=0;})){
+        var nk=P('neck'), out=[pts[0]];
+        for(var k=1;k<pts.length;k++){var a=pts[k-1],b=pts[k]; if((a[1]-D.map.neck_y)*(b[1]-D.map.neck_y)<0&&Math.abs(a[1]-nk[1])>25&&Math.abs(b[1]-nk[1])>25) out.push(nk); out.push(b);}
+        pts=out;
+        if(pts.length===2){var a=pts[0],b=pts[1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),bend=Math.min(40,L*.08); pts=[a,[(a[0]+b[0])/2-dy/L*bend,(a[1]+b[1])/2+dx/L*bend],b];}
+      }
       var g=M.gJ.append('g').style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); eraPanel();});
       var path=g.append('path').attr('class','journey'+(p.dashed||p.sea?' jdash':'')).attr('d',ln(pts)).attr('marker-end','url(#jarw)');
       g.append('title').text(p.label+' ('+p.refs.join(', ')+')');
