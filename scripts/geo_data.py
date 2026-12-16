@@ -111,7 +111,7 @@ NODES = [
  ("ablom","Ablom (by the seashore)","jared","place"),
  ("ripliancum","Waters of Ripliancum","jared","feature"),
  ("ogath","Ogath","jared","place"),
- ("corihor","Corihor","jared","land"),
+ ("corihor","Valley of Corihor","jared","valley"),
  ("shurr","Valley of Shurr","jared","valley"),
  ("comnor","Hill Comnor","jared","hill"),
  ("agosh","Plains of Agosh","jared","place"),

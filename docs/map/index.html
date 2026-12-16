@@ -532,7 +532,7 @@ function buildMap(){
     else if(n.mark==='place') g.append('rect').attr('class','sym').attr('x',-4.5).attr('y',-4.5).attr('width',9).attr('height',9);
     if(n.mark==='city') g.append('path').attr('class','lostx').attr('d','M-9 -9L9 9M9 -9L-9 9');
     var cls=n.mark==='land'?'lbl land':n.mark==='feature'?'lbl feat':n.mark==='macro'?'lbl macro':'lbl';
-    var t=g.append('text').attr('class',cls).attr('text-anchor','middle').attr('dy',n.id==='hagoth'?20:n.id==='neck'?-12:['city','hill','place','valley'].indexOf(n.mark)>=0?-11:4)
+    var t=g.append('text').attr('class',cls).attr('text-anchor','middle').attr('dy',n.id==='hagoth'||n.id==='corihor'?20:n.id==='neck'?-12:['city','hill','place','valley'].indexOf(n.mark)>=0?-11:4)
       .text(n.mark==='macro'?(n.id==='land_north'?'LAND NORTHWARD · called Mulek':'LAND SOUTHWARD · called Lehi'):shortLabel(n));
   });
   // water-node labels (Sidon, head, lakes)
