@@ -128,6 +128,7 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 #svg-map .lbl.land{font:italic 500 12px var(--font-display)}
 #svg-map .lbl.feat{font:italic 11px var(--font-body);fill:var(--muted)}
 #svg-map .lbl.macro{font:600 13px var(--font-body);letter-spacing:.18em;fill:var(--muted);stroke:none;opacity:.8}
+#svg-map .mk .lbl,#svg-map .reg .lbl{pointer-events:auto;cursor:pointer}
 #svg-map .lbl.water{font:italic 500 12.5px var(--font-display);fill:var(--water);stroke:var(--sea);pointer-events:auto}
 #svg-map .lbl.wl{stroke:var(--land)}
 #svg-map .lbl.faint{opacity:.6;font-size:11px}
@@ -450,7 +451,7 @@ function buildMap(){
     .on('click',function(ev,r){ev.stopPropagation(); selectNode(r.link);});
   M.regSel.append('path').attr('class','rfill').attr('d',blob).attr('filter','url(#soft)').style('stroke','none');
   M.regSel.filter(function(r){return r.wild;}).append('path').attr('d',blob).style('fill','url(#pat-wild)').style('pointer-events','none');
-  M.regSel.append('path').attr('class','rline').attr('d',blob).style('fill','transparent').style('stroke','none');
+  M.regSel.append('path').attr('class','rline').attr('d',blob).style('fill','none').style('stroke','none').style('pointer-events','none');
   M.regSel.append('title').text(function(r){return r.label||NODE[r.link].label;});
   M.regSel.filter(function(r){return !!r.lxy;})
     .append('text').attr('class','lbl rlbl').attr('text-anchor','middle')
