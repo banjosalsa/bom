@@ -1,6 +1,6 @@
 # Book of Mormon Studies
 
-The site at `winterton.fyi/bom/` (`docs/index.html`) has six tabs: Overview, Tests, Map, Timeline, People, and About. The Map tab embeds `docs/map/` (the approximate map, connections diagram, and verses by place). Data lives in `docs/data/`: `geo_out.json` (built by `scripts/analyze.py`) and `consistency.json` (built by `scripts/build_consistency.py`). The old `/bom/geography/` and `/bom/consistency/` addresses redirect to the matching tab.
+The site at `winterton.fyi/bom/` (`docs/index.html`) has six tabs: Overview, Tests, Map, Timeline, People, and About. The Map tab embeds `docs/map/` (the approximate map, connections diagram, an A-to-Z list of all locations with every verse that names each one, and verses by place). Data lives in `docs/data/`: `geo_out.json` (built by `scripts/analyze.py`) and `consistency.json` (built by `scripts/build_consistency.py`). The old `/bom/geography/` and `/bom/consistency/` addresses redirect to the matching tab.
 
 A study of every direction, distance, and place reference in the Book of Mormon, linked into one graph and tested for internal contradictions. Built only from the text in `data/bom.txt`, with no outside maps or commentary, and no mapping onto real-world places.
 
@@ -24,7 +24,7 @@ A timeline with seven stops (Jaredites, Lehi & Nephi, Mosiah & Zeniff, Alma, Cap
 
 ## Site Layout
 
-`docs/index.html` is the whole site: Overview (headline findings), Tests (geography tests carry a "G" prefix, such as GX7), Map (an embedded `docs/map/index.html` with the approximate map and eras, the connections diagram, and verses by place), Timeline (four views behind a toggle: Events, Leaders, Peoples, and Books, each filterable by era), People (lineages, one family at a time with a picker and name search, drawn as family trees; record keepers; and every individual, with the verses that name or imply each one), and About (method, original headings, and a link to contribute). The five header cards link to tests, consistent tests, the open tension, the Map, and People. To view locally, serve a folder that contains `docs` as `bom` (for example, `mkdir -p /tmp/site && ln -s "$PWD/docs" /tmp/site/bom && cd /tmp/site && python3 -m http.server`) and open `/bom/`.
+`docs/index.html` is the whole site: Overview (headline findings), Tests (geography tests carry a "G" prefix, such as GX7), Map (an embedded `docs/map/index.html` with the approximate map and eras, the connections diagram, all locations, and verses by place), Timeline (four views behind a toggle: Events, Leaders, Peoples, and Books, each filterable by era), People (lineages, one family at a time with a picker and name search, drawn as family trees; record keepers; and every individual, with the verses that name or imply each one), and About (method, original headings, and a link to contribute). The five header cards link to tests, consistent tests, the open tension, the Map, and People. To view locally, serve a folder that contains `docs` as `bom` (for example, `mkdir -p /tmp/site && ln -s "$PWD/docs" /tmp/site/bom && cd /tmp/site && python3 -m http.server`) and open `/bom/`.
 
 ## Rebuilding
 

@@ -193,29 +193,60 @@ PAT = {
  'corihor': r"land of Corihor|valley of Corihor", 'shurr': r"valley of Shurr", 'comnor': r"hill Comnor", 'agosh': r"Agosh",
  'riplah': r"Riplah", 'siron': r"\bSiron\b", 'akish': r"wilderness of Akish",
 }
-DIRW = re.compile(r"\b(north|south|east|west|northward|southward|eastward|westward|northern|southern|eastern|western)\b", re.I)
-REL = re.compile(r"\b(borders?|bordering|near|nearer|by the (?:sea|river|seashore|waters)|seashore|narrow|round about|beyond|between|joining|joined|toward|towards|head of)\b", re.I)
-MOVE = re.compile(r"\b(went|go|gone|going|come|came|marched?|fled|flee|departed|journey\w*|traveled|returned|carried|brought|sent|retreated|pursued|encamp\w*|pitch\w*)\b", re.I)
+DIRW = re.compile(r"\b(north|south|east|west|northward|southward|eastward|westward|northern|southern|eastern|western)\b|\b(?:above|below) (?:the )?(?:land|city|valley|waters|hill|wilderness)\b", re.I)
+REL = re.compile(r"\b(borders?|bordering|near|nearer|by the (?:sea|river|seashore|waters|hill)|seashore|narrow|round about|beyond|between|joining|joined|toward|towards|head of)\b", re.I)
+MOVE = re.compile(r"\b(went|go|gone|going|goest|come|came|cometh|march\w*|fled|flee|fleeing|depart\w*|journey\w*|travel\w*|return\w*|carried|brought|sent|retreat\w*|pursu\w*|encamp\w*|pitch\w*|driv\w*|drove|conducted|led|lead|left|leave|enter\w*|passed|crossed|escaped?|arrived?|thence)\b", re.I)
+MOVE_TO = re.compile(r"\b(to|into|unto|towards?|over|out of|from|against|through|thence)\b", re.I)
 UPDN = re.compile(r"\b(up|down)\b", re.I)
 DAYS = re.compile(r"\b(days?|journey|years? in the wilderness)\b", re.I)
-index = collections.defaultdict(list)
-def book_ch(key):
-    b, rest = key.rsplit(' ', 1); c, v = rest.split(':'); return b, int(c), int(v)
-for key, t in VT.items():
-    tt = t.replace('came to pass', '').replace('come to pass', '')
+# Phrases with "up" or "come" that are not about places: prayers and blood rising to God, lifting up heads, stirring people up.
+IDIOM = re.compile(r"\b(?:come|came|cometh) up (?:unto|before) (?:me|the Lord|God|heaven)|\bup unto (?:heaven|God|the Lord|me)\b|\blift(?:ed)? up\b|\bstir(?:red)? (?:them |him |the people )?up\b|\bg[ai]ve up\b|\b(?:came|come) to pass\b", re.I)
+NAMING = re.compile(r"\b(call|called|name)\b")
+# Verses whose cue the word test misses but a reader sees: a land "of many waters" around Cumorah, a land claimed
+# from a neighbor, lands seen from King Noah's tower, and Ammon setting out for the prison at Middoni.
+CUE_KEEP = {('many_waters', 'MORMON 6:4'): ['rel'], ('lehi_c', 'ALMA 50:26'): ['rel'],
+            ('shilom', 'MOSIAH 11:12'): ['rel'], ('shemlon', 'MOSIAH 11:12'): ['rel'], ('middoni', 'ALMA 20:3'): ['move']}
+def cue_tags(tt):
+    tt = IDIOM.sub('', tt)
     tags = []
     if DIRW.search(tt): tags.append('dir')
     if REL.search(tt): tags.append('rel')
     if DAYS.search(tt) and re.search(r"journey|traveled|marched|space of|days", tt, re.I): tags.append('dist')
-    if UPDN.search(tt) and MOVE.search(tt): tags.append('move')
-    elif MOVE.search(tt) and re.search(r"\b(into|unto|towards?|over|out of)\b", tt): tags.append('move')
-    if not tags: continue
-    b, c, v = book_ch(key)
+    if MOVE.search(tt) and (UPDN.search(tt) or MOVE_TO.search(tt)) or re.search(r"\bpitch\w* (?:their |his |our )?tents\b", tt, re.I): tags.append('move')
+    return tags
+# The verse links (built by build_people.py) sort each name into a person or a place.
+try:
+    LINKS = json.load(open('docs/data/links.json'))
+except FileNotFoundError:
+    LINKS = {}
+PLACE_TOK = {}
+try:
+    PLACE_TOK = json.load(open('docs/data/names.json'))['places']
+except FileNotFoundError:
+    pass
+index = collections.defaultdict(list)
+def book_ch(key):
+    b, rest = key.rsplit(' ', 1); c, v = rest.split(':'); return b, int(c), int(v)
+# A verse counts for a place only when a direction, border, distance, or movement word sits in the same clause as the
+# place's name (or the next clause, where the clause only names the place), and the name stands for the place, not a person.
+for key, t in VT.items():
+    segs = [(m.start(), m.end()) for m in re.finditer(r"[^.;:?!]+", t)]
+    L = LINKS.get(key, [])
     for nid, pat in PAT.items():
-        if re.search(pat, t):
-            # location-word hits for generic direction nodes need an explicit direction signal
-            if nid in ('land_north', 'land_south') and 'dir' not in tags: continue
-            index[nid].append((key, tags))
+        hits = list(re.finditer(pat, t))
+        if not hits: continue
+        if nid in PLACE_TOK:
+            hits = [m for m in hits if not any(s[2] == 'p' and s[0] < m.end() and m.start() < s[1] for s in L)]
+        tags = set()
+        for m in hits:
+            for j, (a, b) in enumerate(segs):
+                if not (a <= m.start() < b): continue
+                here = cue_tags(t[a:b]); tags.update(here)
+                if not here and NAMING.search(t[a:b]):
+                    tags.update(cue_tags(t[segs[max(0, j - 1)][0]:segs[min(len(segs) - 1, j + 1)][1]]))
+        if nid in ('land_north', 'land_south') and 'dir' not in tags: continue
+        if (nid, key) in CUE_KEEP: tags.update(CUE_KEEP[(nid, key)])
+        if tags: index[nid].append((key, [x for x in ('dir', 'rel', 'dist', 'move') if x in tags]))
 # custom: Lamanite Jerusalem (Alma 21-24) and Old World Bountiful/Jerusalem
 for key, t in VT.items():
     b, c, v = book_ch(key)

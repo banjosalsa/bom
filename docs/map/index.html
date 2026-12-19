@@ -163,6 +163,33 @@ header{display:none!important}#v-home,#v-tests,#v-about{display:none!important}
 nav{padding:0 12px}
 nav .sm{display:none}
 @media (max-width:640px){nav{padding:0 2px;gap:0}nav button{padding:10px 9px;font-size:13px}nav .lg{display:none}nav .sm{display:inline}}
+/* All Locations: an A to Z list of every place, like the Individuals list on the People tab */
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:5px 11px;font:500 13px var(--font-body);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.lpick{padding:12px 14px;margin:12px 0 14px}
+.lpick input{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px}
+.card.ilist{padding:4px 0}
+.iletter{font:600 12px var(--font-mono);color:var(--muted);padding:12px 16px 4px;border-bottom:1px solid var(--line)}
+.ip{border-bottom:1px solid var(--line)}.ip:last-child{border-bottom:0}
+.iph{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;text-align:left;background:none;border:0;padding:10px 16px;cursor:pointer;color:var(--ink);font:inherit}
+.iph:hover{background:var(--bg)}
+.ipn{font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:8px}.ipc{font:500 11.5px var(--font-mono);color:var(--accent);align-self:center;white-space:nowrap}
+.ipd{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.ipb{padding:4px 16px 14px}
+.iact{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.iact .chip{font-family:var(--font-body);font-size:12.5px;padding:3px 10px;margin:0}
+.igrp h4{font-size:13px;margin:12px 0 6px;color:var(--ink);font-family:var(--font-body)}
+.ifnote{font-size:12px;color:var(--muted);margin:-2px 0 6px}
+.ibk{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:5px}
+.ibn{font-size:12px;color:var(--muted);margin-right:4px;min-width:78px}
+.ir{font:500 11.5px var(--font-mono);padding:2px 6px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--accent);cursor:pointer}
+.ir.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.arel{margin:0 0 6px;padding-left:18px}.arel li{margin:6px 0}.arel .note{display:block;color:var(--muted);font-size:12.5px}.arel .ibk{margin-top:3px}
+.plk{background:none;border:0;padding:0;font:inherit;color:var(--accent);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.v .selfp{font-weight:600;background:var(--accent-soft);border-radius:3px;box-shadow:0 0 0 2px var(--accent-soft)}
+a.plp{color:inherit;text-decoration:underline dotted;text-underline-offset:2px}
+@media (max-width:640px){.iph{grid-template-columns:1fr}.ipc{justify-self:start}.ibn{min-width:100%}}
 </style>
 </head>
 <body>
@@ -176,6 +203,7 @@ nav .sm{display:none}
 <nav role="tablist" id="tabs">
   <button role="tab" aria-selected="true" data-v="map"><span class="lg">Approximate Map and Eras</span><span class="sm">Map and Eras</span></button>
   <button role="tab" aria-selected="false" data-v="graph"><span class="lg">Connections Diagram</span><span class="sm">Connections</span></button>
+  <button role="tab" aria-selected="false" data-v="all"><span class="lg">All Locations</span><span class="sm">Places</span></button>
   <button role="tab" aria-selected="false" data-v="loc"><span class="lg">Verses by Place</span><span class="sm">Verses</span></button>
 </nav>
 <main>
@@ -199,6 +227,7 @@ nav .sm{display:none}
     </div>
     <aside class="evid" id="evid-map"></aside>
   </section>
+  <section class="view" id="v-all"><div class="pad"><div class="wrap" id="all-body"></div></div></section>
   <section class="view" id="v-loc"><div class="pad"><div class="wrap" id="loc-body"></div></div></section>
   <section class="view" id="v-tests"><div class="pad"><div class="wrap" id="tests-body"></div></div></section>
   <section class="view" id="v-about"><div class="pad"><div class="wrap" id="about-body"></div></div></section>
@@ -227,6 +256,7 @@ function edgeTitle(e){
 fetch('../data/geo_out.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
   D=d; d.nodes.forEach(function(n){NODE[n.id]=n;}); EDGES=d.edges; REG=d.regions;
   tiles(); buildHome(); buildGraph(); buildMap(); buildLoc(); buildTests(); buildAbout(); route();
+  window.goPlace=goPlace;
   function goPlace(id){show('map'); var E=M.era>0?D.map.eras[M.era-1]:null; if(E&&E.show.indexOf(id)<0){document.getElementById('tl').value=0; setEra(0);} selectNode(id);}
   var pq=new URLSearchParams(location.search).get('place'); if(pq&&NODE[pq]) goPlace(pq);
   window.addEventListener('message',function(e){if(e.data&&e.data.place&&NODE[e.data.place]) goPlace(e.data.place);});
@@ -256,8 +286,9 @@ function show(v){
   if(v==='graph'&&G.sim&&!G.fit){ var gn=document.getElementById('svg-graph'), gw=gn.clientWidth, gh=gn.clientHeight;
     if(gw&&gh){ G.fit=true; G.sim.force('center',d3.forceCenter(gw/2,gh/2)).force('x',d3.forceX(gw/2)/*fx*/.strength(.09*Math.min(1.4,Math.max(.7,gh/gw)))).force('y',d3.forceY(gh/2).strength(.05)); G.sim.alpha(0.9).restart(); setTimeout(fitGraph,2800); } }
   else if(v==='graph'&&G.sim) G.sim.alpha(0.01).restart();
+  if(v==='all') buildAll();
 }
-var VIEWS=['map','graph','loc'];
+var VIEWS=['map','graph','all','loc'];
 function route(){var h=location.hash.slice(1); show(VIEWS.indexOf(h)>=0?h:'map');}
 function go(spec){
   var p=String(spec).split(':');
@@ -276,6 +307,7 @@ function nodeEvidence(id, host){
   var n=NODE[id]; host.innerHTML='';
   host.appendChild(el('h2','',esc(n.label)));
   host.appendChild(el('div','sub','<span class="sw" style="display:inline-block;background:'+REG[n.region].color+';vertical-align:-1px"></span> '+esc(REG[n.region].name)+' · '+esc(n.kind)));
+  var aj=el('button','chip','See Every Verse for This Place →'); aj.type='button'; aj.style.margin='0 0 8px'; aj.addEventListener('click',function(){openAll(id);}); host.appendChild(aj);
   var rels=EDGES.filter(function(e){return e.a===id||e.b===id;});
   if(!rels.length) host.appendChild(el('p','hint','No stated links for this place; see the verses below.'));
   // links that rest on exactly the same verses share one card, so a verse is quoted once
@@ -679,7 +711,7 @@ function cueKey(){
 function buildLoc(){
   var host=document.getElementById('loc-body'); host.innerHTML='';
   host.appendChild(el('h2','','Verses by Place'));
-  host.appendChild(el('p','hint','Each place lists its curated relations first, then every verse in the text that names it alongside a direction, distance, border, or movement cue.'));
+  host.appendChild(el('p','hint','Each place lists its curated relations first, then every verse where its name shares a clause with a direction, distance, border, or movement word. For every verse that names a place, open All Locations.'));
   host.appendChild(cueKey());
   var q=el('input'); q.type='search'; q.placeholder='Filter places…'; q.id='loc-q'; q.setAttribute('aria-label','Filter places'); q.style.cssText='width:100%;max-width:340px;padding:7px 9px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink);font:inherit;margin:8px 0 4px';
   host.appendChild(q);
@@ -689,7 +721,7 @@ function buildLoc(){
     var items=D.nodes.filter(function(n){return n.region===rk;});
     items.forEach(function(n){
       var rels=EDGES.filter(function(e){return e.a===n.id||e.b===n.id;}), ix=D.index[n.id]||[];
-      var d=el('details','loc'); d.dataset.name=n.label.toLowerCase();
+      var d=el('details','loc'); d.dataset.name=n.label.toLowerCase(); d.id='loc-'+n.id;
       d.innerHTML='<summary><i class="sw" style="background:'+REG[rk].color+'"></i>'+esc(n.label)+'<span class="n">'+rels.length+' relations · '+ix.length+' verses</span></summary>';
       var inn=el('div','in'); d.appendChild(inn);
       var built=false;
@@ -702,6 +734,106 @@ function buildLoc(){
     });
   });
   q.addEventListener('input',function(){var s=q.value.toLowerCase(); secs.forEach(function(x){x.d.style.display=(!s||x.d.dataset.name.indexOf(s)>=0)?'':'none';});});
+}
+
+/* ---------- All Locations ---------- */
+var AL={P:null,VL:null,TXT:null,era:'all',wait:null};
+var KIND={city:'City',land:'Land',place:'Place',sea:'Sea',feature:'Feature',valley:'Valley',hill:'Hill',river:'River'};
+function plKey(label){return label.replace(/^(Land \/ city of |Land of the |Land of |Land |City of |Hill |Valley of |River |Wilderness of |Waters of |Plains of )(?=[A-Z])/,'').toLowerCase();}
+function buildAll(){
+  if(AL.wait) return AL.wait;
+  var host=document.getElementById('all-body'); host.innerHTML='<p class="hint">Loading…</p>';
+  AL.wait=Promise.all([fetch('../data/links.json').then(function(r){return r.json();}),fetch('../data/text.json').then(function(r){return r.json();}),fetch('../data/names.json').then(function(r){return r.json();}).catch(function(){return null;})]).then(function(a){
+    AL.VL=a[0]; AL.TXT=a[1]; var NM=a[2], ORD={}; Object.keys(AL.TXT).forEach(function(r,i){ORD[r]=i;});
+    var named={}; Object.keys(AL.VL).forEach(function(r){AL.VL[r].forEach(function(x){if(x[2]==='l'){(named[x[3]]=named[x[3]]||{})[r]=1;}});});
+    var eras={}; D.map.eras.forEach(function(E){E.show.forEach(function(id){(eras[id]=eras[id]||[]).push(E);});});
+    var byOrd=function(x,y){return (x in ORD?ORD[x]:1e9)-(y in ORD?ORD[y]:1e9);};
+    AL.P=D.nodes.map(function(n){
+      var nm=Object.keys(named[n.id]||{}).sort(byOrd), has={}; nm.forEach(function(r){has[r]=1;});
+      var rels=EDGES.filter(function(e){return e.a===n.id||e.b===n.id;}), more={};
+      (D.index[n.id]||[]).forEach(function(p){if(!has[p[0]]) more[p[0]]=1;});
+      rels.forEach(function(e){e.v.forEach(function(r){if(!has[r]) more[r]=1;});});
+      return {n:n,named:nm,more:Object.keys(more).sort(byOrd),rels:rels,eras:eras[n.id]||[],toks:(NM&&NM.places[n.id])||[],key:plKey(n.label)};
+    }).sort(function(a,b){return a.key<b.key?-1:a.key>b.key?1:0;});
+    host.innerHTML='<h2>All Locations</h2><p class="hint">All '+AL.P.length+' places in the Book of Mormon, from A to Z. Tap a place to see every verse that names it, the verses that locate it another way (such as “the sea west”), and its links to other places. Verses by Place groups the same places by region.</p>'+
+      '<div class="card lpick"><input type="search" id="all-q" placeholder="Find a place, such as Manti" aria-label="Find a place"><div class="seg" id="all-era"><button data-e="all" aria-pressed="true">All Eras</button>'+D.map.eras.map(function(E){return '<button data-e="'+E.id+'" aria-pressed="false">'+esc(E.label)+'</button>';}).join('')+'</div></div><div id="all-list" class="card ilist"></div>';
+    document.getElementById('all-q').addEventListener('input',drawAll);
+    document.querySelectorAll('#all-era button').forEach(function(b){b.addEventListener('click',function(){AL.era=b.dataset.e; document.querySelectorAll('#all-era button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));}); drawAll();});});
+    drawAll();
+  }).catch(function(e){host.innerHTML='<p class="hint">The page could not load the verse files: '+esc(e.message)+'</p>'; AL.wait=null;});
+  return AL.wait;
+}
+function plural(k,w){return k+' '+w+(k===1?'':'s');}
+function drawAll(){
+  var q=document.getElementById('all-q').value.trim().toLowerCase();
+  var L=AL.P.filter(function(p){
+    if(AL.era!=='all'&&!p.eras.some(function(E){return E.id===AL.era;})) return false;
+    if(!q) return true;
+    return p.n.label.toLowerCase().indexOf(q)>=0||p.toks.some(function(t){return t.toLowerCase().indexOf(q)>=0;})||REG[p.n.region].name.toLowerCase().indexOf(q)>=0;
+  });
+  var h='',cur='';
+  L.forEach(function(p){var n=p.n,l=p.key.charAt(0).toUpperCase();
+    if(l!==cur&&!q){cur=l; h+='<div class="iletter">'+l+'</div>';}
+    var c=[]; if(p.named.length) c.push(p.named.length+' named'); if(p.more.length) c.push(p.named.length?p.more.length+' more':plural(p.more.length,'verse')); c.push(plural(p.rels.length,'link'));
+    var d=[KIND[n.kind]||n.kind,REG[n.region].name]; if(p.eras.length) d.push(p.eras.map(function(E){return E.label;}).join(', '));
+    h+='<div class="ip" data-id="'+n.id+'"><button class="iph" aria-expanded="false"><span class="ipn"><i class="sw" style="background:'+REG[n.region].color+'"></i>'+esc(n.label)+'</span><span class="ipc">'+c.join(' · ')+'</span><span class="ipd">'+esc(d.join(' · '))+'</span></button><div class="ipb" hidden></div></div>';
+  });
+  var box=document.getElementById('all-list'); box.innerHTML=h||'<p class="hint" style="padding:12px 16px">No place matches.</p>';
+  box.querySelectorAll('.iph').forEach(function(b){b.addEventListener('click',function(){
+    var body=b.nextElementSibling, open=body.hidden; body.hidden=!open; b.setAttribute('aria-expanded',String(open));
+    if(open&&!body.dataset.done){body.dataset.done=1; fillPlace(body,b.parentElement.dataset.id);}
+  });});
+  if(L.length===1) box.querySelector('.iph').click();
+}
+function refChips(refs){var by={},order=[];
+  refs.forEach(function(r){var b=r.replace(/ \d+:\d+(-\d+)?$/,''); if(!by[b]){by[b]=[];order.push(b);} by[b].push(r);});
+  return order.map(function(b){return '<div class="ibk"><span class="ibn">'+esc(refCase(b+' 1:1').replace(/ 1:1$/,''))+'</span>'+by[b].map(function(r){return '<button class="ir" data-r="'+r+'">'+r.match(/\d+:\d+(-\d+)?$/)[0]+'</button>';}).join('')+'</div>';}).join('');}
+function fillPlace(body,id){
+  var p=AL.P.filter(function(x){return x.n.id===id;})[0], h='<div class="iact"><button type="button" class="chip" data-act="map">Show on the Map</button>'+((D.index[id]||[]).length||p.rels.length?'<button type="button" class="chip" data-act="loc">Open in Verses by Place</button>':'')+'</div>';
+  if(p.named.length) h+='<div class="igrp"><h4>Named in '+plural(p.named.length,'Verse')+'</h4>'+refChips(p.named)+'</div>';
+  if(p.more.length) h+='<div class="igrp"><h4>'+(p.named.length?'Located Another Way in '+plural(p.more.length,'More Verse'):'Located in '+plural(p.more.length,'Verse'))+'</h4><p class="ifnote">These verses place it without using its name, or back up one of its links.</p>'+refChips(p.more)+'</div>';
+  if(p.rels.length) h+='<div class="igrp"><h4>'+plural(p.rels.length,'Link')+' to Other Places</h4><ul class="arel">'+p.rels.map(function(e){
+      var nm=function(k){return k===id?esc(NODE[k].label):'<button type="button" class="plk" data-id="'+k+'">'+esc(NODE[k].label)+'</button>';};
+      var t=e.rel==='days'?nm(e.a)+' to '+nm(e.b)+': '+daysLabel(e):nm(e.a)+' '+REL_NAME[e.rel]+' '+nm(e.b);
+      var tag=e.rel==='tension'?' <span class="tag bad">tension</span>':(e.st==='inferred'?' <span class="tag inf">implied</span>':'');
+      return '<li><b>'+t+'</b>'+tag+(e.note?'<span class="note">'+esc(e.note)+'</span>':'')+refChips(e.v)+'</li>';}).join('')+'</ul></div>';
+  if(!p.named.length&&!p.more.length&&!p.rels.length) h+='<p class="hint">The text gives no verses for this place on its own.</p>';
+  body.innerHTML=h;
+  body.querySelector('[data-act="map"]').addEventListener('click',function(){window.goPlace(id);});
+  var lb=body.querySelector('[data-act="loc"]'); if(lb) lb.addEventListener('click',function(){openLoc(id);});
+  body.addEventListener('click',function(ev){
+    var k=ev.target.closest('.plk'); if(k&&!k.closest('.v')){openAll(k.dataset.id); return;}
+    var b=ev.target.closest('.ir'); if(!b) return;
+    if(b._v){b._v.remove(); b._v=null; b.classList.remove('on'); return;}
+    b.classList.add('on'); var r=b.dataset.r, row=b.closest('.ibk'), at=row;
+    while(at.nextElementSibling&&at.nextElementSibling.classList.contains('v')) at=at.nextElementSibling;
+    var v=el('div','v','<b>'+vlink(r,esc(refCase(r)))+'</b><span>'+placeText(r,id)+'</span>'); at.insertAdjacentElement('afterend',v); b._v=v;
+    v.querySelectorAll('.plk').forEach(function(x){x.addEventListener('click',function(){openAll(x.dataset.id);});});
+  });
+}
+function placeText(r,self){
+  var txt=AL.TXT[r]; if(txt==null) return esc(D.verses[r]||'');
+  var S=AL.VL[r]||[], h='', i=0;
+  S.forEach(function(x){if(x[0]<i) return; var w=esc(txt.slice(x[0],x[1])); h+=esc(txt.slice(i,x[0]));
+    if(x[2]==='l') h+=x[3]===self?'<span class="selfp">'+w+'</span>':(NODE[x[3]]?'<button type="button" class="plk" data-id="'+x[3]+'" title="Open '+esc(NODE[x[3]].label)+'">'+w+'</button>':w);
+    else h+='<a class="plp" href="/bom/#person='+encodeURIComponent(x[3])+'" target="_top" title="See '+esc(x[3])+' on the People tab">'+w+'</a>';
+    i=x[1];});
+  return h+esc(txt.slice(i));
+}
+function openAll(id){
+  show('all');
+  buildAll().then(function(){
+    AL.era='all'; document.querySelectorAll('#all-era button').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.e==='all'));});
+    document.getElementById('all-q').value=''; drawAll();
+    var row=document.querySelector('#all-list .ip[data-id="'+id+'"]'); if(!row) return;
+    var b=row.querySelector('.iph'); if(b.getAttribute('aria-expanded')!=='true') b.click();
+    row.scrollIntoView({behavior:'smooth',block:'start'}); row.classList.add('flash'); setTimeout(function(){row.classList.remove('flash');},1600);
+  });
+}
+function openLoc(id){
+  show('loc'); var q=document.getElementById('loc-q'); if(q.value){q.value=''; q.dispatchEvent(new Event('input'));}
+  var d=document.getElementById('loc-'+id); if(!d) return; d.open=true;
+  setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'start'}); d.classList.add('flash'); setTimeout(function(){d.classList.remove('flash');},1600);},30);
 }
 
 /* ---------- Tests ---------- */
