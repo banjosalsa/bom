@@ -43,21 +43,26 @@ POS = {
  'nahom': (-165, 400), 'bounty_ow': (-70, 470), 'irreantum': (-40, 525),
  # ---------- Jaredite origins inset ----------
  'nimrod': (-275, 640), 'moriancumer': (-120, 655),
+ # ---------- places found by the full reading ----------
+ 'river_laman': (-250, 210), 'inheritance': (-165, 125), 'tower': (-275, 725), 'shelem': (-95, 605), 'nehor': (395, 372), 'ephraim': (368, 350), 'lib_city': (466, 476), 'lib_shore': (300, 402), 'zeniff_camp': (540, 1012), 'back_pass': (584, 1068), 'sebus': (762, 1132), 'ani_anti': (640, 1095), 'midian': (780, 1080), 'melek_wild': (300, 790), 'valley_w': (468, 868), 'valley_e': (556, 872), 'manti_wild': (388, 932), 'plains_mb': (762, 590), 'mulek_wild': (790, 614), 'plains_nephihah': (735, 915), 'city_beyond': (140, 935), 'sea_north': (600, 14), 'sea_south': (520, 1192),
 }
+
+# Places the text names but does not tie to any place on the map. The map does not draw them.
+UNPLACED = ['gilgal_v', 'heshlon', 'lemuel_c', 'shimnilom', 'onidah', 'antipas', 'antipas_v', 'hill_manti', 'moronihah_c', 'gilgal_c', 'onihah', 'mocum', 'gadiandi', 'gadiomnah', 'jacob_c', 'gimgimno', 'laman_c', 'josh', 'gad', 'kishkumen_c']
 
 # How each place is drawn.  city = ball; land = region only (no ball); hill, valley, place = small marker;
 # water = sea/lake/river label; feature = strip/neck/wilderness label; macro = land northward/southward label.
 MARK = {
- 'city': ['zarahemla','nephi','bountiful','desolation','gideon','manti','moroni_c','nephihah','lehi_c','morianton','omner','gid',
+ 'city': ['lib_city','lemuel_c','shimnilom','city_beyond','moronihah_c','gilgal_c','onihah','mocum','gadiandi','gadiomnah','jacob_c','gimgimno','laman_c','josh','gad','kishkumen_c','zarahemla','nephi','bountiful','desolation','gideon','manti','moroni_c','nephihah','lehi_c','morianton','omner','gid',
           'mulek_c','aaron','ammonihah','noah_l','judea','antiparah','cumeni','zeezrom','jeru_l','jashon','shem','angola','boaz',
           'jordan','teancum_c','jeru_ow','jacobugath'],
- 'land': ['melek','jershon','antionum','sidom','minon','shilom','shemlon','helam','amulon','ishmael','middoni','antum','joshua',
+ 'land': ['nehor','melek','jershon','antionum','sidom','minon','shilom','shemlon','helam','amulon','ishmael','middoni','antum','joshua',
           'david','moron','mormon','siron'],
- 'hill': ['amnihu','hill_shilom','shim','cumorah','comnor','riplah'],
- 'valley': ['valley_alma','nimrod','shurr','corihor','lemuel_ow'],
- 'place': ['hagoth','mulek_landing','promised','ablom','ogath','agosh','moriancumer','jar_landing','shazer','nahom','bounty_ow','jar_east_shore'],
- 'water': ['sidon','sidon_head','east_sea','west_sea','ripliancum','irreantum','redsea','many_waters'],
- 'feature': ['strip','neck','hermounts','east_wild','south_wild','bones_land','akish'],
+ 'hill': ['shelem','ephraim','antipas','hill_manti','amnihu','hill_shilom','shim','cumorah','comnor','riplah'],
+ 'valley': ['gilgal_v','antipas_v','valley_w','valley_e','valley_alma','nimrod','shurr','corihor','lemuel_ow'],
+ 'place': ['inheritance','tower','lib_shore','heshlon','zeniff_camp','back_pass','sebus','ani_anti','midian','onidah','plains_mb','plains_nephihah','hagoth','mulek_landing','promised','ablom','ogath','agosh','moriancumer','jar_landing','shazer','nahom','bounty_ow','jar_east_shore'],
+ 'water': ['river_laman','sea_north','sea_south','sidon','sidon_head','east_sea','west_sea','ripliancum','irreantum','redsea','many_waters'],
+ 'feature': ['melek_wild','manti_wild','mulek_wild','strip','neck','hermounts','east_wild','south_wild','bones_land','akish'],
  'macro': ['land_north','land_south'],
 }
 
@@ -128,7 +133,7 @@ SIDES = {'nephite':'Nephite', 'lamanite':'Lamanite', 'jaredite':'Jaredite', 'mul
 # M_north / M_south tint the two halves of the landmass.
 ERAS = [
  dict(id='jared', label='Jaredites', when='Ether: from the tower to Coriantumr',
-  show=['nimrod','moriancumer','jar_landing','moron','corihor','shurr','comnor','agosh','akish','jar_east_shore','ablom','ripliancum','ogath','cumorah',
+  show=['tower','shelem','nehor','ephraim','lib_city','lib_shore','gilgal_v','heshlon','nimrod','moriancumer','jar_landing','moron','corihor','shurr','comnor','agosh','akish','jar_east_shore','ablom','ripliancum','ogath','cumorah',
         'shim','neck','land_north','land_south','many_waters','desolation','east_sea','west_sea'],
   control={'M_north':'jaredite','M_south':'wild','r_moron':'jaredite','r_corihor':'jaredite','r_cumorah':'jaredite','r_akish':'wild'},
   notes=[("Barges from the seashore at Moriancumer: 344 days on the water", ['ETHER 2:13','ETHER 6:11']),
@@ -141,7 +146,7 @@ ERAS = [
          dict(nodes=['agosh','jar_east_shore','corihor','comnor','ripliancum'], label="Coriantumr's last war", refs=['ETHER 14:26','ETHER 14:27','ETHER 14:28','ETHER 15:8']),
          dict(nodes=['ripliancum','ogath','cumorah'], label='Shiz flees south; last battle', refs=['ETHER 15:10','ETHER 15:11'])]),
  dict(id='lehi', label='Lehi & Nephi', when='1–2 Nephi: about 600 years before Christ (1 Nephi 10:4)',
-  show=['jeru_ow','lemuel_ow','redsea','shazer','nahom','bounty_ow','irreantum','promised','nephi','mulek_landing','zarahemla',
+  show=['river_laman','inheritance','jeru_ow','lemuel_ow','redsea','shazer','nahom','bounty_ow','irreantum','promised','nephi','mulek_landing','zarahemla',
         'land_north','land_south','east_sea','west_sea','neck','bones_land'],
   control={'r_first':'lamanite','r_lehinephi':'nephite','r_zar':'mulekite'},
   notes=[("Old World route: three days to a valley by a river into the Red Sea, four days south-southeast to Shazer, on to Nahom, then nearly east to Bountiful", ['1 NEPHI 2:6','1 NEPHI 2:8','1 NEPHI 16:13','1 NEPHI 16:34','1 NEPHI 17:1','1 NEPHI 17:5']),
@@ -154,7 +159,7 @@ ERAS = [
          dict(nodes=['promised','nephi'], label="Nephi's flight", refs=['2 NEPHI 5:7']),
          dict(nodes=['mulek_landing','zarahemla'], label='Mulekites move south', refs=['ALMA 22:31'])]),
  dict(id='mosiah', label='Mosiah & Zeniff', when='Omni–Mosiah',
-  show=['nephi','shilom','hill_shilom','shemlon','mormon','helam','valley_alma','amulon','zarahemla','bones_land','many_waters',
+  show=['zeniff_camp','back_pass','nephi','shilom','hill_shilom','shemlon','mormon','helam','valley_alma','amulon','zarahemla','bones_land','many_waters',
         'strip','land_north','land_south','east_sea','west_sea','neck'],
   control={'r_zar':'nephite','r_nephi_land':'lamanite','r_lehinephi':'contested','r_shemlon':'lamanite','r_mormon':'nephite',
            'r_helam':'contested','r_amulon':'lamanite'},
@@ -169,7 +174,7 @@ ERAS = [
          dict(nodes=['zarahemla','hill_shilom'], label="Ammon's 40 days (lost)", refs=['MOSIAH 7:4']),
          dict(nodes=['nephi','bones_land'], label="Limhi's scouts (lost)", refs=['MOSIAH 8:8'], dashed=True)]),
  dict(id='alma', label='Alma', when='Judges, years 1–18 (Alma 1–45)',
-  show=['zarahemla','sidon','sidon_head','gideon','amnihu','minon','hermounts','melek','ammonihah','noah_l','sidom','manti',
+  show=['sebus','ani_anti','midian','lemuel_c','shimnilom','hill_manti','melek_wild','valley_w','valley_e','zarahemla','sidon','sidon_head','gideon','amnihu','minon','hermounts','melek','ammonihah','noah_l','sidom','manti',
         'south_wild','riplah','siron','strip','jershon','antionum','bountiful','desolation','east_wild','nephi','ishmael','middoni','jeru_l',
         'mormon','shilom','shemlon','helam','amulon','east_sea','west_sea','land_north','land_south','neck','bones_land'],
   control={'r_zar':'nephite','r_gideon':'nephite','r_melek':'nephite','r_ammonihah':'lost','r_noah':'nephite','r_sidom':'nephite',
@@ -189,7 +194,7 @@ ERAS = [
          dict(nodes=['nephi','strip','jershon'], label='Ammonites to Jershon', refs=['ALMA 27:14','ALMA 27:26']),
          dict(nodes=['antionum','south_wild','riplah','manti'], label="Zerahemnah's march", refs=['ALMA 43:22','ALMA 43:24','ALMA 43:35'])]),
  dict(id='moroni', label='Captain Moroni', when='Judges, years 19–36 (Alma 46–62)',
-  show=['zarahemla','sidon','sidon_head','gideon','melek','ammonihah','noah_l','manti','strip','jershon','antionum','bountiful',
+  show=['onidah','antipas','antipas_v','valley_e','manti_wild','plains_mb','mulek_wild','plains_nephihah','city_beyond','zarahemla','sidon','sidon_head','gideon','melek','ammonihah','noah_l','manti','strip','jershon','antionum','bountiful',
         'desolation','neck','east_wild','moroni_c','nephihah','lehi_c','morianton','omner','gid','mulek_c','aaron','judea','antiparah',
         'cumeni','zeezrom','nephi','east_sea','west_sea','land_north','land_south','many_waters'],
   control={'r_zar':'nephite','r_gideon':'nephite','r_melek':'nephite','r_ammonihah':'nephite','r_noah':'nephite','r_manti':'contested',
@@ -205,7 +210,7 @@ ERAS = [
          dict(nodes=['morianton','desolation'], label="Morianton's flight", refs=['ALMA 50:33','ALMA 50:34']),
          dict(nodes=['gideon','zarahemla','nephihah','lehi_c','moroni_c'], label="Moroni's return", refs=['ALMA 62:7','ALMA 62:18','ALMA 62:30','ALMA 62:32'])]),
  dict(id='helaman', label='Helaman to 3 Nephi', when='Judges year 37 to 34 years after the sign of Christ',
-  show=['zarahemla','sidon','bountiful','desolation','neck','hagoth','land_north','land_south','many_waters','moroni_c','jeru_l',
+  show=['sea_north','sea_south','moronihah_c','gilgal_c','onihah','mocum','gadiandi','gadiomnah','jacob_c','gimgimno','laman_c','josh','gad','kishkumen_c','zarahemla','sidon','bountiful','desolation','neck','hagoth','land_north','land_south','many_waters','moroni_c','jeru_l',
         'mormon','gid','mulek_c','east_sea','west_sea','jacobugath','strip'],
   control={'M_north':'nephite','r_zar':'contested','r_bountiful':'nephite','r_desolation':'nephite','r_nephi_land':'lamanite',
            'r_east_wild':'lost'},

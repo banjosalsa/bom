@@ -108,7 +108,7 @@ dy = layers([e for e in ns_all if e[0] in ids and e[1] in ids], ids)
 dx = layers([(lo, hi, *r) for hi, lo, *r in ew_all if hi in ids and lo in ids], ids)  # west -> east
 pos = {}
 # y grows to the north
-reg_anchor = {'nephi': (-0.6, -2.4), 'zar': (-0.2, -0.7), 'east': (1.8, -0.8), 'west': (-2.0, -1.4), 'north': (0.2, 1.0), 'mormon': (0.9, 2.6), 'jared': (-0.9, 2.8)}
+reg_anchor = {'nephi': (-0.6, -2.4), 'zar': (-0.2, -0.7), 'east': (1.8, -0.8), 'west': (-2.0, -1.4), 'north': (0.2, 1.0), 'mormon': (0.9, 2.6), 'jared': (-0.9, 2.8), 'unloc': (2.6, 0.4)}
 for u in ids:
     ax, ay = reg_anchor[nodes[u]['region']]
     pos[u] = [ax + random.uniform(-.6, .6) + 0.25 * dx[u], ay - 0.35 * dy[u] + random.uniform(-.4, .4)]
@@ -209,7 +209,7 @@ DIR_REL = {'N', 'S', 'E', 'W'}
 # ---------- schematic map ----------
 specm = importlib.util.spec_from_file_location('m', 'scripts/map_data.py')
 MD = importlib.util.module_from_spec(specm); specm.loader.exec_module(MD)
-missing_pos = [n for n in nodes if n not in MD.POS]
+missing_pos = [n for n in nodes if n not in MD.POS and n not in MD.UNPLACED]
 marked = {i for v in MD.MARK.values() for i in v}
 print("map: nodes without position", missing_pos, "| unmarked", [n for n in nodes if n not in marked], "| unknown marks", [i for i in marked if i not in nodes])
 def inside(pt, poly):
@@ -218,7 +218,7 @@ def inside(pt, poly):
         x1, y1 = poly[i]; x2, y2 = poly[(i + 1) % len(poly)]
         if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1: c = not c
     return c
-outside = [n for n, p in MD.POS.items() if p[0] >= 0 and not inside(p, MD.COAST) and n not in ('east_sea', 'west_sea')]
+outside = [n for n, p in MD.POS.items() if p[0] >= 0 and not inside(p, MD.COAST) and n not in ('east_sea', 'west_sea', 'sea_north', 'sea_south')]
 print("map: land places outside coastline", outside)
 mviol = []
 for a, rel, b, n, vs, note, st in g.RELS:

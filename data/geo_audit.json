@@ -4,7 +4,8 @@
 [
 "ALMA 51:26",
 [
-"border"
+"border",
+"direction"
 ]
 ],
 [
@@ -232,7 +233,8 @@
 [
 "ALMA 51:26",
 [
-"border"
+"border",
+"direction"
 ]
 ],
 [
@@ -598,7 +600,9 @@
 [
 "ALMA 2:36",
 [
-"border"
+"border",
+"direction",
+"movement"
 ]
 ],
 [
@@ -858,12 +862,6 @@
 ]
 ],
 [
-"ALMA 56:25",
-[
-"movement"
-]
-],
-[
 "ALMA 56:28",
 [
 "movement"
@@ -1058,7 +1056,8 @@
 [
 "HELAMAN 1:27",
 [
-"border"
+"border",
+"movement"
 ]
 ],
 [
@@ -1669,12 +1668,6 @@
 ]
 ],
 [
-"ALMA 49:10",
-[
-"movement"
-]
-],
-[
 "ALMA 49:25",
 [
 "movement"
@@ -2012,7 +2005,8 @@
 [
 "HELAMAN 6:10",
 [
-"direction"
+"direction",
+"movement"
 ]
 ],
 [
@@ -2111,6 +2105,7 @@
 [
 "ALMA 2:20",
 [
+"distance",
 "movement"
 ]
 ],
@@ -2142,6 +2137,7 @@
 [
 "ALMA 17:1",
 [
+"direction",
 "movement"
 ]
 ],
@@ -2279,7 +2275,8 @@
 [
 "ALMA 58:14",
 [
-"border"
+"border",
+"movement"
 ]
 ],
 [
@@ -2447,7 +2444,8 @@
 [
 "HELAMAN 6:10",
 [
-"direction"
+"direction",
+"movement"
 ]
 ],
 [
@@ -2573,7 +2571,8 @@
 [
 "ALMA 50:29",
 [
-"border"
+"border",
+"movement"
 ]
 ],
 [
@@ -2594,7 +2593,8 @@
 [
 "ALMA 22:27",
 [
-"border"
+"border",
+"direction"
 ]
 ],
 [
@@ -2631,13 +2631,15 @@
 [
 "ALMA 50:34",
 [
-"border"
+"border",
+"direction"
 ]
 ],
 [
 "ALMA 52:11",
 [
-"border"
+"border",
+"movement"
 ]
 ],
 [
@@ -2713,7 +2715,8 @@
 [
 "ALMA 22:27",
 [
-"border"
+"border",
+"direction"
 ]
 ],
 [
@@ -2769,7 +2772,8 @@
 [
 "ALMA 50:34",
 [
-"border"
+"border",
+"direction"
 ]
 ],
 [
@@ -2800,12 +2804,14 @@
 [
 "ALMA 52:22",
 [
+"border",
 "movement"
 ]
 ],
 [
 "ALMA 52:23",
 [
+"border",
 "direction",
 "movement"
 ]
@@ -2819,7 +2825,8 @@
 [
 "ALMA 62:32",
 [
-"border"
+"border",
+"movement"
 ]
 ],
 [
@@ -3316,12 +3323,6 @@
 ]
 ],
 [
-"ALMA 43:15",
-[
-"movement"
-]
-],
-[
 "ALMA 43:18",
 [
 "border"
@@ -3439,7 +3440,8 @@
 [
 "ALMA 31:3",
 [
-"border"
+"border",
+"direction"
 ]
 ],
 [
@@ -3532,8 +3534,7 @@
 [
 "ALMA 56:25",
 [
-"border",
-"movement"
+"border"
 ]
 ]
 ],
@@ -3601,6 +3602,7 @@
 "ALMA 16:7",
 [
 "border",
+"direction",
 "movement"
 ]
 ],
@@ -3644,6 +3646,7 @@
 [
 "ALMA 43:40",
 [
+"border",
 "movement"
 ]
 ],
@@ -3668,6 +3671,7 @@
 [
 "ALMA 43:52",
 [
+"border",
 "direction"
 ]
 ],
@@ -3725,6 +3729,7 @@
 [
 "ALMA 43:35",
 [
+"direction",
 "movement"
 ]
 ]
@@ -3752,7 +3757,8 @@
 [
 "ALMA 52:20",
 [
-"border"
+"border",
+"movement"
 ]
 ],
 [
@@ -4275,7 +4281,8 @@
 "ALMA 62:34",
 [
 "border",
-"direction"
+"direction",
+"movement"
 ]
 ],
 [
@@ -4346,14 +4353,14 @@
 [
 "ALMA 51:26",
 [
-"border"
+"border",
+"direction"
 ]
 ],
 [
 "ALMA 56:25",
 [
-"border",
-"movement"
+"border"
 ]
 ],
 [
@@ -4492,7 +4499,8 @@
 [
 "ALMA 51:26",
 [
-"border"
+"border",
+"direction"
 ]
 ]
 ],
@@ -4677,6 +4685,7 @@
 [
 "ETHER 9:3",
 [
+"direction",
 "movement"
 ]
 ],
@@ -4869,6 +4878,7 @@
 "ALMA 16:6",
 [
 "border",
+"direction",
 "movement"
 ]
 ],
@@ -4900,6 +4910,7 @@
 [
 "1 NEPHI 16:14",
 [
+"direction",
 "movement"
 ]
 ]
@@ -4949,7 +4960,8 @@
 [
 "OMNI 1:22",
 [
-"border"
+"border",
+"direction"
 ]
 ],
 [
@@ -5221,6 +5233,394 @@
 "MOSIAH 23:31",
 [
 "movement"
+]
+]
+],
+"river_laman": [
+[
+"1 NEPHI 2:6",
+[
+"border"
+]
+],
+[
+"1 NEPHI 2:8",
+[
+"border"
+]
+],
+[
+"1 NEPHI 2:9",
+[
+"border"
+]
+],
+[
+"1 NEPHI 16:12",
+[
+"movement"
+]
+]
+],
+"inheritance": [
+[
+"1 NEPHI 2:4",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 2:11",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 3:16",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 3:22",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 3:23",
+[
+"movement"
+]
+]
+],
+"tower": [
+[
+"ETHER 1:33",
+[
+"movement"
+]
+]
+],
+"shelem": [
+[
+"ETHER 3:1",
+[
+"movement"
+]
+],
+[
+"ETHER 6:2",
+[
+"movement"
+]
+]
+],
+"nehor": [
+[
+"ETHER 7:4",
+[
+"movement"
+]
+],
+[
+"ETHER 7:5",
+[
+"movement"
+]
+],
+[
+"ETHER 7:9",
+[
+"movement"
+]
+]
+],
+"ephraim": [
+[
+"ETHER 7:9",
+[
+"movement"
+]
+]
+],
+"lib_city": [
+[
+"ETHER 10:20",
+[
+"border"
+]
+]
+],
+"lib_shore": [
+[
+"ETHER 14:12",
+[
+"movement"
+]
+]
+],
+"gilgal_v": [
+[
+"ETHER 13:27",
+[
+"movement"
+]
+],
+[
+"ETHER 13:29",
+[
+"movement"
+]
+]
+],
+"heshlon": [
+[
+"ETHER 13:28",
+[
+"movement"
+]
+]
+],
+"zeniff_camp": [
+[
+"MOSIAH 9:4",
+[
+"border",
+"movement"
+]
+]
+],
+"back_pass": [
+[
+"MOSIAH 22:6",
+[
+"border"
+]
+],
+[
+"MOSIAH 22:7",
+[
+"movement"
+]
+]
+],
+"sebus": [
+[
+"ALMA 17:26",
+[
+"movement"
+]
+],
+[
+"ALMA 17:34",
+[
+"border"
+]
+],
+[
+"ALMA 18:7",
+[
+"border"
+]
+]
+],
+"ani_anti": [
+[
+"ALMA 21:11",
+[
+"movement"
+]
+],
+[
+"ALMA 21:12",
+[
+"movement"
+]
+]
+],
+"midian": [
+[
+"ALMA 24:5",
+[
+"movement"
+]
+]
+],
+"onidah": [
+[
+"ALMA 47:5",
+[
+"movement"
+]
+]
+],
+"antipas": [
+[
+"ALMA 47:10",
+[
+"movement"
+]
+],
+[
+"ALMA 47:12",
+[
+"movement"
+]
+]
+],
+"antipas_v": [
+[
+"ALMA 47:9",
+[
+"border",
+"movement"
+]
+]
+],
+"hill_manti": [
+[
+"ALMA 1:15",
+[
+"movement"
+]
+]
+],
+"melek_wild": [
+[
+"ALMA 8:3",
+[
+"border",
+"direction"
+]
+],
+[
+"ALMA 8:5",
+[
+"border"
+]
+]
+],
+"valley_w": [
+[
+"ALMA 43:27",
+[
+"border",
+"direction",
+"movement"
+]
+],
+[
+"ALMA 43:32",
+[
+"border",
+"direction"
+]
+]
+],
+"valley_e": [
+[
+"ALMA 43:31",
+[
+"border",
+"direction",
+"movement"
+]
+],
+[
+"ALMA 43:35",
+[
+"movement"
+]
+],
+[
+"ALMA 49:16",
+[
+"direction"
+]
+]
+],
+"manti_wild": [
+[
+"ALMA 58:13",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 58:14",
+[
+"border"
+]
+],
+[
+"ALMA 58:18",
+[
+"movement"
+]
+],
+[
+"ALMA 58:19",
+[
+"movement"
+]
+]
+],
+"plains_mb": [
+[
+"ALMA 52:20",
+[
+"border"
+]
+]
+],
+"mulek_wild": [
+[
+"ALMA 52:22",
+[
+"direction",
+"movement"
+]
+]
+],
+"plains_nephihah": [
+[
+"ALMA 62:18",
+[
+"border",
+"movement"
+]
+]
+],
+"city_beyond": [
+[
+"ALMA 56:31",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 56:32",
+[
+"movement"
+]
+]
+],
+"sea_north": [
+[
+"HELAMAN 3:8",
+[
+"direction"
+]
+]
+],
+"sea_south": [
+[
+"HELAMAN 3:8",
+[
+"direction"
 ]
 ]
 ]
@@ -9580,6 +9980,392 @@
 [
 "ETHER 9:9",
 "referred"
+]
+],
+"river_laman": [
+[
+"1 NEPHI 2:6",
+"referred"
+],
+[
+"1 NEPHI 2:8",
+"named"
+],
+[
+"1 NEPHI 2:9",
+"referred"
+],
+[
+"1 NEPHI 16:12",
+"named"
+]
+],
+"inheritance": [
+[
+"1 NEPHI 2:4",
+"named"
+],
+[
+"1 NEPHI 2:11",
+"named"
+],
+[
+"1 NEPHI 3:16",
+"named"
+],
+[
+"1 NEPHI 3:22",
+"named"
+],
+[
+"1 NEPHI 3:23",
+"referred"
+]
+],
+"tower": [
+[
+"ETHER 1:33",
+"named"
+]
+],
+"shelem": [
+[
+"ETHER 3:1",
+"named"
+],
+[
+"ETHER 6:2",
+"referred"
+]
+],
+"nehor": [
+[
+"ETHER 7:4",
+"named"
+],
+[
+"ETHER 7:5",
+"referred"
+],
+[
+"ETHER 7:9",
+"named"
+]
+],
+"ephraim": [
+[
+"ETHER 7:9",
+"named"
+]
+],
+"lib_city": [
+[
+"ETHER 10:20",
+"referred"
+]
+],
+"lib_shore": [
+[
+"ETHER 14:12",
+"referred"
+],
+[
+"ETHER 14:13",
+"referred"
+]
+],
+"gilgal_v": [
+[
+"ETHER 13:27",
+"named"
+],
+[
+"ETHER 13:29",
+"named"
+],
+[
+"ETHER 13:30",
+"named"
+]
+],
+"heshlon": [
+[
+"ETHER 13:28",
+"named"
+],
+[
+"ETHER 13:29",
+"referred"
+]
+],
+"zeniff_camp": [
+[
+"MOSIAH 9:2",
+"referred"
+],
+[
+"MOSIAH 9:4",
+"referred"
+]
+],
+"back_pass": [
+[
+"MOSIAH 22:6",
+"named"
+],
+[
+"MOSIAH 22:7",
+"referred"
+]
+],
+"sebus": [
+[
+"ALMA 17:26",
+"named"
+],
+[
+"ALMA 17:34",
+"named"
+],
+[
+"ALMA 18:7",
+"named"
+]
+],
+"ani_anti": [
+[
+"ALMA 21:11",
+"named"
+],
+[
+"ALMA 21:12",
+"referred"
+]
+],
+"midian": [
+[
+"ALMA 24:5",
+"named"
+]
+],
+"lemuel_c": [
+[
+"ALMA 23:12",
+"named"
+]
+],
+"shimnilom": [
+[
+"ALMA 23:12",
+"named"
+]
+],
+"onidah": [
+[
+"ALMA 47:5",
+"named"
+]
+],
+"antipas": [
+[
+"ALMA 47:7",
+"named"
+],
+[
+"ALMA 47:10",
+"named"
+],
+[
+"ALMA 47:12",
+"referred"
+]
+],
+"antipas_v": [
+[
+"ALMA 47:9",
+"referred"
+]
+],
+"hill_manti": [
+[
+"ALMA 1:15",
+"named"
+]
+],
+"melek_wild": [
+[
+"ALMA 8:3",
+"referred"
+],
+[
+"ALMA 8:5",
+"referred"
+]
+],
+"valley_w": [
+[
+"ALMA 43:27",
+"referred"
+],
+[
+"ALMA 43:32",
+"named"
+]
+],
+"valley_e": [
+[
+"ALMA 43:31",
+"referred"
+],
+[
+"ALMA 43:35",
+"referred"
+],
+[
+"ALMA 49:16",
+"referred"
+]
+],
+"manti_wild": [
+[
+"ALMA 58:13",
+"referred"
+],
+[
+"ALMA 58:14",
+"referred"
+],
+[
+"ALMA 58:18",
+"referred"
+],
+[
+"ALMA 58:19",
+"referred"
+]
+],
+"plains_mb": [
+[
+"ALMA 52:20",
+"referred"
+]
+],
+"mulek_wild": [
+[
+"ALMA 52:22",
+"referred"
+]
+],
+"plains_nephihah": [
+[
+"ALMA 62:18",
+"named"
+],
+[
+"ALMA 62:19",
+"referred"
+]
+],
+"city_beyond": [
+[
+"ALMA 56:31",
+"referred"
+],
+[
+"ALMA 56:32",
+"referred"
+]
+],
+"sea_north": [
+[
+"HELAMAN 3:8",
+"named"
+]
+],
+"sea_south": [
+[
+"HELAMAN 3:8",
+"named"
+]
+],
+"moronihah_c": [
+[
+"3 NEPHI 8:10",
+"named"
+],
+[
+"3 NEPHI 8:25",
+"named"
+],
+[
+"3 NEPHI 9:5",
+"named"
+]
+],
+"gilgal_c": [
+[
+"3 NEPHI 9:6",
+"named"
+]
+],
+"onihah": [
+[
+"3 NEPHI 9:7",
+"named"
+]
+],
+"mocum": [
+[
+"3 NEPHI 9:7",
+"named"
+]
+],
+"gadiandi": [
+[
+"3 NEPHI 9:8",
+"named"
+]
+],
+"gadiomnah": [
+[
+"3 NEPHI 9:8",
+"named"
+]
+],
+"jacob_c": [
+[
+"3 NEPHI 9:8",
+"named"
+]
+],
+"gimgimno": [
+[
+"3 NEPHI 9:8",
+"named"
+]
+],
+"laman_c": [
+[
+"3 NEPHI 9:10",
+"named"
+]
+],
+"josh": [
+[
+"3 NEPHI 9:10",
+"named"
+]
+],
+"gad": [
+[
+"3 NEPHI 9:10",
+"named"
+]
+],
+"kishkumen_c": [
+[
+"3 NEPHI 9:10",
+"named"
 ]
 ]
 },

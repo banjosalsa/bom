@@ -756,7 +756,7 @@ function buildAll(){
       rels.forEach(function(e){e.v.forEach(function(r){if(!has[r]) more[r]=1;});});
       return {n:n,named:nm,more:Object.keys(more).sort(byOrd),rels:rels,eras:eras[n.id]||[],toks:(NM&&NM.places[n.id])||[],key:plKey(n.label)};
     }).sort(function(a,b){return a.key<b.key?-1:a.key>b.key?1:0;});
-    host.innerHTML='<h2>All Locations</h2><p class="hint">All '+AL.P.length+' places in the Book of Mormon, from A to Z. Tap a place to see every verse that names it, the verses that locate it another way (such as “the sea west”), and its links to other places. Verses by Place groups the same places by region.</p>'+
+    host.innerHTML='<h2>All Locations</h2><p class="hint">All '+AL.P.length+' places in the Book of Mormon, from A to Z. Tap a place to see every verse that names it, the verses that point to it another way (such as “the sea west” or “thither”), and its links to other places. Every list comes from a full reading of each chapter. Places the text names but never locates, such as most of the cities destroyed in 3 Nephi 9, appear here but not on the map. Verses by Place groups the same places by region.</p>'+
       '<div class="card lpick"><input type="search" id="all-q" placeholder="Find a place, such as Manti" aria-label="Find a place"><div class="seg" id="all-era"><button data-e="all" aria-pressed="true">All Eras</button>'+D.map.eras.map(function(E){return '<button data-e="'+E.id+'" aria-pressed="false">'+esc(E.label)+'</button>';}).join('')+'</div></div><div id="all-list" class="card ilist"></div>';
     document.getElementById('all-q').addEventListener('input',drawAll);
     document.querySelectorAll('#all-era button').forEach(function(b){b.addEventListener('click',function(){AL.era=b.dataset.e; document.querySelectorAll('#all-era button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));}); drawAll();});});
@@ -776,7 +776,7 @@ function drawAll(){
   L.forEach(function(p){var n=p.n,l=p.key.charAt(0).toUpperCase();
     if(l!==cur&&!q){cur=l; h+='<div class="iletter">'+l+'</div>';}
     var c=[]; if(p.named.length) c.push(p.named.length+' named'); if(p.more.length) c.push(p.named.length?p.more.length+' more':plural(p.more.length,'verse')); c.push(plural(p.rels.length,'link'));
-    var d=[KIND[n.kind]||n.kind,REG[n.region].name]; if(p.eras.length) d.push(p.eras.map(function(E){return E.label;}).join(', '));
+    var d=[KIND[n.kind]||n.kind,REG[n.region].name]; if(n.px==null) d.push('Not on the map'); if(p.eras.length) d.push(p.eras.map(function(E){return E.label;}).join(', '));
     h+='<div class="ip" data-id="'+n.id+'"><button class="iph" aria-expanded="false"><span class="ipn"><i class="sw" style="background:'+REG[n.region].color+'"></i>'+esc(n.label)+'</span><span class="ipc">'+c.join(' · ')+'</span><span class="ipd">'+esc(d.join(' · '))+'</span></button><div class="ipb" hidden></div></div>';
   });
   var box=document.getElementById('all-list'); box.innerHTML=h||'<p class="hint" style="padding:12px 16px">No place matches.</p>';
@@ -790,7 +790,7 @@ function refChips(refs){var by={},order=[];
   refs.forEach(function(r){var b=r.replace(/ \d+:\d+(-\d+)?$/,''); if(!by[b]){by[b]=[];order.push(b);} by[b].push(r);});
   return order.map(function(b){return '<div class="ibk"><span class="ibn">'+esc(refCase(b+' 1:1').replace(/ 1:1$/,''))+'</span>'+by[b].map(function(r){return '<button class="ir" data-r="'+r+'">'+r.match(/\d+:\d+(-\d+)?$/)[0]+'</button>';}).join('')+'</div>';}).join('');}
 function fillPlace(body,id){
-  var p=AL.P.filter(function(x){return x.n.id===id;})[0], h='<div class="iact"><button type="button" class="chip" data-act="map">Show on the Map</button>'+((D.index[id]||[]).length||p.rels.length?'<button type="button" class="chip" data-act="loc">Open in Verses by Place</button>':'')+'</div>';
+  var p=AL.P.filter(function(x){return x.n.id===id;})[0], onMap=NODE[id].px!=null, h='<div class="iact">'+(onMap?'<button type="button" class="chip" data-act="map">Show on the Map</button>':'<span class="hint" style="margin:0">Not on the map: the text does not tie it to any place the map shows.</span>')+((D.index[id]||[]).length||p.rels.length?'<button type="button" class="chip" data-act="loc">Open in Verses by Place</button>':'')+'</div>';
   if(p.named.length) h+='<div class="igrp"><h4>Named in '+plural(p.named.length,'Verse')+'</h4>'+refChips(p.named)+'</div>';
   if(p.more.length) h+='<div class="igrp"><h4>'+(p.named.length?'Located Another Way in '+plural(p.more.length,'More Verse'):'Located in '+plural(p.more.length,'Verse'))+'</h4><p class="ifnote">These verses point to it without its name (“the city,” “thither,” “the sea west”), or back up one of its links.</p>'+refChips(p.more)+'</div>';
   if(p.rels.length) h+='<div class="igrp"><h4>'+plural(p.rels.length,'Link')+' to Other Places</h4><ul class="arel">'+p.rels.map(function(e){
@@ -800,7 +800,7 @@ function fillPlace(body,id){
       return '<li><b>'+t+'</b>'+tag+(e.note?'<span class="note">'+esc(e.note)+'</span>':'')+refChips(e.v)+'</li>';}).join('')+'</ul></div>';
   if(!p.named.length&&!p.more.length&&!p.rels.length) h+='<p class="hint">The text gives no verses for this place on its own.</p>';
   body.innerHTML=h;
-  body.querySelector('[data-act="map"]').addEventListener('click',function(){window.goPlace(id);});
+  var mb=body.querySelector('[data-act="map"]'); if(mb) mb.addEventListener('click',function(){window.goPlace(id);});
   var lb=body.querySelector('[data-act="loc"]'); if(lb) lb.addEventListener('click',function(){openLoc(id);});
   body.addEventListener('click',function(ev){
     var k=ev.target.closest('.plk'); if(k&&!k.closest('.v')){openAll(k.dataset.id); return;}

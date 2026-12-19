@@ -6,9 +6,9 @@ A study of every direction, distance, and place reference in the Book of Mormon,
 
 ## Result
 
-- 86 places and 210 links between them, each linked to its verses. The text states 118 of the links outright; the rest follow from the story.
+- 129 places and 246 links between them, each linked to its verses. The text states 139 of the links outright; the rest follow from the story. The map draws the 109 places the text ties to other places; the other 20, such as most of the cities destroyed in 3 Nephi 9, appear in the All Locations list only.
 - Every place reference comes from a full reading of each chapter that names a Book of Mormon place (121 chapters), not from word searches. A second, independent reader checked every changed or new link and samples of the verse tags. For the Old World, the reading covers only Lehi's journey (1 Nephi 1-18), not the Isaiah chapters or other sermons and prophecies.
-- No direction loops: 26 north-south and 19 east-west links fit together, and the hand-placed map satisfies all of them.
+- No direction loops: 29 north-south and 23 east-west links fit together, and the hand-placed map satisfies all of them.
 - In 81 verses where someone travels "up" or "down" to or from a named place, travel toward the land of Nephi is "up" and travel toward Zarahemla, Jershon, and Desolation is "down," with one local exception (Mosiah 7:6, down from a hill into the land of Nephi).
 - The text gives very few numeric travel times, and only one pair of places gets two different numbers.
 - 25 entries: 18 consistent, 1 minor tension (the width of the neck), 1 open tension (Nephihah), and 5 observations.
