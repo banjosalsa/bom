@@ -711,7 +711,7 @@ function cueKey(){
 function buildLoc(){
   var host=document.getElementById('loc-body'); host.innerHTML='';
   host.appendChild(el('h2','','Verses by Place'));
-  host.appendChild(el('p','hint','Each place lists its curated relations first, then every verse where its name shares a clause with a direction, distance, border, or movement word. For every verse that names a place, open All Locations.'));
+  host.appendChild(el('p','hint','Each place lists its links to other places first, then every verse that says where it is or that someone travels to or from it, as read in context. For every verse that names a place, open All Locations.'));
   host.appendChild(cueKey());
   var q=el('input'); q.type='search'; q.placeholder='Filter places…'; q.id='loc-q'; q.setAttribute('aria-label','Filter places'); q.style.cssText='width:100%;max-width:340px;padding:7px 9px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink);font:inherit;margin:8px 0 4px';
   host.appendChild(q);
@@ -745,12 +745,13 @@ function buildAll(){
   var host=document.getElementById('all-body'); host.innerHTML='<p class="hint">Loading…</p>';
   AL.wait=Promise.all([fetch('../data/links.json').then(function(r){return r.json();}),fetch('../data/text.json').then(function(r){return r.json();}),fetch('../data/names.json').then(function(r){return r.json();}).catch(function(){return null;})]).then(function(a){
     AL.VL=a[0]; AL.TXT=a[1]; var NM=a[2], ORD={}; Object.keys(AL.TXT).forEach(function(r,i){ORD[r]=i;});
-    var named={}; Object.keys(AL.VL).forEach(function(r){AL.VL[r].forEach(function(x){if(x[2]==='l'){(named[x[3]]=named[x[3]]||{})[r]=1;}});});
+    var named={}, referred={}; Object.keys(D.mentions||{}).forEach(function(id){D.mentions[id].forEach(function(m){((m[1]==='n')?(named[id]=named[id]||{}):(referred[id]=referred[id]||{}))[m[0]]=1;});});
     var eras={}; D.map.eras.forEach(function(E){E.show.forEach(function(id){(eras[id]=eras[id]||[]).push(E);});});
     var byOrd=function(x,y){return (x in ORD?ORD[x]:1e9)-(y in ORD?ORD[y]:1e9);};
     AL.P=D.nodes.map(function(n){
       var nm=Object.keys(named[n.id]||{}).sort(byOrd), has={}; nm.forEach(function(r){has[r]=1;});
       var rels=EDGES.filter(function(e){return e.a===n.id||e.b===n.id;}), more={};
+      Object.keys(referred[n.id]||{}).forEach(function(r){if(!has[r]) more[r]=1;});
       (D.index[n.id]||[]).forEach(function(p){if(!has[p[0]]) more[p[0]]=1;});
       rels.forEach(function(e){e.v.forEach(function(r){if(!has[r]) more[r]=1;});});
       return {n:n,named:nm,more:Object.keys(more).sort(byOrd),rels:rels,eras:eras[n.id]||[],toks:(NM&&NM.places[n.id])||[],key:plKey(n.label)};
@@ -791,7 +792,7 @@ function refChips(refs){var by={},order=[];
 function fillPlace(body,id){
   var p=AL.P.filter(function(x){return x.n.id===id;})[0], h='<div class="iact"><button type="button" class="chip" data-act="map">Show on the Map</button>'+((D.index[id]||[]).length||p.rels.length?'<button type="button" class="chip" data-act="loc">Open in Verses by Place</button>':'')+'</div>';
   if(p.named.length) h+='<div class="igrp"><h4>Named in '+plural(p.named.length,'Verse')+'</h4>'+refChips(p.named)+'</div>';
-  if(p.more.length) h+='<div class="igrp"><h4>'+(p.named.length?'Located Another Way in '+plural(p.more.length,'More Verse'):'Located in '+plural(p.more.length,'Verse'))+'</h4><p class="ifnote">These verses place it without using its name, or back up one of its links.</p>'+refChips(p.more)+'</div>';
+  if(p.more.length) h+='<div class="igrp"><h4>'+(p.named.length?'Located Another Way in '+plural(p.more.length,'More Verse'):'Located in '+plural(p.more.length,'Verse'))+'</h4><p class="ifnote">These verses point to it without its name (“the city,” “thither,” “the sea west”), or back up one of its links.</p>'+refChips(p.more)+'</div>';
   if(p.rels.length) h+='<div class="igrp"><h4>'+plural(p.rels.length,'Link')+' to Other Places</h4><ul class="arel">'+p.rels.map(function(e){
       var nm=function(k){return k===id?esc(NODE[k].label):'<button type="button" class="plk" data-id="'+k+'">'+esc(NODE[k].label)+'</button>';};
       var t=e.rel==='days'?nm(e.a)+' to '+nm(e.b)+': '+daysLabel(e):nm(e.a)+' '+REL_NAME[e.rel]+' '+nm(e.b);

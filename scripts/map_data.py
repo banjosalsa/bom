@@ -25,7 +25,7 @@ POS = {
  'gideon': (603, 765), 'amnihu': (582, 680),
  'melek': (360, 772), 'ammonihah': (350, 668), 'noah_l': (420, 640), 'hermounts': (262, 648),
  'manti': (420, 905), 'south_wild': (575, 968), 'riplah': (522, 882),
- 'east_wild': (800, 762), 'strip': (500, 946),
+ 'east_wild': (872, 792), 'strip': (500, 946),
  'angola': (420, 615), 'david': (330, 590), 'joshua': (215, 600),
  # ---------- east coast ----------
  'mulek_c': (835, 622), 'gid': (828, 682), 'omner': (845, 738), 'morianton': (790, 800),

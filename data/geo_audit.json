@@ -1,0 +1,10074 @@
+{
+"cues": {
+"gid": [
+[
+"ALMA 51:26",
+[
+"border"
+]
+],
+[
+"ALMA 55:16",
+[
+"movement"
+]
+],
+[
+"ALMA 55:26",
+[
+"movement"
+]
+],
+[
+"HELAMAN 5:15",
+[
+"movement"
+]
+]
+],
+"bountiful": [
+[
+"ALMA 22:29",
+[
+"direction"
+]
+],
+[
+"ALMA 22:30",
+[
+"border"
+]
+],
+[
+"ALMA 22:31",
+[
+"direction",
+"movement"
+]
+],
+[
+"ALMA 22:32",
+[
+"border",
+"distance"
+]
+],
+[
+"ALMA 22:33",
+[
+"border"
+]
+],
+[
+"ALMA 27:22",
+[
+"border",
+"direction"
+]
+],
+[
+"ALMA 50:11",
+[
+"direction"
+]
+],
+[
+"ALMA 51:28",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 51:30",
+[
+"movement"
+]
+],
+[
+"ALMA 51:32",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 52:15",
+[
+"movement"
+]
+],
+[
+"ALMA 52:17",
+[
+"movement"
+]
+],
+[
+"ALMA 52:18",
+[
+"movement"
+]
+],
+[
+"ALMA 52:20",
+[
+"border"
+]
+],
+[
+"ALMA 52:27",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 52:39",
+[
+"movement"
+]
+],
+[
+"ALMA 53:3",
+[
+"movement"
+]
+],
+[
+"ALMA 55:26",
+[
+"movement"
+]
+],
+[
+"ALMA 63:5",
+[
+"border"
+]
+],
+[
+"HELAMAN 1:23",
+[
+"direction",
+"movement"
+]
+],
+[
+"HELAMAN 1:28",
+[
+"movement"
+]
+],
+[
+"HELAMAN 1:29",
+[
+"movement"
+]
+],
+[
+"HELAMAN 4:5",
+[
+"border"
+]
+],
+[
+"HELAMAN 4:6",
+[
+"movement"
+]
+],
+[
+"HELAMAN 4:7",
+[
+"border",
+"distance"
+]
+],
+[
+"HELAMAN 5:14",
+[
+"movement"
+]
+],
+[
+"HELAMAN 5:15",
+[
+"movement"
+]
+],
+[
+"3 NEPHI 3:22",
+[
+"movement"
+]
+],
+[
+"3 NEPHI 3:23",
+[
+"border"
+]
+],
+[
+"3 NEPHI 11:1",
+[
+"movement"
+]
+]
+],
+"morianton": [
+[
+"ALMA 50:25",
+[
+"border"
+]
+],
+[
+"ALMA 50:36",
+[
+"movement"
+]
+],
+[
+"ALMA 51:26",
+[
+"border"
+]
+],
+[
+"ALMA 55:34",
+[
+"movement"
+]
+],
+[
+"ALMA 59:5",
+[
+"movement"
+]
+]
+],
+"moron": [
+[
+"ETHER 7:5",
+[
+"movement"
+]
+],
+[
+"ETHER 7:6",
+[
+"border"
+]
+],
+[
+"ETHER 7:17",
+[
+"movement"
+]
+],
+[
+"ETHER 14:6",
+[
+"movement"
+]
+],
+[
+"ETHER 14:11",
+[
+"movement"
+]
+]
+],
+"desolation": [
+[
+"ALMA 22:30",
+[
+"border",
+"direction"
+]
+],
+[
+"ALMA 22:31",
+[
+"direction"
+]
+],
+[
+"ALMA 22:32",
+[
+"border",
+"distance"
+]
+],
+[
+"ALMA 46:17",
+[
+"direction"
+]
+],
+[
+"ALMA 50:34",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 63:5",
+[
+"border"
+]
+],
+[
+"3 NEPHI 3:23",
+[
+"border"
+]
+],
+[
+"MORMON 3:5",
+[
+"border",
+"movement"
+]
+],
+[
+"MORMON 3:6",
+[
+"movement"
+]
+],
+[
+"MORMON 3:7",
+[
+"movement"
+]
+],
+[
+"MORMON 3:8",
+[
+"border",
+"movement"
+]
+],
+[
+"MORMON 4:1",
+[
+"movement"
+]
+],
+[
+"MORMON 4:2",
+[
+"movement"
+]
+],
+[
+"MORMON 4:3",
+[
+"border",
+"movement"
+]
+],
+[
+"MORMON 4:8",
+[
+"movement"
+]
+],
+[
+"MORMON 4:19",
+[
+"movement"
+]
+],
+[
+"ETHER 7:6",
+[
+"border"
+]
+]
+],
+"jar_landing": [
+[
+"ETHER 1:38",
+[
+"movement"
+]
+],
+[
+"ETHER 1:42",
+[
+"movement"
+]
+],
+[
+"ETHER 2:7",
+[
+"movement"
+]
+],
+[
+"ETHER 6:5",
+[
+"movement"
+]
+],
+[
+"ETHER 6:8",
+[
+"movement"
+]
+],
+[
+"ETHER 6:11",
+[
+"distance",
+"movement"
+]
+],
+[
+"ETHER 6:12",
+[
+"border",
+"movement"
+]
+],
+[
+"ETHER 6:16",
+[
+"movement"
+]
+],
+[
+"ETHER 7:27",
+[
+"movement"
+]
+]
+],
+"zarahemla": [
+[
+"OMNI 1:13",
+[
+"movement"
+]
+],
+[
+"OMNI 1:16",
+[
+"movement"
+]
+],
+[
+"OMNI 1:24",
+[
+"movement"
+]
+],
+[
+"OMNI 1:28",
+[
+"movement"
+]
+],
+[
+"MOSIAH 7:1",
+[
+"movement"
+]
+],
+[
+"MOSIAH 7:9",
+[
+"movement"
+]
+],
+[
+"MOSIAH 7:13",
+[
+"movement"
+]
+],
+[
+"MOSIAH 8:2",
+[
+"movement"
+]
+],
+[
+"MOSIAH 8:5",
+[
+"movement"
+]
+],
+[
+"MOSIAH 8:7",
+[
+"movement"
+]
+],
+[
+"MOSIAH 8:8",
+[
+"movement"
+]
+],
+[
+"MOSIAH 9:2",
+[
+"movement"
+]
+],
+[
+"MOSIAH 21:24",
+[
+"movement"
+]
+],
+[
+"MOSIAH 21:25",
+[
+"movement"
+]
+],
+[
+"MOSIAH 22:11",
+[
+"movement"
+]
+],
+[
+"MOSIAH 22:13",
+[
+"distance",
+"movement"
+]
+],
+[
+"MOSIAH 24:25",
+[
+"distance",
+"movement"
+]
+],
+[
+"MOSIAH 25:5",
+[
+"movement"
+]
+],
+[
+"MOSIAH 25:6",
+[
+"movement"
+]
+],
+[
+"MOSIAH 27:35",
+[
+"movement"
+]
+],
+[
+"ALMA 2:15",
+[
+"border"
+]
+],
+[
+"ALMA 2:24",
+[
+"direction"
+]
+],
+[
+"ALMA 2:25",
+[
+"movement"
+]
+],
+[
+"ALMA 2:26",
+[
+"movement"
+]
+],
+[
+"ALMA 2:36",
+[
+"border"
+]
+],
+[
+"ALMA 3:20",
+[
+"movement"
+]
+],
+[
+"ALMA 5:1",
+[
+"movement"
+]
+],
+[
+"ALMA 5:5",
+[
+"movement"
+]
+],
+[
+"ALMA 6:7",
+[
+"movement"
+]
+],
+[
+"ALMA 8:1",
+[
+"movement"
+]
+],
+[
+"ALMA 8:3",
+[
+"movement"
+]
+],
+[
+"ALMA 15:18",
+[
+"movement"
+]
+],
+[
+"ALMA 17:1",
+[
+"movement"
+]
+],
+[
+"ALMA 17:7",
+[
+"movement"
+]
+],
+[
+"ALMA 22:27",
+[
+"border",
+"direction"
+]
+],
+[
+"ALMA 22:28",
+[
+"border",
+"direction"
+]
+],
+[
+"ALMA 22:32",
+[
+"border"
+]
+],
+[
+"ALMA 25:2",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 26:1",
+[
+"movement"
+]
+],
+[
+"ALMA 26:9",
+[
+"movement"
+]
+],
+[
+"ALMA 26:23",
+[
+"movement"
+]
+],
+[
+"ALMA 27:5",
+[
+"movement"
+]
+],
+[
+"ALMA 27:7",
+[
+"movement"
+]
+],
+[
+"ALMA 27:8",
+[
+"movement"
+]
+],
+[
+"ALMA 27:9",
+[
+"movement"
+]
+],
+[
+"ALMA 27:14",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 27:15",
+[
+"movement"
+]
+],
+[
+"ALMA 27:16",
+[
+"movement"
+]
+],
+[
+"ALMA 27:20",
+[
+"movement"
+]
+],
+[
+"ALMA 28:1",
+[
+"border"
+]
+],
+[
+"ALMA 30:6",
+[
+"movement"
+]
+],
+[
+"ALMA 30:29",
+[
+"movement"
+]
+],
+[
+"ALMA 31:3",
+[
+"direction"
+]
+],
+[
+"ALMA 31:6",
+[
+"movement"
+]
+],
+[
+"ALMA 35:14",
+[
+"movement"
+]
+],
+[
+"ALMA 45:18",
+[
+"movement"
+]
+],
+[
+"ALMA 46:33",
+[
+"movement"
+]
+],
+[
+"ALMA 47:29",
+[
+"movement"
+]
+],
+[
+"ALMA 48:6",
+[
+"movement"
+]
+],
+[
+"ALMA 50:7",
+[
+"direction"
+]
+],
+[
+"ALMA 50:9",
+[
+"movement"
+]
+],
+[
+"ALMA 50:11",
+[
+"border"
+]
+],
+[
+"ALMA 51:11",
+[
+"movement"
+]
+],
+[
+"ALMA 51:12",
+[
+"movement"
+]
+],
+[
+"ALMA 52:12",
+[
+"movement"
+]
+],
+[
+"ALMA 53:10",
+[
+"movement"
+]
+],
+[
+"ALMA 53:12",
+[
+"movement"
+]
+],
+[
+"ALMA 56:25",
+[
+"movement"
+]
+],
+[
+"ALMA 56:28",
+[
+"movement"
+]
+],
+[
+"ALMA 56:57",
+[
+"movement"
+]
+],
+[
+"ALMA 57:6",
+[
+"movement"
+]
+],
+[
+"ALMA 57:11",
+[
+"movement"
+]
+],
+[
+"ALMA 57:15",
+[
+"movement"
+]
+],
+[
+"ALMA 57:16",
+[
+"movement"
+]
+],
+[
+"ALMA 57:28",
+[
+"movement"
+]
+],
+[
+"ALMA 57:29",
+[
+"movement"
+]
+],
+[
+"ALMA 57:30",
+[
+"movement"
+]
+],
+[
+"ALMA 58:3",
+[
+"movement"
+]
+],
+[
+"ALMA 58:4",
+[
+"movement"
+]
+],
+[
+"ALMA 58:23",
+[
+"movement"
+]
+],
+[
+"ALMA 58:24",
+[
+"movement"
+]
+],
+[
+"ALMA 59:4",
+[
+"movement"
+]
+],
+[
+"ALMA 60:19",
+[
+"border"
+]
+],
+[
+"ALMA 60:27",
+[
+"movement"
+]
+],
+[
+"ALMA 60:30",
+[
+"movement"
+]
+],
+[
+"ALMA 60:33",
+[
+"movement"
+]
+],
+[
+"ALMA 60:35",
+[
+"movement"
+]
+],
+[
+"ALMA 61:18",
+[
+"movement"
+]
+],
+[
+"ALMA 62:6",
+[
+"movement"
+]
+],
+[
+"ALMA 62:7",
+[
+"movement"
+]
+],
+[
+"ALMA 62:14",
+[
+"movement"
+]
+],
+[
+"ALMA 62:42",
+[
+"movement"
+]
+],
+[
+"ALMA 63:4",
+[
+"movement"
+]
+],
+[
+"HELAMAN 1:17",
+[
+"movement"
+]
+],
+[
+"HELAMAN 1:18",
+[
+"border"
+]
+],
+[
+"HELAMAN 1:19",
+[
+"movement"
+]
+],
+[
+"HELAMAN 1:20",
+[
+"movement"
+]
+],
+[
+"HELAMAN 1:21",
+[
+"movement"
+]
+],
+[
+"HELAMAN 1:22",
+[
+"movement"
+]
+],
+[
+"HELAMAN 1:23",
+[
+"movement"
+]
+],
+[
+"HELAMAN 1:27",
+[
+"border"
+]
+],
+[
+"HELAMAN 1:29",
+[
+"movement"
+]
+],
+[
+"HELAMAN 1:33",
+[
+"movement"
+]
+],
+[
+"HELAMAN 3:3",
+[
+"movement"
+]
+],
+[
+"HELAMAN 4:5",
+[
+"movement"
+]
+],
+[
+"HELAMAN 5:16",
+[
+"movement"
+]
+],
+[
+"HELAMAN 5:20",
+[
+"movement"
+]
+],
+[
+"HELAMAN 6:4",
+[
+"movement"
+]
+],
+[
+"HELAMAN 7:1",
+[
+"movement"
+]
+],
+[
+"HELAMAN 7:3",
+[
+"movement"
+]
+],
+[
+"HELAMAN 7:22",
+[
+"border"
+]
+],
+[
+"HELAMAN 13:2",
+[
+"movement"
+]
+],
+[
+"HELAMAN 13:4",
+[
+"movement"
+]
+],
+[
+"HELAMAN 13:16",
+[
+"border"
+]
+],
+[
+"3 NEPHI 1:2",
+[
+"movement"
+]
+],
+[
+"3 NEPHI 1:3",
+[
+"movement"
+]
+],
+[
+"3 NEPHI 2:9",
+[
+"movement"
+]
+],
+[
+"3 NEPHI 3:22",
+[
+"movement"
+]
+],
+[
+"3 NEPHI 3:23",
+[
+"border"
+]
+],
+[
+"3 NEPHI 6:25",
+[
+"movement"
+]
+],
+[
+"MORMON 1:6",
+[
+"movement"
+]
+],
+[
+"MORMON 1:10",
+[
+"border"
+]
+],
+[
+"ETHER 9:31",
+[
+"direction",
+"movement"
+]
+]
+],
+"nephi": [
+[
+"2 NEPHI 5:7",
+[
+"distance",
+"movement"
+]
+],
+[
+"OMNI 1:12",
+[
+"movement"
+]
+],
+[
+"OMNI 1:13",
+[
+"movement"
+]
+],
+[
+"OMNI 1:27",
+[
+"movement"
+]
+],
+[
+"WORDS OF MORMON 1:13",
+[
+"movement"
+]
+],
+[
+"MOSIAH 7:1",
+[
+"movement"
+]
+],
+[
+"MOSIAH 7:2",
+[
+"movement"
+]
+],
+[
+"MOSIAH 7:4",
+[
+"distance",
+"movement"
+]
+],
+[
+"MOSIAH 7:6",
+[
+"movement"
+]
+],
+[
+"MOSIAH 7:9",
+[
+"movement"
+]
+],
+[
+"MOSIAH 7:10",
+[
+"movement"
+]
+],
+[
+"MOSIAH 7:16",
+[
+"movement"
+]
+],
+[
+"MOSIAH 8:8",
+[
+"movement"
+]
+],
+[
+"MOSIAH 9:1",
+[
+"movement"
+]
+],
+[
+"MOSIAH 9:3",
+[
+"movement"
+]
+],
+[
+"MOSIAH 9:4",
+[
+"border",
+"distance",
+"movement"
+]
+],
+[
+"MOSIAH 9:5",
+[
+"movement"
+]
+],
+[
+"MOSIAH 9:7",
+[
+"movement"
+]
+],
+[
+"MOSIAH 9:14",
+[
+"border"
+]
+],
+[
+"MOSIAH 9:15",
+[
+"movement"
+]
+],
+[
+"MOSIAH 9:18",
+[
+"movement"
+]
+],
+[
+"MOSIAH 10:18",
+[
+"movement"
+]
+],
+[
+"MOSIAH 10:20",
+[
+"movement"
+]
+],
+[
+"MOSIAH 10:21",
+[
+"movement"
+]
+],
+[
+"MOSIAH 11:13",
+[
+"movement"
+]
+],
+[
+"MOSIAH 18:4",
+[
+"border"
+]
+],
+[
+"MOSIAH 18:31",
+[
+"border"
+]
+],
+[
+"MOSIAH 19:6",
+[
+"movement"
+]
+],
+[
+"MOSIAH 19:15",
+[
+"movement"
+]
+],
+[
+"MOSIAH 19:19",
+[
+"movement"
+]
+],
+[
+"MOSIAH 19:22",
+[
+"movement"
+]
+],
+[
+"MOSIAH 19:24",
+[
+"movement"
+]
+],
+[
+"MOSIAH 20:3",
+[
+"movement"
+]
+],
+[
+"MOSIAH 20:7",
+[
+"movement"
+]
+],
+[
+"MOSIAH 21:1",
+[
+"movement"
+]
+],
+[
+"MOSIAH 21:2",
+[
+"movement"
+]
+],
+[
+"MOSIAH 21:12",
+[
+"movement"
+]
+],
+[
+"MOSIAH 21:21",
+[
+"movement"
+]
+],
+[
+"MOSIAH 21:22",
+[
+"movement"
+]
+],
+[
+"MOSIAH 21:26",
+[
+"movement"
+]
+],
+[
+"MOSIAH 22:6",
+[
+"movement"
+]
+],
+[
+"MOSIAH 22:15",
+[
+"movement"
+]
+],
+[
+"MOSIAH 23:35",
+[
+"movement"
+]
+],
+[
+"MOSIAH 23:36",
+[
+"movement"
+]
+],
+[
+"MOSIAH 23:37",
+[
+"movement"
+]
+],
+[
+"MOSIAH 23:38",
+[
+"movement"
+]
+],
+[
+"MOSIAH 28:1",
+[
+"movement"
+]
+],
+[
+"MOSIAH 28:5",
+[
+"movement"
+]
+],
+[
+"MOSIAH 28:9",
+[
+"movement"
+]
+],
+[
+"MOSIAH 29:3",
+[
+"movement"
+]
+],
+[
+"ALMA 2:24",
+[
+"direction"
+]
+],
+[
+"ALMA 5:3",
+[
+"border"
+]
+],
+[
+"ALMA 17:8",
+[
+"movement"
+]
+],
+[
+"ALMA 17:9",
+[
+"distance",
+"movement"
+]
+],
+[
+"ALMA 17:13",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 18:9",
+[
+"movement"
+]
+],
+[
+"ALMA 20:1",
+[
+"movement"
+]
+],
+[
+"ALMA 20:2",
+[
+"movement"
+]
+],
+[
+"ALMA 21:1",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 22:1",
+[
+"movement"
+]
+],
+[
+"ALMA 22:27",
+[
+"border",
+"direction"
+]
+],
+[
+"ALMA 22:28",
+[
+"border",
+"direction"
+]
+],
+[
+"ALMA 22:32",
+[
+"border"
+]
+],
+[
+"ALMA 22:34",
+[
+"border"
+]
+],
+[
+"ALMA 24:20",
+[
+"movement"
+]
+],
+[
+"ALMA 25:13",
+[
+"movement"
+]
+],
+[
+"ALMA 26:23",
+[
+"movement"
+]
+],
+[
+"ALMA 27:1",
+[
+"movement"
+]
+],
+[
+"ALMA 27:14",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 27:23",
+[
+"border"
+]
+],
+[
+"ALMA 28:8",
+[
+"movement"
+]
+],
+[
+"ALMA 29:14",
+[
+"movement"
+]
+],
+[
+"ALMA 46:29",
+[
+"movement"
+]
+],
+[
+"ALMA 47:1",
+[
+"movement"
+]
+],
+[
+"ALMA 47:20",
+[
+"movement"
+]
+],
+[
+"ALMA 47:31",
+[
+"movement"
+]
+],
+[
+"ALMA 47:33",
+[
+"movement"
+]
+],
+[
+"ALMA 49:10",
+[
+"movement"
+]
+],
+[
+"ALMA 49:25",
+[
+"movement"
+]
+],
+[
+"ALMA 50:7",
+[
+"direction",
+"movement"
+]
+],
+[
+"ALMA 50:8",
+[
+"border"
+]
+],
+[
+"ALMA 50:9",
+[
+"direction"
+]
+],
+[
+"ALMA 50:11",
+[
+"border"
+]
+],
+[
+"ALMA 53:6",
+[
+"border"
+]
+],
+[
+"ALMA 54:6",
+[
+"movement"
+]
+],
+[
+"ALMA 54:7",
+[
+"movement"
+]
+],
+[
+"ALMA 54:12",
+[
+"movement"
+]
+],
+[
+"ALMA 56:3",
+[
+"movement"
+]
+],
+[
+"ALMA 58:38",
+[
+"movement"
+]
+],
+[
+"HELAMAN 4:12",
+[
+"movement"
+]
+],
+[
+"HELAMAN 5:20",
+[
+"movement"
+]
+]
+],
+"shilom": [
+[
+"MOSIAH 7:5",
+[
+"direction"
+]
+],
+[
+"MOSIAH 7:16",
+[
+"direction"
+]
+],
+[
+"MOSIAH 9:14",
+[
+"direction"
+]
+],
+[
+"MOSIAH 10:8",
+[
+"direction",
+"movement"
+]
+],
+[
+"MOSIAH 11:12",
+[
+"border"
+]
+],
+[
+"MOSIAH 11:13",
+[
+"direction"
+]
+],
+[
+"MOSIAH 22:8",
+[
+"movement"
+]
+],
+[
+"MOSIAH 22:11",
+[
+"movement"
+]
+]
+],
+"mormon": [
+[
+"MOSIAH 18:4",
+[
+"border",
+"movement"
+]
+],
+[
+"MOSIAH 18:5",
+[
+"movement"
+]
+],
+[
+"MOSIAH 18:6",
+[
+"movement"
+]
+],
+[
+"MOSIAH 18:7",
+[
+"movement"
+]
+],
+[
+"MOSIAH 18:16",
+[
+"movement"
+]
+],
+[
+"MOSIAH 18:31",
+[
+"border"
+]
+],
+[
+"ALMA 5:3",
+[
+"border"
+]
+],
+[
+"ALMA 21:1",
+[
+"border"
+]
+]
+],
+"land_north": [
+[
+"ALMA 22:31",
+[
+"movement"
+]
+],
+[
+"ALMA 22:32",
+[
+"border"
+]
+],
+[
+"ALMA 22:33",
+[
+"direction"
+]
+],
+[
+"ALMA 50:11",
+[
+"direction"
+]
+],
+[
+"ALMA 50:29",
+[
+"movement"
+]
+],
+[
+"ALMA 50:31",
+[
+"movement"
+]
+],
+[
+"ALMA 50:33",
+[
+"movement"
+]
+],
+[
+"ALMA 50:34",
+[
+"border"
+]
+],
+[
+"ALMA 51:30",
+[
+"movement"
+]
+],
+[
+"ALMA 52:2",
+[
+"movement"
+]
+],
+[
+"ALMA 52:9",
+[
+"border"
+]
+],
+[
+"ALMA 63:4",
+[
+"direction",
+"movement"
+]
+],
+[
+"ALMA 63:5",
+[
+"border"
+]
+],
+[
+"ALMA 63:6",
+[
+"direction",
+"movement"
+]
+],
+[
+"ALMA 63:7",
+[
+"movement"
+]
+],
+[
+"ALMA 63:9",
+[
+"movement"
+]
+],
+[
+"ALMA 63:10",
+[
+"movement"
+]
+],
+[
+"HELAMAN 3:3",
+[
+"movement"
+]
+],
+[
+"HELAMAN 3:5",
+[
+"movement"
+]
+],
+[
+"HELAMAN 3:7",
+[
+"movement"
+]
+],
+[
+"HELAMAN 3:8",
+[
+"movement"
+]
+],
+[
+"HELAMAN 3:10",
+[
+"movement"
+]
+],
+[
+"HELAMAN 3:12",
+[
+"movement"
+]
+],
+[
+"HELAMAN 4:7",
+[
+"direction"
+]
+],
+[
+"HELAMAN 6:6",
+[
+"movement"
+]
+],
+[
+"HELAMAN 6:10",
+[
+"direction"
+]
+],
+[
+"HELAMAN 7:1",
+[
+"movement"
+]
+],
+[
+"HELAMAN 7:2",
+[
+"movement"
+]
+],
+[
+"HELAMAN 11:20",
+[
+"movement"
+]
+],
+[
+"3 NEPHI 4:1",
+[
+"movement"
+]
+],
+[
+"3 NEPHI 4:23",
+[
+"movement"
+]
+],
+[
+"3 NEPHI 6:2",
+[
+"movement"
+]
+],
+[
+"3 NEPHI 7:12",
+[
+"direction",
+"movement"
+]
+],
+[
+"MORMON 2:29",
+[
+"border"
+]
+]
+],
+"melek": [
+[
+"ALMA 8:3",
+[
+"border",
+"direction",
+"movement"
+]
+],
+[
+"ALMA 8:5",
+[
+"border"
+]
+],
+[
+"ALMA 8:6",
+[
+"direction",
+"distance",
+"movement"
+]
+],
+[
+"ALMA 31:6",
+[
+"movement"
+]
+],
+[
+"ALMA 35:13",
+[
+"movement"
+]
+],
+[
+"ALMA 45:18",
+[
+"movement"
+]
+]
+],
+"gideon": [
+[
+"ALMA 2:20",
+[
+"movement"
+]
+],
+[
+"ALMA 2:26",
+[
+"movement"
+]
+],
+[
+"ALMA 6:7",
+[
+"direction",
+"movement"
+]
+],
+[
+"ALMA 6:8",
+[
+"movement"
+]
+],
+[
+"ALMA 8:1",
+[
+"movement"
+]
+],
+[
+"ALMA 17:1",
+[
+"movement"
+]
+],
+[
+"ALMA 30:21",
+[
+"movement"
+]
+],
+[
+"ALMA 30:29",
+[
+"movement"
+]
+],
+[
+"ALMA 30:30",
+[
+"movement"
+]
+],
+[
+"ALMA 61:5",
+[
+"movement"
+]
+],
+[
+"ALMA 61:17",
+[
+"movement"
+]
+],
+[
+"ALMA 62:3",
+[
+"movement"
+]
+],
+[
+"ALMA 62:4",
+[
+"movement"
+]
+],
+[
+"ALMA 62:6",
+[
+"movement"
+]
+]
+],
+"manti": [
+[
+"ALMA 16:6",
+[
+"border"
+]
+],
+[
+"ALMA 16:7",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 17:1",
+[
+"direction",
+"movement"
+]
+],
+[
+"ALMA 22:27",
+[
+"border"
+]
+],
+[
+"ALMA 43:22",
+[
+"movement"
+]
+],
+[
+"ALMA 43:24",
+[
+"movement"
+]
+],
+[
+"ALMA 43:25",
+[
+"movement"
+]
+],
+[
+"ALMA 43:26",
+[
+"movement"
+]
+],
+[
+"ALMA 43:32",
+[
+"border"
+]
+],
+[
+"ALMA 43:42",
+[
+"movement"
+]
+],
+[
+"ALMA 57:22",
+[
+"movement"
+]
+],
+[
+"ALMA 58:1",
+[
+"movement"
+]
+],
+[
+"ALMA 58:13",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 58:14",
+[
+"border"
+]
+],
+[
+"ALMA 58:20",
+[
+"movement"
+]
+],
+[
+"ALMA 58:21",
+[
+"movement"
+]
+],
+[
+"ALMA 58:26",
+[
+"movement"
+]
+],
+[
+"ALMA 58:27",
+[
+"movement"
+]
+],
+[
+"ALMA 58:29",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 59:6",
+[
+"movement"
+]
+]
+],
+"ishmael": [
+[
+"ALMA 17:19",
+[
+"movement"
+]
+],
+[
+"ALMA 17:20",
+[
+"movement"
+]
+],
+[
+"ALMA 20:1",
+[
+"movement"
+]
+],
+[
+"ALMA 20:14",
+[
+"movement"
+]
+],
+[
+"ALMA 20:15",
+[
+"movement"
+]
+],
+[
+"ALMA 21:18",
+[
+"movement"
+]
+],
+[
+"ALMA 22:4",
+[
+"movement"
+]
+],
+[
+"ALMA 24:5",
+[
+"movement"
+]
+],
+[
+"ALMA 25:13",
+[
+"movement"
+]
+]
+],
+"shemlon": [
+[
+"MOSIAH 10:7",
+[
+"movement"
+]
+],
+[
+"MOSIAH 11:12",
+[
+"border"
+]
+],
+[
+"MOSIAH 19:6",
+[
+"border"
+]
+]
+],
+"hill_shilom": [
+[
+"MOSIAH 7:5",
+[
+"direction",
+"movement"
+]
+],
+[
+"MOSIAH 7:16",
+[
+"direction",
+"movement"
+]
+],
+[
+"MOSIAH 11:13",
+[
+"direction",
+"movement"
+]
+]
+],
+"land_south": [
+[
+"ALMA 22:32",
+[
+"border"
+]
+],
+[
+"ALMA 46:17",
+[
+"direction"
+]
+],
+[
+"HELAMAN 3:8",
+[
+"movement"
+]
+],
+[
+"HELAMAN 5:16",
+[
+"movement"
+]
+],
+[
+"HELAMAN 6:10",
+[
+"direction"
+]
+],
+[
+"HELAMAN 11:20",
+[
+"movement"
+]
+],
+[
+"3 NEPHI 3:24",
+[
+"movement"
+]
+],
+[
+"3 NEPHI 4:1",
+[
+"movement"
+]
+],
+[
+"3 NEPHI 6:2",
+[
+"movement"
+]
+],
+[
+"MORMON 1:6",
+[
+"movement"
+]
+],
+[
+"MORMON 2:29",
+[
+"border"
+]
+],
+[
+"MORMON 3:5",
+[
+"border"
+]
+],
+[
+"ETHER 9:31",
+[
+"direction",
+"movement"
+]
+],
+[
+"ETHER 9:32",
+[
+"movement"
+]
+],
+[
+"ETHER 9:33",
+[
+"movement"
+]
+],
+[
+"ETHER 10:19",
+[
+"movement"
+]
+]
+],
+"neck": [
+[
+"ALMA 22:32",
+[
+"border"
+]
+],
+[
+"ALMA 50:34",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 52:9",
+[
+"border"
+]
+],
+[
+"ALMA 63:5",
+[
+"border"
+]
+],
+[
+"MORMON 2:29",
+[
+"border"
+]
+],
+[
+"MORMON 3:5",
+[
+"border"
+]
+],
+[
+"ETHER 10:20",
+[
+"border"
+]
+]
+],
+"many_waters": [
+[
+"MOSIAH 8:8",
+[
+"movement"
+]
+],
+[
+"ALMA 50:29",
+[
+"border"
+]
+],
+[
+"HELAMAN 3:4",
+[
+"distance",
+"movement"
+]
+],
+[
+"MORMON 6:4",
+[
+"border"
+]
+]
+],
+"west_sea": [
+[
+"ALMA 22:27",
+[
+"border"
+]
+],
+[
+"ALMA 22:28",
+[
+"border",
+"direction"
+]
+],
+[
+"ALMA 22:32",
+[
+"distance"
+]
+],
+[
+"ALMA 22:33",
+[
+"border"
+]
+],
+[
+"ALMA 50:8",
+[
+"border"
+]
+],
+[
+"ALMA 50:11",
+[
+"border"
+]
+],
+[
+"ALMA 50:34",
+[
+"border"
+]
+],
+[
+"ALMA 52:11",
+[
+"border"
+]
+],
+[
+"ALMA 52:12",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 52:13",
+[
+"movement"
+]
+],
+[
+"ALMA 53:8",
+[
+"border",
+"direction"
+]
+],
+[
+"ALMA 53:22",
+[
+"border",
+"direction",
+"movement"
+]
+],
+[
+"ALMA 56:31",
+[
+"border"
+]
+],
+[
+"ALMA 63:5",
+[
+"border",
+"movement"
+]
+],
+[
+"HELAMAN 3:8",
+[
+"border",
+"direction"
+]
+],
+[
+"HELAMAN 4:7",
+[
+"border",
+"distance"
+]
+],
+[
+"HELAMAN 11:20",
+[
+"border",
+"direction"
+]
+],
+[
+"MORMON 2:6",
+[
+"border"
+]
+]
+],
+"east_sea": [
+[
+"ALMA 22:27",
+[
+"border"
+]
+],
+[
+"ALMA 22:29",
+[
+"border",
+"direction",
+"movement"
+]
+],
+[
+"ALMA 22:32",
+[
+"distance"
+]
+],
+[
+"ALMA 22:33",
+[
+"border"
+]
+],
+[
+"ALMA 27:22",
+[
+"border"
+]
+],
+[
+"ALMA 31:3",
+[
+"border"
+]
+],
+[
+"ALMA 50:8",
+[
+"border"
+]
+],
+[
+"ALMA 50:9",
+[
+"border"
+]
+],
+[
+"ALMA 50:13",
+[
+"border"
+]
+],
+[
+"ALMA 50:34",
+[
+"border"
+]
+],
+[
+"ALMA 51:25",
+[
+"border"
+]
+],
+[
+"ALMA 51:26",
+[
+"border"
+]
+],
+[
+"ALMA 51:32",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 52:13",
+[
+"border"
+]
+],
+[
+"ALMA 52:22",
+[
+"movement"
+]
+],
+[
+"ALMA 52:23",
+[
+"direction",
+"movement"
+]
+],
+[
+"ALMA 62:25",
+[
+"border"
+]
+],
+[
+"ALMA 62:32",
+[
+"border"
+]
+],
+[
+"HELAMAN 3:8",
+[
+"border",
+"direction"
+]
+],
+[
+"HELAMAN 4:7",
+[
+"border",
+"distance"
+]
+],
+[
+"HELAMAN 11:20",
+[
+"border",
+"direction"
+]
+]
+],
+"nahom": [
+[
+"1 NEPHI 16:33",
+[
+"direction",
+"distance",
+"movement"
+]
+],
+[
+"1 NEPHI 17:1",
+[
+"direction",
+"movement"
+]
+]
+],
+"bounty_ow": [
+[
+"1 NEPHI 17:5",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 17:6",
+[
+"border",
+"movement"
+]
+],
+[
+"1 NEPHI 17:7",
+[
+"movement"
+]
+]
+],
+"irreantum": [
+[
+"1 NEPHI 17:5",
+[
+"border"
+]
+],
+[
+"1 NEPHI 17:6",
+[
+"border"
+]
+],
+[
+"1 NEPHI 17:8",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 17:17",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 18:8",
+[
+"movement"
+]
+]
+],
+"jeru_ow": [
+[
+"1 NEPHI 1:7",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 2:11",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 3:2",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 3:4",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 3:9",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 3:10",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 3:16",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 3:18",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 3:22",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 3:23",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 3:29",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 4:1",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 4:2",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 4:3",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 4:4",
+[
+"border",
+"movement"
+]
+],
+[
+"1 NEPHI 4:5",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 4:30",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 5:6",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 7:2",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 7:3",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 7:4",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 7:7",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 7:14",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 7:15",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 16:35",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 16:36",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 17:14",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 17:20",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 17:22",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 18:24",
+[
+"movement"
+]
+],
+[
+"OMNI 1:15",
+[
+"movement"
+]
+]
+],
+"lemuel_ow": [
+[
+"1 NEPHI 2:6",
+[
+"border",
+"distance",
+"movement"
+]
+],
+[
+"1 NEPHI 2:8",
+[
+"border"
+]
+],
+[
+"1 NEPHI 2:9",
+[
+"border"
+]
+],
+[
+"1 NEPHI 3:4",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 3:14",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 3:15",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 4:34",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 4:35",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 4:38",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 5:1",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 5:5",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 5:7",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 7:2",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 7:5",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 7:21",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 7:22",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 16:12",
+[
+"movement"
+]
+]
+],
+"hagoth": [
+[
+"ALMA 63:5",
+[
+"border"
+]
+],
+[
+"ALMA 63:7",
+[
+"movement"
+]
+]
+],
+"jershon": [
+[
+"ALMA 27:22",
+[
+"border",
+"direction"
+]
+],
+[
+"ALMA 27:23",
+[
+"border"
+]
+],
+[
+"ALMA 27:26",
+[
+"movement"
+]
+],
+[
+"ALMA 28:1",
+[
+"border"
+]
+],
+[
+"ALMA 30:19",
+[
+"movement"
+]
+],
+[
+"ALMA 30:21",
+[
+"movement"
+]
+],
+[
+"ALMA 31:3",
+[
+"direction"
+]
+],
+[
+"ALMA 35:1",
+[
+"movement"
+]
+],
+[
+"ALMA 35:2",
+[
+"movement"
+]
+],
+[
+"ALMA 35:6",
+[
+"movement"
+]
+],
+[
+"ALMA 35:8",
+[
+"movement"
+]
+],
+[
+"ALMA 35:9",
+[
+"movement"
+]
+],
+[
+"ALMA 35:13",
+[
+"movement"
+]
+],
+[
+"ALMA 35:14",
+[
+"movement"
+]
+],
+[
+"ALMA 43:4",
+[
+"movement"
+]
+],
+[
+"ALMA 43:15",
+[
+"movement"
+]
+],
+[
+"ALMA 43:18",
+[
+"border"
+]
+],
+[
+"ALMA 43:22",
+[
+"border"
+]
+],
+[
+"ALMA 43:25",
+[
+"movement"
+]
+]
+],
+"antionum": [
+[
+"ALMA 31:3",
+[
+"border",
+"direction"
+]
+],
+[
+"ALMA 31:11",
+[
+"movement"
+]
+],
+[
+"ALMA 31:12",
+[
+"movement"
+]
+],
+[
+"ALMA 35:1",
+[
+"movement"
+]
+],
+[
+"ALMA 35:4",
+[
+"movement"
+]
+],
+[
+"ALMA 35:6",
+[
+"movement"
+]
+],
+[
+"ALMA 35:14",
+[
+"movement"
+]
+],
+[
+"ALMA 43:5",
+[
+"movement"
+]
+],
+[
+"ALMA 43:15",
+[
+"movement"
+]
+],
+[
+"ALMA 43:22",
+[
+"movement"
+]
+]
+],
+"strip": [
+[
+"ALMA 22:27",
+[
+"border",
+"direction"
+]
+],
+[
+"ALMA 22:29",
+[
+"border"
+]
+],
+[
+"ALMA 27:14",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 27:25",
+[
+"movement"
+]
+],
+[
+"ALMA 28:1",
+[
+"movement"
+]
+],
+[
+"ALMA 31:3",
+[
+"border"
+]
+],
+[
+"ALMA 43:22",
+[
+"movement"
+]
+],
+[
+"ALMA 43:23",
+[
+"movement"
+]
+],
+[
+"ALMA 43:24",
+[
+"movement"
+]
+],
+[
+"ALMA 46:31",
+[
+"movement"
+]
+],
+[
+"ALMA 46:32",
+[
+"movement"
+]
+],
+[
+"ALMA 47:1",
+[
+"movement"
+]
+],
+[
+"ALMA 47:29",
+[
+"movement"
+]
+],
+[
+"ALMA 48:6",
+[
+"movement"
+]
+],
+[
+"ALMA 50:11",
+[
+"border"
+]
+],
+[
+"ALMA 50:13",
+[
+"border",
+"direction"
+]
+]
+],
+"sidon_head": [
+[
+"ALMA 22:27",
+[
+"border"
+]
+],
+[
+"ALMA 22:29",
+[
+"border"
+]
+],
+[
+"ALMA 43:22",
+[
+"movement"
+]
+],
+[
+"ALMA 50:11",
+[
+"border"
+]
+],
+[
+"ALMA 56:25",
+[
+"border",
+"movement"
+]
+]
+],
+"sidon": [
+[
+"ALMA 2:15",
+[
+"border",
+"direction"
+]
+],
+[
+"ALMA 2:17",
+[
+"direction"
+]
+],
+[
+"ALMA 2:27",
+[
+"movement"
+]
+],
+[
+"ALMA 2:34",
+[
+"direction",
+"movement"
+]
+],
+[
+"ALMA 2:35",
+[
+"movement"
+]
+],
+[
+"ALMA 3:3",
+[
+"border"
+]
+],
+[
+"ALMA 6:7",
+[
+"direction",
+"movement"
+]
+],
+[
+"ALMA 8:3",
+[
+"direction"
+]
+],
+[
+"ALMA 16:6",
+[
+"border",
+"direction",
+"movement"
+]
+],
+[
+"ALMA 16:7",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 22:27",
+[
+"border"
+]
+],
+[
+"ALMA 43:22",
+[
+"border"
+]
+],
+[
+"ALMA 43:27",
+[
+"border",
+"direction"
+]
+],
+[
+"ALMA 43:32",
+[
+"direction"
+]
+],
+[
+"ALMA 43:35",
+[
+"movement"
+]
+],
+[
+"ALMA 43:39",
+[
+"movement"
+]
+],
+[
+"ALMA 43:40",
+[
+"movement"
+]
+],
+[
+"ALMA 43:41",
+[
+"border"
+]
+],
+[
+"ALMA 43:50",
+[
+"movement"
+]
+],
+[
+"ALMA 43:51",
+[
+"border"
+]
+],
+[
+"ALMA 43:52",
+[
+"direction"
+]
+],
+[
+"ALMA 43:53",
+[
+"direction"
+]
+],
+[
+"ALMA 44:22",
+[
+"movement"
+]
+],
+[
+"ALMA 49:16",
+[
+"direction"
+]
+],
+[
+"ALMA 50:11",
+[
+"border"
+]
+],
+[
+"ALMA 56:25",
+[
+"border"
+]
+],
+[
+"MORMON 1:10",
+[
+"border"
+]
+]
+],
+"riplah": [
+[
+"ALMA 43:31",
+[
+"direction"
+]
+],
+[
+"ALMA 43:34",
+[
+"direction",
+"movement"
+]
+],
+[
+"ALMA 43:35",
+[
+"movement"
+]
+]
+],
+"mulek_c": [
+[
+"ALMA 51:26",
+[
+"border",
+"direction"
+]
+],
+[
+"ALMA 52:2",
+[
+"movement"
+]
+],
+[
+"ALMA 52:17",
+[
+"movement"
+]
+],
+[
+"ALMA 52:20",
+[
+"border"
+]
+],
+[
+"ALMA 52:22",
+[
+"direction",
+"movement"
+]
+],
+[
+"ALMA 52:23",
+[
+"movement"
+]
+],
+[
+"ALMA 52:24",
+[
+"movement"
+]
+],
+[
+"ALMA 52:25",
+[
+"movement"
+]
+],
+[
+"ALMA 52:26",
+[
+"movement"
+]
+],
+[
+"ALMA 52:28",
+[
+"movement"
+]
+],
+[
+"ALMA 52:34",
+[
+"movement"
+]
+],
+[
+"ALMA 53:2",
+[
+"movement"
+]
+],
+[
+"ALMA 53:6",
+[
+"border"
+]
+],
+[
+"HELAMAN 5:15",
+[
+"movement"
+]
+]
+],
+"nimrod": [
+[
+"ETHER 1:42",
+[
+"direction",
+"movement"
+]
+],
+[
+"ETHER 2:1",
+[
+"direction",
+"movement"
+]
+],
+[
+"ETHER 2:4",
+[
+"movement"
+]
+]
+],
+"amnihu": [
+[
+"ALMA 2:15",
+[
+"direction",
+"movement"
+]
+],
+[
+"ALMA 2:16",
+[
+"movement"
+]
+],
+[
+"ALMA 2:17",
+[
+"direction"
+]
+]
+],
+"minon": [
+[
+"ALMA 2:24",
+[
+"direction",
+"movement"
+]
+],
+[
+"ALMA 2:25",
+[
+"movement"
+]
+]
+],
+"hermounts": [
+[
+"ALMA 2:36",
+[
+"direction",
+"movement"
+]
+],
+[
+"ALMA 2:37",
+[
+"direction",
+"movement"
+]
+]
+],
+"promised": [
+[
+"1 NEPHI 18:8",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 18:22",
+[
+"movement"
+]
+],
+[
+"1 NEPHI 18:23",
+[
+"distance",
+"movement"
+]
+],
+[
+"1 NEPHI 18:25",
+[
+"movement"
+]
+],
+[
+"2 NEPHI 5:5",
+[
+"movement"
+]
+],
+[
+"MOSIAH 10:13",
+[
+"movement"
+]
+],
+[
+"MOSIAH 10:15",
+[
+"movement"
+]
+],
+[
+"ALMA 22:28",
+[
+"border",
+"direction"
+]
+],
+[
+"HELAMAN 6:10",
+[
+"movement"
+]
+]
+],
+"siron": [
+[
+"ALMA 39:3",
+[
+"border",
+"movement"
+]
+]
+],
+"angola": [
+[
+"MORMON 2:4",
+[
+"movement"
+]
+]
+],
+"david": [
+[
+"MORMON 2:5",
+[
+"movement"
+]
+]
+],
+"joshua": [
+[
+"MORMON 2:6",
+[
+"border",
+"direction",
+"movement"
+]
+]
+],
+"jashon": [
+[
+"MORMON 2:16",
+[
+"movement"
+]
+],
+[
+"MORMON 2:17",
+[
+"border"
+]
+]
+],
+"antum": [
+[
+"MORMON 1:3",
+[
+"movement"
+]
+],
+[
+"MORMON 2:17",
+[
+"border"
+]
+]
+],
+"shim": [
+[
+"MORMON 1:3",
+[
+"border",
+"movement"
+]
+],
+[
+"MORMON 1:4",
+[
+"movement"
+]
+],
+[
+"MORMON 2:17",
+[
+"movement"
+]
+],
+[
+"MORMON 4:23",
+[
+"movement"
+]
+],
+[
+"ETHER 9:3",
+[
+"movement"
+]
+]
+],
+"shem": [
+[
+"MORMON 2:20",
+[
+"direction",
+"movement"
+]
+],
+[
+"MORMON 2:21",
+[
+"movement"
+]
+]
+],
+"antiparah": [
+[
+"ALMA 56:31",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 56:33",
+[
+"movement"
+]
+],
+[
+"ALMA 56:34",
+[
+"movement"
+]
+],
+[
+"ALMA 56:35",
+[
+"movement"
+]
+],
+[
+"ALMA 56:36",
+[
+"direction",
+"movement"
+]
+],
+[
+"ALMA 56:37",
+[
+"distance",
+"movement"
+]
+],
+[
+"ALMA 57:3",
+[
+"movement"
+]
+],
+[
+"ALMA 57:4",
+[
+"movement"
+]
+]
+],
+"cumeni": [
+[
+"ALMA 57:7",
+[
+"movement"
+]
+],
+[
+"ALMA 57:8",
+[
+"movement"
+]
+],
+[
+"ALMA 57:9",
+[
+"movement"
+]
+],
+[
+"ALMA 57:10",
+[
+"movement"
+]
+],
+[
+"ALMA 57:11",
+[
+"movement"
+]
+],
+[
+"ALMA 57:31",
+[
+"movement"
+]
+],
+[
+"ALMA 57:34",
+[
+"movement"
+]
+]
+],
+"judea": [
+[
+"ALMA 56:9",
+[
+"movement"
+]
+],
+[
+"ALMA 56:15",
+[
+"movement"
+]
+],
+[
+"ALMA 56:22",
+[
+"direction"
+]
+],
+[
+"ALMA 56:57",
+[
+"movement"
+]
+],
+[
+"ALMA 57:11",
+[
+"movement"
+]
+]
+],
+"moriancumer": [
+[
+"ETHER 2:13",
+[
+"border",
+"movement"
+]
+]
+],
+"jordan": [
+[
+"MORMON 5:3",
+[
+"movement"
+]
+],
+[
+"MORMON 5:4",
+[
+"movement"
+]
+]
+],
+"moroni_c": [
+[
+"ALMA 50:13",
+[
+"border",
+"direction"
+]
+],
+[
+"ALMA 50:14",
+[
+"border"
+]
+],
+[
+"ALMA 51:22",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 51:23",
+[
+"movement"
+]
+],
+[
+"ALMA 51:24",
+[
+"movement"
+]
+],
+[
+"ALMA 59:5",
+[
+"movement"
+]
+],
+[
+"ALMA 62:25",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 62:32",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 62:33",
+[
+"movement"
+]
+],
+[
+"ALMA 62:34",
+[
+"border",
+"direction"
+]
+],
+[
+"ALMA 62:36",
+[
+"movement"
+]
+],
+[
+"ALMA 62:38",
+[
+"movement"
+]
+],
+[
+"3 NEPHI 8:9",
+[
+"border"
+]
+],
+[
+"3 NEPHI 9:4",
+[
+"border"
+]
+]
+],
+"redsea": [
+[
+"1 NEPHI 2:5",
+[
+"border",
+"movement"
+]
+],
+[
+"1 NEPHI 2:8",
+[
+"border"
+]
+],
+[
+"1 NEPHI 2:9",
+[
+"border"
+]
+],
+[
+"1 NEPHI 16:14",
+[
+"border"
+]
+]
+],
+"nephihah": [
+[
+"ALMA 50:14",
+[
+"border"
+]
+],
+[
+"ALMA 51:24",
+[
+"movement"
+]
+],
+[
+"ALMA 51:26",
+[
+"border"
+]
+],
+[
+"ALMA 56:25",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 59:5",
+[
+"movement"
+]
+],
+[
+"ALMA 59:7",
+[
+"movement"
+]
+],
+[
+"ALMA 59:8",
+[
+"movement"
+]
+],
+[
+"ALMA 59:9",
+[
+"movement"
+]
+],
+[
+"ALMA 62:14",
+[
+"movement"
+]
+],
+[
+"ALMA 62:15",
+[
+"movement"
+]
+],
+[
+"ALMA 62:18",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 62:20",
+[
+"movement"
+]
+],
+[
+"ALMA 62:21",
+[
+"movement"
+]
+],
+[
+"ALMA 62:22",
+[
+"movement"
+]
+],
+[
+"ALMA 62:23",
+[
+"movement"
+]
+],
+[
+"ALMA 62:24",
+[
+"movement"
+]
+],
+[
+"ALMA 62:30",
+[
+"movement"
+]
+]
+],
+"lehi_c": [
+[
+"ALMA 50:15",
+[
+"border",
+"direction"
+]
+],
+[
+"ALMA 50:25",
+[
+"border"
+]
+],
+[
+"ALMA 50:27",
+[
+"movement"
+]
+],
+[
+"ALMA 50:28",
+[
+"movement"
+]
+],
+[
+"ALMA 51:26",
+[
+"border",
+"direction"
+]
+],
+[
+"ALMA 59:5",
+[
+"movement"
+]
+],
+[
+"ALMA 62:30",
+[
+"movement"
+]
+],
+[
+"ALMA 62:31",
+[
+"movement"
+]
+]
+],
+"omner": [
+[
+"ALMA 51:26",
+[
+"border"
+]
+]
+],
+"mulek_landing": [
+[
+"ALMA 22:30",
+[
+"border",
+"direction"
+]
+],
+[
+"ALMA 22:31",
+[
+"movement"
+]
+],
+[
+"HELAMAN 6:10",
+[
+"movement"
+]
+]
+],
+"ammonihah": [
+[
+"ALMA 8:6",
+[
+"direction",
+"distance",
+"movement"
+]
+],
+[
+"ALMA 8:8",
+[
+"movement"
+]
+],
+[
+"ALMA 8:13",
+[
+"movement"
+]
+],
+[
+"ALMA 8:14",
+[
+"movement"
+]
+],
+[
+"ALMA 8:16",
+[
+"movement"
+]
+],
+[
+"ALMA 8:18",
+[
+"direction",
+"movement"
+]
+],
+[
+"ALMA 8:19",
+[
+"movement"
+]
+],
+[
+"ALMA 8:24",
+[
+"movement"
+]
+],
+[
+"ALMA 9:1",
+[
+"movement"
+]
+],
+[
+"ALMA 15:1",
+[
+"movement"
+]
+],
+[
+"ALMA 16:2",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 16:3",
+[
+"movement"
+]
+],
+[
+"ALMA 25:2",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 49:1",
+[
+"movement"
+]
+],
+[
+"ALMA 49:2",
+[
+"movement"
+]
+],
+[
+"ALMA 49:12",
+[
+"movement"
+]
+]
+],
+"aaron": [
+[
+"ALMA 8:13",
+[
+"movement"
+]
+],
+[
+"ALMA 8:14",
+[
+"movement"
+]
+],
+[
+"ALMA 50:14",
+[
+"border"
+]
+]
+],
+"cumorah": [
+[
+"MORMON 6:2",
+[
+"border",
+"movement"
+]
+],
+[
+"MORMON 6:4",
+[
+"border",
+"movement"
+]
+],
+[
+"MORMON 6:5",
+[
+"movement"
+]
+],
+[
+"MORMON 6:6",
+[
+"movement"
+]
+],
+[
+"MORMON 8:2",
+[
+"direction",
+"movement"
+]
+],
+[
+"ETHER 9:3",
+[
+"movement"
+]
+],
+[
+"ETHER 15:11",
+[
+"movement"
+]
+]
+],
+"jeru_l": [
+[
+"ALMA 21:1",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 21:4",
+[
+"movement"
+]
+],
+[
+"ALMA 21:11",
+[
+"movement"
+]
+]
+],
+"middoni": [
+[
+"ALMA 20:2",
+[
+"movement"
+]
+],
+[
+"ALMA 20:3",
+[
+"movement"
+]
+],
+[
+"ALMA 20:4",
+[
+"movement"
+]
+],
+[
+"ALMA 20:5",
+[
+"movement"
+]
+],
+[
+"ALMA 20:7",
+[
+"movement"
+]
+],
+[
+"ALMA 20:8",
+[
+"movement"
+]
+],
+[
+"ALMA 20:14",
+[
+"movement"
+]
+],
+[
+"ALMA 20:15",
+[
+"movement"
+]
+],
+[
+"ALMA 20:28",
+[
+"movement"
+]
+],
+[
+"ALMA 20:30",
+[
+"movement"
+]
+],
+[
+"ALMA 21:12",
+[
+"movement"
+]
+],
+[
+"ALMA 21:13",
+[
+"movement"
+]
+],
+[
+"ALMA 21:18",
+[
+"movement"
+]
+],
+[
+"ALMA 22:1",
+[
+"movement"
+]
+],
+[
+"ALMA 22:3",
+[
+"movement"
+]
+]
+],
+"ripliancum": [
+[
+"ETHER 15:8",
+[
+"movement"
+]
+]
+],
+"ogath": [
+[
+"ETHER 15:10",
+[
+"direction",
+"movement"
+]
+]
+],
+"teancum_c": [
+[
+"MORMON 4:3",
+[
+"border",
+"movement"
+]
+],
+[
+"MORMON 4:6",
+[
+"movement"
+]
+],
+[
+"MORMON 4:7",
+[
+"movement"
+]
+],
+[
+"MORMON 4:14",
+[
+"movement"
+]
+]
+],
+"boaz": [
+[
+"MORMON 4:20",
+[
+"movement"
+]
+],
+[
+"MORMON 4:21",
+[
+"movement"
+]
+],
+[
+"MORMON 4:22",
+[
+"movement"
+]
+]
+],
+"south_wild": [
+[
+"ALMA 16:6",
+[
+"border",
+"movement"
+]
+],
+[
+"ALMA 16:7",
+[
+"border",
+"direction",
+"movement"
+]
+],
+[
+"ALMA 62:34",
+[
+"border",
+"direction"
+]
+]
+],
+"shazer": [
+[
+"1 NEPHI 16:13",
+[
+"direction",
+"distance",
+"movement"
+]
+],
+[
+"1 NEPHI 16:14",
+[
+"movement"
+]
+]
+],
+"valley_alma": [
+[
+"MOSIAH 24:20",
+[
+"distance",
+"movement"
+]
+],
+[
+"MOSIAH 24:23",
+[
+"movement"
+]
+],
+[
+"MOSIAH 24:24",
+[
+"movement"
+]
+]
+],
+"sidom": [
+[
+"ALMA 15:1",
+[
+"movement"
+]
+],
+[
+"ALMA 15:14",
+[
+"movement"
+]
+],
+[
+"ALMA 15:17",
+[
+"movement"
+]
+]
+],
+"bones_land": [
+[
+"OMNI 1:22",
+[
+"border"
+]
+],
+[
+"MOSIAH 8:8",
+[
+"movement"
+]
+],
+[
+"MOSIAH 21:26",
+[
+"movement"
+]
+],
+[
+"MOSIAH 21:27",
+[
+"movement"
+]
+],
+[
+"ALMA 22:30",
+[
+"border",
+"direction"
+]
+]
+],
+"east_wild": [
+[
+"ALMA 25:5",
+[
+"movement"
+]
+],
+[
+"ALMA 25:8",
+[
+"movement"
+]
+],
+[
+"ALMA 50:7",
+[
+"movement"
+]
+],
+[
+"ALMA 50:9",
+[
+"border",
+"direction",
+"movement"
+]
+],
+[
+"ALMA 50:11",
+[
+"border"
+]
+],
+[
+"ALMA 62:34",
+[
+"border",
+"direction"
+]
+]
+],
+"jacobugath": [
+[
+"3 NEPHI 7:12",
+[
+"direction",
+"movement"
+]
+]
+],
+"helam": [
+[
+"MOSIAH 23:4",
+[
+"distance",
+"movement"
+]
+],
+[
+"MOSIAH 23:25",
+[
+"movement"
+]
+],
+[
+"MOSIAH 23:26",
+[
+"movement"
+]
+],
+[
+"MOSIAH 23:35",
+[
+"movement"
+]
+],
+[
+"MOSIAH 23:37",
+[
+"movement"
+]
+],
+[
+"MOSIAH 23:38",
+[
+"movement"
+]
+]
+],
+"akish": [
+[
+"ETHER 14:3",
+[
+"movement"
+]
+],
+[
+"ETHER 14:5",
+[
+"movement"
+]
+],
+[
+"ETHER 14:7",
+[
+"movement"
+]
+],
+[
+"ETHER 14:14",
+[
+"movement"
+]
+]
+],
+"agosh": [
+[
+"ETHER 14:15",
+[
+"movement"
+]
+],
+[
+"ETHER 14:16",
+[
+"movement"
+]
+]
+],
+"jar_east_shore": [
+[
+"ETHER 14:26",
+[
+"border",
+"direction",
+"movement"
+]
+]
+],
+"corihor": [
+[
+"ETHER 14:27",
+[
+"movement"
+]
+],
+[
+"ETHER 14:28",
+[
+"movement"
+]
+],
+[
+"ETHER 14:31",
+[
+"movement"
+]
+]
+],
+"shurr": [
+[
+"ETHER 14:28",
+[
+"border",
+"movement"
+]
+]
+],
+"comnor": [
+[
+"ETHER 14:28",
+[
+"border",
+"movement"
+]
+],
+[
+"ETHER 14:29",
+[
+"movement"
+]
+]
+],
+"ablom": [
+[
+"ETHER 9:3",
+[
+"border",
+"direction",
+"distance",
+"movement"
+]
+],
+[
+"ETHER 9:9",
+[
+"movement"
+]
+]
+],
+"noah_l": [
+[
+"ALMA 16:3",
+[
+"movement"
+]
+],
+[
+"ALMA 49:12",
+[
+"movement"
+]
+],
+[
+"ALMA 49:13",
+[
+"movement"
+]
+],
+[
+"ALMA 49:15",
+[
+"movement"
+]
+],
+[
+"ALMA 49:17",
+[
+"movement"
+]
+],
+[
+"ALMA 49:21",
+[
+"movement"
+]
+]
+],
+"amulon": [
+[
+"MOSIAH 23:31",
+[
+"movement"
+]
+]
+]
+},
+"mentions": {
+"gid": [
+[
+"ALMA 51:26",
+"named"
+],
+[
+"ALMA 55:7",
+"named"
+],
+[
+"ALMA 55:16",
+"named"
+],
+[
+"ALMA 55:20",
+"referred"
+],
+[
+"ALMA 55:24",
+"referred"
+],
+[
+"ALMA 55:25",
+"named"
+],
+[
+"ALMA 55:26",
+"named"
+],
+[
+"HELAMAN 5:15",
+"named"
+]
+],
+"bountiful": [
+[
+"ALMA 22:29",
+"named"
+],
+[
+"ALMA 22:30",
+"referred"
+],
+[
+"ALMA 22:31",
+"named"
+],
+[
+"ALMA 22:32",
+"named"
+],
+[
+"ALMA 22:33",
+"named"
+],
+[
+"ALMA 27:22",
+"named"
+],
+[
+"ALMA 50:11",
+"named"
+],
+[
+"ALMA 50:32",
+"named"
+],
+[
+"ALMA 51:28",
+"named"
+],
+[
+"ALMA 51:30",
+"named"
+],
+[
+"ALMA 51:32",
+"named"
+],
+[
+"ALMA 52:9",
+"named"
+],
+[
+"ALMA 52:15",
+"named"
+],
+[
+"ALMA 52:17",
+"named"
+],
+[
+"ALMA 52:18",
+"named"
+],
+[
+"ALMA 52:20",
+"referred"
+],
+[
+"ALMA 52:27",
+"named"
+],
+[
+"ALMA 52:39",
+"named"
+],
+[
+"ALMA 53:3",
+"named"
+],
+[
+"ALMA 53:4",
+"named"
+],
+[
+"ALMA 53:5",
+"referred"
+],
+[
+"ALMA 55:26",
+"named"
+],
+[
+"ALMA 63:5",
+"named"
+],
+[
+"HELAMAN 1:23",
+"named"
+],
+[
+"HELAMAN 1:28",
+"named"
+],
+[
+"HELAMAN 1:29",
+"named"
+],
+[
+"HELAMAN 4:5",
+"named"
+],
+[
+"HELAMAN 4:6",
+"named"
+],
+[
+"HELAMAN 4:7",
+"referred"
+],
+[
+"HELAMAN 5:14",
+"named"
+],
+[
+"HELAMAN 5:15",
+"referred"
+],
+[
+"3 NEPHI 3:22",
+"referred"
+],
+[
+"3 NEPHI 3:23",
+"named"
+],
+[
+"3 NEPHI 11:1",
+"named"
+]
+],
+"morianton": [
+[
+"ALMA 50:25",
+"named"
+],
+[
+"ALMA 50:26",
+"named"
+],
+[
+"ALMA 50:28",
+"named"
+],
+[
+"ALMA 50:36",
+"named"
+],
+[
+"ALMA 51:1",
+"named"
+],
+[
+"ALMA 51:26",
+"named"
+],
+[
+"ALMA 55:33",
+"named"
+],
+[
+"ALMA 55:34",
+"referred"
+],
+[
+"ALMA 59:5",
+"named"
+]
+],
+"moron": [
+[
+"ETHER 7:5",
+"named"
+],
+[
+"ETHER 7:6",
+"named"
+],
+[
+"ETHER 7:17",
+"named"
+],
+[
+"ETHER 14:6",
+"named"
+],
+[
+"ETHER 14:11",
+"named"
+]
+],
+"desolation": [
+[
+"ALMA 22:30",
+"named"
+],
+[
+"ALMA 22:31",
+"named"
+],
+[
+"ALMA 22:32",
+"named"
+],
+[
+"ALMA 46:17",
+"named"
+],
+[
+"ALMA 50:34",
+"named"
+],
+[
+"ALMA 63:5",
+"named"
+],
+[
+"3 NEPHI 3:23",
+"named"
+],
+[
+"MORMON 3:5",
+"named"
+],
+[
+"MORMON 3:6",
+"referred"
+],
+[
+"MORMON 3:7",
+"named"
+],
+[
+"MORMON 3:8",
+"referred"
+],
+[
+"MORMON 4:1",
+"named"
+],
+[
+"MORMON 4:2",
+"named"
+],
+[
+"MORMON 4:3",
+"named"
+],
+[
+"MORMON 4:8",
+"named"
+],
+[
+"MORMON 4:13",
+"named"
+],
+[
+"MORMON 4:19",
+"named"
+],
+[
+"ETHER 7:6",
+"named"
+]
+],
+"jar_landing": [
+[
+"ETHER 1:38",
+"referred"
+],
+[
+"ETHER 1:42",
+"referred"
+],
+[
+"ETHER 2:7",
+"referred"
+],
+[
+"ETHER 6:5",
+"referred"
+],
+[
+"ETHER 6:8",
+"referred"
+],
+[
+"ETHER 6:11",
+"referred"
+],
+[
+"ETHER 6:12",
+"referred"
+],
+[
+"ETHER 6:16",
+"referred"
+],
+[
+"ETHER 7:16",
+"referred"
+],
+[
+"ETHER 7:27",
+"referred"
+]
+],
+"nephi": [
+[
+"2 NEPHI 5:7",
+"referred"
+],
+[
+"2 NEPHI 5:8",
+"named"
+],
+[
+"2 NEPHI 5:13",
+"referred"
+],
+[
+"2 NEPHI 5:26",
+"referred"
+],
+[
+"OMNI 1:12",
+"named"
+],
+[
+"OMNI 1:13",
+"referred"
+],
+[
+"OMNI 1:27",
+"named"
+],
+[
+"WORDS OF MORMON 1:13",
+"named"
+],
+[
+"MOSIAH 7:1",
+"named"
+],
+[
+"MOSIAH 7:2",
+"named"
+],
+[
+"MOSIAH 7:4",
+"named"
+],
+[
+"MOSIAH 7:6",
+"named"
+],
+[
+"MOSIAH 7:7",
+"named"
+],
+[
+"MOSIAH 7:9",
+"referred"
+],
+[
+"MOSIAH 7:10",
+"referred"
+],
+[
+"MOSIAH 7:16",
+"referred"
+],
+[
+"MOSIAH 7:21",
+"named"
+],
+[
+"MOSIAH 8:8",
+"referred"
+],
+[
+"MOSIAH 9:1",
+"named"
+],
+[
+"MOSIAH 9:3",
+"referred"
+],
+[
+"MOSIAH 9:4",
+"referred"
+],
+[
+"MOSIAH 9:5",
+"referred"
+],
+[
+"MOSIAH 9:6",
+"named"
+],
+[
+"MOSIAH 9:7",
+"referred"
+],
+[
+"MOSIAH 9:8",
+"named"
+],
+[
+"MOSIAH 9:14",
+"named"
+],
+[
+"MOSIAH 9:15",
+"named"
+],
+[
+"MOSIAH 9:18",
+"referred"
+],
+[
+"MOSIAH 10:3",
+"referred"
+],
+[
+"MOSIAH 10:18",
+"referred"
+],
+[
+"MOSIAH 10:20",
+"referred"
+],
+[
+"MOSIAH 10:21",
+"referred"
+],
+[
+"MOSIAH 11:13",
+"referred"
+],
+[
+"MOSIAH 18:4",
+"referred"
+],
+[
+"MOSIAH 18:31",
+"referred"
+],
+[
+"MOSIAH 19:6",
+"referred"
+],
+[
+"MOSIAH 19:15",
+"named"
+],
+[
+"MOSIAH 19:19",
+"named"
+],
+[
+"MOSIAH 19:22",
+"named"
+],
+[
+"MOSIAH 19:24",
+"named"
+],
+[
+"MOSIAH 19:28",
+"referred"
+],
+[
+"MOSIAH 20:3",
+"named"
+],
+[
+"MOSIAH 20:7",
+"named"
+],
+[
+"MOSIAH 21:1",
+"named"
+],
+[
+"MOSIAH 21:2",
+"referred"
+],
+[
+"MOSIAH 21:12",
+"named"
+],
+[
+"MOSIAH 21:21",
+"named"
+],
+[
+"MOSIAH 21:22",
+"referred"
+],
+[
+"MOSIAH 21:26",
+"named"
+],
+[
+"MOSIAH 22:6",
+"referred"
+],
+[
+"MOSIAH 22:15",
+"referred"
+],
+[
+"MOSIAH 23:35",
+"named"
+],
+[
+"MOSIAH 23:36",
+"named"
+],
+[
+"MOSIAH 23:37",
+"named"
+],
+[
+"MOSIAH 23:38",
+"named"
+],
+[
+"MOSIAH 27:16",
+"named"
+],
+[
+"MOSIAH 28:1",
+"named"
+],
+[
+"MOSIAH 28:5",
+"named"
+],
+[
+"MOSIAH 28:9",
+"referred"
+],
+[
+"MOSIAH 29:3",
+"named"
+],
+[
+"ALMA 2:24",
+"named"
+],
+[
+"ALMA 5:3",
+"named"
+],
+[
+"ALMA 17:8",
+"named"
+],
+[
+"ALMA 17:9",
+"referred"
+],
+[
+"ALMA 17:13",
+"referred"
+],
+[
+"ALMA 18:9",
+"named"
+],
+[
+"ALMA 20:1",
+"named"
+],
+[
+"ALMA 20:2",
+"named"
+],
+[
+"ALMA 21:1",
+"referred"
+],
+[
+"ALMA 22:1",
+"named"
+],
+[
+"ALMA 22:27",
+"referred"
+],
+[
+"ALMA 22:28",
+"named"
+],
+[
+"ALMA 22:32",
+"named"
+],
+[
+"ALMA 22:34",
+"named"
+],
+[
+"ALMA 23:11",
+"named"
+],
+[
+"ALMA 24:20",
+"named"
+],
+[
+"ALMA 25:13",
+"named"
+],
+[
+"ALMA 26:23",
+"named"
+],
+[
+"ALMA 27:1",
+"named"
+],
+[
+"ALMA 27:14",
+"named"
+],
+[
+"ALMA 27:20",
+"named"
+],
+[
+"ALMA 27:23",
+"named"
+],
+[
+"ALMA 28:8",
+"named"
+],
+[
+"ALMA 29:14",
+"named"
+],
+[
+"ALMA 46:29",
+"named"
+],
+[
+"ALMA 47:1",
+"named"
+],
+[
+"ALMA 47:20",
+"named"
+],
+[
+"ALMA 47:31",
+"named"
+],
+[
+"ALMA 47:33",
+"referred"
+],
+[
+"ALMA 49:10",
+"named"
+],
+[
+"ALMA 49:25",
+"named"
+],
+[
+"ALMA 50:7",
+"referred"
+],
+[
+"ALMA 50:8",
+"named"
+],
+[
+"ALMA 50:9",
+"referred"
+],
+[
+"ALMA 50:11",
+"named"
+],
+[
+"ALMA 53:6",
+"named"
+],
+[
+"ALMA 54:6",
+"named"
+],
+[
+"ALMA 54:7",
+"referred"
+],
+[
+"ALMA 54:12",
+"referred"
+],
+[
+"ALMA 54:13",
+"referred"
+],
+[
+"ALMA 56:3",
+"named"
+],
+[
+"ALMA 56:12",
+"named"
+],
+[
+"ALMA 58:38",
+"named"
+],
+[
+"HELAMAN 4:12",
+"named"
+],
+[
+"HELAMAN 5:20",
+"named"
+],
+[
+"HELAMAN 5:21",
+"referred"
+]
+],
+"zarahemla": [
+[
+"OMNI 1:12",
+"named"
+],
+[
+"OMNI 1:13",
+"named"
+],
+[
+"OMNI 1:16",
+"referred"
+],
+[
+"OMNI 1:24",
+"named"
+],
+[
+"OMNI 1:28",
+"named"
+],
+[
+"MOSIAH 1:1",
+"named"
+],
+[
+"MOSIAH 1:10",
+"referred"
+],
+[
+"MOSIAH 1:18",
+"named"
+],
+[
+"MOSIAH 2:4",
+"named"
+],
+[
+"MOSIAH 7:1",
+"named"
+],
+[
+"MOSIAH 7:9",
+"named"
+],
+[
+"MOSIAH 7:13",
+"named"
+],
+[
+"MOSIAH 7:14",
+"named"
+],
+[
+"MOSIAH 8:1",
+"named"
+],
+[
+"MOSIAH 8:2",
+"referred"
+],
+[
+"MOSIAH 8:5",
+"named"
+],
+[
+"MOSIAH 8:7",
+"named"
+],
+[
+"MOSIAH 8:8",
+"named"
+],
+[
+"MOSIAH 8:14",
+"named"
+],
+[
+"MOSIAH 9:2",
+"named"
+],
+[
+"MOSIAH 21:24",
+"named"
+],
+[
+"MOSIAH 21:25",
+"named"
+],
+[
+"MOSIAH 21:26",
+"named"
+],
+[
+"MOSIAH 22:11",
+"named"
+],
+[
+"MOSIAH 22:13",
+"named"
+],
+[
+"MOSIAH 24:25",
+"named"
+],
+[
+"MOSIAH 25:5",
+"named"
+],
+[
+"MOSIAH 25:6",
+"named"
+],
+[
+"MOSIAH 25:7",
+"referred"
+],
+[
+"MOSIAH 25:19",
+"named"
+],
+[
+"MOSIAH 25:23",
+"named"
+],
+[
+"MOSIAH 27:35",
+"named"
+],
+[
+"MOSIAH 29:44",
+"named"
+],
+[
+"ALMA 2:15",
+"named"
+],
+[
+"ALMA 2:24",
+"named"
+],
+[
+"ALMA 2:25",
+"referred"
+],
+[
+"ALMA 2:26",
+"named"
+],
+[
+"ALMA 2:36",
+"referred"
+],
+[
+"ALMA 3:20",
+"named"
+],
+[
+"ALMA 4:1",
+"named"
+],
+[
+"ALMA 5:1",
+"named"
+],
+[
+"ALMA 5:2",
+"named"
+],
+[
+"ALMA 5:5",
+"referred"
+],
+[
+"ALMA 6:1",
+"named"
+],
+[
+"ALMA 6:4",
+"named"
+],
+[
+"ALMA 6:7",
+"named"
+],
+[
+"ALMA 7:3",
+"named"
+],
+[
+"ALMA 7:5",
+"named"
+],
+[
+"ALMA 8:1",
+"named"
+],
+[
+"ALMA 8:3",
+"referred"
+],
+[
+"ALMA 15:18",
+"named"
+],
+[
+"ALMA 16:1",
+"named"
+],
+[
+"ALMA 17:1",
+"named"
+],
+[
+"ALMA 17:7",
+"named"
+],
+[
+"ALMA 22:27",
+"named"
+],
+[
+"ALMA 22:28",
+"named"
+],
+[
+"ALMA 22:32",
+"named"
+],
+[
+"ALMA 25:2",
+"named"
+],
+[
+"ALMA 26:1",
+"named"
+],
+[
+"ALMA 26:9",
+"named"
+],
+[
+"ALMA 26:23",
+"named"
+],
+[
+"ALMA 27:5",
+"named"
+],
+[
+"ALMA 27:7",
+"referred"
+],
+[
+"ALMA 27:8",
+"referred"
+],
+[
+"ALMA 27:9",
+"referred"
+],
+[
+"ALMA 27:14",
+"named"
+],
+[
+"ALMA 27:15",
+"named"
+],
+[
+"ALMA 27:16",
+"referred"
+],
+[
+"ALMA 27:20",
+"named"
+],
+[
+"ALMA 28:1",
+"named"
+],
+[
+"ALMA 30:6",
+"named"
+],
+[
+"ALMA 30:29",
+"named"
+],
+[
+"ALMA 31:3",
+"named"
+],
+[
+"ALMA 31:6",
+"named"
+],
+[
+"ALMA 35:14",
+"named"
+],
+[
+"ALMA 45:18",
+"named"
+],
+[
+"ALMA 46:33",
+"named"
+],
+[
+"ALMA 47:29",
+"named"
+],
+[
+"ALMA 48:6",
+"named"
+],
+[
+"ALMA 50:7",
+"named"
+],
+[
+"ALMA 50:9",
+"named"
+],
+[
+"ALMA 50:11",
+"named"
+],
+[
+"ALMA 51:11",
+"named"
+],
+[
+"ALMA 51:12",
+"referred"
+],
+[
+"ALMA 52:12",
+"named"
+],
+[
+"ALMA 53:10",
+"named"
+],
+[
+"ALMA 53:12",
+"named"
+],
+[
+"ALMA 56:25",
+"named"
+],
+[
+"ALMA 56:28",
+"named"
+],
+[
+"ALMA 56:57",
+"named"
+],
+[
+"ALMA 57:6",
+"named"
+],
+[
+"ALMA 57:11",
+"named"
+],
+[
+"ALMA 57:15",
+"named"
+],
+[
+"ALMA 57:16",
+"named"
+],
+[
+"ALMA 57:28",
+"named"
+],
+[
+"ALMA 57:29",
+"referred"
+],
+[
+"ALMA 57:30",
+"named"
+],
+[
+"ALMA 58:3",
+"named"
+],
+[
+"ALMA 58:4",
+"named"
+],
+[
+"ALMA 58:23",
+"named"
+],
+[
+"ALMA 58:24",
+"named"
+],
+[
+"ALMA 59:4",
+"named"
+],
+[
+"ALMA 60:1",
+"named"
+],
+[
+"ALMA 60:19",
+"referred"
+],
+[
+"ALMA 60:27",
+"referred"
+],
+[
+"ALMA 60:30",
+"named"
+],
+[
+"ALMA 60:33",
+"referred"
+],
+[
+"ALMA 60:35",
+"referred"
+],
+[
+"ALMA 61:8",
+"named"
+],
+[
+"ALMA 61:18",
+"named"
+],
+[
+"ALMA 62:6",
+"named"
+],
+[
+"ALMA 62:7",
+"named"
+],
+[
+"ALMA 62:11",
+"named"
+],
+[
+"ALMA 62:14",
+"named"
+],
+[
+"ALMA 62:42",
+"named"
+],
+[
+"ALMA 63:4",
+"named"
+],
+[
+"HELAMAN 1:17",
+"named"
+],
+[
+"HELAMAN 1:18",
+"named"
+],
+[
+"HELAMAN 1:19",
+"referred"
+],
+[
+"HELAMAN 1:20",
+"referred"
+],
+[
+"HELAMAN 1:21",
+"referred"
+],
+[
+"HELAMAN 1:22",
+"named"
+],
+[
+"HELAMAN 1:23",
+"named"
+],
+[
+"HELAMAN 1:27",
+"named"
+],
+[
+"HELAMAN 1:29",
+"named"
+],
+[
+"HELAMAN 1:33",
+"named"
+],
+[
+"HELAMAN 3:3",
+"named"
+],
+[
+"HELAMAN 3:31",
+"named"
+],
+[
+"HELAMAN 4:5",
+"named"
+],
+[
+"HELAMAN 5:16",
+"named"
+],
+[
+"HELAMAN 5:19",
+"named"
+],
+[
+"HELAMAN 5:20",
+"referred"
+],
+[
+"HELAMAN 6:4",
+"named"
+],
+[
+"HELAMAN 7:1",
+"named"
+],
+[
+"HELAMAN 7:3",
+"referred"
+],
+[
+"HELAMAN 7:10",
+"named"
+],
+[
+"HELAMAN 7:22",
+"referred"
+],
+[
+"HELAMAN 13:2",
+"named"
+],
+[
+"HELAMAN 13:4",
+"referred"
+],
+[
+"HELAMAN 13:12",
+"named"
+],
+[
+"HELAMAN 13:13",
+"referred"
+],
+[
+"HELAMAN 13:14",
+"referred"
+],
+[
+"HELAMAN 13:16",
+"referred"
+],
+[
+"HELAMAN 13:21",
+"referred"
+],
+[
+"3 NEPHI 1:2",
+"named"
+],
+[
+"3 NEPHI 1:3",
+"referred"
+],
+[
+"3 NEPHI 2:9",
+"named"
+],
+[
+"3 NEPHI 3:22",
+"referred"
+],
+[
+"3 NEPHI 3:23",
+"named"
+],
+[
+"3 NEPHI 6:25",
+"named"
+],
+[
+"3 NEPHI 8:8",
+"named"
+],
+[
+"3 NEPHI 8:24",
+"named"
+],
+[
+"3 NEPHI 9:3",
+"named"
+],
+[
+"4 NEPHI 1:8",
+"named"
+],
+[
+"MORMON 1:6",
+"named"
+],
+[
+"MORMON 1:10",
+"named"
+],
+[
+"ETHER 9:31",
+"named"
+]
+],
+"shilom": [
+[
+"MOSIAH 7:5",
+"named"
+],
+[
+"MOSIAH 7:7",
+"named"
+],
+[
+"MOSIAH 7:16",
+"named"
+],
+[
+"MOSIAH 7:21",
+"named"
+],
+[
+"MOSIAH 9:6",
+"named"
+],
+[
+"MOSIAH 9:8",
+"named"
+],
+[
+"MOSIAH 9:14",
+"named"
+],
+[
+"MOSIAH 10:8",
+"named"
+],
+[
+"MOSIAH 11:12",
+"named"
+],
+[
+"MOSIAH 11:13",
+"named"
+],
+[
+"MOSIAH 22:8",
+"named"
+],
+[
+"MOSIAH 22:11",
+"named"
+],
+[
+"MOSIAH 24:1",
+"named"
+],
+[
+"MOSIAH 24:2",
+"referred"
+],
+[
+"ALMA 23:12",
+"named"
+]
+],
+"mormon": [
+[
+"MOSIAH 18:4",
+"named"
+],
+[
+"MOSIAH 18:5",
+"named"
+],
+[
+"MOSIAH 18:6",
+"referred"
+],
+[
+"MOSIAH 18:7",
+"named"
+],
+[
+"MOSIAH 18:8",
+"named"
+],
+[
+"MOSIAH 18:16",
+"named"
+],
+[
+"MOSIAH 18:30",
+"named"
+],
+[
+"MOSIAH 18:31",
+"referred"
+],
+[
+"MOSIAH 25:18",
+"named"
+],
+[
+"MOSIAH 26:15",
+"named"
+],
+[
+"ALMA 5:3",
+"named"
+],
+[
+"ALMA 21:1",
+"named"
+],
+[
+"3 NEPHI 5:12",
+"named"
+]
+],
+"land_south": [
+[
+"ALMA 22:32",
+"referred"
+],
+[
+"ALMA 46:17",
+"referred"
+],
+[
+"HELAMAN 3:8",
+"referred"
+],
+[
+"HELAMAN 4:8",
+"referred"
+],
+[
+"HELAMAN 5:16",
+"referred"
+],
+[
+"HELAMAN 6:9",
+"referred"
+],
+[
+"HELAMAN 6:10",
+"named"
+],
+[
+"HELAMAN 11:20",
+"referred"
+],
+[
+"3 NEPHI 1:17",
+"referred"
+],
+[
+"3 NEPHI 3:24",
+"referred"
+],
+[
+"3 NEPHI 4:1",
+"referred"
+],
+[
+"3 NEPHI 6:2",
+"referred"
+],
+[
+"3 NEPHI 8:11",
+"referred"
+],
+[
+"MORMON 1:6",
+"referred"
+],
+[
+"MORMON 2:29",
+"referred"
+],
+[
+"MORMON 3:5",
+"referred"
+],
+[
+"ETHER 9:31",
+"referred"
+],
+[
+"ETHER 9:32",
+"referred"
+],
+[
+"ETHER 9:33",
+"referred"
+],
+[
+"ETHER 10:19",
+"referred"
+],
+[
+"ETHER 10:21",
+"referred"
+]
+],
+"land_north": [
+[
+"OMNI 1:22",
+"referred"
+],
+[
+"ALMA 22:31",
+"referred"
+],
+[
+"ALMA 22:32",
+"referred"
+],
+[
+"ALMA 22:33",
+"referred"
+],
+[
+"ALMA 46:22",
+"referred"
+],
+[
+"ALMA 50:11",
+"referred"
+],
+[
+"ALMA 50:29",
+"referred"
+],
+[
+"ALMA 50:31",
+"referred"
+],
+[
+"ALMA 50:33",
+"referred"
+],
+[
+"ALMA 50:34",
+"referred"
+],
+[
+"ALMA 51:30",
+"referred"
+],
+[
+"ALMA 52:2",
+"referred"
+],
+[
+"ALMA 52:9",
+"referred"
+],
+[
+"ALMA 63:4",
+"referred"
+],
+[
+"ALMA 63:5",
+"referred"
+],
+[
+"ALMA 63:6",
+"referred"
+],
+[
+"ALMA 63:7",
+"referred"
+],
+[
+"ALMA 63:9",
+"referred"
+],
+[
+"ALMA 63:10",
+"referred"
+],
+[
+"HELAMAN 3:3",
+"referred"
+],
+[
+"HELAMAN 3:5",
+"referred"
+],
+[
+"HELAMAN 3:6",
+"referred"
+],
+[
+"HELAMAN 3:7",
+"referred"
+],
+[
+"HELAMAN 3:8",
+"referred"
+],
+[
+"HELAMAN 3:9",
+"referred"
+],
+[
+"HELAMAN 3:10",
+"referred"
+],
+[
+"HELAMAN 3:11",
+"referred"
+],
+[
+"HELAMAN 3:12",
+"referred"
+],
+[
+"HELAMAN 4:7",
+"referred"
+],
+[
+"HELAMAN 6:6",
+"referred"
+],
+[
+"HELAMAN 6:9",
+"referred"
+],
+[
+"HELAMAN 6:10",
+"named"
+],
+[
+"HELAMAN 7:1",
+"referred"
+],
+[
+"HELAMAN 7:2",
+"referred"
+],
+[
+"HELAMAN 11:20",
+"referred"
+],
+[
+"3 NEPHI 1:17",
+"referred"
+],
+[
+"3 NEPHI 3:24",
+"referred"
+],
+[
+"3 NEPHI 4:1",
+"referred"
+],
+[
+"3 NEPHI 4:23",
+"referred"
+],
+[
+"3 NEPHI 6:2",
+"referred"
+],
+[
+"3 NEPHI 7:12",
+"referred"
+],
+[
+"3 NEPHI 8:12",
+"referred"
+],
+[
+"MORMON 2:29",
+"referred"
+],
+[
+"ETHER 1:1",
+"referred"
+],
+[
+"ETHER 9:35",
+"referred"
+],
+[
+"ETHER 10:21",
+"referred"
+]
+],
+"jeru_ow": [
+[
+"1 NEPHI 1:4",
+"named"
+],
+[
+"1 NEPHI 1:7",
+"named"
+],
+[
+"1 NEPHI 1:13",
+"named"
+],
+[
+"1 NEPHI 1:18",
+"named"
+],
+[
+"1 NEPHI 2:11",
+"named"
+],
+[
+"1 NEPHI 2:13",
+"named"
+],
+[
+"1 NEPHI 3:2",
+"named"
+],
+[
+"1 NEPHI 3:4",
+"referred"
+],
+[
+"1 NEPHI 3:9",
+"named"
+],
+[
+"1 NEPHI 3:10",
+"named"
+],
+[
+"1 NEPHI 3:16",
+"referred"
+],
+[
+"1 NEPHI 3:17",
+"named"
+],
+[
+"1 NEPHI 3:18",
+"referred"
+],
+[
+"1 NEPHI 3:22",
+"referred"
+],
+[
+"1 NEPHI 3:23",
+"referred"
+],
+[
+"1 NEPHI 3:29",
+"named"
+],
+[
+"1 NEPHI 4:1",
+"named"
+],
+[
+"1 NEPHI 4:2",
+"referred"
+],
+[
+"1 NEPHI 4:3",
+"referred"
+],
+[
+"1 NEPHI 4:4",
+"named"
+],
+[
+"1 NEPHI 4:5",
+"referred"
+],
+[
+"1 NEPHI 4:30",
+"named"
+],
+[
+"1 NEPHI 5:4",
+"named"
+],
+[
+"1 NEPHI 5:6",
+"named"
+],
+[
+"1 NEPHI 7:2",
+"named"
+],
+[
+"1 NEPHI 7:3",
+"named"
+],
+[
+"1 NEPHI 7:4",
+"referred"
+],
+[
+"1 NEPHI 7:7",
+"named"
+],
+[
+"1 NEPHI 7:13",
+"named"
+],
+[
+"1 NEPHI 7:14",
+"referred"
+],
+[
+"1 NEPHI 7:15",
+"named"
+],
+[
+"1 NEPHI 10:3",
+"named"
+],
+[
+"1 NEPHI 10:4",
+"named"
+],
+[
+"1 NEPHI 11:13",
+"named"
+],
+[
+"1 NEPHI 16:35",
+"named"
+],
+[
+"1 NEPHI 16:36",
+"named"
+],
+[
+"1 NEPHI 17:14",
+"named"
+],
+[
+"1 NEPHI 17:20",
+"named"
+],
+[
+"1 NEPHI 17:22",
+"named"
+],
+[
+"1 NEPHI 18:24",
+"named"
+],
+[
+"2 NEPHI 5:28",
+"named"
+],
+[
+"JACOB 1:1",
+"named"
+],
+[
+"OMNI 1:6",
+"named"
+],
+[
+"OMNI 1:15",
+"named"
+],
+[
+"MOSIAH 1:6",
+"named"
+],
+[
+"MOSIAH 1:11",
+"named"
+],
+[
+"MOSIAH 2:4",
+"named"
+],
+[
+"MOSIAH 2:34",
+"named"
+],
+[
+"MOSIAH 7:20",
+"named"
+],
+[
+"MOSIAH 10:12",
+"named"
+],
+[
+"MOSIAH 28:20",
+"named"
+],
+[
+"MOSIAH 29:46",
+"named"
+],
+[
+"ALMA 3:11",
+"named"
+],
+[
+"ALMA 7:10",
+"named"
+],
+[
+"ALMA 9:9",
+"named"
+],
+[
+"ALMA 9:22",
+"named"
+],
+[
+"ALMA 10:3",
+"named"
+],
+[
+"ALMA 18:36",
+"named"
+],
+[
+"ALMA 18:38",
+"named"
+],
+[
+"ALMA 22:9",
+"named"
+],
+[
+"ALMA 28:2",
+"named"
+],
+[
+"ALMA 54:23",
+"named"
+],
+[
+"HELAMAN 5:6",
+"named"
+],
+[
+"HELAMAN 7:7",
+"named"
+],
+[
+"3 NEPHI 1:1",
+"named"
+],
+[
+"3 NEPHI 1:2",
+"named"
+],
+[
+"3 NEPHI 2:6",
+"named"
+],
+[
+"3 NEPHI 4:11",
+"named"
+],
+[
+"3 NEPHI 5:15",
+"named"
+],
+[
+"3 NEPHI 5:20",
+"named"
+],
+[
+"4 NEPHI 1:31",
+"named"
+],
+[
+"MORMON 3:18",
+"named"
+],
+[
+"MORMON 3:19",
+"named"
+],
+[
+"ETHER 13:5",
+"named"
+],
+[
+"ETHER 13:7",
+"named"
+],
+[
+"ETHER 13:8",
+"named"
+],
+[
+"ETHER 13:11",
+"named"
+]
+],
+"melek": [
+[
+"ALMA 8:3",
+"named"
+],
+[
+"ALMA 8:4",
+"named"
+],
+[
+"ALMA 8:5",
+"referred"
+],
+[
+"ALMA 8:6",
+"named"
+],
+[
+"ALMA 31:6",
+"named"
+],
+[
+"ALMA 35:13",
+"named"
+],
+[
+"ALMA 45:18",
+"named"
+]
+],
+"gideon": [
+[
+"ALMA 2:20",
+"named"
+],
+[
+"ALMA 2:26",
+"named"
+],
+[
+"ALMA 6:7",
+"named"
+],
+[
+"ALMA 6:8",
+"named"
+],
+[
+"ALMA 8:1",
+"named"
+],
+[
+"ALMA 17:1",
+"named"
+],
+[
+"ALMA 30:21",
+"named"
+],
+[
+"ALMA 30:29",
+"referred"
+],
+[
+"ALMA 30:30",
+"named"
+],
+[
+"ALMA 61:5",
+"named"
+],
+[
+"ALMA 61:17",
+"referred"
+],
+[
+"ALMA 62:3",
+"named"
+],
+[
+"ALMA 62:4",
+"named"
+],
+[
+"ALMA 62:6",
+"named"
+],
+[
+"HELAMAN 13:15",
+"named"
+]
+],
+"manti": [
+[
+"ALMA 16:6",
+"named"
+],
+[
+"ALMA 16:7",
+"named"
+],
+[
+"ALMA 17:1",
+"named"
+],
+[
+"ALMA 22:27",
+"named"
+],
+[
+"ALMA 43:22",
+"named"
+],
+[
+"ALMA 43:24",
+"named"
+],
+[
+"ALMA 43:25",
+"named"
+],
+[
+"ALMA 43:26",
+"referred"
+],
+[
+"ALMA 43:32",
+"named"
+],
+[
+"ALMA 43:42",
+"named"
+],
+[
+"ALMA 56:14",
+"named"
+],
+[
+"ALMA 57:22",
+"named"
+],
+[
+"ALMA 58:1",
+"named"
+],
+[
+"ALMA 58:13",
+"named"
+],
+[
+"ALMA 58:14",
+"referred"
+],
+[
+"ALMA 58:20",
+"referred"
+],
+[
+"ALMA 58:21",
+"referred"
+],
+[
+"ALMA 58:25",
+"named"
+],
+[
+"ALMA 58:26",
+"named"
+],
+[
+"ALMA 58:27",
+"named"
+],
+[
+"ALMA 58:28",
+"named"
+],
+[
+"ALMA 58:29",
+"referred"
+],
+[
+"ALMA 58:39",
+"named"
+],
+[
+"ALMA 59:6",
+"named"
+]
+],
+"ishmael": [
+[
+"ALMA 17:19",
+"named"
+],
+[
+"ALMA 17:20",
+"named"
+],
+[
+"ALMA 17:21",
+"named"
+],
+[
+"ALMA 20:1",
+"referred"
+],
+[
+"ALMA 20:14",
+"named"
+],
+[
+"ALMA 20:15",
+"named"
+],
+[
+"ALMA 21:18",
+"named"
+],
+[
+"ALMA 21:20",
+"named"
+],
+[
+"ALMA 21:21",
+"named"
+],
+[
+"ALMA 22:1",
+"named"
+],
+[
+"ALMA 22:4",
+"named"
+],
+[
+"ALMA 23:9",
+"named"
+],
+[
+"ALMA 24:5",
+"named"
+],
+[
+"ALMA 25:13",
+"named"
+]
+],
+"shemlon": [
+[
+"MOSIAH 10:7",
+"named"
+],
+[
+"MOSIAH 11:12",
+"named"
+],
+[
+"MOSIAH 19:6",
+"named"
+],
+[
+"MOSIAH 20:1",
+"named"
+],
+[
+"MOSIAH 24:1",
+"named"
+],
+[
+"MOSIAH 24:2",
+"referred"
+],
+[
+"ALMA 23:12",
+"named"
+]
+],
+"hill_shilom": [
+[
+"MOSIAH 7:5",
+"referred"
+],
+[
+"MOSIAH 7:16",
+"referred"
+],
+[
+"MOSIAH 11:13",
+"referred"
+]
+],
+"neck": [
+[
+"ALMA 22:32",
+"referred"
+],
+[
+"ALMA 50:34",
+"referred"
+],
+[
+"ALMA 52:9",
+"referred"
+],
+[
+"ALMA 63:5",
+"referred"
+],
+[
+"MORMON 2:29",
+"referred"
+],
+[
+"MORMON 3:5",
+"referred"
+],
+[
+"ETHER 10:20",
+"referred"
+]
+],
+"many_waters": [
+[
+"MOSIAH 8:8",
+"referred"
+],
+[
+"ALMA 50:29",
+"referred"
+],
+[
+"HELAMAN 3:4",
+"referred"
+],
+[
+"MORMON 6:4",
+"referred"
+]
+],
+"west_sea": [
+[
+"ALMA 22:27",
+"referred"
+],
+[
+"ALMA 22:28",
+"referred"
+],
+[
+"ALMA 22:32",
+"named"
+],
+[
+"ALMA 22:33",
+"named"
+],
+[
+"ALMA 50:8",
+"referred"
+],
+[
+"ALMA 50:11",
+"referred"
+],
+[
+"ALMA 50:34",
+"referred"
+],
+[
+"ALMA 52:11",
+"referred"
+],
+[
+"ALMA 52:12",
+"referred"
+],
+[
+"ALMA 52:13",
+"referred"
+],
+[
+"ALMA 53:8",
+"referred"
+],
+[
+"ALMA 53:22",
+"referred"
+],
+[
+"ALMA 56:31",
+"referred"
+],
+[
+"ALMA 63:5",
+"referred"
+],
+[
+"HELAMAN 3:8",
+"referred"
+],
+[
+"HELAMAN 4:7",
+"referred"
+],
+[
+"HELAMAN 11:20",
+"referred"
+],
+[
+"MORMON 2:6",
+"referred"
+]
+],
+"east_sea": [
+[
+"ALMA 22:27",
+"referred"
+],
+[
+"ALMA 22:29",
+"referred"
+],
+[
+"ALMA 22:32",
+"referred"
+],
+[
+"ALMA 22:33",
+"referred"
+],
+[
+"ALMA 27:22",
+"referred"
+],
+[
+"ALMA 31:3",
+"referred"
+],
+[
+"ALMA 50:8",
+"referred"
+],
+[
+"ALMA 50:9",
+"referred"
+],
+[
+"ALMA 50:13",
+"referred"
+],
+[
+"ALMA 50:34",
+"referred"
+],
+[
+"ALMA 51:25",
+"referred"
+],
+[
+"ALMA 51:26",
+"referred"
+],
+[
+"ALMA 51:32",
+"referred"
+],
+[
+"ALMA 52:13",
+"referred"
+],
+[
+"ALMA 52:22",
+"referred"
+],
+[
+"ALMA 52:23",
+"referred"
+],
+[
+"ALMA 62:25",
+"referred"
+],
+[
+"ALMA 62:32",
+"referred"
+],
+[
+"HELAMAN 3:8",
+"referred"
+],
+[
+"HELAMAN 4:7",
+"referred"
+],
+[
+"HELAMAN 11:20",
+"referred"
+]
+],
+"nahom": [
+[
+"1 NEPHI 16:33",
+"referred"
+],
+[
+"1 NEPHI 16:34",
+"named"
+],
+[
+"1 NEPHI 17:1",
+"referred"
+]
+],
+"bounty_ow": [
+[
+"1 NEPHI 17:5",
+"named"
+],
+[
+"1 NEPHI 17:6",
+"named"
+],
+[
+"1 NEPHI 17:7",
+"named"
+]
+],
+"irreantum": [
+[
+"1 NEPHI 17:5",
+"named"
+],
+[
+"1 NEPHI 17:6",
+"referred"
+],
+[
+"1 NEPHI 17:8",
+"referred"
+],
+[
+"1 NEPHI 17:17",
+"referred"
+],
+[
+"1 NEPHI 17:48",
+"referred"
+],
+[
+"1 NEPHI 18:8",
+"referred"
+]
+],
+"redsea": [
+[
+"1 NEPHI 2:5",
+"named"
+],
+[
+"1 NEPHI 2:8",
+"named"
+],
+[
+"1 NEPHI 2:9",
+"named"
+],
+[
+"1 NEPHI 4:2",
+"named"
+],
+[
+"1 NEPHI 16:14",
+"named"
+],
+[
+"1 NEPHI 17:26",
+"named"
+],
+[
+"1 NEPHI 17:27",
+"named"
+]
+],
+"sidon": [
+[
+"ALMA 2:15",
+"named"
+],
+[
+"ALMA 2:17",
+"named"
+],
+[
+"ALMA 2:27",
+"named"
+],
+[
+"ALMA 2:34",
+"named"
+],
+[
+"ALMA 2:35",
+"named"
+],
+[
+"ALMA 3:3",
+"named"
+],
+[
+"ALMA 4:4",
+"named"
+],
+[
+"ALMA 6:7",
+"named"
+],
+[
+"ALMA 8:3",
+"named"
+],
+[
+"ALMA 16:6",
+"named"
+],
+[
+"ALMA 16:7",
+"named"
+],
+[
+"ALMA 22:27",
+"named"
+],
+[
+"ALMA 43:22",
+"named"
+],
+[
+"ALMA 43:27",
+"named"
+],
+[
+"ALMA 43:32",
+"named"
+],
+[
+"ALMA 43:35",
+"named"
+],
+[
+"ALMA 43:39",
+"named"
+],
+[
+"ALMA 43:40",
+"named"
+],
+[
+"ALMA 43:41",
+"named"
+],
+[
+"ALMA 43:50",
+"named"
+],
+[
+"ALMA 43:51",
+"named"
+],
+[
+"ALMA 43:52",
+"referred"
+],
+[
+"ALMA 43:53",
+"named"
+],
+[
+"ALMA 44:22",
+"named"
+],
+[
+"ALMA 49:16",
+"named"
+],
+[
+"ALMA 50:11",
+"named"
+],
+[
+"ALMA 56:25",
+"named"
+],
+[
+"MORMON 1:10",
+"named"
+]
+],
+"lemuel_ow": [
+[
+"1 NEPHI 2:6",
+"referred"
+],
+[
+"1 NEPHI 2:8",
+"referred"
+],
+[
+"1 NEPHI 2:9",
+"referred"
+],
+[
+"1 NEPHI 2:10",
+"referred"
+],
+[
+"1 NEPHI 2:14",
+"named"
+],
+[
+"1 NEPHI 3:1",
+"referred"
+],
+[
+"1 NEPHI 3:4",
+"referred"
+],
+[
+"1 NEPHI 3:14",
+"referred"
+],
+[
+"1 NEPHI 3:15",
+"referred"
+],
+[
+"1 NEPHI 4:34",
+"referred"
+],
+[
+"1 NEPHI 4:35",
+"referred"
+],
+[
+"1 NEPHI 4:38",
+"referred"
+],
+[
+"1 NEPHI 5:1",
+"referred"
+],
+[
+"1 NEPHI 5:5",
+"referred"
+],
+[
+"1 NEPHI 5:7",
+"referred"
+],
+[
+"1 NEPHI 7:2",
+"referred"
+],
+[
+"1 NEPHI 7:5",
+"referred"
+],
+[
+"1 NEPHI 7:21",
+"referred"
+],
+[
+"1 NEPHI 7:22",
+"referred"
+],
+[
+"1 NEPHI 9:1",
+"named"
+],
+[
+"1 NEPHI 10:16",
+"named"
+],
+[
+"1 NEPHI 16:6",
+"named"
+],
+[
+"1 NEPHI 16:12",
+"referred"
+]
+],
+"ammonihah": [
+[
+"ALMA 8:6",
+"named"
+],
+[
+"ALMA 8:7",
+"named"
+],
+[
+"ALMA 8:8",
+"named"
+],
+[
+"ALMA 8:9",
+"named"
+],
+[
+"ALMA 8:10",
+"referred"
+],
+[
+"ALMA 8:13",
+"referred"
+],
+[
+"ALMA 8:14",
+"named"
+],
+[
+"ALMA 8:16",
+"named"
+],
+[
+"ALMA 8:18",
+"named"
+],
+[
+"ALMA 8:19",
+"referred"
+],
+[
+"ALMA 8:24",
+"referred"
+],
+[
+"ALMA 9:1",
+"named"
+],
+[
+"ALMA 9:4",
+"referred"
+],
+[
+"ALMA 10:1",
+"named"
+],
+[
+"ALMA 14:23",
+"named"
+],
+[
+"ALMA 14:28",
+"referred"
+],
+[
+"ALMA 15:1",
+"referred"
+],
+[
+"ALMA 15:15",
+"named"
+],
+[
+"ALMA 15:16",
+"named"
+],
+[
+"ALMA 16:2",
+"named"
+],
+[
+"ALMA 16:3",
+"named"
+],
+[
+"ALMA 16:9",
+"named"
+],
+[
+"ALMA 16:10",
+"referred"
+],
+[
+"ALMA 16:11",
+"named"
+],
+[
+"ALMA 25:2",
+"named"
+],
+[
+"ALMA 49:1",
+"named"
+],
+[
+"ALMA 49:2",
+"referred"
+],
+[
+"ALMA 49:3",
+"named"
+],
+[
+"ALMA 49:10",
+"named"
+],
+[
+"ALMA 49:11",
+"named"
+],
+[
+"ALMA 49:12",
+"referred"
+],
+[
+"ALMA 49:14",
+"named"
+],
+[
+"ALMA 49:15",
+"named"
+],
+[
+"HELAMAN 5:10",
+"named"
+]
+],
+"hagoth": [
+[
+"ALMA 63:5",
+"referred"
+],
+[
+"ALMA 63:7",
+"referred"
+]
+],
+"amulon": [
+[
+"MOSIAH 23:31",
+"named"
+],
+[
+"MOSIAH 24:1",
+"named"
+],
+[
+"MOSIAH 24:2",
+"referred"
+],
+[
+"ALMA 24:1",
+"named"
+]
+],
+"helam": [
+[
+"MOSIAH 23:4",
+"referred"
+],
+[
+"MOSIAH 23:19",
+"named"
+],
+[
+"MOSIAH 23:20",
+"named"
+],
+[
+"MOSIAH 23:25",
+"named"
+],
+[
+"MOSIAH 23:26",
+"named"
+],
+[
+"MOSIAH 23:29",
+"named"
+],
+[
+"MOSIAH 23:35",
+"named"
+],
+[
+"MOSIAH 23:37",
+"named"
+],
+[
+"MOSIAH 23:38",
+"named"
+],
+[
+"MOSIAH 23:39",
+"named"
+],
+[
+"MOSIAH 27:16",
+"named"
+],
+[
+"ALMA 24:1",
+"named"
+]
+],
+"jeru_l": [
+[
+"ALMA 21:1",
+"named"
+],
+[
+"ALMA 21:2",
+"named"
+],
+[
+"ALMA 21:4",
+"named"
+],
+[
+"ALMA 21:11",
+"referred"
+],
+[
+"ALMA 24:1",
+"named"
+],
+[
+"3 NEPHI 9:7",
+"named"
+]
+],
+"jershon": [
+[
+"ALMA 27:22",
+"named"
+],
+[
+"ALMA 27:23",
+"named"
+],
+[
+"ALMA 27:24",
+"named"
+],
+[
+"ALMA 27:26",
+"named"
+],
+[
+"ALMA 28:1",
+"named"
+],
+[
+"ALMA 28:8",
+"named"
+],
+[
+"ALMA 30:1",
+"named"
+],
+[
+"ALMA 30:19",
+"named"
+],
+[
+"ALMA 30:21",
+"referred"
+],
+[
+"ALMA 31:3",
+"named"
+],
+[
+"ALMA 35:1",
+"named"
+],
+[
+"ALMA 35:2",
+"named"
+],
+[
+"ALMA 35:6",
+"named"
+],
+[
+"ALMA 35:8",
+"named"
+],
+[
+"ALMA 35:9",
+"referred"
+],
+[
+"ALMA 35:13",
+"named"
+],
+[
+"ALMA 35:14",
+"named"
+],
+[
+"ALMA 43:4",
+"named"
+],
+[
+"ALMA 43:15",
+"named"
+],
+[
+"ALMA 43:18",
+"named"
+],
+[
+"ALMA 43:22",
+"named"
+],
+[
+"ALMA 43:25",
+"named"
+]
+],
+"antionum": [
+[
+"ALMA 31:3",
+"named"
+],
+[
+"ALMA 31:11",
+"referred"
+],
+[
+"ALMA 31:12",
+"referred"
+],
+[
+"ALMA 35:1",
+"referred"
+],
+[
+"ALMA 35:4",
+"referred"
+],
+[
+"ALMA 35:6",
+"referred"
+],
+[
+"ALMA 35:14",
+"referred"
+],
+[
+"ALMA 43:5",
+"named"
+],
+[
+"ALMA 43:15",
+"named"
+],
+[
+"ALMA 43:22",
+"named"
+]
+],
+"strip": [
+[
+"ALMA 22:27",
+"referred"
+],
+[
+"ALMA 22:29",
+"referred"
+],
+[
+"ALMA 27:14",
+"referred"
+],
+[
+"ALMA 27:25",
+"referred"
+],
+[
+"ALMA 28:1",
+"referred"
+],
+[
+"ALMA 31:3",
+"referred"
+],
+[
+"ALMA 43:22",
+"referred"
+],
+[
+"ALMA 43:23",
+"referred"
+],
+[
+"ALMA 43:24",
+"referred"
+],
+[
+"ALMA 46:31",
+"referred"
+],
+[
+"ALMA 46:32",
+"referred"
+],
+[
+"ALMA 47:1",
+"referred"
+],
+[
+"ALMA 47:29",
+"referred"
+],
+[
+"ALMA 48:6",
+"referred"
+],
+[
+"ALMA 50:11",
+"referred"
+],
+[
+"ALMA 50:13",
+"referred"
+]
+],
+"sidon_head": [
+[
+"ALMA 22:27",
+"referred"
+],
+[
+"ALMA 22:29",
+"referred"
+],
+[
+"ALMA 43:22",
+"referred"
+],
+[
+"ALMA 50:11",
+"referred"
+],
+[
+"ALMA 56:25",
+"referred"
+]
+],
+"riplah": [
+[
+"ALMA 43:31",
+"named"
+],
+[
+"ALMA 43:34",
+"referred"
+],
+[
+"ALMA 43:35",
+"named"
+]
+],
+"mulek_c": [
+[
+"ALMA 51:26",
+"named"
+],
+[
+"ALMA 52:2",
+"named"
+],
+[
+"ALMA 52:16",
+"named"
+],
+[
+"ALMA 52:17",
+"named"
+],
+[
+"ALMA 52:19",
+"named"
+],
+[
+"ALMA 52:20",
+"named"
+],
+[
+"ALMA 52:22",
+"named"
+],
+[
+"ALMA 52:23",
+"referred"
+],
+[
+"ALMA 52:24",
+"referred"
+],
+[
+"ALMA 52:25",
+"referred"
+],
+[
+"ALMA 52:26",
+"named"
+],
+[
+"ALMA 52:28",
+"named"
+],
+[
+"ALMA 52:34",
+"named"
+],
+[
+"ALMA 53:2",
+"named"
+],
+[
+"ALMA 53:6",
+"named"
+],
+[
+"HELAMAN 5:15",
+"named"
+]
+],
+"cumorah": [
+[
+"MORMON 6:2",
+"named"
+],
+[
+"MORMON 6:4",
+"named"
+],
+[
+"MORMON 6:5",
+"named"
+],
+[
+"MORMON 6:6",
+"named"
+],
+[
+"MORMON 6:11",
+"named"
+],
+[
+"MORMON 8:2",
+"named"
+],
+[
+"ETHER 9:3",
+"referred"
+],
+[
+"ETHER 15:11",
+"named"
+]
+],
+"nimrod": [
+[
+"ETHER 1:42",
+"referred"
+],
+[
+"ETHER 2:1",
+"named"
+],
+[
+"ETHER 2:4",
+"named"
+]
+],
+"amnihu": [
+[
+"ALMA 2:15",
+"named"
+],
+[
+"ALMA 2:16",
+"referred"
+],
+[
+"ALMA 2:17",
+"referred"
+]
+],
+"minon": [
+[
+"ALMA 2:24",
+"named"
+],
+[
+"ALMA 2:25",
+"referred"
+]
+],
+"hermounts": [
+[
+"ALMA 2:36",
+"referred"
+],
+[
+"ALMA 2:37",
+"named"
+],
+[
+"ALMA 2:38",
+"referred"
+]
+],
+"promised": [
+[
+"1 NEPHI 18:8",
+"referred"
+],
+[
+"1 NEPHI 18:22",
+"referred"
+],
+[
+"1 NEPHI 18:23",
+"referred"
+],
+[
+"1 NEPHI 18:24",
+"referred"
+],
+[
+"1 NEPHI 18:25",
+"referred"
+],
+[
+"2 NEPHI 5:5",
+"referred"
+],
+[
+"MOSIAH 10:13",
+"referred"
+],
+[
+"MOSIAH 10:15",
+"referred"
+],
+[
+"ALMA 22:28",
+"referred"
+],
+[
+"HELAMAN 6:10",
+"referred"
+]
+],
+"siron": [
+[
+"ALMA 39:3",
+"named"
+]
+],
+"angola": [
+[
+"MORMON 2:4",
+"named"
+]
+],
+"david": [
+[
+"MORMON 2:5",
+"named"
+]
+],
+"joshua": [
+[
+"MORMON 2:6",
+"named"
+]
+],
+"jashon": [
+[
+"MORMON 2:16",
+"named"
+],
+[
+"MORMON 2:17",
+"named"
+]
+],
+"antum": [
+[
+"MORMON 1:3",
+"named"
+],
+[
+"MORMON 2:17",
+"referred"
+]
+],
+"shim": [
+[
+"MORMON 1:2",
+"referred"
+],
+[
+"MORMON 1:3",
+"named"
+],
+[
+"MORMON 1:4",
+"referred"
+],
+[
+"MORMON 2:17",
+"referred"
+],
+[
+"MORMON 4:23",
+"named"
+],
+[
+"ETHER 9:3",
+"named"
+]
+],
+"shem": [
+[
+"MORMON 2:20",
+"named"
+],
+[
+"MORMON 2:21",
+"named"
+]
+],
+"antiparah": [
+[
+"ALMA 56:14",
+"named"
+],
+[
+"ALMA 56:31",
+"named"
+],
+[
+"ALMA 56:33",
+"named"
+],
+[
+"ALMA 56:34",
+"named"
+],
+[
+"ALMA 56:35",
+"referred"
+],
+[
+"ALMA 56:36",
+"referred"
+],
+[
+"ALMA 56:37",
+"referred"
+],
+[
+"ALMA 57:1",
+"named"
+],
+[
+"ALMA 57:2",
+"named"
+],
+[
+"ALMA 57:3",
+"named"
+],
+[
+"ALMA 57:4",
+"named"
+]
+],
+"cumeni": [
+[
+"ALMA 56:14",
+"named"
+],
+[
+"ALMA 57:7",
+"named"
+],
+[
+"ALMA 57:8",
+"named"
+],
+[
+"ALMA 57:9",
+"referred"
+],
+[
+"ALMA 57:10",
+"referred"
+],
+[
+"ALMA 57:11",
+"referred"
+],
+[
+"ALMA 57:12",
+"named"
+],
+[
+"ALMA 57:23",
+"named"
+],
+[
+"ALMA 57:31",
+"named"
+],
+[
+"ALMA 57:34",
+"named"
+]
+],
+"judea": [
+[
+"ALMA 56:9",
+"named"
+],
+[
+"ALMA 56:15",
+"named"
+],
+[
+"ALMA 56:18",
+"named"
+],
+[
+"ALMA 56:20",
+"referred"
+],
+[
+"ALMA 56:22",
+"referred"
+],
+[
+"ALMA 56:57",
+"named"
+],
+[
+"ALMA 57:11",
+"named"
+]
+],
+"moriancumer": [
+[
+"ETHER 2:13",
+"named"
+]
+],
+"jordan": [
+[
+"MORMON 5:3",
+"named"
+],
+[
+"MORMON 5:4",
+"referred"
+]
+],
+"moroni_c": [
+[
+"ALMA 50:13",
+"named"
+],
+[
+"ALMA 50:14",
+"named"
+],
+[
+"ALMA 51:22",
+"named"
+],
+[
+"ALMA 51:23",
+"named"
+],
+[
+"ALMA 51:24",
+"named"
+],
+[
+"ALMA 59:5",
+"named"
+],
+[
+"ALMA 62:25",
+"named"
+],
+[
+"ALMA 62:32",
+"named"
+],
+[
+"ALMA 62:33",
+"named"
+],
+[
+"ALMA 62:34",
+"named"
+],
+[
+"ALMA 62:36",
+"referred"
+],
+[
+"ALMA 62:38",
+"referred"
+],
+[
+"3 NEPHI 8:9",
+"named"
+],
+[
+"3 NEPHI 9:4",
+"named"
+]
+],
+"jacobugath": [
+[
+"3 NEPHI 7:12",
+"referred"
+],
+[
+"3 NEPHI 9:9",
+"named"
+]
+],
+"lehi_c": [
+[
+"ALMA 50:15",
+"named"
+],
+[
+"ALMA 50:25",
+"named"
+],
+[
+"ALMA 50:26",
+"named"
+],
+[
+"ALMA 50:27",
+"named"
+],
+[
+"ALMA 50:28",
+"named"
+],
+[
+"ALMA 51:1",
+"named"
+],
+[
+"ALMA 51:24",
+"named"
+],
+[
+"ALMA 51:26",
+"named"
+],
+[
+"ALMA 59:5",
+"named"
+],
+[
+"ALMA 62:30",
+"named"
+],
+[
+"ALMA 62:31",
+"referred"
+]
+],
+"nephihah": [
+[
+"ALMA 50:14",
+"named"
+],
+[
+"ALMA 51:24",
+"named"
+],
+[
+"ALMA 51:25",
+"named"
+],
+[
+"ALMA 51:26",
+"named"
+],
+[
+"ALMA 56:25",
+"named"
+],
+[
+"ALMA 59:5",
+"named"
+],
+[
+"ALMA 59:7",
+"named"
+],
+[
+"ALMA 59:8",
+"named"
+],
+[
+"ALMA 59:9",
+"named"
+],
+[
+"ALMA 59:11",
+"named"
+],
+[
+"ALMA 62:14",
+"named"
+],
+[
+"ALMA 62:15",
+"referred"
+],
+[
+"ALMA 62:18",
+"named"
+],
+[
+"ALMA 62:20",
+"referred"
+],
+[
+"ALMA 62:21",
+"referred"
+],
+[
+"ALMA 62:22",
+"referred"
+],
+[
+"ALMA 62:23",
+"referred"
+],
+[
+"ALMA 62:24",
+"referred"
+],
+[
+"ALMA 62:26",
+"named"
+],
+[
+"ALMA 62:30",
+"named"
+]
+],
+"omner": [
+[
+"ALMA 51:26",
+"named"
+]
+],
+"zeezrom": [
+[
+"ALMA 56:14",
+"named"
+]
+],
+"mulek_landing": [
+[
+"ALMA 22:30",
+"referred"
+],
+[
+"ALMA 22:31",
+"referred"
+],
+[
+"HELAMAN 6:10",
+"referred"
+]
+],
+"aaron": [
+[
+"ALMA 8:13",
+"named"
+],
+[
+"ALMA 8:14",
+"referred"
+],
+[
+"ALMA 50:14",
+"named"
+]
+],
+"middoni": [
+[
+"ALMA 20:2",
+"named"
+],
+[
+"ALMA 20:3",
+"named"
+],
+[
+"ALMA 20:4",
+"named"
+],
+[
+"ALMA 20:5",
+"named"
+],
+[
+"ALMA 20:7",
+"named"
+],
+[
+"ALMA 20:8",
+"referred"
+],
+[
+"ALMA 20:14",
+"named"
+],
+[
+"ALMA 20:15",
+"named"
+],
+[
+"ALMA 20:28",
+"named"
+],
+[
+"ALMA 20:30",
+"named"
+],
+[
+"ALMA 21:12",
+"named"
+],
+[
+"ALMA 21:13",
+"named"
+],
+[
+"ALMA 21:18",
+"named"
+],
+[
+"ALMA 22:1",
+"named"
+],
+[
+"ALMA 22:3",
+"named"
+],
+[
+"ALMA 23:10",
+"named"
+]
+],
+"ripliancum": [
+[
+"ETHER 15:8",
+"named"
+]
+],
+"ogath": [
+[
+"ETHER 15:10",
+"named"
+]
+],
+"teancum_c": [
+[
+"MORMON 4:3",
+"named"
+],
+[
+"MORMON 4:6",
+"named"
+],
+[
+"MORMON 4:7",
+"named"
+],
+[
+"MORMON 4:14",
+"named"
+]
+],
+"boaz": [
+[
+"MORMON 4:20",
+"named"
+],
+[
+"MORMON 4:21",
+"referred"
+],
+[
+"MORMON 4:22",
+"referred"
+]
+],
+"noah_l": [
+[
+"ALMA 16:3",
+"named"
+],
+[
+"ALMA 49:12",
+"named"
+],
+[
+"ALMA 49:13",
+"named"
+],
+[
+"ALMA 49:14",
+"named"
+],
+[
+"ALMA 49:15",
+"named"
+],
+[
+"ALMA 49:16",
+"referred"
+],
+[
+"ALMA 49:17",
+"referred"
+],
+[
+"ALMA 49:21",
+"referred"
+]
+],
+"south_wild": [
+[
+"ALMA 16:6",
+"referred"
+],
+[
+"ALMA 16:7",
+"referred"
+],
+[
+"ALMA 62:34",
+"referred"
+]
+],
+"shazer": [
+[
+"1 NEPHI 16:13",
+"named"
+],
+[
+"1 NEPHI 16:14",
+"named"
+]
+],
+"valley_alma": [
+[
+"MOSIAH 24:20",
+"named"
+],
+[
+"MOSIAH 24:21",
+"named"
+],
+[
+"MOSIAH 24:23",
+"referred"
+],
+[
+"MOSIAH 24:24",
+"referred"
+]
+],
+"sidom": [
+[
+"ALMA 15:1",
+"named"
+],
+[
+"ALMA 15:3",
+"named"
+],
+[
+"ALMA 15:4",
+"named"
+],
+[
+"ALMA 15:11",
+"named"
+],
+[
+"ALMA 15:13",
+"named"
+],
+[
+"ALMA 15:14",
+"named"
+],
+[
+"ALMA 15:17",
+"named"
+]
+],
+"bones_land": [
+[
+"OMNI 1:22",
+"referred"
+],
+[
+"MOSIAH 8:8",
+"referred"
+],
+[
+"MOSIAH 21:26",
+"referred"
+],
+[
+"MOSIAH 21:27",
+"referred"
+],
+[
+"ALMA 22:30",
+"referred"
+]
+],
+"east_wild": [
+[
+"ALMA 25:5",
+"referred"
+],
+[
+"ALMA 25:8",
+"referred"
+],
+[
+"ALMA 50:7",
+"referred"
+],
+[
+"ALMA 50:9",
+"referred"
+],
+[
+"ALMA 50:11",
+"referred"
+],
+[
+"ALMA 62:34",
+"referred"
+]
+],
+"akish": [
+[
+"ETHER 14:3",
+"named"
+],
+[
+"ETHER 14:4",
+"named"
+],
+[
+"ETHER 14:5",
+"referred"
+],
+[
+"ETHER 14:7",
+"referred"
+],
+[
+"ETHER 14:14",
+"named"
+]
+],
+"agosh": [
+[
+"ETHER 14:15",
+"named"
+],
+[
+"ETHER 14:16",
+"named"
+]
+],
+"jar_east_shore": [
+[
+"ETHER 14:26",
+"referred"
+]
+],
+"corihor": [
+[
+"ETHER 14:27",
+"named"
+],
+[
+"ETHER 14:28",
+"named"
+],
+[
+"ETHER 14:31",
+"referred"
+]
+],
+"shurr": [
+[
+"ETHER 14:28",
+"named"
+]
+],
+"comnor": [
+[
+"ETHER 14:28",
+"named"
+],
+[
+"ETHER 14:29",
+"referred"
+]
+],
+"ablom": [
+[
+"ETHER 9:3",
+"named"
+],
+[
+"ETHER 9:9",
+"referred"
+]
+]
+},
+"updown": [
+{
+"ref": "1 NEPHI 2:5",
+"place": "redsea",
+"dir": "down",
+"note": "After leaving his home (verse 4), Lehi comes down by the borders near the shore of the Red Sea and travels in the borders nearer to it."
+},
+{
+"ref": "1 NEPHI 3:4",
+"place": "lemuel_ow",
+"dir": "down",
+"note": "The records are to be brought \"down hither into the wilderness,\" to Lehi's tent in the valley."
+},
+{
+"ref": "1 NEPHI 3:9",
+"place": "jeru_ow",
+"dir": "up",
+"note": "The brothers take their journey in the wilderness, with tents, to go up to the land of Jerusalem."
+},
+{
+"ref": "1 NEPHI 3:10",
+"place": "jeru_ow",
+"dir": "up",
+"note": "The brothers have gone up to the land of Jerusalem."
+},
+{
+"ref": "1 NEPHI 3:16",
+"place": "jeru_ow",
+"dir": "down",
+"note": "Nephi proposes going down from Jerusalem to the land of Lehi's inheritance; they do so in verse 22."
+},
+{
+"ref": "1 NEPHI 3:22",
+"place": "jeru_ow",
+"dir": "down",
+"note": "The brothers go down from Jerusalem to the land of their inheritance to gather their wealth."
+},
+{
+"ref": "1 NEPHI 3:23",
+"place": "jeru_ow",
+"dir": "up",
+"note": "The brothers go up again from the land of their inheritance to the house of Laban in Jerusalem."
+},
+{
+"ref": "1 NEPHI 3:29",
+"place": "jeru_ow",
+"dir": "up",
+"note": "The angel tells the brothers they shall go up to Jerusalem again; they do so in 1 NEPHI 4:1-4."
+},
+{
+"ref": "1 NEPHI 4:1",
+"place": "jeru_ow",
+"dir": "up",
+"note": "Nephi urges his brothers to go up again to Jerusalem from their hiding place in the wilderness (1 NEPHI 3:27); they do so in verse 4."
+},
+{
+"ref": "1 NEPHI 4:2",
+"place": "jeru_ow",
+"dir": "up",
+"note": "\"Let us go up\" means up to Jerusalem (verse 1)."
+},
+{
+"ref": "1 NEPHI 4:3",
+"place": "jeru_ow",
+"dir": "up",
+"note": "\"Let us go up\" again means up to Jerusalem (verse 1)."
+},
+{
+"ref": "1 NEPHI 4:4",
+"place": "jeru_ow",
+"dir": "up",
+"note": "The brothers follow Nephi up until they come outside the walls of Jerusalem."
+},
+{
+"ref": "1 NEPHI 4:34",
+"place": "lemuel_ow",
+"dir": "down",
+"note": "Nephi invites Zoram to go down into the wilderness to Lehi, at the tent in the valley; they go in verse 38."
+},
+{
+"ref": "1 NEPHI 4:35",
+"place": "lemuel_ow",
+"dir": "down",
+"note": "Zoram promises to go down into the wilderness to Lehi's camp."
+},
+{
+"ref": "1 NEPHI 5:1",
+"place": "lemuel_ow",
+"dir": "down",
+"note": "The brothers have come down into the wilderness to Lehi at his tent, the valley camp of 1 NEPHI 2:14-15."
+},
+{
+"ref": "1 NEPHI 5:5",
+"place": "lemuel_ow",
+"dir": "down",
+"note": "Lehi trusts the Lord will bring his sons \"down again unto us in the wilderness,\" to the camp."
+},
+{
+"ref": "1 NEPHI 5:6",
+"place": "jeru_ow",
+"dir": "up",
+"note": "The sons journeyed in the wilderness up to the land of Jerusalem."
+},
+{
+"ref": "1 NEPHI 7:2",
+"place": "lemuel_ow",
+"dir": "down",
+"note": "They are to bring Ishmael's family \"down ... into the wilderness,\" to Lehi's camp (verse 5)."
+},
+{
+"ref": "1 NEPHI 7:3",
+"place": "jeru_ow",
+"dir": "up",
+"note": "Nephi and his brothers go into the wilderness to go up to Jerusalem."
+},
+{
+"ref": "1 NEPHI 7:4",
+"place": "jeru_ow",
+"dir": "up",
+"note": "They go up to the house of Ishmael, which is in the land of Jerusalem (verse 2)."
+},
+{
+"ref": "1 NEPHI 7:5",
+"place": "lemuel_ow",
+"dir": "down",
+"note": "Ishmael's household journeys down into the wilderness to Lehi's tent."
+},
+{
+"ref": "1 NEPHI 7:22",
+"place": "lemuel_ow",
+"dir": "down",
+"note": "The group comes down to Lehi's tent, the valley camp."
+},
+{
+"ref": "OMNI 1:13",
+"place": "zarahemla",
+"dir": "down",
+"note": "Mosiah's people are led through the wilderness until they \"came down\" into the land of Zarahemla."
+},
+{
+"ref": "OMNI 1:27",
+"place": "nephi",
+"dir": "up",
+"note": "A group \"went up into the wilderness to return to the land of Nephi\"; \"the land of their inheritance\" in the same verse is the same land."
+},
+{
+"ref": "WORDS OF MORMON 1:13",
+"place": "nephi",
+"dir": "down",
+"note": "The Lamanite armies \"came down out of the land of Nephi\" to fight King Benjamin's people."
+},
+{
+"ref": "MOSIAH 7:1",
+"place": "nephi",
+"dir": "up",
+"note": "Zeniff's people \"went up to dwell in the land of Lehi-Nephi.\""
+},
+{
+"ref": "MOSIAH 7:2",
+"place": "nephi",
+"dir": "up",
+"note": "Mosiah lets sixteen strong men \"go up to the land of Lehi-Nephi.\""
+},
+{
+"ref": "MOSIAH 7:4",
+"place": "nephi",
+"dir": "up",
+"note": "Not knowing the course \"to go up to the land of Lehi-Nephi,\" they wander forty days in the wilderness. The forty days measure lost wandering, not the length of the route."
+},
+{
+"ref": "MOSIAH 7:6",
+"place": "nephi",
+"dir": "down",
+"note": "From the hill north of Shilom (verse 5), Ammon and three others \"went down into the land of Nephi.\""
+},
+{
+"ref": "MOSIAH 7:9",
+"place": "zarahemla",
+"dir": "up",
+"note": "Zeniff \"came up out of the land of Zarahemla to inherit this land.\""
+},
+{
+"ref": "MOSIAH 7:13",
+"place": "zarahemla",
+"dir": "up",
+"note": "Ammon has \"come up out of the land of Zarahemla\"; Zeniff \"brought up out of that land\" his people."
+},
+{
+"ref": "MOSIAH 8:2",
+"place": "zarahemla",
+"dir": "up",
+"note": "\"The land\" that Zeniff \"went up out of,\" and that Ammon \"came up out of,\" is Zarahemla (see 7:9, 7:13)."
+},
+{
+"ref": "MOSIAH 9:3",
+"place": "nephi",
+"dir": "up",
+"note": "\"The land of our fathers\" is Nephi (verse 1); Zeniff's company starts into the wilderness \"to go up to the land.\""
+},
+{
+"ref": "MOSIAH 10:8",
+"place": "shilom",
+"dir": "up",
+"note": "The Lamanite hosts \"came up upon the north of the land of Shilom.\""
+},
+{
+"ref": "MOSIAH 10:18",
+"place": "nephi",
+"dir": "up",
+"note": "Zeniff says he \"brought this my people up into this land,\" the land of Nephi."
+},
+{
+"ref": "MOSIAH 20:7",
+"place": "nephi",
+"dir": "up",
+"note": "The Lamanite armies \"went up to the land of Nephi to destroy the people of Limhi.\""
+},
+{
+"ref": "MOSIAH 28:1",
+"place": "nephi",
+"dir": "up",
+"note": "The sons of Mosiah ask to \"go up to the land of Nephi\" from their father's court in Zarahemla."
+},
+{
+"ref": "MOSIAH 28:5",
+"place": "nephi",
+"dir": "up",
+"note": "They plead many days that they might \"go up to the land of Nephi.\""
+},
+{
+"ref": "MOSIAH 28:9",
+"place": "nephi",
+"dir": "up",
+"note": "They take their journey into the wilderness \"to go up\" among the Lamanites; the destination is the land of Nephi named in verses 1 and 5."
+},
+{
+"ref": "MOSIAH 29:3",
+"place": "nephi",
+"dir": "up",
+"note": "Aaron, son of Mosiah, \"had gone up to the land of Nephi.\""
+},
+{
+"ref": "ALMA 17:8",
+"place": "nephi",
+"dir": "up",
+"note": "They depart into the wilderness \"to go up to the land of Nephi\" from Zarahemla (verse 7)."
+},
+{
+"ref": "ALMA 20:2",
+"place": "nephi",
+"dir": "up",
+"note": "The Lord tells Ammon, who is in Ishmael, \"Thou shalt not go up to the land of Nephi\"; going from Ishmael to Nephi is \"up,\" though the trip is not made."
+},
+{
+"ref": "ALMA 20:7",
+"place": "middoni",
+"dir": "down",
+"note": "Lamoni says, \"I will go with thee down to the land of Middoni\" from Ishmael, so going from Ishmael to Middoni is \"down.\""
+},
+{
+"ref": "ALMA 22:3",
+"place": "middoni",
+"dir": "up",
+"note": "The king in Nephi asks why Ammon \"has not come up out of Middoni\" with Aaron, so going from Middoni to Nephi is \"up.\""
+},
+{
+"ref": "ALMA 22:31",
+"place": "mulek_landing",
+"dir": "up",
+"note": "\"They came from there up into the south wilderness\": the people of Zarahemla went up from their first landing (verse 30)."
+},
+{
+"ref": "ALMA 24:20",
+"place": "nephi",
+"dir": "up",
+"note": "The unconverted Lamanites (of the lands in verse 1) \"came up to the land of Nephi\" to destroy the king and his people."
+},
+{
+"ref": "ALMA 26:9",
+"place": "zarahemla",
+"dir": "up",
+"note": "\"If we had not come up out of the land of Zarahemla\": leaving Zarahemla for the Lamanite lands is \"up.\""
+},
+{
+"ref": "ALMA 26:23",
+"place": "nephi",
+"dir": "up",
+"note": "They told their brethren in Zarahemla, \"we go up to the land of Nephi.\""
+},
+{
+"ref": "ALMA 27:5",
+"place": "zarahemla",
+"dir": "down",
+"note": "Ammon proposes that the people of Anti-Nephi-Lehi \"go down to the land of Zarahemla\" to flee their enemies."
+},
+{
+"ref": "ALMA 27:7",
+"place": "zarahemla",
+"dir": "down",
+"note": "\"Go down unto our brethren\" means going down to the Nephites in the land of Zarahemla named in verse 5."
+},
+{
+"ref": "ALMA 27:8",
+"place": "zarahemla",
+"dir": "down",
+"note": "The king agrees to \"go down unto our brethren,\" the Nephites in Zarahemla (verse 5)."
+},
+{
+"ref": "ALMA 27:9",
+"place": "zarahemla",
+"dir": "down",
+"note": "Ammon repeats \"let us go down,\" meaning to the Nephites in Zarahemla (verse 5)."
+},
+{
+"ref": "ALMA 27:26",
+"place": "jershon",
+"dir": "down",
+"note": "From the wilderness camp the people \"went down into the land of Jershon.\""
+},
+{
+"ref": "ALMA 29:14",
+"place": "nephi",
+"dir": "up",
+"note": "Alma speaks of his brethren \"who have been up to the land of Nephi,\" a mission journey from the Nephite lands."
+},
+{
+"ref": "ALMA 47:1",
+"place": "nephi",
+"dir": "up",
+"note": "Amalickiah \"went up in the land of Nephi among the Lamanites.\""
+},
+{
+"ref": "ALMA 49:10",
+"place": "nephi",
+"dir": "down",
+"note": "Amalickiah could have \"come down out of the land of Nephi\" at the head of his army."
+},
+{
+"ref": "ALMA 51:11",
+"place": "zarahemla",
+"dir": "down",
+"note": "Amalickiah's army is large enough that he does not fear \"to come down to the land of Zarahemla,\" here the Nephite lands as a whole."
+},
+{
+"ref": "ALMA 51:12",
+"place": "zarahemla",
+"dir": "down",
+"note": "Amalickiah \"did himself come down\"; the goal is the land of Zarahemla from verse 11, though verse 22 shows his army actually struck the land of Moroni."
+},
+{
+"ref": "ALMA 52:22",
+"place": "east_sea",
+"dir": "down",
+"note": "Teancum marches \"down near the seashore\"; the sea of the east-border cities."
+},
+{
+"ref": "ALMA 53:10",
+"place": "zarahemla",
+"dir": "down",
+"note": "The people of Ammon \"had been brought down into the land of Zarahemla\" from the Lamanite lands."
+},
+{
+"ref": "ALMA 53:12",
+"place": "zarahemla",
+"dir": "down",
+"note": "Repeats that they \"were brought down into the land of Zarahemla.\""
+},
+{
+"ref": "ALMA 56:3",
+"place": "nephi",
+"dir": "down",
+"note": "The fathers of the two thousand were brought \"down out of the land of Nephi\" by Ammon."
+},
+{
+"ref": "ALMA 56:25",
+"place": "zarahemla",
+"dir": "down",
+"note": "The Lamanites durst not \"march down against the city of Zarahemla.\""
+},
+{
+"ref": "ALMA 57:15",
+"place": "zarahemla",
+"dir": "down",
+"note": "The choice is to kill the prisoners or guard them \"down to the land of Zarahemla.\""
+},
+{
+"ref": "ALMA 57:16",
+"place": "zarahemla",
+"dir": "down",
+"note": "The prisoners are sent \"down to the land of Zarahemla.\""
+},
+{
+"ref": "ALMA 57:28",
+"place": "zarahemla",
+"dir": "down",
+"note": "Gid's band had started \"to go down to the land of Zarahemla\" with the prisoners."
+},
+{
+"ref": "ALMA 57:29",
+"place": "zarahemla",
+"dir": "down",
+"note": "\"Down to the land\" is the land of Zarahemla of verse 28."
+},
+{
+"ref": "ALMA 57:30",
+"place": "zarahemla",
+"dir": "down",
+"note": "Gid says they started \"to go down to the land of Zarahemla.\""
+},
+{
+"ref": "ALMA 62:7",
+"place": "zarahemla",
+"dir": "down",
+"note": "Moroni and Pahoran go down from Gideon (verse 6) into the land of Zarahemla and attack the city."
+},
+{
+"ref": "ALMA 62:32",
+"place": "moroni_c",
+"dir": "down",
+"note": "The Lamanites flee from city to city and \"down upon the borders by the seashore\" until they reach the land of Moroni."
+},
+{
+"ref": "HELAMAN 1:17",
+"place": "zarahemla",
+"dir": "down",
+"note": "Tubaloth sends the Lamanite armies under Coriantumr to \"march down to the land of Zarahemla.\""
+},
+{
+"ref": "HELAMAN 6:4",
+"place": "zarahemla",
+"dir": "down",
+"note": "Many converted Lamanites \"come down into the land of Zarahemla\" to preach to the Nephites."
+},
+{
+"ref": "MORMON 3:7",
+"place": "desolation",
+"dir": "down",
+"note": "The Lamanites \"come down to the city of Desolation to battle,\" then are beaten and return to their own lands."
+},
+{
+"ref": "MORMON 3:8",
+"place": "desolation",
+"dir": "down",
+"note": "The Lamanites \"come down again to battle,\" at Desolation by context of verse 7; their dead are cast into the sea, so the battle site was near a sea."
+},
+{
+"ref": "MORMON 4:1",
+"place": "desolation",
+"dir": "up",
+"note": "The Nephites \"go up with their armies to battle against the Lamanites, out of the land Desolation\"; \"go up to battle\" is partly idiom, but here it names a real departure from Desolation."
+},
+{
+"ref": "MORMON 4:19",
+"place": "desolation",
+"dir": "down",
+"note": "The Lamanites \"come down against the city Desolation\" and win a battle in the land Desolation."
+},
+{
+"ref": "ETHER 1:42",
+"place": "nimrod",
+"dir": "down",
+"note": "The Lord tells the brother of Jared to lead the people \"down into the valley which is northward\"; ETHER 2:1 names this valley Nimrod. It lies north of the place of the tower."
+},
+{
+"ref": "ETHER 2:1",
+"place": "nimrod",
+"dir": "down",
+"note": "Jared's company goes \"down into the valley which was northward,\" named Nimrod; it lies north of the land of the tower (1:33, 1:42)."
+},
+{
+"ref": "ETHER 2:4",
+"place": "nimrod",
+"dir": "down",
+"note": "The company has \"come down into the valley of Nimrod.\" The Lord's coming down in a cloud is not travel."
+},
+{
+"ref": "ETHER 7:5",
+"place": "moron",
+"dir": "up",
+"note": "Corihor gathers an army and \"came up unto the land of Moron where the king dwelt,\" from the land of Nehor (7:4)."
+},
+{
+"ref": "ETHER 14:11",
+"place": "moron",
+"dir": "up",
+"note": "Coriantumr \"came up unto the land of Moron\" to fight Lib, apparently from the wilderness where he had stayed (14:7)."
+}
+]
+}

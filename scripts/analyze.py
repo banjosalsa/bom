@@ -169,99 +169,21 @@ for a, rel, b, n, vs, note, st in g.RELS:
 pair_conf = {k: v for k, v in pair_days.items() if len({x[0] for x in v if x[0] is not None}) > 1}
 print("pairs with conflicting day counts:", {k: [x[0] for x in v] for k, v in pair_conf.items()})
 
-# ---------- auto index ----------
-PAT = {
- 'lemuel_ow': r"valley of Lemuel|valley by the side of a river", 'redsea': r"Red Sea", 'shazer': r"Shazer", 'nahom': r"Nahom",
- 'irreantum': r"Irreantum",
- 'nephi': r"(?:land|city) (?:of )?(?:Lehi-)?Nephi\b|Lehi-Nephi|land Nephi", 'shilom': r"\bShilom\b", 'shemlon': r"\bShemlon\b",
- 'hill_shilom': r"hill[^.]{0,20}north of (?:the land )?Shilom", 'mormon': r"(?:waters|forest|place|land|borders) of Mormon|called Mormon|borders of Mormon",
- 'helam': r"(?:land|city) of Helam|\bHelam\b", 'valley_alma': r"valley (?:of |which was called |called )?Alma\b|called the valley Alma", 'amulon': r"land of Amulon|place which was called Amulon",
- 'middoni': r"Middoni", 'ishmael': r"land of Ishmael", 'strip': r"narrow strip",
- 'zarahemla': r"Zarahemla", 'sidon': r"\bSidon\b", 'sidon_head': r"head of (?:the river )?Sidon", 'gideon': r"(?:land|city|valley) (?:of )?Gideon|valley (?:which was called |called )?Gideon",
- 'amnihu': r"Amnihu", 'minon': r"Minon", 'melek': r"\bMelek\b", 'ammonihah': r"Ammonihah", 'noah_l': r"(?:land|city) (?:of )?Noah|borders of Noah", 'sidom': r"\bSidom\b",
- 'aaron': r"(?:city|land) (?:which was called |of )?Aaron", 'manti': r"(?:land|city) (?:of )?Manti|borders of Manti|land Manti", 'hermounts': r"Hermounts",
- 'east_wild': r"east wilderness", 'south_wild': r"south wilderness",
- 'antionum': r"Antionum", 'jershon': r"Jershon", 'moroni_c': r"(?:land|city) (?:of )?Moroni\b", 'nephihah': r"Nephihah", 'lehi_c': r"(?:land|city) (?:of )?Lehi\b|city Lehi|land Lehi",
- 'morianton': r"\bMorianton\b", 'omner': r"city of Omner", 'gid': r"city (?:of )?Gid\b", 'mulek_c': r"city (?:of )?Mulek|city Mulek", 'east_sea': r"east sea|sea east",
- 'west_sea': r"west sea|sea west", 'zeezrom': r"city (?:of )?Zeezrom", 'cumeni': r"Cumeni", 'antiparah': r"Antiparah", 'judea': r"city (?:of )?Judea",
- 'bountiful': r"(?:land|city) (?:of )?Bountiful|land Bountiful|borders of Bountiful", 'desolation': r"(?:land|city) (?:of )?Desolation|land Desolation|city Desolation", 'neck': r"narrow (?:neck|pass|passage)",
- 'hagoth': r"Hagoth", 'land_south': r"land southward|south countr|land south\b|southward", 'land_north': r"land northward|north countr|land north\b|northernmost|northward",
- 'many_waters': r"many waters|large bodies of water|many rivers",
- 'jacobugath': r"Jacobugath", 'antum': r"\bAntum\b", 'jordan': r"city of Jordan", 'shim': r"hill (?:of )?Shim|hill Shim|hill which shall be called Shim", 'jashon': r"Jashon", 'shem': r"(?:land|city) (?:which was called |of )?Shem\b|land Shem", 'angola': r"Angola",
- 'david': r"land of David", 'joshua': r"land of Joshua", 'teancum_c': r"city (?:of )?Teancum|city Teancum", 'boaz': r"city Boaz", 'cumorah': r"Cumorah|hill Ramah",
- 'nimrod': r"valley (?:of )?Nimrod|valley Nimrod", 'moriancumer': r"Moriancumer", 'moron': r"land of Moron\b", 'ablom': r"Ablom", 'ripliancum': r"Ripliancum", 'ogath': r"Ogath",
- 'corihor': r"land of Corihor|valley of Corihor", 'shurr': r"valley of Shurr", 'comnor': r"hill Comnor", 'agosh': r"Agosh",
- 'riplah': r"Riplah", 'siron': r"\bSiron\b", 'akish': r"wilderness of Akish",
-}
-DIRW = re.compile(r"\b(north|south|east|west|northward|southward|eastward|westward|northern|southern|eastern|western)\b|\b(?:above|below) (?:the )?(?:land|city|valley|waters|hill|wilderness)\b", re.I)
-REL = re.compile(r"\b(borders?|bordering|near|nearer|by the (?:sea|river|seashore|waters|hill)|seashore|narrow|round about|beyond|between|joining|joined|toward|towards|head of)\b", re.I)
-MOVE = re.compile(r"\b(went|go|gone|going|goest|come|came|cometh|march\w*|fled|flee|fleeing|depart\w*|journey\w*|travel\w*|return\w*|carried|brought|sent|retreat\w*|pursu\w*|encamp\w*|pitch\w*|driv\w*|drove|conducted|led|lead|left|leave|enter\w*|passed|crossed|escaped?|arrived?|thence)\b", re.I)
-MOVE_TO = re.compile(r"\b(to|into|unto|towards?|over|out of|from|against|through|thence)\b", re.I)
-UPDN = re.compile(r"\b(up|down)\b", re.I)
-DAYS = re.compile(r"\b(days?|journey|years? in the wilderness)\b", re.I)
-# Phrases with "up" or "come" that are not about places: prayers and blood rising to God, lifting up heads, stirring people up.
-IDIOM = re.compile(r"\b(?:come|came|cometh) up (?:unto|before) (?:me|the Lord|God|heaven)|\bup unto (?:heaven|God|the Lord|me)\b|\blift(?:ed)? up\b|\bstir(?:red)? (?:them |him |the people )?up\b|\bg[ai]ve up\b|\b(?:came|come) to pass\b", re.I)
-NAMING = re.compile(r"\b(call|called|name)\b")
-# Verses whose cue the word test misses but a reader sees: a land "of many waters" around Cumorah, a land claimed
-# from a neighbor, lands seen from King Noah's tower, and Ammon setting out for the prison at Middoni.
-CUE_KEEP = {('many_waters', 'MORMON 6:4'): ['rel'], ('lehi_c', 'ALMA 50:26'): ['rel'],
-            ('shilom', 'MOSIAH 11:12'): ['rel'], ('shemlon', 'MOSIAH 11:12'): ['rel'], ('middoni', 'ALMA 20:3'): ['move']}
-def cue_tags(tt):
-    tt = IDIOM.sub('', tt)
-    tags = []
-    if DIRW.search(tt): tags.append('dir')
-    if REL.search(tt): tags.append('rel')
-    if DAYS.search(tt) and re.search(r"journey|traveled|marched|space of|days", tt, re.I): tags.append('dist')
-    if MOVE.search(tt) and (UPDN.search(tt) or MOVE_TO.search(tt)) or re.search(r"\bpitch\w* (?:their |his |our )?tents\b", tt, re.I): tags.append('move')
-    return tags
-# The verse links (built by build_people.py) sort each name into a person or a place.
-try:
-    LINKS = json.load(open('docs/data/links.json'))
-except FileNotFoundError:
-    LINKS = {}
-PLACE_TOK = {}
-try:
-    PLACE_TOK = json.load(open('docs/data/names.json'))['places']
-except FileNotFoundError:
-    pass
-index = collections.defaultdict(list)
+# ---------- verse index (hand-read) ----------
+# data/geo_audit.json comes from a full-chapter reading of every chapter that names a Book of Mormon place (and, for
+# the Old World, Lehi's journey in 1 Nephi 1-18), checked a second time by an independent reader. It lists every verse
+# that names or refers to each place ("mentions") and the verses that say where a place is or that someone travels to
+# or from it ("cues").
+AUD = json.load(open('data/geo_audit.json'))
+CUE_TAG = {'direction': 'dir', 'border': 'rel', 'distance': 'dist', 'movement': 'move'}
 def book_ch(key):
     b, rest = key.rsplit(' ', 1); c, v = rest.split(':'); return b, int(c), int(v)
-# A verse counts for a place only when a direction, border, distance, or movement word sits in the same clause as the
-# place's name (or the next clause, where the clause only names the place), and the name stands for the place, not a person.
-for key, t in VT.items():
-    segs = [(m.start(), m.end()) for m in re.finditer(r"[^.;:?!]+", t)]
-    L = LINKS.get(key, [])
-    for nid, pat in PAT.items():
-        hits = list(re.finditer(pat, t))
-        if not hits: continue
-        if nid in PLACE_TOK:
-            hits = [m for m in hits if not any(s[2] == 'p' and s[0] < m.end() and m.start() < s[1] for s in L)]
-        tags = set()
-        for m in hits:
-            for j, (a, b) in enumerate(segs):
-                if not (a <= m.start() < b): continue
-                here = cue_tags(t[a:b]); tags.update(here)
-                if not here and NAMING.search(t[a:b]):
-                    tags.update(cue_tags(t[segs[max(0, j - 1)][0]:segs[min(len(segs) - 1, j + 1)][1]]))
-        if nid in ('land_north', 'land_south') and 'dir' not in tags: continue
-        if (nid, key) in CUE_KEEP: tags.update(CUE_KEEP[(nid, key)])
-        if tags: index[nid].append((key, [x for x in ('dir', 'rel', 'dist', 'move') if x in tags]))
-# custom: Lamanite Jerusalem (Alma 21-24) and Old World Bountiful/Jerusalem
-for key, t in VT.items():
-    b, c, v = book_ch(key)
-    if b == 'ALMA' and 21 <= c <= 24 and re.search(r"\bJerusalem\b", t): index['jeru_l'].append((key, ['rel']))
-    if b == '1 NEPHI' and 2 <= c <= 7 and re.search(r"land of Jerusalem|to Jerusalem|up to the land of Jerusalem", t) and (MOVE.search(t)): index['jeru_ow'].append((key, ['move']))
-    if b == '1 NEPHI' and c in (17, 18) and re.search(r"Bountiful", t): index['bounty_ow'].append((key, ['rel']))
-    if b == '1 NEPHI' and c == 18 and re.search(r"promised land", t) and re.search(r"arrive|sailed|land", t): index['promised'].append((key, ['move']))
-for nid in index:
-    seen = set(); lst = []
-    for k, tg in index[nid]:
-        if k in seen: continue
-        seen.add(k); lst.append((k, tg))
-    def sk(x):
-        b, c, v = book_ch(x[0]); return (list(map(lambda q: q, [b])), c, v)
-    index[nid] = lst
+index = collections.defaultdict(list)
+for nid, lst in AUD['cues'].items():
+    for key, cs in lst:
+        index[nid].append((key, [CUE_TAG[c] for c in ('direction', 'border', 'distance', 'movement') if c in cs]))
+bad_ids = [nid for nid in list(AUD['cues']) + list(AUD['mentions']) if nid not in {n[0] for n in g.NODES}]
+assert not bad_ids, f"unknown place ids in geo_audit.json: {bad_ids}"
 print("index sizes:", {k: len(v) for k, v in sorted(index.items(), key=lambda x: -len(x[1]))[:12]})
 
 # ---------- assemble ----------
@@ -352,7 +274,7 @@ stats = dict(nodes=len(nodes), edges=len(edges), types=dict(types), verses_embed
              ns_constraints=len(ns_all), ew_constraints=len(ew_all), cycles={k: len(v) for k, v in cyc.items()},
              map_violations=dict(ns=len(viol_ns), ew=len(viol_ew)), explicit=sum(1 for e in edges if e['st'] == 'explicit'))
 out = dict(regions={k: dict(name=v[0], color=v[1]) for k, v in g.REGIONS.items()}, nodes=list(nodes.values()), edges=edges, verses=verses,
-           index=idx_out, tests=tests, stats=stats, map=MAP, updown=[dict(dir=d, place=p, v=vs, sense=s) for d, p, vs, s in g.UPDOWN])
+           index=idx_out, mentions={k: [[r, h[0]] for r, h in v] for k, v in AUD['mentions'].items()}, tests=tests, stats=stats, map=MAP, updown=[dict(dir=d, place=p, v=vs, sense=s) for d, p, vs, s in g.UPDOWN])
 json.dump(out, open('data/geo_out.json', 'w')); json.dump(out, open('docs/data/geo_out.json', 'w'))
 print(stats)
 print("tests:", [(x['id'], x['verdict']) for x in tests])

@@ -6,10 +6,11 @@ A study of every direction, distance, and place reference in the Book of Mormon,
 
 ## Result
 
-- 86 places and 139 curated relations, each linked to its verses.
-- No direction loops: 23 north-south and 18 east-west statements are jointly satisfiable, and the hand-placed map satisfies all of them.
-- "Up" is always toward Nephi (south) and "down" toward Zarahemla (north) across about 60 verses, so the usage is consistent. The text also goes "down" to the seashore in either compass direction (Alma 52:22-23, 62:32) and "up" and "down" mountains, so the words follow elevation: the land of Nephi was higher ground. The Old World usage ("up" to Jerusalem, "down" toward the Red Sea, which is south) follows elevation too. "Go up to battle" is an idiom that either side uses.
-- Only twelve numeric travel times exist in the whole book; only one pair of places gets two different numbers.
+- 86 places and 210 links between them, each linked to its verses. The text states 118 of the links outright; the rest follow from the story.
+- Every place reference comes from a full reading of each chapter that names a Book of Mormon place (121 chapters), not from word searches. A second, independent reader checked every changed or new link and samples of the verse tags. For the Old World, the reading covers only Lehi's journey (1 Nephi 1-18), not the Isaiah chapters or other sermons and prophecies.
+- No direction loops: 26 north-south and 19 east-west links fit together, and the hand-placed map satisfies all of them.
+- In 81 verses where someone travels "up" or "down" to or from a named place, travel toward the land of Nephi is "up" and travel toward Zarahemla, Jershon, and Desolation is "down," with one local exception (Mosiah 7:6, down from a hill into the land of Nephi).
+- The text gives very few numeric travel times, and only one pair of places gets two different numbers.
 - 25 entries: 18 consistent, 1 minor tension (the width of the neck), 1 open tension (Nephihah), and 5 observations.
   - Tension: Nephihah. Alma 51:25 says Amalickiah would not attack it, 51:26 lists it among cities he took, and Alma 59 has it still Nephite until it falls in the thirtieth year.
   - Minor: the neck's width, a day and a half (Alma 22:32) versus a day (Helaman 4:7), possibly two different lines.
@@ -32,7 +33,8 @@ Run from the repo root:
 
     python3 scripts/analyze.py      # reads data/parsed.json and scripts/geo_data.py, writes data/geo_out.json and docs/data/geo_out.json
 
-- `scripts/geo_data.py`: curated places and relations with verse references (edit here).
+- `scripts/geo_data.py`: places, links, and up/down verses, with verse references (edit here).
+- `data/geo_audit.json`: the hand-read verse index: every verse that names or points to each place, and the verses that say where it is or that someone travels to or from it.
 - `scripts/geo_tests.py`: the consistency test write-ups.
 - `scripts/parse.py`, `geo_extract.py`, `geo_show.py`, `v.py`: parsing, candidate extraction, and verse lookup (`python3 scripts/v.py "ALMA 22:27-34"`).
 - `data/bom.txt`, `data/parsed.json`: the text and its parsed form.
