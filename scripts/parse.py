@@ -11,6 +11,8 @@ for i,l in enumerate(lines,1):
     m = re.match(r'^((?:[1-4] )?(?:NEPHI|[A-Z][A-Z ]+?)) (\d+)$', l)
     if m and l.upper()==l:
         curkey=(m.group(1), int(m.group(2))); data[curkey]=[]; continue
+    # A book heading such as "2 NEPHI" looks like verse 2 with the text NEPHI; skip it.
+    if re.fullmatch(r'[1-4] NEPHI', l.strip()): continue
     m = re.match(r'^(\d+) (.*)$', l)
     if m and curkey:
         data[curkey].append((int(m.group(1)), m.group(2), i)); continue

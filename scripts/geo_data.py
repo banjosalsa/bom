@@ -162,6 +162,12 @@ NODES = [
  ('josh', 'City of Josh', 'unloc', 'city'),
  ('gad', 'City of Gad', 'unloc', 'city'),
  ('kishkumen_c', 'City of Kishkumen', 'unloc', 'city'),
+ ('hill_onidah', 'Hill Onidah (Antionum)', 'east', 'hill'),
+ ('garden_nephi', 'Garden of Nephi', 'zar', 'place'),
+ ('sherrizah', 'Sherrizah and its tower', 'unloc', 'city'),
+ ('moriantum', 'Moriantum', 'unloc', 'place'),
+ ('heth', 'Land of Heth', 'jared', 'land'),
+ ('zerin', 'Mount Zerin', 'jared', 'hill'),
 ]
 
 # (a, rel, b, n, [verses], note, strength)  strength: "explicit" or "inferred"
@@ -415,6 +421,9 @@ RELS = [
  ('city_beyond', 'adj', 'west_sea', None, ['ALMA 53:8', 'ALMA 56:31'], 'The city lies “in the borders by the seashore,” on the front where the Lamanites fight “on the west sea, south.”', 'inferred'),
  ('sea_north', 'N', 'land_north', None, ['HELAMAN 3:8'], 'The people spread “from the land southward to the land northward,” covering the land “from the sea south to the sea north.”', 'inferred'),
  ('sea_south', 'S', 'land_south', None, ['HELAMAN 3:8'], 'The people spread “from the land southward to the land northward,” covering the land “from the sea south to the sea north.”', 'inferred'),
+ ('hill_onidah', 'in', 'antionum', None, ['ALMA 31:3', 'ALMA 32:4'], 'Alma goes to the Zoramites, who live in the land of Antionum (Alma 31:3), and teaches them “upon the hill Onidah.”', 'inferred'),
+ ('garden_nephi', 'in', 'zarahemla', None, ['HELAMAN 7:10'], 'Nephi’s garden lies “by the highway which led to the chief market, which was in the city of Zarahemla.”', 'explicit'),
+ ('jeru_ow', 'route', 'promised', None, ['2 NEPHI 1:24'], 'Lehi recalls the journey “from the time that we left Jerusalem” to Nephi “bringing us forth into the land of promise.”', 'explicit'),
 ]
 
 # up/down usage observations (for the elevation-consistency test)

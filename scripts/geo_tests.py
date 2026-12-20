@@ -20,7 +20,7 @@ def build_tests(ctx):
     T.append(dict(
         id='D1', group='Direction', verdict='consistent',
         title='North/South and East/West Links Form No Loop',
-        summary=f"The site records {ctx['nns']} north-south and {ctx['new']} east-west links. Some are stated in a verse and some are inferred from the story. None of them contradict each other, with or without the inferred ones, and one map satisfies all of them at once.",
+        summary=f"The site records {ctx['nns']} north-south and {ctx['new']} east-west links. A verse states some of them outright, and the story implies the rest. None of them contradict each other, with or without the implied ones, and one map satisfies all of them at once.",
         detail=[
             f"The longest north-to-south chain the links support, counting inferred ones, is: {L(ns_chain[0])}.",
             f"The longest east-to-west chain is: {L(ew_chain[0])}.",

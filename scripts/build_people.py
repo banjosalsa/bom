@@ -160,3 +160,7 @@ json.dump(TEXT, open(os.path.join(ROOT, 'docs/data/text.json'), 'w'), ensure_asc
 print('people', len(out), 'named refs', sum(len(x['named']) for x in out), 'implied refs', sum(len(g['refs']) for x in out for g in x['implied']))
 if empty: print('NO VERSES:', empty)
 for t, rs in sorted(unassigned.items()): print('unassigned', t, len(rs), rs[:6])
+
+# Place links inside verse text follow the hand reading (see align_links.py).
+import align_links
+align_links.run()
