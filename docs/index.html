@@ -329,7 +329,7 @@ function init(){
     show(v)}));
   document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
   document.querySelectorAll('#pseg button').forEach(b=>b.addEventListener('click',()=>peopleView(b.dataset.p)));
-  buildOverview();buildTestsUI();buildTimeline();buildKeepers();buildLineages();buildAbout();buildHeadings();
+  buildOverview();buildTestsUI();buildTimeline();buildKeepers();buildLineages();buildAbout();
   route();window.addEventListener('hashchange',route);window.addEventListener('resize',sizeMap);
 }
 function peopleView(p){document.querySelectorAll('#pseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
@@ -401,7 +401,7 @@ function wireIRefs(box){
 
 function sizeMap(){if(!document.body.classList.contains('mapmode'))return;const f=document.getElementById('mapframe');
   const top=f.getBoundingClientRect().top+window.scrollY;f.style.height=Math.max(460,window.innerHeight-(document.getElementById('tabs').offsetHeight)-70)+'px'}
-const ALIAS={method:'about',lineages:'people',keepers:'people',headings:'about',consistency:'tests'};
+const ALIAS={method:'about',lineages:'people',keepers:'people',headings:'tests',consistency:'tests'};
 function show(v,push=true){v=ALIAS[v]||v;document.body.classList.toggle('mapmode',v==='map');
   if(v==='map'){const f=document.getElementById('mapframe');if(!f.src)f.src='map/';setTimeout(sizeMap,0)}
   if(ALIAS[location.hash.slice(1)]==='people')peopleView(location.hash.slice(1)==='keepers'?'keepers':'lineages');
@@ -815,15 +815,6 @@ function pop(anchor,r){popEl?.remove();popEl=document.createElement('div');popEl
   const b=anchor.getBoundingClientRect();popEl.style.left=Math.max(8,Math.min(b.left,innerWidth-popEl.offsetWidth-8))+'px';popEl.style.top=(b.bottom+6+popEl.offsetHeight>innerHeight?b.top-popEl.offsetHeight-6:b.bottom+6)+'px'}
 document.addEventListener('click',()=>{popEl?.remove();popEl=null});
 
-// ---------------- headings
-function buildHeadings(){
-  const tested={};D.tests.filter(t=>t.cat==='Original Headings').forEach(t=>{});
-  const map={'1 NEPHI|null':'H1','2 NEPHI|null':'H2','JACOB|null':'H2','MOSIAH|9':'H3','MOSIAH|23':'H3','ALMA|null':'H3','ALMA|45':'H3','ALMA|17':'H4','ALMA|21':'H4','ALMA|36':'H4','ALMA|38':'H4','ALMA|39':'H4','ALMA|5':null,'ALMA|7':null,'ALMA|9':'P7','HELAMAN|null':'H5','HELAMAN|7':'H5','HELAMAN|13':'H5','3 NEPHI|null':'H6','3 NEPHI|11':'H7','4 NEPHI|null':'H8','MORONI|9':'H7'};
-  document.getElementById('a-headings').innerHTML=`
-  <p class="lede">These are the book and section headings that came with the original text, not the chapter summaries in modern editions. The main text file leaves them out, so the site lists them here and tests each one against the chapters it introduces. The Sources section above covers where they come from.</p>
-  ${D.headings.map(h=>{const k=h.book+'|'+h.chapter,tid=map[k];return `<div class="card" style="padding:12px 14px"><div class="top"><span class="id">${esc(h.chapter?'Before '+fmtRef(h.book+' '+h.chapter+':1').replace(/:1$/,''):(h.title||fmtRef(h.book+' 1:1').replace(/ 1:1$/,'')))}</span>${tid?`<a href="#test-${tid}" data-t="${tid}" class="tag v-consistent" style="text-decoration:none">Tested in ${tid}</a>`:'<span class="tag o-prior">Matches; No Separate Test</span>'}</div>${h.subtitle?`<p class="sum"><i>${esc(h.subtitle)}</i></p>`:''}<p class="sum">${esc(h.text)}</p></div>`}).join('')}`;
-  document.querySelectorAll('#a-headings [data-t]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();gotoTest(a.dataset.t)}));
-}
 
 // ---------------- method
 function buildAbout(){
@@ -849,7 +840,7 @@ function buildAbout(){
    <li>The tests compare each name list (the Jaredite kings, the record keepers, and the chief judges) with the story it sums up, scan every proper name for near-identical spellings, and look at each name the book gives to more than one person.</li>
    <li>The tests pair each prophecy with an outcome that the book dates or tells, and look for each promise to tell something “hereafter” in the later text.</li>
    <li>Where the book tells an event more than once, such as Alma’s conversion or the arrival of Ammon’s party, the tests read every account in full and compare them.</li>
-   <li>The tests compare every original heading with the chapters it introduces. The headings appear in full below.</li>
+   <li>The tests compare every original heading with the chapters it introduces.</li>
   </ol>
   <h2>How Years Are Counted</h2>
   <p>The site puts every event on one scale that starts when Lehi leaves Jerusalem (year 0). Judge year <i>n</i> is Lehi year 509 + <i>n</i>, because 3 Nephi says 600 years have passed when the 91st judge year ends. Year <i>n</i> after the sign is Lehi year 600 + <i>n</i>, and the text confirms this when it matches 9 years after the sign with 609 years since Lehi (3 Nephi 2:6-8). The site reads phrases such as “the thirtieth year of his age” as plain ages, the same way the text uses them for King Mosiah’s reign.</p>
@@ -864,8 +855,6 @@ function buildAbout(){
    <li>For the Old World, the geography covers only Lehi’s journey from Jerusalem to the promised land (1 Nephi 1-18). The reading covered the Isaiah chapters and the other sermons, prophecies, and quotations too, but places named only there, such as Isaiah’s Jerusalem in 2 Nephi 12-24, the Red Sea of the Exodus, and the New Jerusalem, get no place on the site, because they say nothing about where the book’s own places lie.</li>
    <li>A few numbers imply long lives. In 4 Nephi, Ammaron would be about 125 when he hides the records in the year 320 after Christ, because his father Amos died in 194. On the small plates, Enos would be over 100 when he writes “I began to be old” at year 179 from Lehi’s departure, unless Jacob had him very late in life. The text does not contradict itself here. Whether people lived that long is a question about the world, not the text, so the site leaves it open.</li>
   </ul>
-  <h2>Original Headings</h2>
-  <div id="a-headings"></div>
   <h2>Contribute</h2>
   <p class="lede">The pages and data behind this site live in a public GitHub repository. Anyone who spots a missed verse, a reading that looks wrong, or a test worth adding can open an issue or a pull request there.</p>
   <p><a class="go" href="https://github.com/banjosalsa/bom" target="_blank" rel="noopener">Contribute on GitHub →</a></p>`;
