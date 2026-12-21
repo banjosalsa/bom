@@ -9,7 +9,7 @@ POS = {
  # ---------- land northward ----------
  'land_north': (600, 80), 'many_waters': (545, 230), 'bones_land': (470, 350),
  'ripliancum': (480, 205), 'ogath': (515, 262), 'cumorah': (565, 298), 'ablom': (805, 285),
- 'shurr': (712, 112), 'comnor': (655, 130), 'corihor': (598, 148), 'agosh': (700, 365), 'akish': (345, 392), 'jar_east_shore': (795, 330),
+ 'shurr': (712, 112), 'comnor': (655, 130), 'corihor': (598, 148), 'agosh': (285, 345), 'akish': (345, 392), 'jar_east_shore': (795, 330),
  'jar_landing': (255, 115), 'jacobugath': (420, 70),
  'shem': (355, 262), 'jashon': (400, 330), 'shim': (470, 312), 'antum': (440, 315),
  'jordan': (612, 340), 'boaz': (545, 385),
@@ -91,7 +91,7 @@ LINES = [
 
 # Regions drawn as soft blobs. members = node ids or explicit points. link = node whose verses the region opens.
 REGIONS = [
- dict(id='r_zar', label='Land of Zarahemla', link='zarahemla', members=['zarahemla','sidom','minon',(440,660),(520,780)], pad=34, lxy=(400,860)),
+ dict(id='r_zar', label='Land of Zarahemla', link='zarahemla', members=['zarahemla','sidom','minon',(440,660),(520,780)], pad=34, lxy=(400,845)),
  dict(id='r_gideon', label='Gideon', link='gideon', members=['gideon','amnihu'], pad=28),
  dict(id='r_melek', label='Melek', link='melek', members=['melek'], pad=34),
  dict(id='r_ammonihah', label='Ammonihah', link='ammonihah', members=['ammonihah'], pad=26),
@@ -109,7 +109,7 @@ REGIONS = [
  dict(id='r_antionum', label='Antionum', link='antionum', members=['antionum',(812,866)], pad=28,
       era_members={'alma': ['antionum', (812, 866), (760, 892), (744, 906)]}),
  dict(id='r_sw', label='South-west frontier', link='judea', members=['judea','antiparah','cumeni','zeezrom'], pad=26),
- dict(id='r_nephi_land', label='Land of Nephi (Lamanite kingdom)', link='nephi', members=[(180,1000),(400,985),(600,980),(840,985),(820,1100),(560,1130),(260,1110)], pad=14, lxy=(650,1142)),
+ dict(id='r_nephi_land', label='Land of Nephi (Lamanite kingdom)', link='nephi', members=[(180,1000),(400,985),(600,980),(840,985),(820,1100),(560,1130),(260,1110)], pad=14, lxy=(560,1144)),
  dict(id='r_lehinephi', label='Lehi-Nephi & Shilom', link='nephi', members=['nephi','shilom','hill_shilom'], pad=24),
  dict(id='r_shemlon', label='Shemlon', link='shemlon', members=['shemlon'], pad=22),
  dict(id='r_mormon', label='Mormon', link='mormon', members=['mormon'], pad=20),
@@ -144,7 +144,7 @@ ERAS = [
          ("Coriantumr's last war: Moron, the seashore, the wilderness of Akish, Agosh, then east to the seashore, Corihor, and the hill Comnor", ['ETHER 14:6','ETHER 14:12','ETHER 14:15','ETHER 14:26','ETHER 14:27','ETHER 14:28']),
          ("The last war ends by the waters of Ripliancum and the hill Ramah, the same hill as Cumorah", ['ETHER 15:8','ETHER 15:10','ETHER 15:11'])],
   paths=[dict(nodes=['moron','shim','cumorah','ablom'], label="Omer's flight", refs=['ETHER 9:3']),
-         dict(nodes=['agosh','jar_east_shore','corihor','comnor','ripliancum'], label="Coriantumr's last war", refs=['ETHER 14:26','ETHER 14:27','ETHER 14:28','ETHER 15:8']),
+         dict(nodes=['agosh',(400,300),(520,350),(680,362),'jar_east_shore','corihor','comnor','ripliancum'], label="Coriantumr's last war", refs=['ETHER 14:26','ETHER 14:27','ETHER 14:28','ETHER 15:8']),
          dict(nodes=['ripliancum','ogath','cumorah'], label='Shiz flees south; last battle', refs=['ETHER 15:10','ETHER 15:11'])]),
  dict(id='lehi', label='Lehi & Nephi', when='1–2 Nephi: about 600 years before Christ (1 Nephi 10:4)',
   show=['river_laman','inheritance','jeru_ow','lemuel_ow','redsea','shazer','nahom','bounty_ow','irreantum','promised','nephi','mulek_landing','zarahemla',

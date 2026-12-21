@@ -155,6 +155,7 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
   #v-map.on,#v-graph.on{flex-direction:column;overflow-y:auto}
   #v-map .rail,#v-graph .rail{display:none}
   #v-map .canvas,#v-graph .canvas{flex:none;height:72vh}
+  .mapc .maphint{position:static;max-width:none;border:0;border-radius:0}
   #v-map .evid,#v-graph .evid{position:static;width:auto;box-shadow:none;border-left:0;border-top:1px solid var(--line);overflow:visible}
 }
 @media (max-width:640px){.rail{display:none} header{padding:10px 16px}.tiles{margin-left:0}}
@@ -515,6 +516,8 @@ function buildMap(){
   });
   gI.append('path').attr('d','M-322 120 Q-334 260 -318 420 Q-306 500 -296 545').style('fill','none').style('stroke','var(--water)').style('stroke-width',16).style('stroke-opacity',.35).style('stroke-linecap','round');
   gI.append('ellipse').attr('cx',-40).attr('cy',540).attr('rx',60).attr('ry',18).style('fill','var(--sea)').style('stroke','var(--water)');
+  // the river Laman runs past the valley of Lemuel into the Red Sea (1 Nephi 2:6-9)
+  ['var(--water)','transparent'].forEach(function(c,i){gI.append('path').attr('d','M-172 192 Q-205 214 -240 206 T-322 216').style('fill','none').style('stroke',c).style('stroke-width',i?16:3).style('stroke-linecap','round').style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode('river_laman');});});
   // landmass and tints
   function wobble(pts){var out=[],n=pts.length;for(var k=0;k<n;k++){var a=pts[k],b=pts[(k+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,steps=Math.max(1,Math.round(L/14));
       for(var j=0;j<steps;j++){var t=j/steps,x=a[0]+dx*t,y=a[1]+dy*t,w=j?(Math.sin(x*.13+y*.07)*2.6+Math.sin(x*.041-y*.11)*2.2):0; out.push([x-dy/L*w,y+dx/L*w]);}}return out;}
@@ -598,11 +601,12 @@ function buildMap(){
     else if(n.mark==='place') g.append('rect').attr('class','sym').attr('x',-4.5).attr('y',-4.5).attr('width',9).attr('height',9);
     if(n.mark==='city') g.append('path').attr('class','lostx').attr('d','M-9 -9L9 9M9 -9L-9 9');
     var cls=n.mark==='land'?'lbl land':n.mark==='feature'?'lbl feat':n.mark==='macro'?'lbl macro':'lbl';
-    var t=g.append('text').attr('class',cls).attr('text-anchor','middle').attr('dy',n.id==='hagoth'?20:n.id==='neck'?-12:['city','hill','place','valley'].indexOf(n.mark)>=0?-11:4)
+    var t=g.append('text').attr('class',cls).attr('text-anchor','middle').attr('dy',['city','hill','place','valley'].indexOf(n.mark)>=0?-11:4)
       .text(n.mark==='macro'?(n.id==='land_north'?'LAND NORTHWARD · called Mulek':'LAND SOUTHWARD · called Lehi'):shortLabel(n));
+    var at=LABEL_AT[n.id]; if(at) t.attr('dx',at[0]).attr('dy',at[1]).attr('text-anchor',at[2]||'middle');
   });
   // water-node labels (Sidon, head, lakes)
-  [['sidon',548,655,'River Sidon',-62],['sidon_head',454,918,'head of Sidon',0],['ripliancum',P('ripliancum')[0],P('ripliancum')[1]+4,'Ripliancum',0],['irreantum',-40,544,'Irreantum',0],['redsea',-300,330,'Red Sea',-80],['many_waters',P('many_waters')[0],P('many_waters')[1]-72,'many waters',0]].forEach(function(w){
+  [['sidon',548,655,'River Sidon',-62],['sidon_head',454,918,'head of Sidon',0],['ripliancum',P('ripliancum')[0],P('ripliancum')[1]+4,'Ripliancum',0],['irreantum',-40,544,'Irreantum',0],['river_laman',-252,226,'River Laman',0],['redsea',-300,330,'Red Sea',-80],['many_waters',P('many_waters')[0],P('many_waters')[1]-72,'many waters',0]].forEach(function(w){
     gM.append('text').attr('class','lbl water wl').attr('data-id',w[0]).attr('text-anchor','middle')
       .attr('transform','translate('+w[1]+','+w[2]+') rotate('+w[4]+')').attr('text-anchor',w[0]==='sidon_head'?'end':'middle').text(w[3]).style('cursor','pointer')
       .on('click',function(ev){ev.stopPropagation(); selectNode(w[0]);});
@@ -613,7 +617,9 @@ function buildMap(){
   rail.appendChild(el('h3','','About This Map')); rail.appendChild(el('p','hint','North is up. Not to scale. Places were placed by hand so that all '+MP.checked+' stated north/south/east/west relations hold ('+MP.violations+' broken). The text gives no borders, so regions are soft areas around their places.'));
   buildTimeline(); paintMap(false); eraPanel();
 }
-function shortLabel(n){var o={nephi:'Nephi',promised:"Lehi's landing",hermounts:'Hermounts',cumorah:'Cumorah / Ramah',jar_landing:'Jaredite landing'}; if(o[n.id]) return o[n.id]; return n.label.replace(/ \(.*\)$/,'').replace(/^Land (of )?/,'').replace(/^Wilderness of /,'');}
+// Labels moved off their usual spot above the marker so that they do not cover a neighbor: [right, down, anchor].
+var LABEL_AT={hagoth:[0,20],neck:[0,5],back_pass:[-9,4,'end'],zeniff_camp:[-9,4,'end'],sebus:[0,18],antionum:[-14,4],hill_onidah:[10,4,'start'],mulek_wild:[-32,12],lib_shore:[0,18],valley_w:[-10,4,'end'],valley_e:[6,17,'start'],plains_nephihah:[0,18]};
+function shortLabel(n){var o={nehor:'Nehor',nephi:'Nephi',promised:"Lehi's landing",hermounts:'Hermounts',cumorah:'Cumorah / Ramah',jar_landing:'Jaredite landing'}; if(o[n.id]) return o[n.id]; return n.label.replace(/ \(.*\)$/,'').replace(/^Land (of )?/,'').replace(/^Wilderness of /,'');}
 function buildTimeline(){
   var eras=D.map.eras, host=document.getElementById('tl-stops'), r=document.getElementById('tl');
   r.max=eras.length;
@@ -689,7 +695,7 @@ function paintMap(anim){
     var g=d3.select(this), vis=!E||show.has(n.id), match=!q||n.label.toLowerCase().indexOf(q)>=0||M.sel===n.id;
     var onLayer=L.places||n.mark==='land'||n.mark==='macro'||n.mark==='feature';
     g.style('display',(onLayer&&(n.px>=0||insetOn))?null:'none');
-    T(g).style('opacity',(vis?1:.13)*(match?1:.22));
+    T(g).style('opacity',(vis?1:.38)*(match?1:.22));
     var side=null; if(E){(M.inReg[n.id]||[]).forEach(function(rid){if(E.control[rid]&&!side) side=E.control[rid];});}
     var fill=E?(side?'var('+SIDE_VAR[side]+')':'var(--ink)'):REG[n.region].color;
     g.select('.sym').style('fill',n.mark==='valley'?'none':fill).style('stroke',n.mark==='valley'?fill:(M.sel===n.id?'var(--ink)':'var(--land)')).style('stroke-width',n.mark==='valley'?2.2:(M.sel===n.id?3:1.6));
