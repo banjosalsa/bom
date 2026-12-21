@@ -423,7 +423,7 @@ function buildOverview(){
   const pick=(id,txt)=>`<button class="gocard" data-t="${id}"><b>${esc(byId(id).title)}</b>${esc(txt)}</button>`;
   const go=(v,lab,txt)=>`<button class="gocard" data-v="${v}"><b>${lab}</b>${txt}</button>`;
   document.getElementById('v-overview').innerHTML=`
-  <h2>What This Site Does</h2>
+  <h2>Overview</h2>
   <p class="lede">The Book of Mormon covers about a thousand years and passes through more than a dozen narrators. Along the way it names hundreds of places, people, and dates, so it has plenty of room to contradict itself. One chapter could put a city north of another and a later chapter could put it south, a year count could run backward, or a king list could disagree with the story it sums up. This site tests the book against itself on each of these points. It uses only the book’s own text and original headings, with no outside maps, commentary, or historical assumptions, and every result links to its verses.</p>
   <div class="gocards">
     ${go('tests','Tests',`${T.length} tests of geography, dates, names, storylines, prophecies, and the original headings. Each one shows its reasoning and the full text of every verse it cites.`)}
@@ -443,7 +443,7 @@ function buildOverview(){
     ${pick('H8','The 4 Nephi heading works if the author is the disciple’s son, and 3 Nephi 19:4 points the same way.')}
     ${pick('GX7','The one open tension: Alma 51:26 lists Nephihah among the captured cities, while Alma 51:25 and Alma 59 have the Lamanites taking it later.')}
   </div>
-  <h2>How to Read a Verdict</h2>
+  <h2>Verdict Key</h2>
   <div class="keygrid">${Object.keys(VERD).map(k=>`${vtag(k)}<span>${VERD[k][1]}</span>`).join('')}</div>
   <p class="lede">A passing test means the verses checked do not contradict each other. It does not prove the story true or show how the book came to be.</p>`;
   document.querySelectorAll('#v-overview [data-t]').forEach(b=>b.addEventListener('click',()=>gotoTest(b.dataset.t)));
