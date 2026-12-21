@@ -2,22 +2,24 @@
 # Coordinates are hand-placed in a 0..1000 x 0..1200 box (north up) so that every
 # stated north/south/east/west relation holds. analyze.py checks this. Nothing here is
 # a claim about real-world locations, and the map is not to scale.
+# Where people go from one place to another and the text does not suggest a long trip,
+# the two places sit near each other.
 # The Old World and Jaredite-origin insets sit at negative x and are not placed
 # relative to the main map.
 
 POS = {
  # ---------- land northward ----------
  'land_north': (600, 80), 'many_waters': (545, 230), 'bones_land': (470, 350),
- 'ripliancum': (480, 205), 'ogath': (515, 262), 'cumorah': (565, 298), 'ablom': (805, 285),
- 'shurr': (712, 112), 'comnor': (655, 130), 'corihor': (598, 148), 'agosh': (285, 345), 'akish': (345, 392), 'jar_east_shore': (795, 330),
- 'jar_landing': (255, 115), 'jacobugath': (420, 70),
+ 'ripliancum': (590, 192), 'ogath': (515, 262), 'cumorah': (565, 298), 'ablom': (805, 285),
+ 'shurr': (782, 148), 'comnor': (738, 182), 'corihor': (725, 235), 'agosh': (285, 345), 'akish': (345, 392), 'jar_east_shore': (795, 330),
+ 'jar_landing': (222, 250), 'jacobugath': (420, 70),
  'shem': (355, 262), 'jashon': (400, 330), 'shim': (470, 312), 'antum': (440, 315),
  'jordan': (612, 340), 'boaz': (545, 385),
  'moron': (425, 420), 'mulek_landing': (655, 410),
  'desolation': (505, 448), 'teancum_c': (595, 442),
  'neck': (500, 488),
  # ---------- Bountiful band ----------
- 'hagoth': (447, 512), 'bountiful': (680, 560),
+ 'hagoth': (447, 512), 'bountiful': (735, 562),
  # ---------- Zarahemla & the Sidon ----------
  'land_south': (300, 1128),
  'sidon': (515, 700), 'sidon_head': (466, 925),
@@ -29,7 +31,7 @@ POS = {
  'angola': (420, 615), 'david': (330, 590), 'joshua': (215, 600),
  # ---------- east coast ----------
  'mulek_c': (835, 622), 'gid': (828, 682), 'omner': (845, 738), 'morianton': (790, 800),
- 'lehi_c': (842, 822), 'moroni_c': (846, 905), 'nephihah': (760, 895), 'aaron': (680, 885),
+ 'lehi_c': (842, 822), 'moroni_c': (846, 905), 'nephihah': (760, 895), 'aaron': (640, 850),
  'jershon': (722, 690), 'antionum': (758, 852), 'siron': (705, 948),
  'east_sea': (935, 760), 'west_sea': (65, 760),
  # ---------- south-west frontier ----------
@@ -37,19 +39,20 @@ POS = {
  # ---------- land of Nephi ----------
  'nephi': (560, 1052), 'shilom': (645, 1048), 'hill_shilom': (645, 1008), 'shemlon': (715, 1080),
  'mormon': (492, 998), 'jeru_l': (432, 1042), 'helam': (360, 1002), 'valley_alma': (332, 968),
- 'amulon': (300, 1045), 'ishmael': (735, 1118), 'middoni': (795, 1040), 'promised': (172, 1060),
+ 'amulon': (300, 1045), 'ishmael': (735, 1118), 'middoni': (628, 1102), 'promised': (172, 1060),
  # ---------- Old World inset (x < 0, not placed relative to the map) ----------
  'jeru_ow': (-205, 95), 'lemuel_ow': (-215, 185), 'redsea': (-305, 235), 'shazer': (-185, 285),
  'nahom': (-165, 400), 'bounty_ow': (-70, 470), 'irreantum': (-40, 525),
  # ---------- Jaredite origins inset ----------
  'nimrod': (-275, 640), 'moriancumer': (-120, 655),
  # ---------- places found by the full reading ----------
- 'river_laman': (-250, 210), 'inheritance': (-165, 125), 'tower': (-275, 725), 'shelem': (-95, 605), 'nehor': (395, 372), 'ephraim': (368, 350), 'lib_city': (466, 476), 'lib_shore': (300, 402), 'zeniff_camp': (540, 1012), 'back_pass': (584, 1068), 'sebus': (762, 1132), 'ani_anti': (640, 1095), 'midian': (780, 1080), 'melek_wild': (300, 790), 'valley_w': (468, 868), 'valley_e': (556, 872), 'manti_wild': (388, 932), 'plains_mb': (762, 590), 'mulek_wild': (790, 614), 'plains_nephihah': (735, 915), 'city_beyond': (140, 935), 'sea_north': (600, 14), 'sea_south': (520, 1192),
+ 'river_laman': (-250, 210), 'inheritance': (-165, 125), 'tower': (-275, 725), 'shelem': (-95, 605), 'nehor': (395, 372), 'ephraim': (368, 350), 'lib_city': (466, 476), 'lib_shore': (375, 430), 'zeniff_camp': (540, 1012), 'back_pass': (584, 1068), 'sebus': (762, 1132), 'ani_anti': (455, 1092), 'midian': (780, 1080), 'melek_wild': (300, 790), 'valley_w': (468, 868), 'valley_e': (556, 872), 'manti_wild': (388, 932), 'plains_mb': (787, 594), 'mulek_wild': (790, 614), 'plains_nephihah': (735, 915), 'city_beyond': (140, 935), 'sea_north': (600, 14), 'sea_south': (520, 1192),
+ 'heth': (482, 390), 'hill_manti': (412, 762), 'onidah': (540, 1102), 'antipas': (556, 1134), 'antipas_v': (528, 1144),
  'hill_onidah': (782, 866), 'garden_nephi': (428, 812),
 }
 
 # Places the text names but does not tie to any place on the map. The map does not draw them.
-UNPLACED = ['sherrizah', 'moriantum', 'heth', 'zerin', 'gilgal_v', 'heshlon', 'lemuel_c', 'shimnilom', 'onidah', 'antipas', 'antipas_v', 'hill_manti', 'moronihah_c', 'gilgal_c', 'onihah', 'mocum', 'gadiandi', 'gadiomnah', 'jacob_c', 'gimgimno', 'laman_c', 'josh', 'gad', 'kishkumen_c']
+UNPLACED = ['sherrizah', 'moriantum', 'zerin', 'gilgal_v', 'heshlon', 'lemuel_c', 'shimnilom', 'moronihah_c', 'gilgal_c', 'onihah', 'mocum', 'gadiandi', 'gadiomnah', 'jacob_c', 'gimgimno', 'laman_c', 'josh', 'gad', 'kishkumen_c']
 
 # How each place is drawn.  city = ball; land = region only (no ball); hill, valley, place = small marker;
 # water = sea/lake/river label; feature = strip/neck/wilderness label; macro = land northward/southward label.
@@ -103,13 +106,13 @@ REGIONS = [
  dict(id='r_east_wild', label='East wilderness', link='east_wild', members=['east_wild','morianton','lehi_c','moroni_c','nephihah',(820,760)], pad=24, wild=True),
  dict(id='r_bountiful', label='Land Bountiful', link='bountiful', members=[(447,512),(560,515),(700,540),(820,575),(260,575),(380,535),(680,575)], pad=16),
  dict(id='r_desolation', label='Land Desolation', link='desolation', members=['desolation','teancum_c',(450,430),(560,428),(500,395)], pad=18),
- dict(id='r_jershon', label='Jershon', link='jershon', members=['jershon',(690,650),(760,730),(838,700)], pad=24),
+ dict(id='r_jershon', label='Jershon', link='jershon', members=['jershon',(690,650),(738,778),(838,700)], pad=24),
  # Alma 31:3 (year 17): Antionum borders the Lamanite-held wilderness to its south. In year 20 Moroni clears it and builds
  # the cities of Moroni and Nephihah there (Alma 50:7-14), so only the Alma era draws Antionum reaching that wilderness.
- dict(id='r_antionum', label='Antionum', link='antionum', members=['antionum',(812,866)], pad=28,
-      era_members={'alma': ['antionum', (812, 866), (760, 892), (744, 906)]}),
+ dict(id='r_antionum', label='Antionum', link='antionum', members=['antionum',(812,866),(748,818)], pad=28,
+      era_members={'alma': ['antionum', (748, 818), (812, 866), (760, 892), (744, 906)]}),
  dict(id='r_sw', label='South-west frontier', link='judea', members=['judea','antiparah','cumeni','zeezrom'], pad=26),
- dict(id='r_nephi_land', label='Land of Nephi (Lamanite kingdom)', link='nephi', members=[(180,1000),(400,985),(600,980),(840,985),(820,1100),(560,1130),(260,1110)], pad=14, lxy=(560,1144)),
+ dict(id='r_nephi_land', label='Land of Nephi (Lamanite kingdom)', link='nephi', members=[(180,1000),(400,985),(600,980),(840,985),(820,1100),(560,1130),(260,1110)], pad=14, lxy=(760,1026)),
  dict(id='r_lehinephi', label='Lehi-Nephi & Shilom', link='nephi', members=['nephi','shilom','hill_shilom'], pad=24),
  dict(id='r_shemlon', label='Shemlon', link='shemlon', members=['shemlon'], pad=22),
  dict(id='r_mormon', label='Mormon', link='mormon', members=['mormon'], pad=20),

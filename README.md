@@ -6,7 +6,7 @@ A study of every direction, distance, and place reference in the Book of Mormon,
 
 ## Result
 
-- 135 places and 249 links between them, each linked to its verses. The text states 141 of the links outright; the rest follow from the story. The map draws the 111 places the text ties to other places; the other 24, such as most of the cities destroyed in 3 Nephi 9, appear in the All Locations list only.
+- 135 places and 256 links between them, each linked to its verses. The text states 142 of the links outright; the rest follow from the story. The map draws the 116 places the text ties to other places; the other 19, such as most of the cities destroyed in 3 Nephi 9, appear in the All Locations list only.
 - Every place reference comes from a full reading of every chapter of the book (all 239), not from word searches. Place links inside verse text follow that reading (`scripts/align_links.py`). A second, independent reader checked every changed or new link and samples of the verse tags. For the Old World, the site's geography covers only Lehi's journey and the Mulekite journey; places named only in Isaiah, the Exodus, or prophecy of the New Jerusalem get no place on the site.
 - No direction loops: 29 north-south and 23 east-west links fit together, and the hand-placed map satisfies all of them.
 - In 81 verses where someone travels "up" or "down" to or from a named place, travel toward the land of Nephi is "up" and travel toward Zarahemla, Jershon, and Desolation is "down," with one local exception (Mosiah 7:6, down from a hill into the land of Nephi).
@@ -19,7 +19,7 @@ The text gives few absolute directions and very few numbers, so passing means th
 
 ## Map Tab
 
-The map view draws lands as soft colored regions with cities as balls inside them, plus the river Sidon, the east and west seas, the narrow strip of wilderness, and the narrow neck. Places are hand-placed in `scripts/map_data.py`; `analyze.py` checks that every stated north/south/east/west relation holds on the map and that every place sits on land. The text gives no borders, so regions are soft areas around their places, and nothing is to scale.
+The map view draws lands as soft colored regions with cities as balls inside them, plus the river Sidon, the east and west seas, the narrow strip of wilderness, and the narrow neck. Places are hand-placed in `scripts/map_data.py`; `analyze.py` checks that every stated north/south/east/west relation holds on the map and that every place sits on land. Where people go from one place to another and the text does not suggest a long trip, the map keeps the two places near each other. The text gives no borders, so regions are soft areas around their places, and nothing is to scale.
 
 A timeline with seven stops (Jaredites, Lehi & Nephi, Mosiah & Zeniff, Alma, Captain Moroni, Helaman to 3 Nephi, Mormon) shows only the places each era names, colors regions by who holds them, and draws that era's journeys, each with verses.
 
