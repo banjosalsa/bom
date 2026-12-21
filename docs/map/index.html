@@ -614,7 +614,7 @@ function buildMap(){
   // region membership for city coloring
   M.gSel=root.append('g').style('pointer-events','none');
   M.inReg={}; MP.regions.forEach(function(r){r.ids.forEach(function(i){(M.inReg[i]=M.inReg[i]||[]).push(r.id);}); (M.inReg[r.link]=M.inReg[r.link]||[]).push(r.id);});
-  rail.appendChild(el('h3','','About This Map')); rail.appendChild(el('p','hint','North is up. Not to scale. Places were placed by hand so that all '+MP.checked+' stated north/south/east/west relations hold ('+MP.violations+' broken). Where people go from one place to another and the text does not suggest a long trip, the map keeps the two places near each other. The text gives no borders, so regions are soft areas around their places.'));
+  rail.appendChild(el('h3','','About This Map')); rail.appendChild(el('p','hint','North is up. Not to scale. Places were placed by hand so that all '+MP.checked+' stated north/south/east/west relations remain consistent with the text. Where people go from one place to another and the text does not suggest a long trip, the map keeps the two places near each other. The text gives no borders, so regions are soft areas around their places.'));
   buildTimeline(); paintMap(false); eraPanel();
 }
 // Labels moved off their usual spot above the marker so that they do not cover a neighbor: [right, down, anchor].
