@@ -254,7 +254,7 @@ body.mapmode main{max-width:none;padding:10px 12px 12px}
 </main>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const VERD={consistent:['Consistent','The passages agree plainly; nothing needs explaining.'],noteworthy:['Noteworthy','The passages agree, but they reveal something unusual or interesting about the underlying facts.'],minor:['Minor Tension','A small discrepancy in a name or number, not a story conflict.'],open:['Open Tension','Two passages that contradict from the text alone.'],observation:['Observation','A remark about the text or the map, not a test of the story.']};
+const VERD={consistent:['Consistent','The passages agree plainly; nothing needs explaining.'],noteworthy:['Noteworthy','The passages agree, but they reveal something unusual or interesting about the underlying facts.'],minor:['Minor Tension','A small discrepancy in a name or number, not a story conflict.'],open:['Open Tension','Two passages that appear to contradict from the text alone.'],observation:['Observation','A remark about the text or the map, not a test of the story.']};
 const CATS=['Geography','Dates and Chronology','Names and Lineages','Storylines and Cross-References','Prophecy and Fulfillment','Original Headings','Text Observations'];
 const KINDS={record:'Records and Writers',ruler:'Rulers and Judges',war:'Wars',prophecy:'Prophecy and Signs',migration:'Journeys'};
 const fmtRef=r=>{const m=r.match(/^(.*) (\d+):(\d+)$/);if(!m)return r;let b=m[1].toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace('Of Mormon','of Mormon');return `${b} ${m[2]}:${m[3]}`};
