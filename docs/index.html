@@ -50,8 +50,8 @@ main{max-width:1100px;margin:0 auto;padding:18px 20px 60px}
 .lede{max-width:72ch}
 .home h2{margin:26px 0 8px;font-size:21px}.home h2:first-child{margin-top:4px}
 .gocards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:10px 0 0}
-.gocard{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit;line-height:1.45}
-.gocard:hover{border-color:var(--accent)}.gocard b{display:block;color:var(--accent);margin-bottom:3px;font-weight:600}
+.gocard{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit;line-height:1.45}
+.gocard:hover{border-color:var(--accent)}.gocard .gtag{display:block;margin-bottom:6px}.gocard b{display:block;color:var(--accent);margin-bottom:3px;font-weight:600}
 .keygrid{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:baseline;max-width:780px}
 .tag{display:inline-block;font:500 11px var(--font-mono);padding:1px 7px;border-radius:9px;white-space:nowrap;vertical-align:1px}
 .v-consistent{background:var(--ok-soft);color:var(--ok)}
@@ -420,7 +420,7 @@ function gotoTest(id){document.getElementById('fver').value='';document.getEleme
 
 function buildOverview(){
   const T=D.tests,byId=id=>T.find(t=>t.id===id),g=D.geo;
-  const pick=(id,txt)=>`<button class="gocard" data-t="${id}"><b>${esc(byId(id).title)}</b>${esc(txt)}</button>`;
+  const pick=(id,txt)=>`<button class="gocard" data-t="${id}"><span class="gtag">${vtag(byId(id).verdict)}</span><b>${esc(byId(id).title)}</b>${esc(txt)}</button>`;
   const go=(v,lab,txt)=>`<button class="gocard" data-v="${v}"><b>${lab}</b>${txt}</button>`;
   document.getElementById('v-overview').innerHTML=`
   <h2>Overview</h2>
@@ -434,14 +434,20 @@ function buildOverview(){
   <h2>Results</h2>
   <p class="lede">The tests turn up one open tension, the city of Nephihah, and two minor ones: a name spelled two ways and a small gap between two travel times. Every other test comes out as internally consistent, albeit some with a wrinkle worth a closer look. Below are some of the more noteworthy findings.</p>
   <div class="gocards">
+    ${pick('GX7','Alma 51:26 lists Nephihah among the cities Amalickiah took, while Alma 51:25 says he did not attack it, and Alma 59 has the Lamanites take it years later.')}
+    ${pick('GN1','Alma 22:32 makes the line across the neck “a day and a half’s journey” for a Nephite, while Helaman 4:7 makes the Nephites’ fortified line from sea to sea “a day’s journey.”')}
+    ${pick('N2','The same Jaredite king is “Shiblon” in Ether’s king list and “Shiblom” in the story.')}
+    ${pick('D12','Alma the Elder is “a young man” when Abinadi dies and lives to 82. Counting back from his death, at least 20 years must pass between Abinadi’s death and Ammon’s arrival. The text never counts those years, but it leaves room for them.')}
+    ${pick('D13','Taken at face value, the years in 4 Nephi give its record keepers very long lives: Ammaron would be about 125 when he hides the records.')}
+    ${pick('D14','Jacob and his son Enos alone carry the small plates to year 179, so Jacob fathered Enos late, or both lived long.')}
+    ${pick('D16','Moroni takes command at 25 and hands the army to his son Moronihah about 13 years later, which makes Moronihah about 20.')}
+    ${pick('D11','Mosiah tells of the sons of Mosiah leaving before the people choose judges, while Alma 17:6 says they left “in the first year of the judges.” Both describe the year of the change.')}
+    ${pick('S1','In Mosiah 27 the priests fast “two days and two nights,” while Alma later says he lay helpless “three days and three nights.” The priests’ fast begins only after Alma is carried home.')}
+    ${pick('S2','Limhi says his explorers “found not” Zarahemla; the narrator’s retelling says they “supposed” the ruined land was Zarahemla. Five passages keep the count at 24 plates.')}
     ${pick('GD1','Every north-south and east-west statement fits with the others, and a single map satisfies them all.')}
     ${pick('D4','Four calendars (judge years, years since Mosiah, years since Lehi, and years since the sign) mark the same moment in 3 Nephi 2.')}
-    ${pick('N1','All 29 links in the Jaredite king list match the stories Ether tells chapters later, repeated names included.')}
-    ${pick('D12','Alma the Elder’s age at his death means 20 or more undated years pass in the Zeniff colony story, and the text leaves room for them.')}
     ${pick('S6','Eight times a narrator promises to tell something “hereafter,” and all eight accounts appear, one of them about 400 years later in the story.')}
-    ${pick('P4','In 3 Nephi 23, Jesus asks why the record leaves out a fulfilled prophecy and commands that it be written.')}
     ${pick('H8','The 4 Nephi heading works if the author is the disciple’s son, and 3 Nephi 19:4 points the same way.')}
-    ${pick('GX7','The one open tension: Alma 51:26 lists Nephihah among the captured cities, while Alma 51:25 and Alma 59 have the Lamanites taking it later.')}
   </div>
   <h2>Verdict Key</h2>
   <div class="keygrid">${Object.keys(VERD).map(k=>`${vtag(k)}<span>${VERD[k][1]}</span>`).join('')}</div>
