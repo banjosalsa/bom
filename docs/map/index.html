@@ -615,6 +615,14 @@ function buildMap(){
   M.gSel=root.append('g').style('pointer-events','none');
   M.inReg={}; MP.regions.forEach(function(r){r.ids.forEach(function(i){(M.inReg[i]=M.inReg[i]||[]).push(r.id);}); (M.inReg[r.link]=M.inReg[r.link]||[]).push(r.id);});
   rail.appendChild(el('h3','','About This Map')); rail.appendChild(el('p','hint','North is up. Not to scale. Places were placed by hand so that all '+MP.checked+' stated north/south/east/west relations remain consistent with the text. Where people go from one place to another and the text does not suggest a long trip, the map keeps the two places near each other. The text gives no borders, so regions are soft areas around their places.'));
+  rail.appendChild(el('p','hint','In most instances, a city, landmark, or region could be placed in more than one location on the map while still remaining consistent with the Book of Mormon’s text. Accordingly, this map does not imply factual accuracy or certainty, but rather places each named location exactly once so as to present a plausible representation of the various locations. For places that are named in the Book of Mormon without any relational clues whatsoever, the map does not show any placement.'));
+  var unp=D.nodes.filter(function(n){return n.px==null;}).sort(function(a,b){return plKey(a.label)<plKey(b.label)?-1:1;});
+  if(unp.length){
+    rail.appendChild(el('h3','','Not on the Map'));
+    var ul=el('p','hint',unp.map(function(n){return '<button type="button" class="plk" data-id="'+n.id+'">'+esc(n.label)+'</button>';}).join(', ')+'.');
+    ul.querySelectorAll('.plk').forEach(function(b){b.addEventListener('click',function(){openAll(b.dataset.id);});});
+    rail.appendChild(ul);
+  }
   buildTimeline(); paintMap(false); eraPanel();
 }
 // Labels moved off their usual spot above the marker so that they do not cover a neighbor: [right, down, anchor].
