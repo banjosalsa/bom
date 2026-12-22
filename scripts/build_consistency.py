@@ -42,6 +42,7 @@ for a, b, refs, kws in SIB: chk(refs, kws, f'sibling {a}/{b}')
 for p_ in SL.PEOPLES + SL.CHARS + SL.BOOKS: chk(p_['v'], [], f"storyline {p_['name']}")
 chk(SL.JAREDITES['v'], [], 'storyline Jaredites')
 for p_ in LD.L + LD.LANES: chk(p_['v'], [], f"leaders {p_['name']}")
+for f_ in LD.FLOWS: chk(f_[4], [], f'flow {f_[3]}')
 for fm in LIN:
     for a, b, rel, refs, kws in fm['links']:
         if rel not in ('son', 'son-inferred', 'daughter', 'sons', 'daughters', 'children', 'descendant'): errs.append(f'lineage bad relation {rel}')

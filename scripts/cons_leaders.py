@@ -89,8 +89,8 @@ add('keepers', 'Moroni', C(385), C(421), ['MORMON 6:6', 'MORMON 8:1', 'MORONI 10
 # Peoples as lanes with the years each exists as a distinct people, and the flows between them.
 # A lane marked 'b' begins before the chart does. One marked 'E' fades along its whole length, because the text gives only a range for its end.
 LANES = [
-    dict(id='jaredites', name='Jaredites', color='#8b6a12', segs=[(0, 350, 'bE')],
-         note='The first of the three groups that came from the Old World. They left the great tower long before Lehi, and they destroyed themselves in the land northward. The text gives no year for their end, but it gives a limit. Coriantumr, their last king, outlived his people and lived nine months with the people of Zarahemla, and Mosiah I, who reached Zarahemla around year 350, read a stone that told of him. Coriantumr was one survivor, so the chart shows no join between the two peoples.',
+    dict(id='jaredites', name='Jaredites', color='#8b6a12', segs=[(0, 310, 'bE')],
+         note='The first of the three groups that came from the Old World. They left the great tower long before Lehi, and they destroyed themselves in the land northward. The text gives no year for their end, but it gives a limit. Coriantumr, their last king, outlived his people and lived nine months with the people of Zarahemla, and Mosiah I, who reached Zarahemla around year 350, read a stone that told of him. The thin strand is Coriantumr alone, the one survivor.',
          v=['ETHER 1:33', 'ETHER 15:29', 'ETHER 15:32', 'OMNI 1:20', 'OMNI 1:21', 'OMNI 1:22']),
     dict(id='family', name='Lehi\'s Family', color='#8a8a8a', segs=[(0, 20, 'e')],
          note='Lehi\'s family and Ishmael\'s family travel together until Lehi dies.', v=['1 NEPHI 7:5', '2 NEPHI 4:12', '2 NEPHI 5:5']),
@@ -108,23 +108,24 @@ LANES = [
          note='Gadianton takes over Kishkumen\'s band in the 42nd year. The Nephites destroy the robbers in the war of 3 Nephi 4-5. After year 260 the “secret oaths” return, and by Mormon\'s day robbers fill the land.', v=['HELAMAN 2:4', 'HELAMAN 2:13', '3 NEPHI 5:4', '4 NEPHI 1:41', '4 NEPHI 1:42', 'MORMON 2:8']),
     dict(id='one', name='One People', color='#3B8BD0', segs=[(C(34), C(231), '')],
          note='After Christ\'s visit, “there were no robbers, nor murderers, neither were there Lamanites, nor any manner of -ites.”', v=['4 NEPHI 1:17', '4 NEPHI 1:20']),
-    dict(id='lamanites', name='Lamanites', color='#D85A30', segs=[(20, C(34), 's'), (C(194), C(421), 's')],
-         note='Laman and Lemuel\'s followers. They merge into the one people after Christ\'s visit; “a small part” takes the name Lamanites again while the first Amos keeps the record.', v=['2 NEPHI 5:5', '4 NEPHI 1:17', '4 NEPHI 1:20', 'MORONI 10:1']),
+    dict(id='lamanites', name='Lamanites', color='#D85A30', segs=[(20, C(34), 's'), (C(194), C(231), 'st'), (C(231), C(421), '')],
+         note='Laman and Lemuel\'s followers. They merge into the one people after Christ\'s visit. By year 194 after his coming, “a small part of the people” has revolted and taken the name Lamanites again (the thin line). In the great division of year 231, those who reject the gospel take the name, at the same time that the believers become Nephites again.', v=['2 NEPHI 5:5', '4 NEPHI 1:17', '4 NEPHI 1:20', '4 NEPHI 1:35', '4 NEPHI 1:38', 'MORONI 10:1']),
 ]
-# (from lane, to lane, year, label)
+# (from lane, to lane, year, label, verses, 'strand' for one person whose year the text does not give). In a lane, 't' marks a thin line: a small group before it is a people of its own size.
 FLOWS = [
-    ('family', 'nephites', 20, 'Nephi\'s people separate'),
-    ('family', 'lamanites', 20, 'Laman and Lemuel\'s people'),
-    ('mulekites', 'nephites', 350, 'Unite under Mosiah I'),
-    ('nephites', 'colony', 409, 'Zeniff returns to the land of Nephi'),
-    ('colony', 'almas', 455, 'Alma\'s followers flee Noah'),
-    ('colony', 'nephites', 480, 'Limhi\'s people reach Zarahemla'),
-    ('almas', 'nephites', 481, 'Alma\'s people reach Zarahemla'),
-    ('lamanites', 'ammonites', J(10), 'Lamanite converts'),
-    ('nephites', 'robbers', J(42), 'Gadianton\'s band'),
-    ('nephites', 'one', C(34), 'One people after Christ\'s visit'),
-    ('lamanites', 'one', C(34), 'One people after Christ\'s visit'),
-    ('one', 'lamanites', C(194), 'A small part revolts'),
-    ('one', 'nephites', C(231), 'The people divide'),
-    ('nephites', 'robbers', C(260), 'Secret oaths return'),
+    ('jaredites', 'mulekites', 310, 'Coriantumr, the last Jaredite king, lives with the people of Zarahemla', ['OMNI 1:21', 'ETHER 13:21', 'ETHER 15:32'], 'strand'),
+    ('family', 'nephites', 20, 'Nephi\'s people separate', ['2 NEPHI 5:5', '2 NEPHI 5:6']),
+    ('family', 'lamanites', 20, 'Laman and Lemuel\'s people', ['2 NEPHI 5:5', '2 NEPHI 5:6']),
+    ('mulekites', 'nephites', 350, 'Unite under Mosiah I', ['OMNI 1:19']),
+    ('nephites', 'colony', 409, 'Zeniff returns to the land of Nephi', ['MOSIAH 9:1', 'MOSIAH 9:3']),
+    ('colony', 'almas', 455, 'Alma\'s followers flee Noah', ['MOSIAH 18:33', 'MOSIAH 18:34', 'MOSIAH 18:35']),
+    ('colony', 'nephites', 480, 'Limhi\'s people reach Zarahemla', ['MOSIAH 22:11', 'MOSIAH 22:13']),
+    ('almas', 'nephites', 481, 'Alma\'s people reach Zarahemla', ['MOSIAH 24:25']),
+    ('lamanites', 'ammonites', J(10), 'Lamanite converts', ['ALMA 23:16', 'ALMA 23:17', 'ALMA 27:26']),
+    ('nephites', 'robbers', J(42), 'Gadianton\'s band', ['HELAMAN 2:4']),
+    ('nephites', 'one', C(34), 'One people after Christ\'s visit', ['4 NEPHI 1:2', '4 NEPHI 1:17']),
+    ('lamanites', 'one', C(34), 'One people after Christ\'s visit', ['4 NEPHI 1:2', '4 NEPHI 1:17']),
+    ('one', 'nephites', C(231), 'The great division: believers are called Nephites', ['4 NEPHI 1:35', '4 NEPHI 1:36', '4 NEPHI 1:37']),
+    ('one', 'lamanites', C(231), 'The great division: those who reject the gospel are called Lamanites', ['4 NEPHI 1:35', '4 NEPHI 1:38']),
+    ('nephites', 'robbers', C(260), 'Secret oaths return', ['4 NEPHI 1:41', '4 NEPHI 1:42']),
 ]
