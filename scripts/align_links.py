@@ -22,6 +22,15 @@ FIXED = {
                      ('Mulek', 1, 'p', 'Mulek'), ('land north', 1, 'l', 'land_north'), ('Lehi', 1, 'p', 'Lehi'), ('land south', 1, 'l', 'land_south')],
 }
 PERSON_TO_PLACE = {}
+# Verses where a father and son (or two others) share a name in one sentence: (name, which mention, person).
+PERSON_FIX = {
+    'MOSIAH 27:8': [('Alma', 0, 'Alma the Elder'), ('Alma', 1, 'Alma the Younger')],
+    'MOSIAH 28:20': [('Alma', 0, 'Alma the Younger'), ('Alma', 1, 'Alma the Elder')],
+    'HELAMAN 2:2': [('Helaman', 0, 'Helaman (son of Helaman)'), ('Helaman', 1, 'Helaman')],
+    'HELAMAN 2:3': [('Pahoran', 0, 'Pahoran (son of Pahoran)')],
+    '3 NEPHI 2:9': [('Nephi', 0, 'Nephi (son of Helaman)'), ('Nephi', 1, 'Nephi (the disciple)')],
+    '3 NEPHI 6:19': [('Lachoneus', 0, 'Lachoneus (son of Lachoneus)'), ('Lachoneus', 1, 'Lachoneus'), ('Lachoneus', 2, 'Lachoneus (son of Lachoneus)')],
+}
 # Phrases that name a place but are not in the tagger's word list.
 EXTRA_WORDS = {
     'inheritance': ['land of his inheritance', 'land of our inheritance', 'land of their inheritance', "land of our father's inheritance", "land of our fathers' inheritance"],
@@ -86,6 +95,9 @@ def run():
                 if m and not any(m.start() < e and s < m.end() for s, e in taken):
                     new.append([m.start(), m.end(), 'l', pid]); taken.append((m.start(), m.end())); added += 1
                     break
+        for w, nth, who in PERSON_FIX.get(ref, []):
+            m = list(re.finditer(r'\b' + re.escape(w) + r'\b', text))[nth]
+            new = [s for s in new if not (s[0] < m.end() and m.start() < s[1])] + [[m.start(), m.end(), 'p', who]]
         new.sort(key=lambda s: s[0])
         if new: out[ref] = new
     json.dump(out, open(os.path.join(ROOT, 'docs/data/links.json'), 'w'), ensure_ascii=False, separators=(',', ':'))

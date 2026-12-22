@@ -38,8 +38,8 @@ add('Laman', 'Lehi\'s eldest son, who rebels against Nephi.', default=True,
     when=r"Laman,? (and|nor) Lemuel|(sons|seed|children|descendants?|brothers?|brethren|daughters|record|tradition|traditions) of Laman\b|Laman,? (his|my|our|thine) (eldest|brother)|(father|brother),? Laman\b")
 add('Lemuel', 'Lehi\'s second son, who follows Laman.')
 add('Sam', 'Lehi\'s third son, who follows Nephi.')
-add('Nephi', 'Lehi\'s son, the first writer of the record and the first Nephite king.',
-    match=['Nephi'], scope=[('1 NEPHI 1:1', 'WORDS OF MORMON 1:18')], when=FOUNDER, default=True, skip=['JACOB 1:11'],
+add('Nephi', 'Lehi\'s son, the first writer of the record, whose people want him as their king.',
+    match=['Nephi'], scope=[('1 NEPHI 1:1', 'WORDS OF MORMON 1:18')], when=FOUNDER, default=True, skip=['JACOB 1:11', 'HELAMAN 2:14'],
     implied=[('1 NEPHI 1:1', '1 NEPHI 19:24', 'Writes in the first person', FIRST),
              ('1 NEPHI 22:1', '2 NEPHI 5:34', 'Writes in the first person', FIRST),
              ('2 NEPHI 11:1', '2 NEPHI 11:8', 'Writes in the first person', FIRST),
@@ -70,7 +70,7 @@ add('Mosiah I', 'The king who leads the righteous to Zarahemla.', match=['Mosiah
 add('Zarahemla', 'The leader of the Mulekites when Mosiah I finds them.', match=['Zarahemla'],
     scope=[], when=r"descendants? of Zarahemla|Zarahemla (did|gave)", also=['OMNI 1:14', 'OMNI 1:18', 'MOSIAH 25:2'])
 add('Mulek', 'Zedekiah\'s son, who comes out of Jerusalem with the founders of Zarahemla.', match=['Mulek'],
-    scope=[], also=['MOSIAH 25:2', 'MOSIAH 25:4', 'HELAMAN 6:10', 'HELAMAN 8:21'])
+    scope=[], also=['MOSIAH 25:2', 'HELAMAN 6:10', 'HELAMAN 8:21'])
 add('Coriantumr (last Jaredite king)', 'The last Jaredite king, found by the people of Zarahemla.', match=['Coriantumr'], default=True, era='jar')
 add('Coriantumr (son of Omer)', 'A son of the Jaredite king Omer.', match=['Coriantumr'], scope=[('ETHER 8:4', 'ETHER 8:6')], era='jar')
 add('Benjamin', 'King of Zarahemla, Mosiah I\'s son; gives the great address at the temple.',
@@ -131,13 +131,13 @@ add('Antiomno', 'Lamanite king over the land of Middoni.')
 add('Muloki', 'A missionary imprisoned with Aaron in Middoni.')
 add('Ammah', 'A missionary imprisoned with Aaron in Middoni.')
 add('Korihor', 'An anti-Christ who demands a sign and is struck dumb.')
-add('Zoram (chief captain)', 'Chief captain of the Nephite armies who rescues the captives of Ammonihah.', match=['Zoram'],
+add('Zoram (chief captain)', 'Chief captain of the Nephite armies who, with Alma\'s guidance, rescues the captives the Lamanites took.', match=['Zoram'],
     scope=[('ALMA 16:5', 'ALMA 16:8')])
 add('Aha', 'Zoram the chief captain\'s son.')
 add('Zoram (Zoramite leader)', 'The leader of the Zoramites, a Nephite dissenter.', match=['Zoram'], scope=[('ALMA 30:59', 'ALMA 31:1')])
 add('Isabel', 'The harlot in the land of Siron whom Corianton follows.')
 add('Helaman', 'Alma the Younger\'s son; record keeper and leader of the two thousand stripling warriors.', match=['Helaman'],
-    scope=[('ALMA 31:7', 'ALMA 63:10')], default=False,
+    scope=[('ALMA 31:7', 'ALMA 63:10')], default=False, also=['ALMA 63:17'],
     implied=[('ALMA 56:2', 'ALMA 58:41', 'Writes his letter to Moroni in the first person', FIRST)])
 add('Shiblon', 'Alma the Younger\'s son and record keeper.')
 add('Corianton', 'Alma the Younger\'s son, rebuked for following Isabel.')
@@ -145,7 +145,7 @@ add('Zerahemnah', 'Lamanite commander defeated by Captain Moroni.')
 add('Moroni (chief captain)', 'Chief captain of the Nephite armies; raises the title of liberty.', match=['Moroni'],
     scope=[('ALMA 43:16', 'HELAMAN 4:20')],
     implied=[('ALMA 54:5', 'ALMA 54:14', 'Writes to Ammoron in the first person', FIRST), ('ALMA 60:1', 'ALMA 60:36', 'Writes to Pahoran in the first person', FIRST)])
-add('Lehi (son of Zoram)', 'Son of Zoram the chief captain; a Nephite commander under Captain Moroni.', match=['Lehi'], scope=[('ALMA 16:5', 'ALMA 16:5'), ('ALMA 43:35', 'ALMA 62:42')])
+add('Lehi (son of Zoram)', 'Son of Zoram the chief captain. The list takes him to be the Lehi who commands under Captain Moroni, though the text never says so.', match=['Lehi'], scope=[('ALMA 16:5', 'ALMA 16:5'), ('ALMA 43:35', 'ALMA 62:42')])
 add('Amalickiah', 'A Nephite dissenter who becomes Lamanite king by treachery.')
 add('Lehonti', 'A Lamanite leader whom Amalickiah poisons.')
 add('Ammoron', 'Amalickiah\'s brother and successor as Lamanite king.',
@@ -160,20 +160,20 @@ add('Pahoran', 'The third chief judge.', default=True, when=r"(sons of|father,?)
 add('Pachus', 'Leader of the king-men who seizes Zarahemla.')
 add('Antipus', 'Nephite commander at Judea, killed in battle.')
 add('Gid', 'A Nephite chief captain under Helaman.', match=['Gid'], scope=[('ALMA 57:28', 'ALMA 58:39')])
-add('Teomner', 'A Nephite chief captain under Helaman.')
+add('Teomner', 'A Nephite commander under Helaman.')
 add('Moronihah', 'Captain Moroni\'s son and successor as chief captain.', scope=[('ALMA 62:43', 'HELAMAN 4:20')])
 add('Hagoth', 'A shipbuilder who sails northward.')
 add('Pahoran (son of Pahoran)', 'Chief judge after his father, murdered by Kishkumen.', match=['Pahoran'],
     scope=[('HELAMAN 1:4', 'HELAMAN 1:13')], also=['HELAMAN 1:3'])
 add('Paanchi', 'A son of Pahoran who seeks the judgment seat.')
 add('Pacumeni', 'A son of Pahoran; chief judge, slain by Coriantumr.')
-add('Kishkumen', 'Murders Pahoran and founds the band Gadianton later leads.')
+add('Kishkumen', 'Murders Pahoran, son of Pahoran; Gadianton later leads his band.')
 add('Coriantumr (Nephite dissenter)', 'A Nephite dissenter who leads a Lamanite army into Zarahemla.', match=['Coriantumr'],
     scope=[('HELAMAN 1:15', 'HELAMAN 1:33')])
 add('Tubaloth', 'Ammoron\'s son, king of the Lamanites.')
 add('Gadianton', 'Leader of the secret band of robbers that bears his name.')
 add('Helaman (son of Helaman)', 'Helaman\'s son; record keeper and chief judge.', match=['Helaman'],
-    scope=[('ALMA 63:11', '4 NEPHI 1:49')], default=True)
+    scope=[('ALMA 63:11', '4 NEPHI 1:49')], default=True, skip=['ALMA 63:17', 'HELAMAN 2:14'])
 add('Nephi (son of Helaman)', 'Prophet, chief judge, and record keeper; receives the sealing power.', match=['Nephi'],
     scope=[('HELAMAN 3:21', '3 NEPHI 1:3')],
     implied=[('HELAMAN 7:13', 'HELAMAN 7:29', 'Preaches from his garden tower', FIRST), ('HELAMAN 8:11', 'HELAMAN 8:28', 'Preaches from his garden tower', FIRST)])
@@ -186,7 +186,7 @@ add('Samuel the Lamanite', 'A Lamanite prophet who preaches from Zarahemla\'s wa
     implied=[('HELAMAN 13:5', 'HELAMAN 15:17', 'Preaches from the wall', FIRST)])
 
 # ---------- Christ to Ammaron ----------
-add('Nephi (the disciple)', 'Nephi son of Helaman\'s son; chief of the twelve disciples.', match=['Nephi'],
+add('Nephi (the disciple)', 'The son of Nephi (son of Helaman); named first among the twelve disciples.', match=['Nephi'],
     scope=[('3 NEPHI 1:2', '4 NEPHI 1:18')])
 add('Lachoneus', 'Chief judge and governor during the war with Giddianhi.', default=True)
 add('Giddianhi', 'Leader of the Gadianton robbers, slain in battle.',
@@ -194,7 +194,7 @@ add('Giddianhi', 'Leader of the Gadianton robbers, slain in battle.',
 add('Gidgiddoni', 'Chief captain of the Nephite armies against the robbers.')
 add('Zemnarihah', 'Giddianhi\'s successor, hanged by the Nephites.')
 add('Lachoneus (son of Lachoneus)', 'Chief judge after his father.', match=['Lachoneus'], scope=[('3 NEPHI 6:19', '3 NEPHI 6:19')])
-add('Jacob (king)', 'Leader who makes himself king of a secret band and flees north.', match=['Jacob'],
+add('Jacob (king)', 'Leader whom a secret band makes its king; he flees north.', match=['Jacob'],
     scope=[('3 NEPHI 7:9', '3 NEPHI 9:9')])
 add('Jesus Christ', 'The Son of God, who appears to the Nephites after his resurrection.', match=['Jesus', 'Christ'], era='christ',
     implied=[('3 NEPHI 9:2', '3 NEPHI 10:7', 'Speaks from heaven in the darkness', FIRST),
@@ -212,7 +212,7 @@ add('Zedekiah (disciple)', 'One of the twelve disciples.', match=['Zedekiah'], s
 add('Isaiah (disciple)', 'One of the twelve disciples.', match=['Isaiah'], scope=[('3 NEPHI 19:4', '3 NEPHI 19:4')])
 add('Nephi (writer of 4 Nephi)', 'The son of Nephi the disciple, who keeps the record after him.', match=['Nephi'],
     scope=[('4 NEPHI 1:19', '4 NEPHI 1:49')])
-add('Amos', 'Keeper of the record for 84 years after Christ.', scope=[('4 NEPHI 1:19', '4 NEPHI 1:21')], default=True)
+add('Amos', 'Keeper of the record for 84 years, until year 194 after Christ.', scope=[('4 NEPHI 1:19', '4 NEPHI 1:21')], default=True)
 add('Amos (son of Amos)', 'Keeper of the record until year 305 after Christ.', match=['Amos'], scope=[('4 NEPHI 1:21', '4 NEPHI 1:49')])
 add('Ammaron', 'Keeper of the record who hides it and instructs the boy Mormon.')
 
@@ -261,12 +261,12 @@ for nm, note in [('Ether', 'The last Jaredite prophet, whose record Moroni abrid
                  ('Heth (son of Com)', 'A Jaredite who murders his father to take the kingdom.'), ('Heth (son of Hearthom)', 'A Jaredite who lives in captivity all his days.'), ('Emer', 'A Jaredite king who sees the Son of Righteousness.'),
                  ('Omer', 'Jaredite king, Shule\'s son, overthrown by his son Jared.'), ('Shule', 'A righteous Jaredite king.'),
                  ('Kib', 'Orihah\'s son, a Jaredite king held captive by his son Corihor.'), ('Orihah', 'The first Jaredite king, Jared\'s son.'),
-                 ('Akish', 'A Jaredite who forms a secret combination and slays Omer\'s line.'), ('Coriantum (son of Emer)', 'Emer\'s son, a righteous Jaredite king.'), ('Coriantum (son of Amnigaddah)', 'A Jaredite in Ether\'s king line.'),
+                 ('Akish', 'A Jaredite who forms a secret combination, overthrows Omer, and has Jared (son of Omer) murdered.'), ('Coriantum (son of Emer)', 'Emer\'s son, a righteous Jaredite king.'), ('Coriantum (son of Amnigaddah)', 'A Jaredite in Ether\'s king line.'),
                  ('Shiz', 'Lib\'s brother, who pursues Coriantumr to the end.'), ('Shared', 'Rebels against Coriantumr.'),
                  ('Gilead', 'Shared\'s brother, murdered by his high priest.'), ('Cohor (son of Corihor)', 'Noah\'s brother, drawn into Noah\'s rebellion.'), ('Cohor (son of Noah)', 'King over half the divided kingdom, slain in battle.'), ('Corihor', 'Kib\'s son, who rebels against his father.'),
                  ('Noah (Jaredite)', 'Corihor\'s son, who takes part of the kingdom.'), ('Levi', 'A Jaredite king, Kim\'s son.'),
                  ('Aaron (Jaredite)', 'A Jaredite in Ether\'s king line.'), ('Com (son of Coriantum)', 'A Jaredite king whose son Heth murders him.'), ('Com (son of Coriantum, the later)', 'A Jaredite king who fights the robbers in his days.'), ('Pagag', 'The brother of Jared\'s eldest son.'),
-                 ('Jacom', 'A son of the brother of Jared.'), ('Gilgah', 'A son of the brother of Jared.'), ('Mahah', 'A son of the brother of Jared.'),
+                 ('Jacom', 'A son of Jared, who refuses to be king.'), ('Gilgah', 'A son of Jared, who refuses to be king.'), ('Mahah', 'A son of Jared, who refuses to be king.'),
                  ('Kimnor', 'A Jaredite, Akish\'s father.'), ('Esrom', 'A son of Omer.'), ('Nimrod', 'Cohor\'s son, who gives up the kingdom to Shule.'),
                  ('Seth', 'A Jaredite in Ether\'s king line.'), ('Shiblom', 'A Jaredite king slain in wars.'), ('Jared (son of Omer)', 'Omer\'s son, who takes his father\'s kingdom.'),
                  ('Jared\'s daughter', 'Daughter of Jared (son of Omer), who plots with Akish. The text never gives her name.')]:
@@ -294,21 +294,21 @@ for nm, note in [('Ether', 'The last Jaredite prophet, whose record Moroni abrid
 
 # ---------- Old World ----------
 for nm, note, kw in [
-    ('Adam', 'The first man.', {}), ('Eve', 'The first woman.', {}), ('Cain', 'Adam\'s son, who kills Abel.', {}), ('Abel', 'Adam\'s son, killed by Cain.', {}),
+    ('Adam', 'The first man.', {}), ('Eve', 'The first woman.', {}), ('Cain', 'Murders his brother, Abel.', {}), ('Abel', 'Murdered by his brother, Cain.', {}),
     ('Noah (patriarch)', 'The patriarch of the flood.', dict(match=['Noah'], scope=[('ALMA 10:22', 'ALMA 10:22'), ('ETHER 6:7', 'ETHER 6:7')], also=['3 NEPHI 22:9'])),
-    ('Nimrod (hunter)', 'The mighty hunter of Genesis, after whom a valley is named.', dict(match=['Nimrod'], scope=[], also=['ETHER 2:1'])),
-    ('Levi (son of Jacob)', 'Jacob\'s son, father of the priestly tribe.', dict(match=['Levi'], scope=[('3 NEPHI 24:3', '3 NEPHI 24:3')])),
-    ('Melchizedek', 'King of Salem and high priest.', {}), ('Abraham', 'The patriarch of Israel.', {}), ('Sarah', 'Abraham\'s wife.', {}),
+    ('Nimrod (hunter)', '“The mighty hunter” after whom a valley is named.', dict(match=['Nimrod'], scope=[], also=['ETHER 2:1'])),
+    ('Levi (son of Jacob)', 'The ancestor of “the sons of Levi” in Malachi\'s prophecy.', dict(match=['Levi'], scope=[('3 NEPHI 24:3', '3 NEPHI 24:3')])),
+    ('Melchizedek', 'King of Salem and high priest.', {}), ('Abraham', 'The patriarch of Israel.', {}), ('Sarah', 'Named with Abraham as the mother of Israel.', {}),
     ('Isaac', 'Abraham\'s son.', {}),
     ('Jacob (Israel)', 'Isaac\'s son, the patriarch Israel.', dict(match=['Jacob'], default=True, when=r"(house|God|seed|sons|children|remnant|tribes?|tribe|Holy One|Mighty One|daughter|dust|Shepherd|Stone|stone|king|glory|fathers?) of Jacob|Jacob,? (my servant|whom I|his|my chosen)|Isaac,? and (the God of )?Jacob|O Jacob|unto Jacob|Jacob shall|Jacob,? and Israel|Jacob and Israel|Jacob,? (the son of Isaac|Israel)|Jacob\b[^.;]{0,40}Joseph who was carried")),
-    ('Samuel (prophet)', 'The prophet of Israel.', dict(match=['Samuel'], scope=[('3 NEPHI 20:24', '3 NEPHI 20:24')])),
+    ('Samuel (prophet)', 'A prophet of old whom Jesus names.', dict(match=['Samuel'], scope=[('3 NEPHI 20:24', '3 NEPHI 20:24')])),
     ('Joseph (sold into Egypt)', 'Jacob\'s son, sold into Egypt; Lehi\'s ancestor.', dict(match=['Joseph'], default=True,
         when=r"Joseph\b[^.;:]{0,60}(Egypt|carried)|(seed|house|remnant|tribe|loins|son|sons|stick) of Joseph|Joseph,? (who|the son of Jacob|that was)")),
     ('Manasseh', 'Joseph of Egypt\'s son; Lehi\'s ancestor.', dict(also=['ALMA 10:3'])),
     ('Pharaoh', 'The king of Egypt in the Exodus.', {}), ('Moses', 'The prophet who leads Israel out of Egypt.', {}),
-    ('David', 'King of Israel.', {}), ('Solomon', 'King of Israel, David\'s son.', {}), ('Jesse', 'David\'s father.', {}),
+    ('David', 'A ruler of old, whose throne Isaiah speaks of; Solomon\'s father.', {}), ('Solomon', 'David\'s son, known for his temple and his many wives.', {}), ('Jesse', 'Named in Isaiah\'s prophecies of “the stem of Jesse” and “a root of Jesse.”', {}),
     ('Isaiah', 'The prophet whose words Nephi, Jacob, and Christ quote.', dict(match=['Isaiah'], default=True)),
-    ('Amoz', 'Isaiah\'s father.', {}), ('Uzziah', 'King of Judah in Isaiah\'s day.', {}), ('Jotham', 'King of Judah, Uzziah\'s son.', {}),
+    ('Amoz', 'Isaiah\'s father.', {}), ('Uzziah', 'King of Judah in Isaiah\'s day.', {}), ('Jotham', 'Uzziah\'s son and the father of Ahaz.', {}),
     ('Ahaz', 'King of Judah in Isaiah\'s day.', {}), ('Rezin', 'King of Syria in Isaiah\'s day.', {}), ('Pekah', 'King of Israel in Isaiah\'s day.', {}),
     ('Remaliah', 'Pekah\'s father.', {}), ('Tabeal', 'Father of the man Syria and Israel plot to make king of Judah.', {}),
     ('Shearjashub', 'Isaiah\'s son.', {}), ('Maher-shalal-hash-baz', 'Isaiah\'s son.', dict(match=['Maher-shalal'])),
@@ -317,7 +317,7 @@ for nm, note, kw in [
     ('Zedekiah', 'King of Judah when Lehi leaves Jerusalem.', dict(match=['Zedekiah'], default=True)),
     ('Jeremiah', 'Prophet in Jerusalem in Lehi\'s day.', dict(match=['Jeremiah'], default=True)),
     ('Zenos', 'A prophet of Israel quoted from the brass plates.', {}), ('Zenock', 'A prophet of Israel quoted from the brass plates.', {}),
-    ('Neum', 'A prophet of Israel quoted from the brass plates.', {}), ('Ezias', 'A prophet of Israel named in the brass plates.', {}),
+    ('Neum', 'A prophet of Israel quoted from the brass plates.', {}), ('Ezias', 'A prophet whom Nephi (son of Helaman) names with Zenock, Isaiah, and Jeremiah.', {}),
     ('Elijah', 'The prophet Malachi says will return.', {}), ('Malachi', 'The prophet whose words Christ gives the Nephites.', {}),
     ('Mary', 'The mother of Jesus.', {}), ('John (the apostle)', 'One of the twelve apostles of the Lamb, who will write the end of the world.', dict(match=['John'])),
 ]:
@@ -331,7 +331,7 @@ add('Lamoni\'s father', 'King over all the land of the Lamanites, taught by Aaro
              ('ALMA 20:8', 'ALMA 20:27', 'Called “the king” or “his father”', r"\b(the king|his father|my father)\b")])
 add('Lamoni\'s queen', 'Lamoni\'s wife, who believes Ammon. The text never gives her name.',
     match=['queen'], scope=[('ALMA 18:43', 'ALMA 19:30')])
-add('Wife of Lamoni\'s father', 'The queen of the king over all the land, who fears Aaron has killed her husband. The text never gives her name.',
+add('Wife of Lamoni\'s father', 'The queen of the king over all the land, who orders Aaron and his brethren killed when she finds her husband lying as if dead. The text never gives her name.',
     match=['queen'], scope=[('ALMA 22:19', 'ALMA 22:24')])
 add('The Lamanite queen', 'The Lamanite king\'s widow, whom Amalickiah deceives and marries. The text never gives her name.',
     match=['queen'], scope=[('ALMA 47:32', 'ALMA 47:35'), ('ALMA 52:12', 'ALMA 52:12')])
@@ -345,7 +345,9 @@ FIX = {
     'Lachoneus': (['3 NEPHI 6:19'], []),
     'Mosiah I': (['MOSIAH 2:32'], []),
     'Mosiah II': ([], ['MOSIAH 2:32']),
-    'Joseph': (['ALMA 3:6'], []),
+    'Joseph': (['ALMA 3:6'], ['2 NEPHI 25:21']),
+    'Moroni (chief captain)': ([], ['ALMA 50:14']),
+    'Nephihah': ([], ['ALMA 50:14']),
     'Joseph (sold into Egypt)': (['2 NEPHI 25:21'], ['ALMA 3:6']),
     'Ammon': ([], ['2 NEPHI 21:14']),
     'Laman': ([], ['1 NEPHI 2:8', 'ALMA 55:10', 'ALMA 55:12', 'ALMA 55:15']),
@@ -385,8 +387,9 @@ NOT_MINE = {
 }
 for _p in P:
     _p['not_mine'] = NOT_MINE.get(_p['name'], [])
-add('Helam', 'The first person Alma baptizes at the waters of Mormon.', scope=[('MOSIAH 18:12', 'MOSIAH 18:14')])
+add('Helam', 'One of the first people Alma baptizes at the waters of Mormon.', scope=[('MOSIAH 18:12', 'MOSIAH 18:14')])
 add('Amgid', 'A Jaredite king whom Com defeats.', era='jar')
+add('Nimrah', 'A son of Akish, who flees to Omer after his father starves his brother.', era='jar')
 add('Zenephi', 'A Nephite leader whose army carries off provisions, named in Mormon\'s letter.')
 add('Amoron', 'A Nephite who brings Mormon news of the Lamanite atrocities at Sherrizah.')
 add('Gazelem', 'The name the Lord gives a future servant who will have a stone to bring hidden things to light.')

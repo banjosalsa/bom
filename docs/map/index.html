@@ -317,7 +317,7 @@ function nodeEvidence(id, host){
   host.appendChild(el('div','sub','<span class="sw" style="display:inline-block;background:'+REG[n.region].color+';vertical-align:-1px"></span> '+esc(REG[n.region].name)+' · '+esc(n.kind)));
   var aj=el('button','chip','See Every Verse for This Place →'); aj.type='button'; aj.style.margin='0 0 8px'; aj.addEventListener('click',function(){openAll(id);}); host.appendChild(aj);
   var rels=EDGES.filter(function(e){return e.a===id||e.b===id;});
-  if(!rels.length) host.appendChild(el('p','hint','No stated links for this place; see the verses below.'));
+  if(!rels.length) host.appendChild(el('p','hint','No links for this place; see the verses below.'));
   // links that rest on exactly the same verses share one card, so a verse is quoted once
   var groups=[],gk={};
   rels.forEach(function(e){var k=e.v.slice().sort().join('|')+'#'+(e.rel==='tension'?'t':e.st==='inferred'?'i':'s'); if(!(k in gk)){gk[k]=groups.length; groups.push([]);} groups[gk[k]].push(e);});
@@ -375,7 +375,7 @@ function buildGraph(){
     var r=el('label','row','<input type="checkbox" checked>'+esc(t[1])); r.querySelector('input').addEventListener('change',function(ev){G.hide[t[0]]=!ev.target.checked; applyGraphFilter();}); rail.appendChild(r);
   });
   rail.appendChild(el('h3','','Sizing'));
-  rail.appendChild(el('p','hint','Larger dots are places with more stated links.'));
+  rail.appendChild(el('p','hint','Larger dots are places with more links.'));
   var svg=d3.select('#svg-graph'), w=svg.node().clientWidth||800, h=svg.node().clientHeight||600;
   svg.append('defs').html('<marker id="ar" viewBox="0 0 10 10" refX="19" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>');
   var root=svg.append('g'); G.root=root;
@@ -540,7 +540,7 @@ function buildMap(){
     gI.append('text').attr('class','lbl small').attr('x',-338).attr('y',b[0]+18).text(b[2]);
   });
   gI.append('path').attr('d','M-322 120 Q-334 260 -318 420 Q-306 500 -296 545').style('fill','none').style('stroke','var(--water)').style('stroke-width',16).style('stroke-opacity',.35).style('stroke-linecap','round');
-  gI.append('ellipse').attr('cx',-40).attr('cy',540).attr('rx',60).attr('ry',18).style('fill','var(--sea)').style('stroke','var(--water)');
+  gI.append('ellipse').attr('cx',-40).attr('cy',497).attr('rx',60).attr('ry',18).style('fill','var(--sea)').style('stroke','var(--water)');
   // the river Laman runs past the valley of Lemuel into the Red Sea (1 Nephi 2:6-9)
   ['var(--water)','transparent'].forEach(function(c,i){gI.append('path').attr('d','M-172 192 Q-205 214 -240 206 T-322 216').style('fill','none').style('stroke',c).style('stroke-width',i?16:3).style('stroke-linecap','round').style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode('river_laman');});});
   // landmass and tints
@@ -640,7 +640,7 @@ function buildMap(){
     var at=LABEL_AT[n.id]; if(at) t.attr('dx',at[0]).attr('dy',at[1]).attr('text-anchor',at[2]||'middle');
   });
   // water-node labels (Sidon, head, lakes)
-  [['sidon',548,655,'River Sidon',-62],['sidon_head',454,918,'head of Sidon',0],['ripliancum',P('ripliancum')[0],P('ripliancum')[1]+4,'Ripliancum',0],['irreantum',-40,544,'Irreantum',0],['river_laman',-252,226,'River Laman',0],['redsea',-300,330,'Red Sea',-80],['many_waters',P('many_waters')[0],P('many_waters')[1]-72,'many waters',0]].forEach(function(w){
+  [['sidon',548,655,'River Sidon',-62],['sidon_head',454,918,'head of Sidon',0],['ripliancum',P('ripliancum')[0],P('ripliancum')[1]+4,'Ripliancum',0],['irreantum',-40,501,'Irreantum',0],['river_laman',-252,226,'River Laman',0],['redsea',-300,330,'Red Sea',-80],['many_waters',P('many_waters')[0],P('many_waters')[1]-72,'many waters',0]].forEach(function(w){
     gM.append('text').attr('class','lbl water wl').attr('data-id',w[0]).attr('text-anchor','middle')
       .attr('transform','translate('+w[1]+','+w[2]+') rotate('+w[4]+')').attr('text-anchor',w[0]==='sidon_head'?'end':'middle').text(w[3]).style('cursor','pointer')
       .on('click',function(ev){ev.stopPropagation(); selectNode(w[0]);});
@@ -648,7 +648,7 @@ function buildMap(){
   // region membership for city coloring
   M.gSel=root.append('g').style('pointer-events','none');
   M.inReg={}; MP.regions.forEach(function(r){r.ids.forEach(function(i){(M.inReg[i]=M.inReg[i]||[]).push(r.id);}); (M.inReg[r.link]=M.inReg[r.link]||[]).push(r.id);});
-  rail.appendChild(el('h3','','About This Map')); rail.appendChild(el('p','hint','North is up. Not to scale. Places were placed by hand so that all '+MP.checked+' stated north/south/east/west relations remain consistent with the text. Where people go from one place to another and the text does not suggest a long trip, the map keeps the two places near each other. The text gives no borders, so regions are soft areas around their places.'));
+  rail.appendChild(el('h3','','About This Map')); rail.appendChild(el('p','hint','North is up. Not to scale. Places were placed by hand so that all '+MP.checked+' north, south, east, and west links, stated or implied, hold at once. Where people go from one place to another and the text does not suggest a long trip, the map keeps the two places near each other. The text gives no borders, so regions are soft areas around their places.'));
   rail.appendChild(el('p','hint','In most instances, a city, landmark, or region could be placed in more than one location on the map while still remaining consistent with the Book of Mormon’s text. Accordingly, this map does not imply factual accuracy or certainty, but rather places each named location exactly once so as to present a plausible representation of the various locations. For places that are named in the Book of Mormon without any relational clues whatsoever, the map does not show any placement.'));
   var unp=D.nodes.filter(function(n){return n.px==null;}).sort(function(a,b){return plKey(a.label)<plKey(b.label)?-1:1;});
   if(unp.length){
@@ -660,7 +660,7 @@ function buildMap(){
   buildTimeline(); paintMap(false); eraPanel();
 }
 // Labels moved off their usual spot above the marker so that they do not cover a neighbor: [right, down, anchor].
-var LABEL_AT={hagoth:[0,20],neck:[0,5],back_pass:[-9,4,'end'],zeniff_camp:[-9,4,'end'],sebus:[0,18],antionum:[-14,4],hill_onidah:[10,4,'start'],mulek_wild:[-32,12],lib_shore:[0,18],valley_w:[-10,4,'end'],valley_e:[6,17,'start'],plains_nephihah:[0,18],ani_anti:[9,4,'start'],antipas:[10,5,'start'],antipas_v:[-10,4,'end']};
+var LABEL_AT={garden_nephi:[0,18],hagoth:[0,20],neck:[0,5],back_pass:[-9,4,'end'],zeniff_camp:[-9,4,'end'],sebus:[0,18],antionum:[-14,4],hill_onidah:[10,4,'start'],mulek_wild:[-32,12],lib_shore:[0,18],valley_w:[-10,4,'end'],valley_e:[6,17,'start'],plains_nephihah:[0,18],ani_anti:[9,4,'start'],antipas:[10,5,'start'],antipas_v:[-10,4,'end']};
 function shortLabel(n){var o={nehor:'Nehor',nephi:'Nephi',promised:"Lehi's landing",hermounts:'Hermounts',cumorah:'Cumorah / Ramah',jar_landing:'Jaredite landing'}; if(o[n.id]) return o[n.id]; return n.label.replace(/ \(.*\)$/,'').replace(/^Land (of )?/,'').replace(/^Wilderness of /,'');}
 function buildTimeline(){
   var eras=D.map.eras, host=document.getElementById('tl-stops'), r=document.getElementById('tl');
@@ -769,7 +769,7 @@ function paintMap(anim){
       var node=path.node(), len=node.getTotalLength(), mid=node.getPointAtLength(len/2);
       var jt=g.append('text').attr('class','lbl jl').attr('x',mid.x).attr('y',mid.y-7).attr('text-anchor','middle').text(p.label);
       // keep the route name off place names: try spots along the route until one is clear
-      (function(){var taken=[];M.svg.selectAll('.mk text, .reg text, .jl').each(function(){if(this===jt.node()||this.style.display==='none')return; var b=this.getBoundingClientRect(); if(b.width)taken.push(b);});
+      (function(){var taken=[];M.svg.selectAll('.mk text, .mk .sym, .reg text, .jl').each(function(){if(this===jt.node()||this.style.display==='none')return; var b=this.getBoundingClientRect(); if(b.width)taken.push(b);});
         var hit=function(b){return taken.some(function(t){return b.left<t.right+2&&b.right+2>t.left&&b.top<t.bottom+1&&b.bottom+1>t.top;});};
         var tries=[.5,.38,.62,.28,.72,.2,.8], offs=[-7,15];
         for(var i=0;i<tries.length;i++){for(var j=0;j<offs.length;j++){var q=node.getPointAtLength(len*tries[i]); jt.attr('x',q.x).attr('y',q.y+offs[j]); if(!hit(jt.node().getBoundingClientRect())) return;}}
@@ -976,7 +976,7 @@ function buildHome(){
    '<p>Passing a test means the verses do not contradict each other, not that the text pins down the geography uniquely. The text gives few absolute directions and very few numbers. Relations come from close reading, so a relation the reading overlooked goes untested. Of the '+s.edges+' relations, the text states '+s.explicit+' outright; the map infers the rest and marks them as such. Positions on the Connections Diagram and the Approximate Map are not real locations.</p>'+
    '<h2>Explore</h2><div class="gocards">'+
    [['graph','Connections Diagram','Every place and the relations between them. Click a place or a link to see its verses.'],
-    ['map','Approximate Map & Timeline','A hand-placed sketch that fits every stated direction, with a timeline of seven eras.'],
+    ['map','Approximate Map & Timeline','A hand-placed sketch that fits every recorded direction, with a timeline of seven eras.'],
     ['loc','Verses by Location','Each place with the verses that name it alongside a direction, distance, border, or movement cue.'],
     ['tests','Consistency Tests','All '+N+' tests and '+NT.length+' notes, with the evidence for each.'],
     ['about','Method','How the relations come from the text, and the limits.']].map(function(x){

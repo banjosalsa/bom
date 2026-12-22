@@ -1,15 +1,15 @@
 # Book of Mormon Studies
 
-The site at `winterton.fyi/bom/` (`docs/index.html`) has six tabs: Overview, Tests, Map, Timeline, People, and About. The Map tab embeds `docs/map/` (the approximate map, connections diagram, an A-to-Z list of all locations with every verse that names each one, and verses by place). Data lives in `docs/data/`: `geo_out.json` (built by `scripts/analyze.py`) and `consistency.json` (built by `scripts/build_consistency.py`). The old `/bom/geography/` and `/bom/consistency/` addresses redirect to the matching tab.
+The site at `winterton.fyi/bom/` (`docs/index.html`) has six tabs: Overview, Map, Timeline, People, Tests, and About. The Map tab embeds `docs/map/` (the approximate map, connections diagram, an A-to-Z list of all locations with every verse that names each one, and verses by place). Data lives in `docs/data/`: `geo_out.json` (built by `scripts/analyze.py`) and `consistency.json` (built by `scripts/build_consistency.py`). The old `/bom/geography/` and `/bom/consistency/` addresses redirect to the matching tab.
 
 A study of every direction, distance, and place reference in the Book of Mormon, linked into one graph and tested for internal contradictions. Built only from the text in `data/bom.txt`, with no outside maps or commentary, and no mapping onto real-world places.
 
 ## Result
 
-- 135 places and 256 links between them, each linked to its verses. The text states 142 of the links outright; the rest follow from the story. The map draws the 116 places the text ties to other places; the other 19, such as most of the cities destroyed in 3 Nephi 9, appear in the All Locations list only.
+- 135 places and 256 links between them, each linked to its verses. The text states 139 of the links outright; the rest follow from the story. The map draws the 116 places the text ties to other places; the other 19, such as most of the cities destroyed in 3 Nephi 9, appear in the All Locations list only.
 - Every place reference comes from a full reading of every chapter of the book (all 239), not from word searches. Place links inside verse text follow that reading (`scripts/align_links.py`). A second, independent reader checked every changed or new link and samples of the verse tags. For the Old World, the site's geography covers only Lehi's journey and the Mulekite journey; places named only in Isaiah, the Exodus, or prophecy of the New Jerusalem get no place on the site.
 - No direction loops: 29 north-south and 23 east-west links fit together, and the hand-placed map satisfies all of them.
-- In 81 verses where someone travels "up" or "down" to or from a named place, travel toward the land of Nephi is "up" and travel toward Zarahemla, Jershon, and Desolation is "down," with one local exception (Mosiah 7:6, down from a hill into the land of Nephi).
+- In 84 verses where someone travels "up" or "down" to or from a named place, travel toward the land of Nephi is "up" and travel toward Zarahemla, Jershon, and Desolation is "down," with one local exception (Mosiah 7:6, down from a hill into the land of Nephi).
 - The text gives very few numeric travel times, and only one pair of places gets two different numbers.
 - 25 entries: 18 consistent, 1 minor tension (the width of the neck), 1 open tension (Nephihah), and 5 observations.
   - Tension: Nephihah. Alma 51:25 says Amalickiah would not attack it, 51:26 lists it among cities he took, and Alma 59 has it still Nephite until it falls in the thirtieth year.
@@ -25,7 +25,7 @@ A timeline with seven stops (Jaredites, Lehi & Nephi, Mosiah & Zeniff, Alma, Cap
 
 ## Site Layout
 
-`docs/index.html` is the whole site: Overview (headline findings), Tests (geography tests carry a "G" prefix, such as GX7), Map (an embedded `docs/map/index.html` with the approximate map and eras, the connections diagram, all locations, and verses by place), Timeline (four views behind a toggle: Events, Leaders, Peoples, and Books, each filterable by era), People (lineages, one family at a time with a picker and name search, drawn as family trees; record keepers; and every individual, with the verses that name or imply each one), and About (method, original headings, and a link to contribute). The five header cards link to tests, consistent tests, the open tension, the Map, and People. To view locally, serve a folder that contains `docs` as `bom` (for example, `mkdir -p /tmp/site && ln -s "$PWD/docs" /tmp/site/bom && cd /tmp/site && python3 -m http.server`) and open `/bom/`.
+`docs/index.html` is the whole site: Overview (headline findings), Tests (geography tests carry a "G" prefix, such as GX7), Map (an embedded `docs/map/index.html` with the approximate map and eras, the connections diagram, all locations, and verses by place), Timeline (four views behind a toggle: Events, Leaders, Peoples, and Books, each filterable by era), People (lineages, one family at a time with a picker and name search, drawn as family trees; record keepers; and every individual, with the verses that name or imply each one), and About (sources, method, limits, and a link to contribute). The three header cards link to Tests, the Map, and People. To view locally, serve a folder that contains `docs` as `bom` (for example, `mkdir -p /tmp/site && ln -s "$PWD/docs" /tmp/site/bom && cd /tmp/site && python3 -m http.server`) and open `/bom/`.
 
 ## Rebuilding
 
@@ -46,11 +46,14 @@ The non-geography half of the site: tests of dates, names, storylines, prophecie
 - 59 entries: 49 consistent, 7 noteworthy (3 differences a closer reading explains, 2 fits within narrow limits, and the long lifespans in 4 Nephi and the small plates), 1 minor tension (Shiblon/Shiblom), and 2 observations. Nephihah and the hill Ramah are covered by the geography tests.
 
 Every entry gets one of five verdicts: Consistent, Noteworthy (agrees, with a wrinkle), Minor Tension, Open Tension, or Observation (a remark about the text, not a test).
-- The build checks every cited verse, every key word, every written sum, every lineage link, and the order of all 164 judge-year markers.
+- The build checks every cited verse, every quotation, every key word, every written sum, every lineage link, the map's directions, and the order of all 164 judge-year markers. It stops with an error if one of them fails.
 
 Rebuild from the repo root:
 
+    python3 -I scripts/build_people.py        # writes docs/data/people.json, text.json, links.json, names.json
+    python3 -I scripts/analyze.py             # the geography, as above
     python3 -I scripts/build_consistency.py   # reads data/parsed.json, data/headings.json; writes docs/data/consistency.json
+    python3 -I scripts/check_quotes.py        # run last: checks every quotation against the text
 
 - `scripts/cons_tests.py`: test write-ups and verse citations (edit here).
 - `scripts/cons_timeline.py`: timeline events and the Jaredite generation list.

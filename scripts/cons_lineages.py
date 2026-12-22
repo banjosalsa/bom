@@ -35,9 +35,8 @@ fam('Lehi\'s Later Descendants', 'People the text traces back to Nephi or Lehi, 
     ('Ishmael (Amulek\'s grandfather)', 'Giddonah', 'son', ['ALMA 10:2'], ['Giddonah, who was the son of Ishmael']),
     ('Giddonah', 'Amulek', 'son', ['ALMA 10:2'], ['son of Giddonah']),
     ('Nephi', 'Alma the Elder', 'descendant', ['MOSIAH 17:2'], ['descendant of Nephi']),
-    ('Nephi', 'Mormon (the father)', 'descendant', ['MORMON 8:13'], ['my father was a descendant of Nephi']),
-    ('Lehi', 'Mormon', 'descendant', ['3 NEPHI 5:20', 'MORMON 1:5'], ['pure descendant of Lehi', 'descendant of Nephi']),
-], side=[('Lehi', 'the text lists him twice in this group because it traces Mormon to both Lehi and Nephi', ['3 NEPHI 5:20'], ['Lehi'])])
+    ('Nephi', 'Mormon', 'descendant', ['MORMON 1:5', 'MORMON 8:13'], ['being a descendant of Nephi', 'my father was a descendant of Nephi']),
+], side=[('Mormon', 'also calls himself “a pure descendant of Lehi,” Nephi\'s father', ['3 NEPHI 5:20'], ['pure descendant of Lehi'])])
 
 fam('Ishmael\'s Family', 'The household that joins Lehi in the wilderness.', [
     ('Ishmael', 'Two sons of Ishmael', 'sons', ['1 NEPHI 7:6'], ['two sons of Ishmael']),
@@ -64,9 +63,11 @@ fam('Zedekiah and the Mulekites', 'The king of Judah, his surviving son, and the
     ('Zarahemla', 'Coriantumr (Nephite dissenter)', 'descendant', ['HELAMAN 1:15'], ['descendant of Zarahemla']),
 ])
 
-fam('The Kings Mosiah and Benjamin', 'Three kings in Zarahemla, and the four sons who refuse the throne.', [
+fam('The Kings Mosiah and Benjamin', 'Three kings in Zarahemla, Benjamin\'s other sons, and the four sons of Mosiah who refuse the throne.', [
     ('Mosiah I', 'Benjamin', 'son', ['OMNI 1:23'], ['Benjamin, his son']),
     ('Benjamin', 'Mosiah II', 'son', ['MOSIAH 2:30', 'MOSIAH 6:3'], ['my son Mosiah']),
+    ('Benjamin', 'Helorum', 'son', ['MOSIAH 1:2'], ['three sons', 'Helorum']),
+    ('Benjamin', 'Helaman (son of Benjamin)', 'son', ['MOSIAH 1:2'], ['three sons', 'Helaman']),
     ('Mosiah II', 'Ammon', 'son', ['MOSIAH 27:34'], ['Ammon']),
     ('Mosiah II', 'Aaron', 'son', ['MOSIAH 27:34', 'ALMA 20:2'], ['Aaron']),
     ('Mosiah II', 'Omner', 'son', ['MOSIAH 27:34'], ['Omner']),
@@ -78,7 +79,7 @@ fam('Zeniff\'s Line', 'The three kings of the colony in the land of Nephi.', [
     ('Noah', 'Limhi', 'son', ['MOSIAH 7:9', 'MOSIAH 19:26'], ['Limhi, the son of Noah']),
 ])
 
-fam('Alma\'s Line', 'Seven generations of record keepers, from Alma the Elder to the record keepers of 4 Nephi.', [
+fam('Alma\'s Line', 'Nine generations, from Alma the Elder to the last record keepers of 4 Nephi.', [
     ('Alma the Elder', 'Alma the Younger', 'son', ['MOSIAH 27:8', 'MOSIAH 28:20', 'ALMA 5:3'], ['son of Alma']),
     ('Alma the Younger', 'Helaman', 'son', ['ALMA 31:7', 'ALMA 58:41'], ['Helaman']),
     ('Alma the Younger', 'Shiblon', 'son', ['ALMA 31:7', 'ALMA 38:5'], ['Shiblon']),
@@ -104,7 +105,7 @@ fam('Mormon and Moroni', 'The last Nephite record keepers.', [
     ('Mormon', 'Moroni (son of Mormon)', 'son', ['MORMON 6:6', 'MORMON 8:1', 'MORMON 8:13'], ['my son Moroni', 'son of Mormon']),
 ], side=[('Mormon', 'a descendant of Nephi and “a pure descendant of Lehi” (see Lehi\'s Later Descendants)', ['MORMON 1:5', '3 NEPHI 5:20'], ['descendant'])])
 
-fam('Chief Judges\' Families', 'Fathers and sons who sat in the judgment seat.', [
+fam('Chief Judges\' Families', 'Fathers and sons who sat in the judgment seat, and one son who fought for it.', [
     ('Nephihah', 'Pahoran', 'son', ['ALMA 50:39', 'ALMA 50:40'], ['son of Nephihah', 'Pahoran']),
     ('Pahoran', 'Pahoran (son of Pahoran)', 'son', ['HELAMAN 1:2', 'HELAMAN 1:3'], ['sons of Pahoran']),
     ('Pahoran', 'Paanchi', 'son', ['HELAMAN 1:3'], ['Paanchi']),
@@ -124,7 +125,7 @@ fam('Brothers Among the Twelve', 'Brothers named in the list of disciples.', [],
     ('Mathoni', 'brother of Mathonihah', ['3 NEPHI 19:4'], ['Mathonihah, his brother']),
     ('Nephi (the disciple)', 'brother of Timothy (see Alma\'s Line)', ['3 NEPHI 19:4'], ['Timothy'])])
 
-fam('The Jaredite Royal Line', 'The king line from Jared to Ether, with every side branch the book of Ether names. Ether 1 gives the line as a list; the story in Ether 6-11 gives the same line (see test N1).', [
+fam('The Jaredite Royal Line', 'The king line from Jared to Ether, with every side branch the book of Ether names. Ether 1 gives the line as a list; the story in Ether 6-11 follows the same order (see test N1).', [
     ('Jared', 'Jacom', 'son', ['ETHER 6:14'], ['Jacom']),
     ('Jared', 'Gilgah', 'son', ['ETHER 6:14'], ['Gilgah']),
     ('Jared', 'Mahah', 'son', ['ETHER 6:14'], ['Mahah']),
@@ -142,6 +143,7 @@ fam('The Jaredite Royal Line', 'The king line from Jared to Ether, with every si
     ('Omer', 'Emer', 'son', ['ETHER 9:14', 'ETHER 1:29'], ['begat Emer']),
     ('Jared (son of Omer)', 'Jared\'s daughter', 'daughter', ['ETHER 8:8', 'ETHER 9:4'], ['daughter of Jared']),
     ('Kimnor', 'Akish', 'son', ['ETHER 8:10'], ['Akish, the son of Kimnor']),
+    ('Akish', 'Nimrah', 'son', ['ETHER 9:7', 'ETHER 9:8'], ['Nimrah', 'angry with his father']),
     ('Akish', 'Akish\'s sons', 'sons', ['ETHER 9:7', 'ETHER 9:10', 'ETHER 9:11'], ['sons of Akish']),
     ('Emer', 'Coriantum (son of Emer)', 'son', ['ETHER 9:21', 'ETHER 1:28'], ['begat Coriantum']),
     ('Coriantum (son of Emer)', 'Com (son of Coriantum)', 'son', ['ETHER 9:25', 'ETHER 1:27'], ['begat Com']),
@@ -206,6 +208,7 @@ SIB = [
     ('Mathonihah', 'Mathoni', ['3 NEPHI 19:4'], ['Mathonihah, his brother']),
     ('Amalickiah', 'Ammoron', ['ALMA 52:3'], ['brother of Amalickiah']),
     ('Seantum', 'Seezoram', ['HELAMAN 9:26'], ['Seantum']),
+    ('Jared', 'Brother of Jared', ['ETHER 1:33', 'ETHER 1:34'], ['Jared, his brother']),
     ('Cohor (son of Corihor)', 'Noah (Jaredite)', ['ETHER 7:15'], ['Cohor his brother']),
     ('Gilead', 'Shared', ['ETHER 14:8'], ['Gilead']),
     ('Shiz', 'Lib (rival of Coriantumr)', ['ETHER 14:17'], ['Shiz']),

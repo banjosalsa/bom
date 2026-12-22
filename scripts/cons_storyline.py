@@ -55,14 +55,14 @@ CHARS = [
 # Books (narrators) and the years each covers. flash = a stretch told as a flashback.
 BOOKS = [
     dict(name='1 Nephi', s=0, e=30, v=['1 NEPHI 1:4', '2 NEPHI 5:30'], note='Covers roughly the first decade but was written about 30 years after the departure.'),
-    dict(name='2 Nephi', s=10, e=55, v=['2 NEPHI 5:28', '2 NEPHI 5:34'], note='From the landing to about year 55.'),
+    dict(name='2 Nephi', s=10, e=55, v=['2 NEPHI 5:28', '2 NEPHI 5:34', 'JACOB 1:1'], note='From the landing to about year 55, when Jacob takes over the plates.', approx=True),
     dict(name='Jacob', s=55, e=110, v=['JACOB 1:1', 'JACOB 7:27'], note='From year 55 to Jacob\'s old age.', approx=True),
     dict(name='Enos', s=110, e=179, v=['ENOS 1:25'], note='Ends in year 179.', approx=True),
     dict(name='Jarom', s=179, e=238, v=['JAROM 1:5', 'JAROM 1:13'], note='Years 179 to 238.'),
-    dict(name='Omni', s=238, e=470, v=['OMNI 1:3', 'OMNI 1:5', 'OMNI 1:25'], note='Five writers, ending with Amaleki in Benjamin\'s reign.', approx=True),
-    dict(name='Mosiah', s=476, e=509, flash=[(418, 481, 'Zeniff\'s record and Alma\'s story, Mosiah 9-24')], v=['MOSIAH 6:4', 'MOSIAH 29:46', 'MOSIAH 9:1'], note='Mosiah\'s reign; chapters 9-24 step back to tell the colony\'s story.'),
+    dict(name='Omni', s=238, e=412, v=['OMNI 1:3', 'OMNI 1:5', 'OMNI 1:25'], note='Five writers, ending with Amaleki in Benjamin\'s reign.', approx=True),
+    dict(name='Mosiah', s=476, e=509, flash=[(409, 481, 'Zeniff\'s record and Alma\'s story, Mosiah 9-24')], v=['MOSIAH 6:4', 'MOSIAH 29:46', 'MOSIAH 9:1'], note='Mosiah\'s reign; chapters 9-24 step back to tell the colony\'s story.'),
     dict(name='Alma', s=J(1), e=J(39), flash=[(J(1), J(14), 'Sons of Mosiah, Alma 17-26'), (J(26), J(29), 'Helaman\'s letter, Alma 56-58')], v=['ALMA 1:1', 'ALMA 17:6', 'ALMA 56:1', 'ALMA 63:10'], note='Judge years 1-39, with two long flashbacks.'),
-    dict(name='Helaman', s=J(40), e=J(91), v=['HELAMAN 1:1', 'HELAMAN 16:24'], note='Judge years 40-91.'),
+    dict(name='Helaman', s=J(40), e=J(90), v=['HELAMAN 1:1', 'HELAMAN 16:24'], note='Judge years 40-90.'),
     dict(name='3 Nephi', s=J(91), e=C(35), v=['3 NEPHI 1:1', '3 NEPHI 10:18'], note='From 600 years after Lehi through Christ\'s visit.'),
     dict(name='4 Nephi', s=C(35), e=C(320), v=['4 NEPHI 1:1', '4 NEPHI 1:48'], note='Nearly three centuries in 49 verses.'),
     dict(name='Mormon', s=C(320), e=C(400), v=['MORMON 1:2', 'MORMON 8:6'], note='Mormon\'s own record, finished by Moroni.'),

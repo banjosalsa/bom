@@ -278,3 +278,9 @@ out = dict(regions={k: dict(name=v[0], color=v[1]) for k, v in g.REGIONS.items()
 json.dump(out, open('data/geo_out.json', 'w')); json.dump(out, open('docs/data/geo_out.json', 'w'))
 print(stats)
 print("tests:", [(x['id'], x['verdict']) for x in tests])
+# Stop with an error when a check fails, so that a broken build is never published by accident.
+problems = dict(missing_refs=missing, bad_refs=bad, era_refs=[r for r in era_refs if r not in VT], loops=[k for k, v in cyc.items() if v],
+                map_directions=mviol, places_off_land=outside, places_without_position=missing_pos)
+problems = {k: v for k, v in problems.items() if v}
+if problems:
+    print('BUILD CHECKS FAILED:', problems); sys.exit(1)

@@ -22,8 +22,8 @@ def build_tests(ctx):
         title='North/South and East/West Links Form No Loop',
         summary=f"The site records {ctx['nns']} north-south and {ctx['new']} east-west links. A verse states some of them outright, and the story implies the rest. None of them contradict each other, with or without the implied ones, and one map satisfies all of them at once.",
         detail=[
-            f"The longest north-to-south chain the links support, counting inferred ones, is: {L(ns_chain[0])}.",
-            f"The longest east-to-west chain is: {L(ew_chain[0])}.",
+            f"One of the longest north-to-south chains the links support, counting inferred ones, is: {L(ns_chain[0])}.",
+            f"One of the longest east-to-west chains is: {L(ew_chain[0])}.",
             (f"No chain of directions loops back on itself: following the links never puts a place north of itself or east of itself." if not ctx['cyc']['ns_all'] and not ctx['cyc']['ew_all'] else f"Some chains of directions loop back on themselves: {len(ctx['cyc']['ns_all'])} north-south and {len(ctx['cyc']['ew_all'])} east-west.")
             + (f" The approximate map on the Map tab places every location so that all {ctx['nns']} north-south and all {ctx['new']} east-west links hold at once." if ctx['viol'] == [0, 0] or tuple(ctx['viol'][:2]) == (0, 0) else f" The approximate map on the Map tab breaks {ctx['viol'][0]} north-south and {ctx['viol'][1]} east-west links."),
             "Caveat: the text gives few absolute directions. Most are “A is north of B” pairs, so this is a test for contradictions, not a proof that the map is unique."],
@@ -72,7 +72,7 @@ def build_tests(ctx):
         title='Two “Sea to Sea” Lines: The Strip in the South, the Neck in the North',
         summary="Alma 22 describes two different lines that each run from sea to sea. One is a narrow strip of wilderness south of Zarahemla; the other is the narrow neck at Bountiful and Desolation. The text keeps them apart, with Zarahemla and Bountiful between them.",
         detail=["Alma 22:27 describes the strip as wilderness dividing the Lamanite kingdom from Zarahemla. Alma 22:32, 50:34, and Ether 10:20 describe a narrow neck or pass between the land northward and the land southward, with the sea close by. Alma 50:34 puts the sea “on the west and on the east.”",
-                "The text does not mix up the terms: “narrow strip” appears once, only for the southern wilderness (Alma 22:27), and “neck,” “pass,” and “passage” appear only for the northern line (Alma 22:32, 50:34, 52:9, 63:5, Ether 10:20, Mormon 2:29, 3:5).",
+                "The text does not mix up the terms: “narrow strip” appears once, only for the southern wilderness (Alma 22:27), and, as names for a strip of land, “neck,” “pass,” and “passage” appear only for the northern line (Alma 22:32, 50:34, 52:9, 63:5, Ether 10:20, Mormon 2:29, 3:5).",
                 "3 Nephi 3:23 names the stretch between them: Zarahemla, “the land which was between,” and then the line between Bountiful and Desolation.",
                 "Alma 22:33 says the Nephites held Bountiful “from the east unto the west sea,” which fits a narrow band at the neck. In Alma 63:5-6, Hagoth’s ship is launched into the west sea by the neck, and those aboard take “their course northward,” which suggests the west sea reaches north of the neck.",
                 "Helaman 3:8 speaks of a “sea south” and a “sea north” as well as the west and east seas. Everywhere else only the east and west seas bound the land. It may be a figure of speech for the whole land or a mention of waters the text never places. Either way, it does not conflict with the two lines."],
@@ -130,7 +130,7 @@ def build_tests(ctx):
         id='N3', group='Distance', verdict='consistent',
         title='Melek to Ammonihah: Three Days North',
         summary="Ammonihah is three days north of Melek, which is on the west bank. Nothing else in the text gives a competing distance or direction for it.",
-        detail=["Alma 8:3 puts Melek west of the Sidon, by the wilderness border. Alma 8:6 puts Ammonihah three days north. Alma 8:18 has Alma re-enter “by the way which is on the south of the city of Ammonihah.” The text does not say which way he had gone after leaving.",
+        detail=["Alma 8:3 puts Melek west of the Sidon, by the wilderness border. Alma 8:6 puts Ammonihah three days north. Alma 8:18 has Alma re-enter “by the way which is on the south of the city of Ammonihah.” He had set out toward the city of Aaron (Alma 8:13), and the text does not say in which direction that lay.",
                 "The Lamanites reach Ammonihah “upon the wilderness side” (Alma 16:2) and later approach it again (Alma 49:1). That fits a city near the wilderness border, like Melek (Alma 8:3), though the text does not say where Ammonihah lies relative to that border."],
         rows=[dict(label='Melek: west of Sidon', v=['ALMA 8:3']),
               dict(label='Ammonihah: three days north of Melek', v=['ALMA 8:6']),
@@ -178,7 +178,7 @@ def build_tests(ctx):
 
     T.append(dict(
         id='X3', group='Cross-reference', verdict='consistent',
-        title='The Southern Wilderness Is a Hunting Ground in Both Jaredite and Nephite Accounts',
+        title='The Southern Wilderness Is Full of Game in Both Jaredite and Nephite Accounts',
         summary="Ether 9 and 10 have flocks fleeing south from serpents and the Jaredites keeping the land southward “for a wilderness, to get game.” Alma 22:31 describes Bountiful as a wilderness full of wild animals, “a part of which had come from the land northward for food.”",
         detail=["Two authors, about the same stretch of land, separated by many centuries of narrative, agree on the detail that animals moved south from the north.",
                 "Ether 9:31 even says this southern land was “called by the Nephites Zarahemla,” which agrees with Zarahemla being south."],
@@ -225,7 +225,7 @@ def build_tests(ctx):
         summary="Several names mean different places depending on the speaker and chapter. They are not contradictions, but they can look like them.",
         detail=["Helaman 6:10 says people called the whole land south Lehi and the whole land north Mulek. Yet “Lehi” is also a city on the Nephite east coast (Alma 50:15), and “Mulek” is a city on that same coast near Bountiful (Alma 51:26, 52:20-27), while the Mulek of Helaman 6:10 is the whole land north of the neck.",
                 "“Jerusalem” is also a Lamanite city near the borders of Mormon (Alma 21:1-2). “Bountiful” is both the land by the sea at the neck and the place by the sea Irreantum in the Old World (1 Nephi 17:5). “Gideon,” “Manti,” “Nephi,” “Moroni,” “Aaron,” “Noah,” “Teancum,” “Mormon,” and “Helam” are people as well as places.",
-                "More reused names: “Onidah” is a hill in Antionum (Alma 32:4) and a Lamanite place of arms (Alma 47:5); “Gilgal” is a Jaredite valley (Ether 13:27) and a Nephite city (3 Nephi 9:6); “Laman” is a river in the Old World (1 Nephi 2:8) and a city (3 Nephi 9:10); and “Jordan” is the Old World river (1 Nephi 10:9) and a Nephite city (Mormon 5:3)."],
+                "More reused names: “Onidah” is a hill in Antionum (Alma 32:4) and a Lamanite place of arms (Alma 47:5); “Gilgal” is a Jaredite valley (Ether 13:27) and a Nephite city (3 Nephi 9:6); “Laman” is a river in the Old World (1 Nephi 2:8) and a city (3 Nephi 9:10); and “Jordan” is the Old World river (1 Nephi 17:32) and a Nephite city (Mormon 5:3)."],
         rows=[dict(label='Land south called Lehi, land north called Mulek', v=['HELAMAN 6:10']),
               dict(label='City Lehi, “in the north by the borders of the seashore”', v=['ALMA 50:15']),
               dict(label='City Mulek on the east borders by the seashore', v=['ALMA 51:26']),
@@ -236,7 +236,7 @@ def build_tests(ctx):
 
     T.append(dict(
         id='M2', group='Direction', verdict='consistent',
-        title='Around the First City of Nephi: Three Directions Agree',
+        title='Around the First City of Nephi: Three Statements Agree',
         summary="A hill north of Shilom (Mosiah 7:5, 11:13), a Lamanite host “on the south of the land of Shilom” (9:14), and another that “came up upon the north of the land of Shilom” (10:8) all fit one layout.",
         detail=["King Noah's tower near the temple overlooks both Shilom and Shemlon (Mosiah 11:12), and Lamanites appear “within the borders” at Shemlon (Mosiah 19:6).",
                 "The hill north of Shilom is the same hill in Mosiah 7:5, 7:16, and 11:13."],
@@ -260,11 +260,11 @@ def build_tests(ctx):
     T.append(dict(
         id='X7', group='Cross-reference', verdict='tension',
         title='Nephihah: Taken in Alma 51, or Held Until Alma 59?',
-        summary="Alma 51:25 says Amalickiah would not let his army go against Nephihah. The next verse, “And thus he went on,” lists Nephihah first among the cities he took. Later chapters show the other cities on that list in Lamanite hands, except Omner, which is not mentioned again; they show Nephihah alone as Nephite, full of refugees from those same cities.",
+        summary="Alma 51:25 says Amalickiah would not let his army go against Nephihah. The next verse, “And thus he went on,” lists Nephihah first among the cities he took. Later chapters show the other cities on that list in Lamanite hands, except Omner, which is not mentioned again; they show Nephihah alone as Nephite, full of refugees from Moroni, Lehi, and Morianton.",
         detail=["The clash is inside one sentence-flow. 51:25 describes the method: keep the army down by the seashore and leave a garrison in each city taken. 51:26 opens “And thus he went on,” meaning by that method, and then names the one city 51:25 said he avoided.",
-                "The rest of the 51:26 list checks out against later chapters. The Lamanites take Moroni in 51:23, and it is still their base in 62:25 and 62:32-34. They hold Mulek until Moroni retakes it (52:2, 52:26), and they hold Gid until Alma 55. Morianton is still a Lamanite stronghold in 55:33. Lehi is still Lamanite when Moroni marches on it after Nephihah (62:30). The text never mentions Omner again. Only Nephihah breaks the pattern.",
+                "The rest of the 51:26 list checks out against later chapters. The Lamanites take Moroni, which is not on the list, in 51:23, and it is still their base in 62:25 and 62:32-34. They hold Mulek until Moroni retakes it (52:2, 52:26), and they hold Gid until Alma 55. Morianton is still a Lamanite stronghold in 55:33. Lehi is still Lamanite when Moroni marches on it after Nephihah (62:30). The text never mentions Omner again. Only Nephihah breaks the pattern.",
                 "Positive evidence that Nephihah stayed Nephite. 51:24: refugees from Moroni flee to it. 56:25, in Helaman's account of the 26th-27th years: the western Lamanites hold back, and “neither durst they cross the head of Sidon, over to the city of Nephihah,” which makes most sense if the city was not theirs. 59:5: its people are “gathered together from the city of Moroni and the city of Lehi and the city of Morianton,” the very cities the Lamanites took. 59:9: Moroni thought it “easier to keep the city from falling... than to retake it,” which assumes it had not fallen. 59:11: only at this point is it “lost.”",
-                "The case does not rest on silence. The text records no recapture of Nephihah between Alma 51 and 59, but that alone is weak evidence. The book also never narrates the retaking of Morianton, Omner, or Lehi; it only says Moroni pursued the Lamanites “from city to city” (62:32). The positive statements above carry the case.",
+                "The case does not rest on silence. The text records no recapture of Nephihah between Alma 51 and 59, but that alone is weak evidence. The book also never narrates the retaking of Morianton or Omner, and for Lehi it says only that the Lamanites fled as Moroni came and that he pursued them “from city to city” (62:30-32). The positive statements above carry the case.",
                 "Readings that would reconcile it, none stated in the text: (1) 51:26 is a summary list of the region, and the writer included “the city of Nephihah” by mistake, which is the simplest fit, since it is the only entry the later chapters contradict; (2) Nephihah fell soon after 51:25, and the Nephites retook it off the record before Helaman's 26th-27th-year report, a window of about a year; (3) 50:14 calls it “the city, or the land, Nephihah,” so the Lamanites might have taken part of the land and not the city. But 51:26 says “the city of Nephihah” outright, so this reading is weak.",
                 "Location side-note: 51:26 calls all six cities “on the east borders by the seashore.” 51:25 contrasts Nephihah with the seashore, 50:14 puts it between Moroni and Aaron without mentioning the sea, and 62:25 has Lamanites flee from Nephihah “into the land of Moroni, which was in the borders by the seashore.” Nephihah is again the outlier in that list.",
                 "Verdict: a real tension that the text leaves unresolved. It reads most like a slip in one list, not a broken geography or timeline."],
@@ -316,7 +316,7 @@ def build_tests(ctx):
     T.append(dict(
         id='M3', group='Naming', verdict='note',
         title='East-Coast Order: Bountiful, Gid, Then Mulek?',
-        summary="Helaman 5:15 has Nephi and Lehi preach at Bountiful, then Gid, then Mulek. Elsewhere the story implies that Mulek is the city next to Bountiful (Alma 52:17-27), so the preachers went past Mulek or took another road.",
+        summary="Helaman 5:14-15 has Nephi and Lehi preach at Bountiful, then Gid, then Mulek. Elsewhere the story implies that Mulek is the city next to Bountiful (Alma 52:17-27), so the preachers went past Mulek or took another road.",
         detail=["Not a contradiction: traveling preachers need not go in map order, and the text never says which of Gid and Mulek is farther north. The test includes it because Alma 51:26 also lists Gid before Mulek. That would fit a list in map order from south to north, but the text does not say the list follows the map."],
         rows=[dict(label='Bountiful, then Gid, then Mulek', v=['HELAMAN 5:14', 'HELAMAN 5:15']),
               dict(label='Mulek is last before Bountiful; “plains between the two cities”', v=['ALMA 51:26', 'ALMA 52:2', 'ALMA 52:20', 'ALMA 52:23', 'ALMA 52:27'])]))
@@ -333,13 +333,13 @@ def build_tests(ctx):
         id='M5', group='Naming', verdict='note',
         title='Mulek “in the Land of Nephi”?',
         summary="Alma 53:6 calls Mulek, on the east coast near Bountiful, “one of the strongest holds of the Lamanites in the land of Nephi.” Everywhere else in Alma the land of Nephi is the Lamanite land south of the narrow strip, and Alma 52:12 has Ammoron leave that same east-coast front by departing “out of the land of Zarahemla.”",
-        detail=["Alma 22:27, 50:8, 50:11, and 54:6 all use “the land of Nephi” for the Lamanite kingdom south of the strip. Alma 51:26 and 52:17-27 place Mulek on the east coast near Bountiful, while the city Moroni stands by that line (Alma 50:13).",
+        detail=["Alma 22:28, 50:8, 50:11, and 54:6 all use “the land of Nephi” for the Lamanite kingdom south of the strip (Alma 22:27). Alma 51:26 and 52:17-27 place Mulek on the east coast near Bountiful, while the city Moroni stands by that line (Alma 50:13).",
                 "Readings, none stated in the text: (1) the phrase means the lands of the Nephites, which Mulek was before the Lamanites took it; (2) it means the Lamanite strongholds in general, most of which lay in the land of Nephi; (3) it is a slip.",
                 "Verdict: a naming quirk, not a location conflict. Every other verse about Mulek agrees on where it was."],
         rows=[dict(label='Mulek, “one of the strongest holds of the Lamanites in the land of Nephi”', v=['ALMA 53:6']),
               dict(label='Ammoron leaves the east-coast front “out of the land of Zarahemla”', v=['ALMA 52:12']),
               dict(label='Mulek is the last city before Bountiful', v=['ALMA 52:2', 'ALMA 52:20', 'ALMA 52:23', 'ALMA 52:27']),
-              dict(label='The land of Nephi is the Lamanite land south of the strip', v=['ALMA 22:27', 'ALMA 50:8', 'ALMA 54:6'])]))
+              dict(label='The land of Nephi is the Lamanite land south of the strip', v=['ALMA 22:27', 'ALMA 22:28', 'ALMA 50:8', 'ALMA 54:6'])]))
     order = {'Direction': 0, 'Distance': 1, 'Cross-reference': 2, 'Naming': 3}
     T.sort(key=lambda t: (order[t['group']], t['id'][0] != t['group'][0], t['id']))
     for t in T:
