@@ -777,7 +777,9 @@ function drawTree(i){
     if(t.kids.length){const offs=[];let acc=null;
       t.kids.forEach(k=>{let o=0;if(acc){for(let d=0;d<Math.min(acc.length,k.cont.length);d++)o=Math.max(o,acc[d][1]-k.cont[d][0]+GAP)}offs.push(o);
         const kc=k.cont.map(([a,b])=>[a+o,b+o]);if(!acc)acc=kc;else{kc.forEach((c,d)=>{acc[d]=acc[d]?[Math.min(acc[d][0],c[0]),Math.max(acc[d][1],c[1])]:c})}});
-      const real=t.kids.map((k,j)=>j).filter(j=>t.kids[j].rel!=='bro');const mid=real.length?(offs[real[0]]+offs[real[real.length-1]])/2:0;
+      const real=t.kids.map((k,j)=>j).filter(j=>t.kids[j].rel!=='bro');
+      // with an odd number of children, the middle one sits straight under the parent's line
+      const mid=!real.length?0:real.length%2?offs[real[(real.length-1)/2]]:(offs[real[0]]+offs[real[real.length-1]])/2;
       const sOff=t.n&&t.n.spouse?(BW(t.n)+SP/2)-t.w/2:0;
       t.kids.forEach((k,j)=>k.dx=offs[j]-mid+sOff);cont=cont.concat(acc.map(([a,b])=>[a-mid+sOff,b-mid+sOff]));
       // the parent box must fit too
