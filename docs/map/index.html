@@ -170,11 +170,17 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 @media (max-width:640px){
   .maphint{max-width:calc(100% - 24px);font-size:10.5px;padding:3px 7px;z-index:2}
 }
+/* On wider screens a tab on each edge of the picture hides or shows the column beside it. */
+.sidetab{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:24px;height:60px;padding:0;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 18px/1 var(--font-body);cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.14)}
+.sidetab.l{left:0;border-left:0;border-radius:0 8px 8px 0}
+.sidetab.r{right:0;border-right:0;border-radius:8px 0 0 8px}
+@media (min-width:901px){.rail.tucked,.evid.tucked{display:none}}
+@media (max-width:900px){.sidetab{display:none}}
 /* On phones and small tablets the picture fills the view, and the panel and the search column slide up over it. */
 @media (max-width:900px){
   .evid,.rail{position:absolute;left:0;right:0;bottom:0;width:auto;max-height:62%;z-index:6;border:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;box-shadow:0 -6px 22px rgba(0,0,0,.22);transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility .25s;padding:0 16px 20px;overscroll-behavior:contain}
   .evid.open,.rail.open{transform:none;visibility:visible}
-  .evbar{display:flex;justify-content:center;align-items:center;position:sticky;top:0;background:var(--panel);z-index:1;padding:16px 0 8px;margin:0 -16px 4px}
+  .evbar{touch-action:none;cursor:grab;display:flex;justify-content:center;align-items:center;position:sticky;top:0;background:var(--panel);z-index:1;padding:16px 0 8px;margin:0 -16px 4px}
   .evbar:before{content:"";position:absolute;top:7px;width:38px;height:4px;border-radius:2px;background:var(--line)}
   .evclose{margin-left:auto;margin-right:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:6px 14px;font:500 13px var(--font-body);cursor:pointer}
   .tl-about,.railbtn{display:inline-block}
@@ -187,6 +193,12 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
   .row{padding:7px 0;font-size:14px}
 }
 @media (max-width:900px) and (prefers-reduced-motion:reduce){.evid,.rail{transition:none}}
+/* A phone held sideways is too short for a panel from the bottom, so it comes in from the right. */
+@media (max-width:900px) and (max-height:500px) and (orientation:landscape){
+  .evid,.rail{left:auto;top:0;width:min(58%,420px);max-height:none;border:0;border-left:1px solid var(--line);border-radius:14px 0 0 14px;transform:translateX(105%)}
+  .evbar{padding:8px 0 4px}.evbar:before{display:none}
+  .mapc .maphint{display:none}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 nav{padding:0 12px}
 nav .sm{display:none}
@@ -314,16 +326,55 @@ fetch('../data/geo_out.json',{cache:'no-cache'}).then(function(r){return r.json(
   fetch('../data/links.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){AL.VL=AL.VL||j;}).catch(function(){});
   document.addEventListener('click',function(ev){var a=ev.target.closest('.v a.plk[data-id]'); if(!a) return; ev.preventDefault(); var v=document.querySelector('.view.on').id; (v==='v-map'?goPlace:v==='v-graph'?graphGo:openAll)(a.dataset.id);});
   window.goPlace=goPlace;
-  document.querySelectorAll('.evclose').forEach(function(b){b.addEventListener('click',function(){var a=b.closest('.evid'); a.classList.remove('open'); if(a.id==='side-map'&&M.sel){M.sel=null; paintMap(false); eraPanel();}});});
+  wireSheets();
   document.querySelectorAll('.railbtn').forEach(function(b){b.addEventListener('click',function(){sheet(b.dataset.rail,!document.getElementById(b.dataset.rail).classList.contains('open'));});});
   function goPlace(id){if(NODE[id].px==null){openAll(id);return;} show('map'); var E=M.era>0?D.map.eras[M.era-1]:null; if(E&&E.show.indexOf(id)<0){document.getElementById('tl').value=0; setEra(0);} selectNode(id);}
   var pq=new URLSearchParams(location.search).get('place'); if(pq&&NODE[pq]) goPlace(pq);
   window.addEventListener('message',function(e){if(e.data&&e.data.place&&NODE[e.data.place]) goPlace(e.data.place);});
 }).catch(function(e){document.body.insertAdjacentHTML('beforeend','<p style="padding:20px">The page could not load the data file: '+esc(e.message)+'</p>');});
 
+/* d3 zooms ten times faster while Ctrl is down, which suits a trackpad pinch but jumps with a mouse wheel. */
+function wheelStep(e){var pinch=e.ctrlKey&&e.deltaMode===0&&Math.abs(e.deltaY)<40; return -e.deltaY*(e.deltaMode===1?.05:e.deltaMode?1:.002)*(pinch?10:1);}
+function holdPage(n){n.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault();},{passive:false});}
+
+/* ---------- phone panels: each one has a handle and a Close button, and swiping the handle down closes it ---------- */
+var SHEETS=['side-map','side-graph','rail-map','rail-graph'];
+function openSheet(){return SHEETS.filter(function(x){return document.getElementById(x).classList.contains('open');})[0];}
+function closeSheet(){
+  var id=openSheet(); if(!id) return false;
+  document.getElementById(id).classList.remove('open'); if(document.activeElement) document.activeElement.blur();
+  if(id==='side-map'){ if(M.sel){M.sel=null; paintMap(false); eraPanel();} unreveal(); }
+  return true;
+}
+function wireSheets(){
+  SHEETS.forEach(function(id){
+    var n=document.getElementById(id), bar=n.querySelector(':scope > .evbar');
+    if(!bar){bar=el('div','evbar','<button type="button" class="evclose">Close</button>'); n.insertBefore(bar,n.firstChild);}
+    bar.querySelector('.evclose').addEventListener('click',closeSheet);
+    var y0=null, dy=0;
+    bar.addEventListener('touchstart',function(e){if(!small()||e.target.closest('button'))return; y0=e.touches[0].clientY; dy=0; n.style.transition='none';},{passive:true});
+    bar.addEventListener('touchmove',function(e){if(y0===null)return; e.preventDefault(); dy=Math.max(0,e.touches[0].clientY-y0); n.style.transform='translateY('+dy+'px)';},{passive:false});
+    function end(){if(y0===null)return; y0=null; n.style.transition=''; n.style.transform=''; if(dy>60) closeSheet();}
+    bar.addEventListener('touchend',end); bar.addEventListener('touchcancel',end);
+  });
+}
+
+/* ---------- show and hide the side columns ---------- */
+function tuck(id,hide){
+  var n=document.getElementById(id), b=document.querySelector('.sidetab[data-for="'+id+'"]'); if(!b) return;
+  var left=b.classList.contains('l'), what=(hide?'Show ':'Hide ')+(left?'the search column':'the details panel');
+  n.classList.toggle('tucked',hide); b.textContent=(left!==hide)?'\u2039':'\u203a';
+  b.title=what; b.setAttribute('aria-label',what); b.setAttribute('aria-expanded',String(!hide));
+}
+[['rail-map','l'],['side-map','r'],['rail-graph','l'],['side-graph','r']].forEach(function(x){
+  var id=x[0], b=document.createElement('button'); b.type='button'; b.className='sidetab '+x[1]; b.dataset.for=id; b.setAttribute('aria-controls',id);
+  b.addEventListener('click',function(){tuck(id,!document.getElementById(id).classList.contains('tucked'));});
+  document.getElementById(id).parentNode.querySelector('.canvas').appendChild(b); tuck(id,false);
+});
+
 /* ---------- tabs ---------- */
 var tabs=document.getElementById('tabs');
-tabs.addEventListener('click',function(e){var b=e.target.closest('button'); if(b) show(b.dataset.v);});
+tabs.addEventListener('click',function(e){var b=e.target.closest('button'); if(b){closeSheet(); show(b.dataset.v);}});
 function show(v){
   Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',String(b.dataset.v===v));});
   Array.prototype.forEach.call(document.querySelectorAll('.view'),function(s){s.classList.toggle('on',s.id==='v-'+v);});
@@ -341,7 +392,7 @@ function small(){return window.matchMedia('(max-width:900px)').matches;}
 // On small screens the side panel and the search column are sheets; only one is open at a time.
 function sheet(id,open){
   ['side-map','side-graph','rail-map','rail-graph'].forEach(function(x){document.getElementById(x).classList.toggle('open',x===id&&open);});
-  var n=document.getElementById(id); if(open) n.scrollTop=0;
+  var n=document.getElementById(id); if(open){n.scrollTop=0; tuck(id,false);}
 }
 function refCase(r){return r.replace(/^([1-4] )?([A-Z]+(?: OF [A-Z]+)?)/,function(m,n,b){return (n||'')+b.toLowerCase().replace(/\b[a-z]/g,function(c){return c.toUpperCase();}).replace(/ Of /,' of ');});}
 var VORD=null;
@@ -479,8 +530,8 @@ function buildGraph(){
   var svg=d3.select('#svg-graph');
   svg.append('defs').html('<marker id="ar" viewBox="0 0 10 10" refX="19" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>');
   G.root=svg.append('g');
-  G.zoom=d3.zoom().scaleExtent([0.2,4]).extent(function(){var w=this.clientWidth||1100,h=this.clientHeight||800;return [[0,0],[w,h]];}).on('zoom',function(ev){G.root.attr('transform',ev.transform); G.root.style('--gz',Math.max(1,.85/ev.transform.k)).classed('far',ev.transform.k<.62);}).on('end',graphNames);
-  svg.call(G.zoom).on('dblclick.zoom',null);
+  G.zoom=d3.zoom().wheelDelta(wheelStep).scaleExtent([0.2,4]).extent(function(){var w=this.clientWidth||1100,h=this.clientHeight||800;return [[0,0],[w,h]];}).on('zoom',function(ev){G.root.attr('transform',ev.transform); G.root.style('--gz',Math.max(1,.85/ev.transform.k)).classed('far',ev.transform.k<.62);}).on('end',graphNames);
+  svg.call(G.zoom).on('dblclick.zoom',null); holdPage(svg.node()); svg.on('click.sheet',function(){if(small()) closeSheet();});
   G.lg=G.root.append('g'); G.ng=G.root.append('g'); G.pos={};
   document.getElementById('legend-graph').innerHTML='<span><i style="border-top-style:solid"></i>Next to or Near</span><span><i style="border-top:2px dotted var(--edge)"></i>Contains</span><span>→ Direction</span><span><i style="border-top:2px dashed var(--accent)"></i>Travel</span><span><i style="border-top:2px dashed var(--bad)"></i>Open Question</span>';
   document.getElementById('gz-in').addEventListener('click',function(){svg.transition().duration(300).call(G.zoom.scaleBy,1.4);});
@@ -647,7 +698,7 @@ function buildMap(){
       root.attr('transform','translate('+((t.k*ox+t.x-ox)/m.a)+','+((t.k*oy+t.y-oy)/m.a)+') scale('+t.k+')');
       done=t; M.k=t.k; layoutLabels();
     }
-    var z=d3.zoom().scaleExtent([0.6,6])
+    var z=d3.zoom().wheelDelta(wheelStep).scaleExtent([0.6,6])
       .on('zoom',function(ev){ last=ev.transform; var q=last.k/done.k;
         var dx=last.x-q*done.x, dy=last.y-q*done.y;
         if(Math.abs(dx)>host.clientWidth*.3||Math.abs(dy)>host.clientHeight*.3||q>1.6||q<.62){ commit(); return; }
@@ -655,11 +706,11 @@ function buildMap(){
         inner.style.transform='translate('+dx+'px,'+dy+'px) scale('+q+')';
         clearTimeout(tmr); tmr=setTimeout(commit,160); })
       .on('end',commit);
-    d3.select(host).call(z); M.zoom=z; M.host=host;
+    d3.select(host).call(z); holdPage(host); M.zoom=z; M.host=host;
     document.getElementById('mz-in').addEventListener('click',function(){d3.select(host).transition().duration(250).call(z.scaleBy,1.6);});
     document.getElementById('mz-out').addEventListener('click',function(){d3.select(host).transition().duration(250).call(z.scaleBy,1/1.6);});
   })();
-  svg.on('click',function(ev){ if(ev.target===svg.node()||ev.target.classList.contains('sea')){M.sel=null; paintMap(false); eraPanel();} });
+  svg.on('click',function(ev){ if(small()&&closeSheet()) return; if(ev.target===svg.node()||ev.target.classList.contains('sea')){M.sel=null; paintMap(false); eraPanel();} });
   var closed=d3.line().curve(d3.curveCatmullRomClosed.alpha(.5)), open=d3.line().curve(d3.curveCatmullRom.alpha(.5));
 
   root.append('rect').attr('class','sea').attr('x',-3000).attr('y',-2000).attr('width',7000).attr('height',5000).style('fill','var(--sea2)');
@@ -831,9 +882,20 @@ function layoutLabels(){
 // On a phone, slide the map so the chosen place stays in view above the sheet.
 function revealSel(){
   if(!M.sel||!M.host) return; var g=M.root.node().getScreenCTM(), h=M.host.getBoundingClientRect(), side=document.getElementById('side-map'), q=P(M.sel); if(!g) return;
-  var x=g.a*q[0]+g.e-h.left, y=g.d*q[1]+g.f-h.top, H=small()&&side.classList.contains('open')?h.height-Math.max(0,h.bottom-(side.parentElement.getBoundingClientRect().bottom-side.offsetHeight)):h.height;
-  if(x>30&&x<h.width-30&&y>30&&y<H-24) return;
-  d3.select(M.host).transition().duration(300).call(M.zoom.translateBy,(h.width/2-x)/(M.k||1),(H/2-y)/(M.k||1));
+  var x=g.a*q[0]+g.e-h.left, y=g.d*q[1]+g.f-h.top, H=h.height, V=h.width;
+  if(small()&&side.classList.contains('open')){
+    if(side.offsetWidth<side.parentElement.clientWidth*.9) V=h.width-side.offsetWidth;  // panel on the right
+    else H=h.height-Math.max(0,h.bottom-(side.parentElement.getBoundingClientRect().bottom-side.offsetHeight));
+  }
+  if(x>30&&x<V-30&&y>30&&y<H-24) return;
+  if(!small()){d3.select(M.host).transition().duration(300).call(M.zoom.translateBy,(V/2-x)/(M.k||1),(H/2-y)/(M.k||1)); return;}
+  var was=M.shift?M.shift.was:d3.zoomTransform(M.host);
+  d3.select(M.host).transition().duration(300).call(M.zoom.translateBy,(V/2-x)/(M.k||1),(H/2-y)/(M.k||1))
+    .on('end',function(){M.shift={was:was,now:String(d3.zoomTransform(M.host))};});
+}
+function unreveal(){
+  var s=M.shift; M.shift=null;
+  if(s&&M.host&&String(d3.zoomTransform(M.host))===s.now) d3.select(M.host).transition().duration(300).call(M.zoom.transform,s.was);
 }
 
 // Labels moved off their usual spot above the marker so that they do not cover a neighbor: [right, down, anchor].
