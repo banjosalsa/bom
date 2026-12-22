@@ -881,7 +881,6 @@ function buildAbout(){
   <p class="lede">The pages and data behind this site live in a public GitHub repository. Anyone who spots a missed verse, a reading that looks wrong, or a test worth adding can open an issue or a pull request there.</p>
   <p><a class="go" href="https://github.com/banjosalsa/bom" target="_blank" rel="noopener">Contribute on GitHub →</a></p>`;
 }
-window.addEventListener('resize',()=>{if(document.getElementById('v-timeline').classList.contains('on')){drawTimeline();drawJudgeScan()}});
 </script>
 <script>/* Keep links between the Book of Mormon pages in the same tab. */document.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest("a[href]");if(!a||(a.target&&a.target!=="_self"))return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname)return;e.preventDefault();location.assign(u.href);});</script>
 </body>
