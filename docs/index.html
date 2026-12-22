@@ -385,7 +385,7 @@ function personTree(key,iname){const G=famGraph(),x=I2LN[iname]||iname;
   G.sib.forEach(s=>{if(s.a!==x&&s.b!==x)return;const other=s.a===x?s.b:s.a;
     if(!G.par[x]&&G.par[other]){let c=other,g=0;while(G.par[c]&&g++<40){const {p,l}=G.par[c][0];link(p,c,l);c=p}const {p:op,l:ol}=G.par[other][0];if(ol.rel==='descendant')link(op,x,{rel:'descendant',v:ol.v});mk(x).bro={b:mk(other),v:s.v}}
     else{const o=mk(other);if(!o.up)o.bro={b:mk(x),v:s.v}}});
-  TREE[key]={f:{name:iname},N,chain:false,hl:'',hlx:x};drawTree(key);return true}
+  TREE[key]={f:{name:iname},N,hl:'',hlx:x};drawTree(key);return true}
 function openPerson(lname){const iname=LN2I[lname]||lname;pera='all';document.querySelectorAll('#iera button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.e==='all'));
   const q=document.getElementById('iq');q.value=iname;drawIndividuals();
   const row=[...document.querySelectorAll('#ilist .ip')].find(r=>PPL[+r.dataset.i].name===iname);
@@ -747,11 +747,10 @@ function buildFamily(f,i,lazy){
   f.side.forEach(x=>{const n=get(x.who),m=/^wife of (.+)$/.exec(x.note);if(m&&N[m[1]]){N[m[1]].spouse=n;n.isSpouse=N[m[1]];n.spouseNote=x}else n.notes.push(x)});
   const bros=[];
   D.siblings.forEach(s=>{if(!N[s.b]&&!N[s.a])return;get(s.b);const a=get(s.a),b=N[s.b];if(a.up||a.bro)return;a.bro={b,v:s.v};bros.push(a)});
-  const chain=f.links.length&&f.links.filter(l=>l.rel==='descendant').length*2>=f.links.length;
-  TREE[i]={f,N,chain,hl:''};if(!lazy)drawFamily(i);
+  TREE[i]={f,N,hl:''};if(!lazy)drawFamily(i);
 }
 function drawFamily(i){
-  const T=TREE[i];T.chain?drawChains(i):drawTree(i);
+  const T=TREE[i];drawTree(i);
   const el=document.getElementById('tw'+i);
   el.querySelectorAll('.tn').forEach(b=>b.addEventListener('click',()=>nodeInfo(i,b.dataset.n)));
   if(T.hl){const h=[...el.querySelectorAll('.tn')].find(b=>b.dataset.n.toLowerCase().includes(T.hl));if(h){const bb=h.getBBox();el.scrollLeft=Math.max(0,bb.x-el.clientWidth/2+bb.width/2)}}
@@ -769,7 +768,7 @@ function drawTree(i){
   Object.values(T.N).filter(n=>n.bro).forEach(a=>{const b=a.bro.b;if(b.up){const k=b.up.p.kids;if(!k.includes(a))k.splice(k.indexOf(b)+1,0,a)}else{if(!roots.includes(a))roots.splice(roots.indexOf(b)+1,0,a)}});
   // layout nodes: wrap descendant links in a gap node
   const L=(n,rel)=>{const w=BW(n)+(n.spouse?SP+BW(n.spouse):0);const kids=[];
-    n.kids.forEach(c=>{if(c.bro&&!(c.up)){kids.push(L(c,'bro'));return}const r=c.up.l.rel;if(r==='descendant')kids.push({gap:true,w:tw(GAPLBL,10.5,true)+10,kids:[L(c,'son')],n:c});else kids.push(L(c,r))});
+    n.kids.forEach(c=>{if(c.bro&&!(c.up)){const b=c.bro.b,k=L(c,'bro');kids.push(b.up&&b.up.l.rel==='descendant'?{gap:true,blank:true,rel:'bro',w:k.w,kids:[k],n:c}:k);return}const r=c.up.l.rel;if(r==='descendant')kids.push({gap:true,w:tw(GAPLBL,10.5,true)+10,kids:[L(c,'son')],n:c});else kids.push(L(c,r))});
     return {n,w,kids,rel}};
   const forest=roots.map(r=>L(r,'root'));
   // contour packing
@@ -789,11 +788,14 @@ function drawTree(i){
   const avail=Math.max(320,(document.getElementById('tw'+i).clientWidth||1000)-4),pad=12;let maxY=0,maxX=0;
   const place=(t,cx,y0)=>{t.x=cx;t.y=y0;maxY=Math.max(maxY,t.y+H);t.kids.forEach(k=>place(k,cx+k.dx,y0+LV))};
   let bx=pad,by=10,bandH=0;
-  forest.forEach(t=>{const l=Math.min(...t.cont.map(c=>c[0])),r=Math.max(...t.cont.map(c=>c[1])),w=r-l,h=(t.cont.length-1)*LV+H;
-    if(bx>pad&&bx+w>avail-pad){bx=pad;by+=bandH+28;bandH=0}
+  forest.forEach((t,j)=>{const l=Math.min(...t.cont.map(c=>c[0])),r=Math.max(...t.cont.map(c=>c[1])),w=r-l,h=(t.cont.length-1)*LV+H;
+    // a brother stays on the same row as the one he is listed beside
+    const bro=n=>!!(n&&n.n.bro&&forest.some(o=>o.n===n.n.bro.b)),next=forest[j+1],nw=next&&bro(next)&&next.n.bro.b===t.n?GAP*2+Math.max(...next.cont.map(c=>c[1]))-Math.min(...next.cont.map(c=>c[0])):0;
+    if(bx>pad&&!bro(t)&&bx+w+nw>avail-pad){bx=pad;by+=bandH+28;bandH=0}
     place(t,bx-l,by);bx+=w+GAP*2;bandH=Math.max(bandH,h);maxX=Math.max(maxX,bx-GAP*2)});
   const edges=[],boxes=[];
   const draw=t=>{
+    if(t.blank){t.kids.forEach(draw);return}
     if(t.gap){boxes.push(`<text x="${t.x}" y="${t.y+H/2+4}" text-anchor="middle" font-size="10.5" font-style="italic" fill="var(--muted)">${GAPLBL}</text>`);
       const c=t.kids[0];edges.push(`<path d="M${t.x},${t.y+H/2+9} V${c.y}" stroke="var(--muted)" stroke-dasharray="2 3" fill="none"/>`);draw(c);return}
     const n=t.n,w1=BW(n),left=t.x-t.w/2;
@@ -811,20 +813,6 @@ function drawTree(i){
     edges.push(`<path d="M${x1},${y} H${x2}" stroke="var(--muted)" stroke-dasharray="4 3" fill="none"/>`);if(x2-x1>tw('brothers',10)+6)edges.push(`<text x="${(x1+x2)/2}" y="${y-5}" text-anchor="middle" font-size="10" fill="var(--muted)">brothers</text>`)});
   const SW=maxX+pad,SH=maxY+12;
   document.getElementById('tw'+i).innerHTML=`<svg width="${SW}" height="${SH}" role="img" aria-label="Family tree: ${esc(T.f.name)}">${edges.join('')}${boxes.join('')}</svg>`;
-}
-function drawChains(i){
-  const T=TREE[i],H=30,RG=16,pad=12,paths=[];
-  const roots=Object.values(T.N).filter(n=>!n.up&&!n.isSpouse);
-  const walk=(n,acc)=>{const p=acc.concat([n]);n.kids.length?n.kids.forEach(k=>walk(k,p)):paths.push(p)};roots.forEach(r=>walk(r,[]));
-  const lw=tw(GAPLBL,10.5,true)+26,sw=26;let y=10,g='',W=0,prev=[],pos=[];
-  const link=(x,yy,desc)=>desc?`<path d="M${x},${yy} H${x+lw-6}" stroke="var(--muted)" stroke-dasharray="2 3" fill="none"/><path d="M${x+lw-11},${yy-4} L${x+lw-5},${yy} L${x+lw-11},${yy+4}" stroke="var(--muted)" fill="none"/><text x="${x+lw/2-3}" y="${yy-6}" text-anchor="middle" font-size="10.5" font-style="italic" fill="var(--muted)">${GAPLBL}</text>`:`<path d="M${x},${yy} H${x+sw}" stroke="var(--muted)" fill="none"/>`;
-  paths.forEach(p=>{let k=0;while(k<p.length&&prev[k]===p[k])k++;const cur=pos.slice(0,k);let x;const yc=y+H/2;
-    if(k){const [bx,by,bw]=pos[k-1],desc=p[k].up.l.rel==='descendant',x0=bx+Math.min(bw/2,24);
-      g+=`<path d="M${x0},${by+H} V${yc} H${bx+bw}" stroke="var(--muted)" ${desc?'stroke-dasharray="2 3"':''} fill="none"/>`;x=bx+bw;g+=link(x,yc,desc);x+=desc?lw:sw}
-    else x=pad;
-    for(let j=k;j<p.length;j++){const n=p[j];if(j>k){const desc=n.up.l.rel==='descendant';g+=link(x,yc,desc);x+=desc?lw:sw}const w=BW(n);g+=boxSVG(T,n,x,y,w,H);cur[j]=[x,y,w];x+=w}
-    W=Math.max(W,x);prev=p;pos=cur;y+=H+RG});
-  document.getElementById('tw'+i).innerHTML=`<svg width="${W+pad}" height="${y}" role="img" aria-label="Descent lines: ${esc(T.f.name)}">${g}</svg>`;
 }
 function nodeInfo(i,name){const T=TREE[i],n=T.N[name],out=[];
   const rl=l=>l.rel==='son-inferred'?'Son (inferred) of ':l.rel==='descendant'?'Descendant of ':l.rel==='daughter'||l.rel==='daughters'?'Daughter of ':/s$|children/.test(l.rel)?'Children of ':'Son of ';
