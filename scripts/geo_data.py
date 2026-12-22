@@ -15,9 +15,9 @@ REGIONS = {
     "nephi":  ("Land of Nephi",         "#b5651d"),
     "zar":    ("Zarahemla & the Sidon",         "#2a7f62"),
     "east":   ("East Coast",                    "#2c6fb0"),
-    "west":   ("West / South-West Frontier",    "#9b4d7c"),
-    "north":  ("Bountiful, Neck & Land Northward", "#c0392b"),
-    "mormon": ("Mormon-Era Sites",              "#6b7f2a"),
+    "west":   ("West / South-West Frontier",    "#8f9636"),
+    "north":  ("Bountiful, Neck & Land Northward", "#1f8593"),
+    "mormon": ("Mormon-Era Sites",              "#c2a02e"),
     "jared":  ("Jaredite Lands",                "#8a6d1b"),
     "unloc":  ("Not Located by the Text",       "#8a8a8a"),
 }

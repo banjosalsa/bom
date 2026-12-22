@@ -118,7 +118,8 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 .method li{margin:5px 0}
 .badge{display:inline-block;width:18px;text-align:center;font:600 10.5px var(--font-mono);color:var(--accent);margin-right:2px}
 
-.sw.sq{border-radius:3px}
+#key-fam h3,#key-own h3{margin-top:14px}
+.sws{display:inline-flex;flex:none;width:44px;border-radius:3px;overflow:hidden}.sws i{flex:1;height:13px}
 .mapc{display:flex;flex-direction:column}
 .mapc svg{flex:1;min-height:0}
 .mpan{flex:1;min-height:0;position:relative;overflow:hidden;background:var(--sea);touch-action:none}
@@ -400,7 +401,7 @@ function verseList(links,me,host){
 function nodeEvidence(id, host, go){
   var n=NODE[id], rels=linksOf(id); host.innerHTML='';
   host.appendChild(el('h2','',esc(n.label)));
-  host.appendChild(el('div','sub','<span class="sw" style="display:inline-block;background:'+REG[n.region].color+';vertical-align:-1px"></span> '+esc(REG[n.region].name)+' · '+esc(KIND[n.kind]||n.kind)));
+  host.appendChild(el('div','sub','<span class="sw" style="display:inline-block;background:'+dotFill(n)+';vertical-align:-1px"></span> '+esc(REG[n.region].name)+' · '+esc(KIND[n.kind]||n.kind)));
   if(rels.length){host.appendChild(glance(id,go)); if(rels.some(function(e){return e.st==='inferred';})) host.appendChild(el('p','hint','The story implies the places in <i>italics</i>; the text states the rest outright.'));}
   else host.appendChild(el('p','hint','The text does not link this place to any other.'));
   var shown=verseList(rels,id,host);
@@ -572,6 +573,10 @@ function styleLink(s,e){
 /* ---------- Region map with timeline ---------- */
 var M={era:0,sel:null,q:'',layers:{regions:true,water:true,places:true,labels:true,journeys:true,arrows:false,inset:false}};
 var SIDE_VAR={nephite:'--nephite',lamanite:'--lamanite',jaredite:'--jaredite',mulekite:'--mulekite',contested:'--contested',wild:'--wild',lost:'--lost'};
+// A land's color: its own under All Eras; in an era, its holder's color in the land's shade, so neighbors held by one people still differ.
+function toneMix(c,t){return t===1?'color-mix(in srgb,'+c+' 58%,#fff)':t===2?'color-mix(in srgb,'+c+' 74%,#000)':c;}
+function landFill(r,side){return !side?r.color:side==='contested'?sideFill(side):toneMix('var('+SIDE_VAR[side]+')',r.tone);}
+function dotFill(n){var L=(M.inReg[n.id]||[]).map(function(i){return M.byReg[i];}).filter(function(r){return !r.wild&&r.id!=='r_nephi_land';}), r=L.filter(function(r){return r.link===n.id;})[0]||L[0]; return r?'color-mix(in srgb,'+r.color+' 80%,#000)':n.px==null||n.px<0||n.region==='east'||n.region==='west'?REG[n.region].color:n.py<D.map.neck_y?'#9a741c':n.py>950?REG.nephi.color:REG.zar.color;}
 function sideFill(s){return s==='contested'?'url(#pat-contested)':'var('+SIDE_VAR[s]+')';}
 function P(id){var n=NODE[id]; return [n.px,n.py];}
 function pt(p){return typeof p==='string'?P(p):p;}
@@ -587,12 +592,16 @@ function buildMap(){
     var r=el('label','row','<input type="checkbox" id="lay-'+t[0]+'" '+(M.layers[t[0]]?'checked':'')+'>'+esc(t[1]));
     r.querySelector('input').addEventListener('change',function(ev){M.layers[t[0]]=ev.target.checked; paintMap(true);}); rail.appendChild(r);
   });
-  rail.appendChild(el('h3','','Who Holds the Land'));
+  // the key follows the era bar: color families under All Eras, holders in an era
+  var fam=el('div'); fam.id='key-fam'; fam.appendChild(el('h3','','Land Colors'));
+  MP.families.forEach(function(x){fam.appendChild(el('div','row nb','<span class="sws">'+x[1].map(function(c){return '<i style="background:'+c+'"></i>';}).join('')+'</span>'+esc(x[0])));});
+  fam.appendChild(el('p','hint','Each part of the land has its own family of colors, and lands that touch get different shades. Pick an era to see who holds each land.')); rail.appendChild(fam);
+  var own=el('div'); own.id='key-own'; own.appendChild(el('h3','','Who Holds the Land'));
   Object.keys(MP.sides).forEach(function(k){
-    var bg=k==='contested'?'repeating-linear-gradient(45deg,var(--contested) 0 3px,transparent 3px 6px)':'var('+SIDE_VAR[k]+')';
-    rail.appendChild(el('div','row','<i class="sw sq" style="background:'+bg+'"></i>'+esc(MP.sides[k])));
+    var c='var('+SIDE_VAR[k]+')', plain=k==='wild'||k==='lost';
+    own.appendChild(el('div','row nb',k==='contested'?'<span class="sws"><i style="width:32px;background:repeating-linear-gradient(45deg,var(--contested) 0 3px,transparent 3px 6px)"></i></span>'+esc(MP.sides[k]):'<span class="sws">'+(plain?[0]:[1,0,2]).map(function(t){return '<i style="'+(plain?'width:32px;':'')+'background:'+toneMix(c,t)+'"></i>';}).join('')+'</span>'+esc(MP.sides[k])));
   });
-  rail.appendChild(el('p','hint','Pick an era to color the land by who holds it. Under “All Eras,” colors only mark regions.'));
+  own.appendChild(el('p','hint','Shades only tell neighboring lands apart.')); rail.appendChild(own);
   rail.appendChild(el('h3','','Markers'));
   rail.appendChild(el('div','hint','<svg width="150" height="62" aria-hidden="true" style="color:var(--ink)"><circle cx="8" cy="9" r="5.5" fill="currentColor"/><text x="20" y="13" font-size="12" fill="currentColor">city</text><path d="M78 3.5L83.5 13.5H72.5Z" fill="currentColor"/><text x="90" y="13" font-size="12" fill="currentColor">hill</text><path d="M3 26L8 34L13 26" fill="none" stroke="currentColor" stroke-width="2"/><text x="20" y="34" font-size="12" fill="currentColor">valley</text><rect x="74" y="25" width="8" height="8" fill="currentColor"/><text x="90" y="34" font-size="12" fill="currentColor">place</text><text x="3" y="55" font-size="12" font-style="italic" fill="currentColor">Land name</text></svg>'));
 
@@ -752,7 +761,7 @@ function buildMap(){
   });
   // region membership for city coloring
   M.gSel=root.append('g').style('pointer-events','none');
-  M.inReg={}; MP.regions.forEach(function(r){r.ids.forEach(function(i){(M.inReg[i]=M.inReg[i]||[]).push(r.id);}); (M.inReg[r.link]=M.inReg[r.link]||[]).push(r.id);});
+  M.byReg={}; MP.regions.forEach(function(r){M.byReg[r.id]=r;}); M.inReg={}; MP.regions.forEach(function(r){r.ids.forEach(function(i){(M.inReg[i]=M.inReg[i]||[]).push(r.id);}); (M.inReg[r.link]=M.inReg[r.link]||[]).push(r.id);});
   rail.appendChild(el('h3','','About This Map')); rail.appendChild(el('p','hint','North is up. Not to scale. Places were placed by hand so that all '+MP.checked+' north, south, east, and west links, stated or implied, hold at once. Where people go from one place to another and the text does not suggest a long trip, the map keeps the two places near each other. The text gives no borders, so regions are soft areas around their places.'));
   rail.appendChild(el('p','hint','In most instances, a city, landmark, or region could be placed in more than one location on the map while still remaining consistent with the Book of Mormon’s text. Accordingly, this map does not imply factual accuracy or certainty, but rather places each named location exactly once so as to present a plausible representation of the various locations. For places that are named in the Book of Mormon without any relational clues whatsoever, the map does not show any placement.'));
   var unp=D.nodes.filter(function(n){return n.px==null;}).sort(function(a,b){return plKey(a.label)<plKey(b.label)?-1:1;});
@@ -874,11 +883,11 @@ function paintMap(anim){
   M.regSel.each(function(r){
     var g=d3.select(this), side=E?E.control[r.id]:null;
     var vis=!E||!!side||show.has(r.link)||r.ids.some(function(i){return show.has(i);});
-    var col=E?(side?sideFill(side):'var(--muted)'):REG[NODE[r.link].region].color;
+    var col=E?(side?landFill(r,side):'var(--muted)'):r.color;
     var match=!q||(r.label+' '+NODE[r.link].label).toLowerCase().indexOf(q)>=0;
     if(r.alt){var key=E&&r.alt[E.id]?E.id:'',d=M.blob(key?{pts:r.alt[key],pad:r.pad}:r); if(g.attr('data-shape')!==key){g.attr('data-shape',key); g.selectAll('path').each(function(){if(this.getAttribute('d')) T(d3.select(this)).attr('d',d);});}}
     var p=g.select('.rfill').style('fill',col);
-    T(p).style('fill-opacity',E?(side?(side==='contested'?.85:.42):.08):.3);
+    T(p).style('fill-opacity',E?(side?(side==='contested'?.85:.5):.08):(r.id==='r_nephi_land'?.38:.52));
     T(g).style('opacity',(vis?1:.18)*(match?1:.25)).style('stroke-width',null);
     g.select('.rline').style('stroke',M.sel===r.link?'var(--accent)':'none').style('stroke-width',2.6);
   });
@@ -891,7 +900,7 @@ function paintMap(anim){
     g.style('display',(onLayer&&(n.px>=0||insetOn))?null:'none');
     T(g).style('opacity',(vis?1:.38)*(match?1:.22));
     var side=null; if(E){(M.inReg[n.id]||[]).forEach(function(rid){if(E.control[rid]&&!side) side=E.control[rid];});}
-    var fill=E?(side?'var('+SIDE_VAR[side]+')':'var(--ink)'):REG[n.region].color;
+    var fill=E?(side?'var('+SIDE_VAR[side]+')':'var(--ink)'):dotFill(n);
     g.select('.sym').style('fill',n.mark==='valley'?'none':fill).style('stroke',n.mark==='valley'?fill:(M.sel===n.id?'var(--ink)':'var(--land)')).style('stroke-width',n.mark==='valley'?2.2:(M.sel===n.id?3:1.6));
     g.select('.lostx').style('display',lost.has(n.id)?null:'none');
   });
@@ -903,6 +912,7 @@ function paintMap(anim){
   }
   M.svg.selectAll('.wl').each(function(){var s=d3.select(this), id=this.getAttribute('data-id'); s.style('display',(NODE[id].px>=0||insetOn)&&L.labels?null:'none'); T(s).style('opacity',(!E||show.has(id))?1:.2);});
   layoutLabels(); if(anim) setTimeout(layoutLabels,700);
+  document.getElementById('key-fam').hidden=!!E; document.getElementById('key-own').hidden=!E;
   // journeys
   M.gJ.selectAll('*').remove();
   M.gJ.style('display',L.journeys?null:'none');

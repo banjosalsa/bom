@@ -237,7 +237,40 @@ for r in MD.REGIONS:
             assert m in MD.POS, m; pts.append(list(MD.POS[m]))
     assert r['link'] in nodes, r['link']
     alt = {e: [list(MD.POS[m]) if isinstance(m, str) else list(m) for m in ms] for e, ms in r.get('era_members', {}).items()}
-    regions_out.append(dict(id=r['id'], label=r['label'], link=r['link'], pts=pts, ids=[m for m in r['members'] if isinstance(m, str)], pad=r['pad'], wild=r.get('wild', False), lxy=r.get('lxy'), alt=alt or None))
+    regions_out.append(dict(id=r['id'], label=r['label'], link=r['link'], pts=pts, ids=[m for m in r['members'] if isinstance(m, str)], pad=r['pad'], wild=r.get('wild', False), lxy=r.get('lxy'), alt=alt or None,
+                            color=MD.WILD_COLOR if r.get('wild') else MD.LAND_COLOR[r['id']][0], tone=0 if r.get('wild') else MD.LAND_COLOR[r['id']][1]))
+def hull(p):
+    p = sorted(set(map(tuple, p)))
+    if len(p) < 3: return p
+    def half(q):
+        o = []
+        for c in q:
+            while len(o) > 1 and (o[-1][0]-o[-2][0])*(c[1]-o[-2][1]) - (o[-1][1]-o[-2][1])*(c[0]-o[-2][0]) <= 0: o.pop()
+            o.append(c)
+        return o[:-1]
+    return half(p) + half(p[::-1])
+def gap(a, b):
+    # distance between two drawn lands: 0 when they overlap
+    A, B = hull(a['pts']), hull(b['pts'])
+    if (len(B) > 2 and any(inside(p, B) for p in A)) or (len(A) > 2 and any(inside(p, A) for p in B)): return 0
+    def d(p, q, r):
+        L = (r[0]-q[0])**2 + (r[1]-q[1])**2; t = 0 if not L else max(0, min(1, ((p[0]-q[0])*(r[0]-q[0]) + (p[1]-q[1])*(r[1]-q[1]))/L))
+        return ((p[0]-q[0]-t*(r[0]-q[0]))**2 + (p[1]-q[1]-t*(r[1]-q[1]))**2)**.5
+    m = min([d(p, B[i-1], B[i]) for p in A for i in range(len(B))] + [d(p, A[i-1], A[i]) for p in B for i in range(len(A))])
+    return max(0, m - a['pad'] - b['pad'])
+def lab(h):
+    c = [int(h[i:i+2], 16)/255 for i in (1, 3, 5)]; c = [x/12.92 if x <= .04045 else ((x+.055)/1.055)**2.4 for x in c]
+    X, Y, Z = (.4124*c[0]+.3576*c[1]+.1805*c[2])/.9505, .2126*c[0]+.7152*c[1]+.0722*c[2], (.0193*c[0]+.1192*c[1]+.9505*c[2])/1.089
+    f = [t**(1/3) if t > .008856 else 7.787*t+16/116 for t in (X, Y, Z)]
+    return 116*f[1]-16, 500*(f[0]-f[1]), 200*(f[1]-f[2])
+same_color, touching = [], 0
+for i, a in enumerate(regions_out):
+    for b in regions_out[i+1:]:
+        if a['wild'] or b['wild'] or gap(a, b) > 14: continue
+        touching += 1
+        de = sum((x-y)**2 for x, y in zip(lab(a['color']), lab(b['color'])))**.5
+        if de < 25 or a['tone'] == b['tone']: same_color.append((a['id'], b['id'], round(de), a['tone'], b['tone']))
+print("map: touching lands", touching, "| too alike", same_color)
 eras_out = []
 era_refs = set()
 for e in MD.ERAS:
@@ -256,7 +289,7 @@ mark_of = {i: k for k, v in MD.MARK.items() for i in v}
 for n in nodes:
     if n in MD.POS: nodes[n]['px'], nodes[n]['py'] = MD.POS[n]
     nodes[n]['mark'] = mark_of.get(n, 'place')
-MAP = dict(violations=len(mviol), checked=sum(1 for a, rel, b, *_ in g.RELS if rel in DIR_REL and a in MD.POS and b in MD.POS), coast=MD.COAST, neck_y=MD.NECK_Y, sidon=MD.SIDON, strip=MD.STRIP, lines=MD.LINES, regions=regions_out, eras=eras_out, sides=MD.SIDES)
+MAP = dict(violations=len(mviol), checked=sum(1 for a, rel, b, *_ in g.RELS if rel in DIR_REL and a in MD.POS and b in MD.POS), coast=MD.COAST, neck_y=MD.NECK_Y, sidon=MD.SIDON, strip=MD.STRIP, lines=MD.LINES, regions=regions_out, eras=eras_out, sides=MD.SIDES, families=MD.FAMILIES)
 TESTS_PATH = 'scripts/geo_tests.py'
 spec2 = importlib.util.spec_from_file_location('t', TESTS_PATH); t = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(t)
 tests = t.build_tests(dict(ns_chain=ns_chain, ew_chain=ew_chain, cyc=cyc, nns=len(ns_all), new=len(ew_all), viol=(len(viol_ns), len(viol_ew)), n_ns_c=len(NSc), n_ew_c=len(EWc),
@@ -280,7 +313,7 @@ print(stats)
 print("tests:", [(x['id'], x['verdict']) for x in tests])
 # Stop with an error when a check fails, so that a broken build is never published by accident.
 problems = dict(missing_refs=missing, bad_refs=bad, era_refs=[r for r in era_refs if r not in VT], loops=[k for k, v in cyc.items() if v],
-                map_directions=mviol, places_off_land=outside, places_without_position=missing_pos)
+                map_directions=mviol, places_off_land=outside, places_without_position=missing_pos, neighbors_too_alike=same_color)
 problems = {k: v for k, v in problems.items() if v}
 if problems:
     print('BUILD CHECKS FAILED:', problems); sys.exit(1)

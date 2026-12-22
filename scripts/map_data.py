@@ -112,7 +112,7 @@ REGIONS = [
  dict(id='r_antionum', label='Antionum', link='antionum', members=['antionum',(840,862),(765,826)], pad=28,
       era_members={'alma': ['antionum', (765, 826), (840, 862), (826, 900), (775, 906)]}),
  dict(id='r_sw', label='South-west frontier', link='judea', members=['judea','antiparah','cumeni','zeezrom'], pad=26),
- dict(id='r_nephi_land', label='Land of Nephi (Lamanite kingdom)', link='nephi', members=[(180,1000),(400,985),(600,980),(840,985),(820,1100),(560,1130),(260,1110)], pad=14, lxy=(742,1006)),
+ dict(id='r_nephi_land', label='Land of Nephi', link='nephi', members=[(180,1000),(400,985),(600,980),(840,985),(820,1100),(560,1130),(260,1110)], pad=14, lxy=(742,1006)),
  dict(id='r_lehinephi', label='Lehi-Nephi & Shilom', link='nephi', members=['nephi','shilom','hill_shilom'], pad=24),
  dict(id='r_shemlon', label='Shemlon', link='shemlon', members=['shemlon'], pad=22),
  dict(id='r_mormon', label='Mormon', link='mormon', members=['mormon'], pad=20),
@@ -129,6 +129,22 @@ REGIONS = [
  dict(id='r_akish', label='Wilderness of Akish', link='akish', members=['akish',(322,386),(368,400)], pad=22, wild=True),
  dict(id='r_cumorah', label='Land of Cumorah', link='cumorah', members=['cumorah','ogath',(600,320)], pad=24),
 ]
+
+# Land colors: (color under All Eras, shade in the era views). One color family for each overarching region:
+# golds for the land northward, greens and blues for the Nephite lands southward, rusts for the land of Nephi.
+# Wilderness is always the same sage with trees. The shade (0 plain, 1 lighter, 2 darker) keeps neighbors apart when one
+# people holds both. analyze.py stops if two lands that touch share a color or a shade.
+WILD_COLOR = '#7d8f6a'
+LAND_COLOR = {
+ 'r_desolation': ('#d3921c', 0), 'r_moron': ('#7d4f1c', 2), 'r_antum': ('#d8bb45', 1), 'r_cumorah': ('#94701f', 2), 'r_corihor': ('#d3921c', 1),
+ 'r_bountiful': ('#1f8593', 2), 'r_jershon': ('#7fa9dd', 0), 'r_antionum': ('#24588f', 2),
+ 'r_zar': ('#44a06a', 0), 'r_gideon': ('#1c6b54', 2), 'r_melek': ('#8bb04a', 1), 'r_ammonihah': ('#1c6b54', 2), 'r_noah': ('#a4c25a', 1),
+ 'r_sidom': ('#1c6b54', 2), 'r_manti': ('#1c6b54', 2), 'r_sw': ('#a3aa45', 1), 'r_joshua': ('#44a06a', 0), 'r_david': ('#a4c25a', 1),
+ 'r_nephi_land': ('#dba06c', 1), 'r_lehinephi': ('#b0451c', 2), 'r_shemlon': ('#7f4b33', 0), 'r_mormon': ('#7f4b33', 0), 'r_helam': ('#b0451c', 2),
+ 'r_amulon': ('#7f4b33', 0), 'r_ishmael': ('#b0451c', 2), 'r_middoni': ('#7f4b33', 0), 'r_first': ('#b0451c', 0),
+}
+FAMILIES = [('Land northward', ['#d8bb45', '#d3921c', '#7d4f1c']), ('Nephite lands southward', ['#a4c25a', '#44a06a', '#1f8593', '#24588f']),
+            ('Land of Nephi', ['#dba06c', '#b0451c', '#7f4b33']), ('Wilderness', [WILD_COLOR])]
 
 SIDES = {'nephite':'Nephite', 'lamanite':'Lamanite', 'jaredite':'Jaredite', 'mulekite':'People of Zarahemla',
          'contested':'Changing Hands', 'wild':'Wilderness / Unsettled', 'lost':'Destroyed or Abandoned'}
