@@ -218,7 +218,7 @@ a.plp{color:inherit;text-decoration:underline dotted;text-underline-offset:2px}
   <section class="view" id="v-home"><div class="pad"><div class="wrap home" id="home-body"></div></div></section>
   <section class="view" id="v-graph">
     <aside class="rail" id="rail-graph"></aside>
-    <div class="canvas"><div class="maphint">The layout positions places to show links, not real locations.</div><svg id="svg-graph" role="img" aria-label="Diagram of places and their stated links"></svg><div class="zbtns"><button type="button" id="gz-in" aria-label="Zoom in">+</button><button type="button" id="gz-out" aria-label="Zoom out">−</button><button type="button" id="gz-fit">Fit All</button></div>
+    <div class="canvas"><div class="maphint">The layout positions places to show links, not real locations.</div><svg id="svg-graph" role="img" aria-label="Diagram of places and their links"></svg><div class="zbtns"><button type="button" id="gz-in" aria-label="Zoom in">+</button><button type="button" id="gz-out" aria-label="Zoom out">−</button><button type="button" id="gz-fit">Fit All</button></div>
       <div class="legend" id="legend-graph"></div></div>
     <aside class="evid" id="evid-graph"><p class="hint">Click a place to see every link and verse that involves it. Click a link to see its verses. Drag places to rearrange; scroll to zoom.</p></aside>
   </section>
@@ -480,7 +480,7 @@ function buildMap(){
     fh.querySelectorAll('.plk').forEach(function(b){b.addEventListener('click',function(){openAll(b.dataset.id);});});
   }
   rail.appendChild(el('h3','','Layers'));
-  [['regions','Regions'],['water','Rivers, Seas, Strip & Neck'],['places','Cities & Places'],['labels','Labels'],['journeys','Journeys (per Era)'],['arrows','Stated Directions (Arrows)'],['inset','Old World Inset']].forEach(function(t){
+  [['regions','Regions'],['water','Rivers, Seas, Strip & Neck'],['places','Cities & Places'],['labels','Labels'],['journeys','Journeys (per Era)'],['arrows','Direction Links (Arrows)'],['inset','Old World Inset']].forEach(function(t){
     var r=el('label','row','<input type="checkbox" id="lay-'+t[0]+'" '+(M.layers[t[0]]?'checked':'')+'>'+esc(t[1]));
     r.querySelector('input').addEventListener('change',function(ev){M.layers[t[0]]=ev.target.checked; paintMap(true);}); rail.appendChild(r);
   });
@@ -686,7 +686,7 @@ function eraPanel(){
   document.getElementById('tl-title').textContent=E?E.label:'All Eras';
   document.getElementById('tl-when').textContent=E?E.when:'Every place at once';
   if(!E){
-    host.innerHTML='<h2>All Eras</h2><p class="sub">Every place the text locates, shown together.</p><p>Drag the timeline to see the land era by era. Each stop shows only the places named in that part of the book, colors regions by who holds them, and draws the journeys and campaigns, with the verses below.</p><p class="hint">Click any region, city, or feature for its relations and verses. Toggle the stated-direction arrows in the left panel to see exactly what the map rests on.</p>';
+    host.innerHTML='<h2>All Eras</h2><p class="sub">Every place the text locates, shown together.</p><p>Drag the timeline to see the land era by era. Each stop shows only the places named in that part of the book, colors regions by who holds them, and draws the journeys and campaigns, with the verses below.</p><p class="hint">Click any region, city, or feature for its relations and verses. On a larger screen, toggle the direction arrows in the left panel to see exactly what the map rests on.</p>';
     return;
   }
   host.appendChild(el('h2','',esc(E.label)));
