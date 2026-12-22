@@ -237,13 +237,44 @@ def build_tests(ctx):
 
     T.append(dict(
         id='M2', group='Direction', verdict='consistent',
-        title='Around the First City of Nephi: Three Statements Agree',
-        summary="A hill north of Shilom (Mosiah 7:5, 11:13), a Lamanite host “on the south of the land of Shilom” (9:14), and another that “came up upon the north of the land of Shilom” (10:8) all fit one layout.",
+        title='Around the First City of Nephi: The Statements Agree',
+        summary="A hill north of Shilom (Mosiah 7:5, 11:13), a Lamanite host “on the south of the land of Shilom” (9:14), and another that “came up upon the north of the land of Shilom” (10:8) all fit one layout. The trips to and from Zarahemla fit it too: they pass by Shilom.",
         detail=["King Noah's tower near the temple overlooks both Shilom and Shemlon (Mosiah 11:12), and Lamanites appear “within the borders” at Shemlon (Mosiah 19:6).",
-                "The hill north of Shilom is the same hill in Mosiah 7:5, 7:16, and 11:13."],
+                "The hill north of Shilom is the same hill in Mosiah 7:5, 7:16, and 11:13.",
+                "Zarahemla lies north of Nephi, and the trips between them fit that. Ammon's party, coming from Zarahemla, reaches the hill north of Shilom before it goes down into the land of Nephi (Mosiah 7:5-6). Limhi's people, leaving Nephi, go “round about the land of Shilom in the wilderness” and then turn toward Zarahemla (22:11).",
+                "Mosiah 11:13 adds that the hill “had been a resort for the children of Nephi at the time they fled out of the land,” meaning a place they went for safety. The verse does not say which flight it means. The one led by the first Mosiah, which ended in Zarahemla (Omni 1:12-13), fits well."],
         rows=[dict(label='Hill north of Shilom (Ammon pitches his tents there)', v=['MOSIAH 7:5', 'MOSIAH 7:16']),
               dict(label="Noah's tower near the temple overlooks Shilom and Shemlon; a second tower stands on the hill north of Shilom", v=['MOSIAH 11:12', 'MOSIAH 11:13']),
-              dict(label='Lamanite host “on the south of the land of Shilom” and later “upon the north”', v=['MOSIAH 9:14', 'MOSIAH 10:8'])]))
+              dict(label='Lamanite host “on the south of the land of Shilom” and later “upon the north”', v=['MOSIAH 9:14', 'MOSIAH 10:8']),
+              dict(label='Ammon arrives from Zarahemla at the hill north of Shilom, then goes down into Nephi', v=['MOSIAH 7:5', 'MOSIAH 7:6']),
+              dict(label="Limhi's people go around Shilom on the way to Zarahemla", v=['MOSIAH 22:8', 'MOSIAH 22:11']),
+              dict(label='An earlier flight out of the land used the same hill; the first Mosiah leads people from Nephi to Zarahemla', v=['MOSIAH 11:13', 'OMNI 1:12', 'OMNI 1:13'])]))
+
+    T.append(dict(
+        id='D7', group='Direction', verdict='consistent',
+        title='Why the Lamanites Could Reach Ammonihah',
+        summary="Ammonihah lies three days north of Melek, an unlikely first target for armies from the land of Nephi in the south. Separate chapters supply the explanation: wilderness runs along the west of the land, Lamanites live in it, and both attacks on Ammonihah involve that kind of country.",
+        detail=["Alma 8:3 puts Melek “on the west by the borders of the wilderness,” and Alma travels north from there to Ammonihah (8:6). Alma 22:28, in a chapter about something else, says Lamanites lived in tents “on the west of the land of Zarahemla, in the borders by the seashore.”",
+                "The raid of the eleventh year comes in “upon the wilderness side,” and it destroys the city before the Nephites can raise an army large enough to stop it (Alma 16:2-3). In the nineteenth year another army finds the city fortified, retreats “into the wilderness,” and marches from there to the land of Noah (49:12).",
+                "Alma 25:2 tells the first raid from the Lamanite side and says the armies went “into the borders of the land of Zarahemla,” which also puts Ammonihah at the edge of Nephite land.",
+                "The text never says outright that Ammonihah lies in the west or which way the armies came. Both follow from Melek's place by the western wilderness and from the wilderness beside Ammonihah."],
+        rows=[dict(label='Melek lies on the west by the wilderness; Ammonihah is three days north', v=['ALMA 8:3', 'ALMA 8:6']),
+              dict(label='Lamanites live in the wilderness west of the land of Zarahemla', v=['ALMA 22:28']),
+              dict(label='Eleventh year: the raid comes in “upon the wilderness side”', v=['ALMA 16:2', 'ALMA 16:3']),
+              dict(label='The same raid from the Lamanite side', v=['ALMA 25:1', 'ALMA 25:2']),
+              dict(label='Nineteenth year: the army turns back into the wilderness and marches to Noah', v=['ALMA 49:1', 'ALMA 49:12'])]))
+
+    T.append(dict(
+        id='X10', group='Cross-reference', verdict='consistent',
+        title='One View from Nephi, Three Scenes',
+        summary="King Noah builds a tower near the temple, high enough to “overlook the land of Shilom, and also the land of Shemlon.” Eight chapters later he looks toward Shemlon from a tower near the temple and sees a Lamanite army. His son Limhi later spots Lamanite war preparations “from the tower.”",
+        detail=["The first scene only describes a building project (Mosiah 11:12). The second depends on that view: Gideon chases Noah up “the tower which was near the temple,” and Noah saves his own life by pointing to the army in the borders of Shemlon (19:5-8).",
+                "In the third scene the threat again has a tie to Shemlon. Noah's priests carry off Lamanite daughters from a gathering place there (20:1-5), the Lamanites blame Limhi's people, and Limhi sees them prepare for war in time to set an ambush (20:6-9).",
+                "Mosiah 20:8 does not say which tower Limhi used or which land he saw. Noah had also built a tower on the hill north of Shilom (11:13). The tower near the temple fits best, since Limhi's people lived in the city of Nephi (21:1), but the text leaves the point open."],
+        rows=[dict(label='Noah builds the tower, which overlooks Shilom and Shemlon', v=['MOSIAH 11:12']),
+              dict(label='Noah climbs the tower near the temple and sees the army toward Shemlon', v=['MOSIAH 19:5', 'MOSIAH 19:6', 'MOSIAH 19:7', 'MOSIAH 19:8']),
+              dict(label="Noah's priests take Lamanite daughters from Shemlon", v=['MOSIAH 20:1', 'MOSIAH 20:5', 'MOSIAH 20:6']),
+              dict(label='Limhi sees the war preparations from the tower', v=['MOSIAH 20:8', 'MOSIAH 20:9'])]))
     T.insert(5, dict(
         id='N0', group='Distance', verdict='note',
         title='Every Travel-Time Number in the Text',
@@ -342,7 +373,7 @@ def build_tests(ctx):
               dict(label='Mulek is the last city before Bountiful', v=['ALMA 52:2', 'ALMA 52:20', 'ALMA 52:23', 'ALMA 52:27']),
               dict(label='The land of Nephi is the Lamanite land south of the strip', v=['ALMA 22:27', 'ALMA 22:28', 'ALMA 50:8', 'ALMA 54:6'])]))
     order = {'Direction': 0, 'Distance': 1, 'Cross-reference': 2, 'Naming': 3}
-    T.sort(key=lambda t: (order[t['group']], t['id'][0] != t['group'][0], t['id']))
+    T.sort(key=lambda t: (order[t['group']], t['id'][0] != t['group'][0], t['id'][0], int(t['id'][1:])))
     for t in T:
         for r in t.get('rows', []):
             r['label'] = re.sub(r'^“([a-z])', lambda m: '“[' + m.group(1).upper() + ']', r['label'])

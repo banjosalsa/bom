@@ -11,7 +11,7 @@ A study of every direction, distance, and place reference in the Book of Mormon,
 - No direction loops: 30 north-south and 23 east-west links fit together, and the hand-placed map satisfies all of them.
 - In 84 verses someone travels "up" or "down" to or from a named place. Among them, travel toward the land of Nephi is "up" and travel toward Zarahemla, Jershon, and Desolation is "down," with one local exception (Mosiah 7:6, down from a hill into the land of Nephi).
 - The text gives very few numeric travel times, and only one pair of places gets two different numbers.
-- 25 entries: 18 consistent, 1 minor tension (the width of the neck), 1 open tension (Nephihah), and 5 observations.
+- 27 entries: 20 consistent, 1 minor tension (the width of the neck), 1 open tension (Nephihah), and 5 observations.
   - Tension: Nephihah. Alma 51:25 says Amalickiah would not attack it, 51:26 lists it among cities he took, and Alma 59 has it still Nephite until it falls in the thirtieth year.
   - Minor: the neck's width, a day and a half (Alma 22:32) versus a day (Helaman 4:7), possibly two different lines.
 
