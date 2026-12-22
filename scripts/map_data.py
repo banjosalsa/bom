@@ -48,11 +48,36 @@ POS = {
  # ---------- places found by the full reading ----------
  'river_laman': (-250, 210), 'inheritance': (-165, 125), 'tower': (-275, 725), 'shelem': (-95, 605), 'nehor': (395, 372), 'ephraim': (368, 350), 'lib_city': (468, 475), 'lib_shore': (375, 430), 'zeniff_camp': (540, 1012), 'back_pass': (584, 1068), 'sebus': (724, 1124), 'ani_anti': (474, 1082), 'midian': (735, 1072), 'melek_wild': (280, 812), 'valley_w': (456, 866), 'valley_e': (524, 904), 'manti_wild': (388, 932), 'plains_mb': (787, 594), 'mulek_wild': (790, 614), 'plains_nephihah': (735, 915), 'city_beyond': (140, 935), 'sea_north': (600, 14), 'sea_south': (520, 1192),
  'heth': (482, 390), 'hill_manti': (420, 752), 'onidah': (540, 1102), 'antipas': (556, 1134), 'antipas_v': (528, 1144),
+ # region known, exact spot unknown (see APPROX)
+ 'lemuel_c': (640, 1002), 'shimnilom': (700, 1026), 'gilgal_v': (446, 360), 'heshlon': (500, 366),
  'hill_onidah': (790, 868), 'garden_nephi': (476, 743),
 }
 
 # Places the text names but does not tie to any place on the map. The map does not draw them.
-UNPLACED = ['sherrizah', 'moriantum', 'zerin', 'gilgal_v', 'heshlon', 'lemuel_c', 'shimnilom', 'moronihah_c', 'gilgal_c', 'onihah', 'mocum', 'gadiandi', 'gadiomnah', 'jacob_c', 'gimgimno', 'laman_c', 'josh', 'gad', 'kishkumen_c']
+UNPLACED = ['sherrizah', 'moriantum', 'zerin', 'moronihah_c', 'gilgal_c', 'onihah', 'mocum', 'gadiandi', 'gadiomnah', 'jacob_c', 'gimgimno', 'laman_c', 'josh', 'gad', 'kishkumen_c']
+
+# Places drawn with a hollow marker: the text gives the region, but the spot within it is a guess.
+APPROX = ['lemuel_c', 'shimnilom', 'gilgal_v', 'heshlon']
+# What the text suggests about where each of these places lies: (strength, explanation, verses).
+# region = the text gives the region; likely = a good clue, not a statement; weak = a hint only; none = no clue.
+_BY_KIND = 'The list in 3 Nephi 9 groups the cities by how they were destroyed, not by where they were, and no other verse names this city.'
+CLUES = {
+ 'lemuel_c': ('region', 'In the land of Nephi, probably near Shilom and Shemlon. Alma 23:12 names it right after those two lands, which lie close to the city of Nephi, in a list of the Lamanites who were converted. The Amalekites and Amulonites “in that part of the land” where they lived were not converted, so the city is probably not near Jerusalem or Amulon.', ['ALMA 23:11', 'ALMA 23:12', 'ALMA 23:14', 'ALMA 24:1']),
+ 'shimnilom': ('region', 'In the land of Nephi, probably near Shilom and Shemlon. Alma 23:12 names it with those two lands and the city of Lemuel, in a list of the Lamanites who were converted. The Amalekites and Amulonites “in that part of the land” where they lived were not converted, so the city is probably not near Jerusalem or Amulon.', ['ALMA 23:11', 'ALMA 23:12', 'ALMA 23:14', 'ALMA 24:1']),
+ 'gilgal_v': ('region', 'In the land northward, where the Jaredites lived; they kept the land southward “for a wilderness, to get game.” The plains of Heshlon are within a pursuit of it. When the same war starts again two years later, the fighting reaches the wilderness of Akish and the land of Moron, which suggests, but does not state, that the valley is in that area.', ['ETHER 10:21', 'ETHER 13:27', 'ETHER 13:28', 'ETHER 13:29', 'ETHER 14:3', 'ETHER 14:6']),
+ 'heshlon': ('region', 'In the land northward, where the Jaredites lived; they kept the land southward “for a wilderness, to get game.” The valley of Gilgal is within a pursuit of it. When the same war starts again two years later, the fighting reaches the wilderness of Akish and the land of Moron, which suggests, but does not state, that the plains are in that area.', ['ETHER 10:21', 'ETHER 13:28', 'ETHER 13:29', 'ETHER 14:3', 'ETHER 14:6']),
+ 'moronihah_c': ('likely', 'Probably in the land southward. 3 Nephi 8 describes the ruin of Zarahemla, Moroni, and Moronihah, then sums up with “a great and terrible destruction in the land southward” before it turns to the land northward. That covers half of the map, which is too wide for a marker.', ['3 NEPHI 8:8', '3 NEPHI 8:9', '3 NEPHI 8:10', '3 NEPHI 8:11', '3 NEPHI 8:12']),
+ 'sherrizah': ('weak', 'Possibly in the land northward. Mormon names it in a letter from his last wars, when he has sacred records to hand over to Moroni, and after year 350 the Nephites held only the land northward. The letter has no date, so this is only a hint. Lamanite armies stand between Sherrizah and Mormon.', ['MORONI 9:7', 'MORONI 9:16', 'MORONI 9:17', 'MORONI 9:24', 'MORMON 2:29']),
+ 'moriantum': ('weak', 'Possibly in the land northward. Mormon names it in a letter from his last wars, when he has sacred records to hand over to Moroni, and after year 350 the Nephites held only the land northward. The letter has no date, so this is only a hint.', ['MORONI 9:9', 'MORONI 9:24', 'MORMON 2:29']),
+ 'onihah': ('weak', 'Waters come up in place of Onihah, Mocum, and Jerusalem. That may mean low ground or a shared area, and if this Jerusalem is the Lamanite city, the area would be the land of Nephi. The verse groups the cities by how they were destroyed, so this is only a hint.', ['3 NEPHI 9:7', 'ALMA 21:1', 'ALMA 21:2']),
+ 'mocum': ('weak', 'Waters come up in place of Onihah, Mocum, and Jerusalem. That may mean low ground or a shared area, and if this Jerusalem is the Lamanite city, the area would be the land of Nephi. The verse groups the cities by how they were destroyed, so this is only a hint.', ['3 NEPHI 9:7', 'ALMA 21:1', 'ALMA 21:2']),
+ 'laman_c': ('weak', 'Only its name offers a hint. The Nephites named a city “after the name of him who first possessed them,” and a city named Laman sounds Lamanite, but no verse says who founded it or where.', ['3 NEPHI 9:10', 'ALMA 8:7']),
+ 'gilgal_c': ('none', _BY_KIND + ' The valley of Gilgal in Ether is a Jaredite place, and nothing ties the two together.', ['3 NEPHI 9:6']),
+ 'gadiandi': ('none', _BY_KIND, ['3 NEPHI 9:8']), 'gadiomnah': ('none', _BY_KIND, ['3 NEPHI 9:8']), 'gimgimno': ('none', _BY_KIND, ['3 NEPHI 9:8']),
+ 'jacob_c': ('none', _BY_KIND + ' King Jacob’s people lived in a different city, Jacobugath.', ['3 NEPHI 9:8', '3 NEPHI 9:9']),
+ 'josh': ('none', _BY_KIND, ['3 NEPHI 9:10']), 'gad': ('none', _BY_KIND, ['3 NEPHI 9:10']), 'kishkumen_c': ('none', _BY_KIND, ['3 NEPHI 9:10']),
+ 'zerin': ('none', 'One verse names this mountain, which the brother of Jared told to move. It does not say whether that happened before or after the Jaredites crossed the ocean.', ['ETHER 12:30']),
+}
 
 # How each place is drawn.  city = ball; land = region only (no ball); hill, valley, place = small marker;
 # water = sea/lake/river label; feature = strip/neck/wilderness label; macro = land northward/southward label.

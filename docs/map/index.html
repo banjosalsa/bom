@@ -80,13 +80,13 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 .chip{display:inline-block;font:500 11.5px var(--font-mono);border:1px solid var(--line);border-radius:12px;padding:1px 8px;margin:2px 3px 0 0;background:var(--bg);color:var(--ink);cursor:pointer}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);position:absolute;left:12px;bottom:10px;background:color-mix(in srgb,var(--panel) 90%,transparent);padding:6px 10px;border-radius:6px;border:1px solid var(--line)}
-.glance{margin:0 0 4px;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13.5px;line-height:1.45}
+.glance{margin:12px 0 4px;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13.5px;line-height:1.45}
 .glance dt{color:var(--muted);font-size:12.5px;padding-top:1px}.glance dd{margin:0}
 .glance .imp,.vr .imp{font-style:italic}
 .panh{margin:16px 0 2px;font:600 14px var(--font-body);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .panh button,.morev{background:none;border:0;padding:0;font:500 12.5px var(--font-body);color:var(--accent);cursor:pointer}
 .morev{display:block;margin:10px 0 4px;font-size:13.5px}
-.vr{border-top:1px solid var(--line)}
+.vr{border-top:1px solid var(--line)}.cluet{margin:4px 0 8px;font-size:13.5px;line-height:1.5}.psum .cluet{max-width:78ch}
 .vr>summary,.card .vr>summary{color:var(--ink);font-weight:400}.panh,.card .panh{font-size:14px}
 .vr>summary{list-style:none;cursor:pointer;padding:8px 18px 8px 0;position:relative}
 .vr>summary::-webkit-details-marker{display:none}
@@ -398,14 +398,25 @@ function verseList(links,me,host){
   if(n<=3) all.forEach(function(d){d.open=true;});
   return box.refs;
 }
+// For a place the text barely locates: what it does suggest, and how strong the hint is.
+var CLUE={region:['Region Known','Where It Lies'],likely:['Likely','Where It Might Lie'],weak:['Weak Hint','Where It Might Lie'],none:['No Clue','Where It Might Lie']};
+function clueBlock(id,host){
+  var c=NODE[id].clue, seen={}; if(!c) return []; var k=CLUE[c.s];
+  linksOf(id).forEach(function(e){e.v.forEach(function(v){seen[v]=1;});}); var vs=c.v.filter(function(r){return !seen[r];}); // verses under the links below are not repeated here
+  host.appendChild(el('h3','panh','<span>'+k[1]+' <span class="tag'+(c.s==='region'?'':c.s==='likely'?'':' inf')+'">'+k[0]+'</span></span>'));
+  host.appendChild(el('p','cluet',esc(c.t)+(NODE[id].approx?' The hollow marker on the map shows the region, not the exact spot.':'')));
+  vs.forEach(function(r){var d=el('details','vr'); d.innerHTML='<summary><b>'+esc(refCase(r))+'</b></summary>'; d.addEventListener('toggle',function(){if(!d.open||d._done) return; d._done=1; d.insertAdjacentHTML('beforeend','<div class="txt">'+esc(D.verses[r]||'')+' '+vlink(r,'<small>Open on ChurchofJesusChrist.org</small>')+'</div>');}); host.appendChild(d);});
+  return vs;
+}
 function nodeEvidence(id, host, go){
   var n=NODE[id], rels=linksOf(id); host.innerHTML='';
   host.appendChild(el('h2','',esc(n.label)));
   host.appendChild(el('div','sub','<span class="sw" style="display:inline-block;background:'+dotFill(n)+';vertical-align:-1px"></span> '+esc(REG[n.region].name)+' · '+esc(KIND[n.kind]||n.kind)));
+  var cv=clueBlock(id,host);
   if(rels.length){host.appendChild(glance(id,go)); if(rels.some(function(e){return e.st==='inferred';})) host.appendChild(el('p','hint','The story implies the places in <i>italics</i>; the text states the rest outright.'));}
   else host.appendChild(el('p','hint','The text does not link this place to any other.'));
   var shown=verseList(rels,id,host);
-  var rest=(D.index[id]||[]).filter(function(p){return shown.indexOf(p[0])<0;});
+  var rest=(D.index[id]||[]).filter(function(p){return shown.indexOf(p[0])<0&&cv.indexOf(p[0])<0;});
   if(rest.length){
     var h=el('details','vr'); h.innerHTML='<summary><b style="font-family:var(--font-body)">'+rest.length+(rest.length===1?' more verse places it or takes':' more verses place it or take')+' someone there</b></summary>';
     h.addEventListener('toggle',function(){if(!h.open||h._done) return; h._done=1; rest.forEach(function(p){h.insertAdjacentHTML('beforeend','<div class="v"><b>'+vlink(p[0],esc(refCase(p[0])))+'</b><span>'+esc(D.verses[p[0]]||'')+'</span></div>');});});
@@ -603,7 +614,7 @@ function buildMap(){
   });
   own.appendChild(el('p','hint','Shades only tell neighboring lands apart.')); rail.appendChild(own);
   rail.appendChild(el('h3','','Markers'));
-  rail.appendChild(el('div','hint','<svg width="150" height="62" aria-hidden="true" style="color:var(--ink)"><circle cx="8" cy="9" r="5.5" fill="currentColor"/><text x="20" y="13" font-size="12" fill="currentColor">city</text><path d="M78 3.5L83.5 13.5H72.5Z" fill="currentColor"/><text x="90" y="13" font-size="12" fill="currentColor">hill</text><path d="M3 26L8 34L13 26" fill="none" stroke="currentColor" stroke-width="2"/><text x="20" y="34" font-size="12" fill="currentColor">valley</text><rect x="74" y="25" width="8" height="8" fill="currentColor"/><text x="90" y="34" font-size="12" fill="currentColor">place</text><text x="3" y="55" font-size="12" font-style="italic" fill="currentColor">Land name</text></svg>'));
+  rail.appendChild(el('div','hint','<svg width="190" height="84" aria-hidden="true" style="color:var(--ink)"><circle cx="8" cy="9" r="5.5" fill="currentColor"/><text x="20" y="13" font-size="12" fill="currentColor">city</text><path d="M78 3.5L83.5 13.5H72.5Z" fill="currentColor"/><text x="90" y="13" font-size="12" fill="currentColor">hill</text><path d="M3 26L8 34L13 26" fill="none" stroke="currentColor" stroke-width="2"/><text x="20" y="34" font-size="12" fill="currentColor">valley</text><rect x="74" y="25" width="8" height="8" fill="currentColor"/><text x="90" y="34" font-size="12" fill="currentColor">place</text><text x="3" y="55" font-size="12" font-style="italic" fill="currentColor">Land name</text><circle cx="8" cy="73" r="5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/><text x="20" y="77" font-size="12" fill="currentColor">region known, spot is a guess</text></svg>'));
 
   var svg=d3.select('#svg-map'); M.svg=svg;
   svg.attr('viewBox','0 -40 1000 1250').attr('preserveAspectRatio','xMidYMid meet');
@@ -902,6 +913,7 @@ function paintMap(anim){
     var side=null; if(E){(M.inReg[n.id]||[]).forEach(function(rid){if(E.control[rid]&&!side) side=E.control[rid];});}
     var fill=E?(side?'var('+SIDE_VAR[side]+')':'var(--ink)'):dotFill(n);
     g.select('.sym').style('fill',n.mark==='valley'?'none':fill).style('stroke',n.mark==='valley'?fill:(M.sel===n.id?'var(--ink)':'var(--land)')).style('stroke-width',n.mark==='valley'?2.2:(M.sel===n.id?3:1.6));
+    if(n.approx) g.select('.sym').style('fill',n.mark==='valley'?'none':'var(--land)').style('stroke',fill).style('stroke-width',2).style('stroke-dasharray','3 2');
     g.select('.lostx').style('display',lost.has(n.id)?null:'none');
   });
   M.gSel.selectAll('*').remove();
@@ -963,7 +975,7 @@ function buildAll(){
       rels.forEach(function(e){e.v.forEach(function(r){if(!has[r]) more[r]=1;});});
       return {n:n,named:nm,more:Object.keys(more).sort(byOrd),rels:rels,eras:eras[n.id]||[],toks:(NM&&NM.places[n.id])||[],key:plKey(n.label)};
     }).sort(function(a,b){return a.key<b.key?-1:a.key>b.key?1:0;});
-    host.innerHTML='<h2>All Locations</h2><p class="hint">All '+AL.P.length+' places in the Book of Mormon. Pick one for a summary, what each verse says about it, and every verse that names it. The list includes places the text names but never locates, such as most of the cities destroyed in 3 Nephi 9, which the map leaves out.</p>'+
+    host.innerHTML='<h2>All Locations</h2><p class="hint">All '+AL.P.length+' places in the Book of Mormon. Pick one for a summary, what each verse says about it, and every verse that names it. The list includes '+AL.P.filter(function(p){return p.n.px==null;}).length+' places the map leaves out, such as most of the cities destroyed in 3 Nephi 9, with any hint the text gives about each one.</p>'+
       '<div class="card lpick"><input type="search" id="all-q" placeholder="Find a place, such as Manti" aria-label="Find a place"><div class="seg" id="all-sort"><button type="button" data-s="az" aria-pressed="true">A to Z</button><button type="button" data-s="reg" aria-pressed="false">By Region</button></div><div class="seg" id="all-era" style="margin-top:8px"><button data-e="all" aria-pressed="true">All Eras</button>'+D.map.eras.map(function(E){return '<button data-e="'+E.id+'" aria-pressed="false">'+esc(E.label)+'</button>';}).join('')+'</div></div><div id="all-list" class="card ilist"></div>';
     document.querySelectorAll('#all-sort button').forEach(function(b){b.addEventListener('click',function(){AL.sort=b.dataset.s; document.querySelectorAll('#all-sort button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));}); drawAll();});});
     document.getElementById('all-q').addEventListener('input',drawAll);
@@ -1000,12 +1012,13 @@ function refChips(refs){var by={},order=[];
   refs.forEach(function(r){var b=r.replace(/ \d+:\d+(-\d+)?$/,''); if(!by[b]){by[b]=[];order.push(b);} by[b].push(r);});
   return order.map(function(b){return '<div class="ibk"><span class="ibn">'+esc(refCase(b+' 1:1').replace(/ 1:1$/,''))+'</span>'+by[b].map(function(r){return '<button class="ir" data-r="'+r+'">'+r.match(/\d+:\d+(-\d+)?$/)[0]+'</button>';}).join('')+'</div>';}).join('');}
 function fillPlace(body,id){
-  var p=AL.P.filter(function(x){return x.n.id===id;})[0], onMap=NODE[id].px!=null, h='<div class="iact">'+(onMap?'<button type="button" class="chip" data-act="map">Show on the Map</button>':'<span class="hint" style="margin:0">Not on the map: the text does not tie it to any place the map shows.</span>')+'</div><div class="psum"></div>';
+  var p=AL.P.filter(function(x){return x.n.id===id;})[0], onMap=NODE[id].px!=null, h='<div class="iact">'+(onMap?'<button type="button" class="chip" data-act="map">Show on the Map</button>':'<span class="hint" style="margin:0">Not on the map</span>')+'</div><div class="psum"></div>';
   if(p.named.length) h+='<div class="igrp"><h4>Named in '+plural(p.named.length,'Verse')+'</h4>'+refChips(p.named)+'</div>';
   if(p.more.length) h+='<div class="igrp"><h4>'+plural(p.more.length,'Related Verse')+'</h4><p class="ifnote">These verses point to it without its name (“the city,” “thither,” “the sea west”), or help show where it is.</p>'+refChips(p.more)+'</div>';
   if(!p.named.length&&!p.more.length&&!p.rels.length) h+='<p class="hint">The text gives no verses for this place on its own.</p>';
   body.innerHTML=h;
   var mb=body.querySelector('[data-act="map"]'); if(mb) mb.addEventListener('click',function(){window.goPlace(id);});
+  clueBlock(id,body.querySelector('.psum'));
   if(p.rels.length){var ps=body.querySelector('.psum'); ps.appendChild(glance(id,openAll)); if(p.rels.some(function(e){return e.st==='inferred';})) ps.appendChild(el('p','hint','The story implies the places in <i>italics</i>; the text states the rest outright.')); verseList(p.rels,id,ps);}
   body.addEventListener('click',function(ev){
         var b=ev.target.closest('.ir'); if(!b) return;

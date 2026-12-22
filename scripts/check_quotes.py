@@ -26,6 +26,8 @@ for pre, tests in (('G', g['tests']), ('', c['tests'])):
         for s in [t['title'], t['summary']] + t.get('detail', []) + t.get('calc', []): items.append(('test ' + pre + t['id'], s, None))
         for r in t['rows']: items.append(('row in ' + pre + t['id'], r['label'], r['v']))
 for e in g['edges']: items.append((f"link {e['a']} {e['rel']} {e['b']}", e['note'], e['v']))
+for n_ in g['nodes']:
+    if n_.get('clue'): items.append(('clue ' + n_['id'], n_['clue']['t'], n_['clue']['v']))
 for e in g['map']['eras']:
     for n in e['notes']: items.append(('map era ' + e['id'], n['t'], None))
 for e in c['timeline']: items += [('event ' + e['label'], e['label'], None), ('event ' + e['label'], e['note'], None)]

@@ -272,7 +272,8 @@ for i, a in enumerate(regions_out):
         if de < 25 or a['tone'] == b['tone']: same_color.append((a['id'], b['id'], round(de), a['tone'], b['tone']))
 print("map: touching lands", touching, "| too alike", same_color)
 eras_out = []
-era_refs = set()
+era_refs = {r for c in MD.CLUES.values() for r in c[2]}
+no_clue = [n for n in MD.UNPLACED + MD.APPROX if n not in MD.CLUES]
 for e in MD.ERAS:
     for i in e['show']: assert i in nodes, i
     rids = {r['id'] for r in MD.REGIONS} | {'M_north', 'M_south'}
@@ -289,6 +290,8 @@ mark_of = {i: k for k, v in MD.MARK.items() for i in v}
 for n in nodes:
     if n in MD.POS: nodes[n]['px'], nodes[n]['py'] = MD.POS[n]
     nodes[n]['mark'] = mark_of.get(n, 'place')
+    if n in MD.APPROX: nodes[n]['approx'] = True
+    if n in MD.CLUES: nodes[n]['clue'] = dict(zip(('s', 't', 'v'), MD.CLUES[n]))
 MAP = dict(violations=len(mviol), checked=sum(1 for a, rel, b, *_ in g.RELS if rel in DIR_REL and a in MD.POS and b in MD.POS), coast=MD.COAST, neck_y=MD.NECK_Y, sidon=MD.SIDON, strip=MD.STRIP, lines=MD.LINES, regions=regions_out, eras=eras_out, sides=MD.SIDES, families=MD.FAMILIES)
 TESTS_PATH = 'scripts/geo_tests.py'
 spec2 = importlib.util.spec_from_file_location('t', TESTS_PATH); t = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(t)
@@ -313,7 +316,7 @@ print(stats)
 print("tests:", [(x['id'], x['verdict']) for x in tests])
 # Stop with an error when a check fails, so that a broken build is never published by accident.
 problems = dict(missing_refs=missing, bad_refs=bad, era_refs=[r for r in era_refs if r not in VT], loops=[k for k, v in cyc.items() if v],
-                map_directions=mviol, places_off_land=outside, places_without_position=missing_pos, neighbors_too_alike=same_color)
+                map_directions=mviol, places_off_land=outside, places_without_position=missing_pos, neighbors_too_alike=same_color, places_without_clue_note=no_clue)
 problems = {k: v for k, v in problems.items() if v}
 if problems:
     print('BUILD CHECKS FAILED:', problems); sys.exit(1)
