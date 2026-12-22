@@ -43,7 +43,7 @@ Run from the repo root:
 
 The non-geography half of the site: tests of dates, names, storylines, prophecies, and the original book headings, plus the timelines and every family line the text states, using the same text-only rule.
 
-- 59 entries: 49 consistent, 7 noteworthy (3 differences a closer reading explains, 2 fits within narrow limits, and the long lifespans in 4 Nephi and the small plates), 1 minor tension (Shiblon/Shiblom), and 2 observations. Nephihah and the hill Ramah are covered by the geography tests.
+- 60 entries: 49 consistent, 8 noteworthy (4 differences a closer reading explains, 2 fits within narrow limits, and the long lifespans in 4 Nephi and the small plates), 1 minor tension (Shiblon/Shiblom), and 2 observations. Nephihah and the hill Ramah are covered by the geography tests.
 
 Every entry gets one of five verdicts: Consistent, Noteworthy (agrees, with a wrinkle), Minor Tension, Open Tension, or Observation (a remark about the text, not a test).
 - The build checks every cited verse, every quotation, every key word, every written sum, every lineage link, the map's directions, and the order of all 164 judge-year markers. It stops with an error if one of them fails.

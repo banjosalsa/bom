@@ -183,6 +183,19 @@ add(id='D16', cat='Dates and Chronology', verdict='noteworthy', origin='new',
           dict(label='Moroni dies in the 36th year', v=['ALMA 63:3'], kw=['Moroni died']),
           dict(label='A younger commander: Mormon, in his 16th year', v=['MORMON 2:2'], kw=['sixteenth'])])
 
+add(id='D17', cat='Dates and Chronology', verdict='noteworthy', origin='new',
+    title='When Did Helaman\'s Two Thousand March?',
+    summary='Mormon tells of Helaman\'s march with his 2,000 young men just before he closes the 28th year. Helaman\'s own letter dates the march to the 26th year. Both fit if Mormon is stepping back to catch up on the western war, though he never says so.',
+    detail=['Alma 53:22 says Helaman “did march at the head of his two thousand stripling soldiers,” and the next verse says “thus ended the twenty and eighth year.” Read alone, that puts the march in the 28th year.',
+            'Helaman writes that “in the twenty and sixth year” he marched with them to Judea (Alma 56:9). His letter then carries the same young men through the 27th, 28th, and 29th years, so the earlier date is built into his whole account.',
+            'The wording of Alma 53 leaves room for the earlier date. Alma 53:8 turns from Moroni\'s front to the west and says the Lamanites “had gained some ground” there. Alma 53:10 then opens an aside, “I have somewhat to say concerning the people of Ammon,” which goes back to their conversion. The march ends that aside, and verse 22 gives no year of its own.',
+            'Verdict: no contradiction, because only the letter dates the march. Mormon does not mark the step back, so a reader who stops at Alma 53 would place it two years late.'],
+    calc=['28 - 26 = 2 years between the two placements'],
+    rows=[dict(label='Mormon turns to the western war and the people of Ammon', v=['ALMA 53:8', 'ALMA 53:10'], kw=['had gained some ground', 'somewhat to say']),
+          dict(label='The march, then the close of the 28th year', v=['ALMA 53:22', 'ALMA 53:23'], kw=['two thousand stripling soldiers', 'twenty and eighth']),
+          dict(label='Helaman\'s letter: the march comes in the 26th year', v=['ALMA 56:7', 'ALMA 56:9'], kw=['twenty and sixth year']),
+          dict(label='The letter follows the same army through later years', v=['ALMA 56:20', 'ALMA 57:5', 'ALMA 57:6'], kw=['twenty and seventh', 'twenty and eighth', 'twenty and ninth', 'my little band of two thousand'])])
+
 # ====================================================================== NAMES AND LINEAGES
 JL = [('Ether','Coriantor','ETHER 1:6','ETHER 11:23','descendant/begat'),('Coriantor','Moron','ETHER 1:7','ETHER 11:18',''),
       ('Moron','Ethem','ETHER 1:8','ETHER 11:14',''),('Ethem','Ahah','ETHER 1:9','ETHER 11:11','list: son; story: descendant'),

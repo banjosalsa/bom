@@ -62,7 +62,7 @@ ev(J(18), 'Moroni, aged 25, becomes chief captain', ['ALMA 43:4', 'ALMA 43:17'],
 ev(J(19), 'Alma departs and is never heard of again', ['ALMA 45:2', 'ALMA 45:18'], 'judges', 'record')
 ev(J(24), 'Nephihah dies; Pahoran chief judge', ['ALMA 50:37', 'ALMA 50:40'], 'judges', 'ruler')
 ev(J(25), 'Amalickiah\'s campaign; Teancum kills him', ['ALMA 51:26', 'ALMA 51:34', 'ALMA 51:37'], 'judges', 'war')
-ev(J(26), 'Helaman marches with the 2,000', ['ALMA 56:9'], 'judges', 'war')
+ev(J(26), 'Helaman marches with the 2,000', ['ALMA 56:9', 'ALMA 53:22'], 'judges', 'war', note='Dated by Helaman\'s letter. Alma 53 tells the march just before the 28th year ends.')
 ev(J(29), 'Helaman writes his letter', ['ALMA 58:38'], 'judges', 'war')
 ev(J(30), 'Letter received; Nephihah lost', ['ALMA 56:1', 'ALMA 59:11'], 'judges', 'war')
 ev(J(31), 'Nephihah retaken; Teancum and Ammoron die', ['ALMA 62:26', 'ALMA 62:35', 'ALMA 62:36'], 'judges', 'war')
