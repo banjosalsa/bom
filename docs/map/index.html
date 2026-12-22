@@ -598,7 +598,7 @@ function buildMap(){
     g.append('path').attr('d',d3.line()(L.pts)).style('stroke','var(--ink)').style('stroke-opacity',.55).style('stroke-width',1.4).style('stroke-dasharray','6 4');
   });
   var lk=P('ripliancum'); gW.append('path').attr('d',closed([[-46,2],[-36,-12],[-12,-18],[14,-15],[38,-17],[48,-4],[40,11],[16,16],[-8,13],[-30,17]].map(function(q){return [lk[0]+q[0],lk[1]+q[1]];}))).style('fill','var(--sea)').style('stroke','var(--water)').style('stroke-opacity',.7).style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode('ripliancum');});
-  gW.append('ellipse').attr('cx',P('many_waters')[0]).attr('cy',P('many_waters')[1]+22).attr('rx',140).attr('ry',88).style('fill','var(--water)').style('fill-opacity',.06).style('stroke','var(--water)').style('stroke-opacity',.5).style('stroke-dasharray','1 5').style('stroke-linecap','round').style('stroke-width',1.8).style('pointer-events','none');
+  gW.append('ellipse').attr('cx',P('many_waters')[0]).attr('cy',P('many_waters')[1]+38).attr('rx',150).attr('ry',116).style('fill','var(--water)').style('fill-opacity',.06).style('stroke','var(--water)').style('stroke-opacity',.5).style('stroke-dasharray','1 5').style('stroke-linecap','round').style('stroke-width',1.8).style('pointer-events','none');
   [['West sea',38,760,-90,'west_sea'],['East sea',962,760,90,'east_sea'],['sea north (Helaman 3:8)',760,14,0,null],['sea south (Helaman 3:8)',500,1200,0,null]].forEach(function(s){
     var t=gW.append('text').attr('class','lbl water'+(s[4]?'':' faint')).attr('text-anchor','middle').attr('transform','translate('+s[1]+','+s[2]+') rotate('+s[3]+')').text(s[0]);
     if(s[4]) t.style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode(s[4]);});
@@ -640,7 +640,7 @@ function buildMap(){
     var at=LABEL_AT[n.id]; if(at) t.attr('dx',at[0]).attr('dy',at[1]).attr('text-anchor',at[2]||'middle');
   });
   // water-node labels (Sidon, head, lakes)
-  [['sidon',548,655,'River Sidon',-62],['sidon_head',454,918,'head of Sidon',0],['ripliancum',P('ripliancum')[0],P('ripliancum')[1]+4,'Ripliancum',0],['irreantum',-40,501,'Irreantum',0],['river_laman',-252,226,'River Laman',0],['redsea',-300,330,'Red Sea',-80],['many_waters',P('many_waters')[0],P('many_waters')[1]-72,'many waters',0]].forEach(function(w){
+  [['sidon',548,655,'River Sidon',-62],['sidon_head',454,964,'head of Sidon',0],['ripliancum',P('ripliancum')[0],P('ripliancum')[1]+4,'Ripliancum',0],['irreantum',-40,501,'Irreantum',0],['river_laman',-252,226,'River Laman',0],['redsea',-300,330,'Red Sea',-80],['many_waters',P('many_waters')[0],P('many_waters')[1]-85,'many waters',0]].forEach(function(w){
     gM.append('text').attr('class','lbl water wl').attr('data-id',w[0]).attr('text-anchor','middle')
       .attr('transform','translate('+w[1]+','+w[2]+') rotate('+w[4]+')').attr('text-anchor',w[0]==='sidon_head'?'end':'middle').text(w[3]).style('cursor','pointer')
       .on('click',function(ev){ev.stopPropagation(); selectNode(w[0]);});
@@ -660,7 +660,7 @@ function buildMap(){
   buildTimeline(); paintMap(false); eraPanel();
 }
 // Labels moved off their usual spot above the marker so that they do not cover a neighbor: [right, down, anchor].
-var LABEL_AT={garden_nephi:[0,18],hagoth:[0,20],neck:[0,5],back_pass:[-9,4,'end'],zeniff_camp:[-9,4,'end'],sebus:[0,18],antionum:[-14,4],hill_onidah:[10,4,'start'],mulek_wild:[-32,12],lib_shore:[0,18],valley_w:[-10,4,'end'],valley_e:[6,17,'start'],plains_nephihah:[0,18],ani_anti:[9,4,'start'],antipas:[10,5,'start'],antipas_v:[-10,4,'end']};
+var LABEL_AT={lib_city:[8,-9],zeezrom:[0,20],garden_nephi:[0,18],hagoth:[0,20],neck:[0,5],back_pass:[-9,4,'end'],zeniff_camp:[-9,4,'end'],sebus:[0,18],east_wild:[-72,0],hill_onidah:[10,4,'start'],mulek_wild:[-32,12],lib_shore:[0,18],valley_w:[-10,4,'end'],valley_e:[6,17,'start'],plains_nephihah:[0,18],ani_anti:[-9,4,'end'],antipas:[10,5,'start'],antipas_v:[-10,4,'end']};
 function shortLabel(n){var o={nehor:'Nehor',nephi:'Nephi',promised:"Lehi's landing",hermounts:'Hermounts',cumorah:'Cumorah / Ramah',jar_landing:'Jaredite landing'}; if(o[n.id]) return o[n.id]; return n.label.replace(/ \(.*\)$/,'').replace(/^Land (of )?/,'').replace(/^Wilderness of /,'');}
 function buildTimeline(){
   var eras=D.map.eras, host=document.getElementById('tl-stops'), r=document.getElementById('tl');
