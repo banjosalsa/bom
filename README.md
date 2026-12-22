@@ -1,4 +1,8 @@
-# Book of Mormon Studies
+# Book of Mormon Codex
+
+People, places, and timelines, tested for internal consistency.
+
+This project is unrelated to *Mormon's Codex*, the 2013 book by John L. Sorenson.
 
 The site at `winterton.fyi/bom/` (`docs/index.html`) has six tabs: Overview, Map, Timeline, People, Tests, and About. The Map tab embeds `docs/map/` (the approximate map, connections diagram, and a list of all locations, by name or by region, with every verse that names each one). Data lives in `docs/data/`: `geo_out.json` (built by `scripts/analyze.py`) and `consistency.json` (built by `scripts/build_consistency.py`). The old `/bom/geography/` and `/bom/consistency/` addresses redirect to the matching tab.
 

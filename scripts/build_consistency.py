@@ -1,4 +1,4 @@
-"""Build docs/data/consistency.json for the Book of Mormon Studies site (the non-geography tests, timeline, and lineages).
+"""Build docs/data/consistency.json for the Book of Mormon Codex site (the non-geography tests, timeline, and lineages).
 
 Checks every cited verse exists, every keyword appears in the cited text, every arithmetic line,
 and recomputes the order of judge-year markers in Alma through 3 Nephi 2.

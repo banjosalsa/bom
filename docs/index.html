@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Book of Mormon Studies: Geography and Internal Consistency</title>
-<meta name="description" content="The Book of Mormon tested against itself: places and directions, dates, names, storylines, and prophecies, with an approximate map, a master timeline, and every family line the text states.">
+<title>Book of Mormon Codex: People, Places, and Timelines</title>
+<meta name="description" content="People, places, and timelines in the Book of Mormon, tested for internal consistency, with an approximate map, five timelines, and every family line the text states.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -47,6 +47,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 main{max-width:1100px;margin:0 auto;padding:18px 20px 60px}
 .view{display:none}.view.on{display:block}
 .lede{max-width:72ch}
+.disclaim{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 .home h2{margin:26px 0 8px;font-size:21px}.home h2:first-child{margin-top:4px}
 .gocards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:10px 0 0}
 .gocard{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit;line-height:1.45}
@@ -205,8 +206,8 @@ body.mapmode main{max-width:none;padding:10px 12px 12px}
 <body>
 <header>
   <div>
-    <h1><a href="#overview" data-go="overview">Book of Mormon Studies</a></h1>
-    <p>Geography and internal consistency: places, dates, names, storylines, and prophecies tested against the text itself.</p>
+    <h1><a href="#overview" data-go="overview">Book of Mormon Codex</a></h1>
+    <p>People, places, and timelines, tested for internal consistency.</p>
   </div>
   <div class="tiles" id="tiles"></div>
 </header>
@@ -466,7 +467,8 @@ function buildOverview(){
   </div>
   <h2>Verdict Key</h2>
   <div class="keygrid">${Object.keys(VERD).map(k=>`${vtag(k)}<span>${VERD[k][1]}</span>`).join('')}</div>
-  <p class="lede">A passing test means the verses checked do not contradict each other. It does not prove the story true or show how the book came to be.</p>`;
+  <p class="lede">A passing test means the verses checked do not contradict each other. It does not prove the story true or show how the book came to be.</p>
+  <p class="disclaim">Book of Mormon Codex is unrelated to John L. Sorenson’s book <i>Mormon’s Codex</i>.</p>`;
   document.querySelectorAll('#v-overview [data-t]').forEach(b=>b.addEventListener('click',()=>gotoTest(b.dataset.t)));
   document.querySelectorAll('#v-overview [data-v]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
 }
@@ -880,6 +882,8 @@ function buildAbout(){
   document.getElementById('v-about').innerHTML=`
   <h2>About This Site</h2>
   <p class="lede">This site checks whether the Book of Mormon agrees with itself. The book has many narrators, and the tests compare what they say about places, dates, people, events, and prophecies. It stays neutral on how the book came to be.</p>
+  <h2>About the Name</h2>
+  <p>A codex is a book of bound pages. This site is unrelated to <i>Mormon’s Codex</i>, the 2013 book by John L. Sorenson. That book argues for a setting in Mesoamerica. This site works only from the text and does not argue for any real-world location.</p>
   <h2>Sources</h2>
   <p>The text here is a plain-text copy of the Book of Mormon, ${D.stats.chapters} chapters and ${D.stats.verses.toLocaleString()} verses long. It uses no outside commentary, maps, real-world locations, or historical assumptions.</p>
   <p>The original book and section headings come from the same dataset as the text. These are the headings that belong to the book itself, not the chapter summaries that modern editions add. The Joseph Smith Papers transcript of the 1830 edition reads “which is the son of Nephi” in the 4 Nephi heading, where modern editions read “who is the son of Nephi.” The one-word difference does not affect the test.</p>
