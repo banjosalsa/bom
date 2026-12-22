@@ -511,6 +511,8 @@ function buildTimeline(){
   drawTimeline();drawJudgeScan();
   let lastW=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)<40)return;lastW=innerWidth;clearTimeout(window._tlr);window._tlr=setTimeout(()=>{if(tlview!=='events'&&tlview!=='jaredites'){const k=document.querySelector('#tlwrap .hit.on')?.dataset.k,keep=document.getElementById('tlinfo').innerHTML;drawTimeline();document.getElementById('tlinfo').innerHTML=keep;if(k)document.querySelector(`#tlwrap .hit[data-k="${k}"]`)?.classList.add('on')}},200)});
 }
+// a people's years as whole stretches: leaves out thin lines, and joins a silent stretch to the years before it
+function mergeSpans(segs){const o=[];segs.forEach(([s,e,a])=>{if(a.includes('t'))return;const l=o[o.length-1];if(a.includes('q')&&l&&l[1]===s)l[1]=e;else o.push([s,e,a])});return o}
 function tlCard(title,sub,txt,v,ap){const info=document.getElementById('tlinfo');
   info.innerHTML=`<div class="card tlcard"><div class="top"><h3>${esc(title)}</h3>${ap?'<span class="tag v-approx">Approximate</span>':''}</div>${sub?`<p class="yrs">${esc(sub)}</p>`:''}${txt?`<p class="sum">${esc(txt)}</p>`:''}${verseHTML(v||[])}</div>`;
   const r=info.getBoundingClientRect();if(r.top>innerHeight-80||r.bottom<0)info.scrollIntoView({behavior:'smooth',block:'nearest'})}
@@ -536,7 +538,7 @@ function drawTimeline(){
       rs.forEach(r=>rows.push({label:r.name,color:col,segs:[{s:r.s,e:r.e,a:r.a,k:'l'+r.i}]}))})}
   // bar widths follow the only size comparisons the text gives: Mosiah 25:2-3 and 18:35
   const PSIZE={lamanites:19,family:6,colony:6,almas:6};
-  if(tlview==='peoples'){const order=['jaredites','mulekites','family','nephites','colony','almas','robbers','one','ammonites','lamanites'];
+  if(tlview==='peoples'){const order=['jaredites','mulekites','family','nephites','colony','almas','ammonites','robbers','one','lamanites'];
     order.forEach(id=>{const i=SL.lanes.findIndex(l=>l.id===id),l=SL.lanes[i];rows.push({label:l.name,color:l.color,id,segs:l.segs.map(([s,e,a])=>({s,e,a,k:'n'+i})),thick:true,bh:PSIZE[id]||12})});flows=SL.flows}
   if(tlview==='books'){SL.books.forEach((b,i)=>{if(b.s==='jar'){rows.push({label:b.name,color:'var(--accent)',undated:true,k:'b'+i});return}
     rows.push({label:b.name,color:'var(--accent)',segs:[{s:b.s,e:b.e,a:b.approx?'se':'',k:'b'+i},...(b.flash||[]).map(f=>({s:f[0],e:f[1],a:'',k:'b'+i,hatch:true}))]})})}
@@ -544,17 +546,18 @@ function drawTimeline(){
     fade=c=>`<svg width="30" height="12"><defs><linearGradient id="lgf"><stop offset="0" stop-color="${c}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".15"/></linearGradient></defs><rect x="1" y="1" width="28" height="10" rx="5" fill="url(#lgf)"/></svg>`,
     hatch=`<svg width="30" height="12"><rect x="1" y="1" width="28" height="10" rx="5" fill="url(#hatch)" stroke="var(--warn)"/></svg>`,
     sizes=`<svg width="34" height="20" aria-hidden="true"><rect x="1" y="1" width="32" height="4" rx="2" fill="var(--muted)"/><rect x="1" y="8" width="32" height="11" rx="5.5" fill="var(--muted)"/></svg>`,
+    pale=`<svg width="30" height="12" aria-hidden="true"><rect x="1" y="1" width="28" height="10" rx="5" fill="var(--muted)" fill-opacity=".35"/></svg>`,
     thin=`<svg width="30" height="12" aria-hidden="true"><rect x="1" y="4" width="28" height="4" rx="2" fill="var(--muted)"/></svg>`,
     early=`<svg width="30" height="12" aria-hidden="true"><path d="M8,1H24a5,5 0 0 1 0,10H8L1,6Z" fill="var(--muted)"/></svg>`,
     curve=`<svg width="32" height="20" aria-hidden="true"><defs><linearGradient id="lgc" x1="0" y1="0" x2="0" y2="1"><stop offset=".15" stop-color="var(--k-prophecy, #1f9d74)"/><stop offset=".85" stop-color="var(--muted)"/></linearGradient></defs><path d="M4,4 C15,4 14,15 27,15" fill="none" stroke="url(#lgc)" stroke-width="4" stroke-linecap="round"/></svg>`;
   const LEG={leaders:[[solid('var(--muted)'),'Years in office'],[fade('var(--muted)'),'Faded end: the text gives no exact year']],
-    peoples:[[solid('var(--muted)'),'Years as a separate people'],[sizes,'Width: smaller or larger group, only where the text compares sizes'],[curve,'Split off or joined another people'],[thin,'Thin line: a small group, or a single survivor'],[fade('var(--muted)'),'Faded end: approximate year'],[early,'Begins before Lehi’s departure']],
+    peoples:[[solid('var(--muted)'),'Years as a separate people'],[sizes,'Width: smaller or larger group, only where the text compares sizes'],[curve,'Split off or joined another people'],[thin,'Thin line: a small group, or a single survivor'],[pale,'Pale: the text is silent, or only implies the join'],[fade('var(--muted)'),'Faded end: approximate year'],[early,'Begins before Lehi’s departure']],
     books:[[solid('var(--accent)'),'Years the story covers'],[hatch,'Flashback: earlier years the book tells later, such as Zeniff\'s colony in Mosiah 9-22'],[fade('var(--accent)'),'Faded end: approximate year']]};
   drawGantt(wrap,rows,flows,er,LEG[tlview]);
   const sel=k=>{const t=k[0],n=+k.slice(1);
     if(t==='l'){const r=D.leaders.rows[n],g=D.leaders.groups.find(x=>x[0]===r.g)[1];tlCard(r.name,g.replace(/s$/,'').replace(/Kings of/,'King of')+' · '+spanText(r.s,r.e),r.note,r.v,!!r.a)}
-    if(t==='n'){const l=SL.lanes[n];tlCard(l.name,l.segs.filter(s=>!s[2].includes('t')).map(([s,e,a])=>a.includes('b')?`From long before Lehi to an unknown year, before about 350 years from Lehi`:spanText(s,e)).join('; '),l.note,l.v,l.segs.some(s=>s[2]))}
-    if(t==='f'){const f=SL.flows[n],a=SL.lanes.find(l=>l.id===f[0]),b=SL.lanes.find(l=>l.id===f[1]);tlCard(f[3],`${a.name} to ${b.name} · ${f[5]?'The text gives no year':yearText(f[2])}`,'',f[4],!!f[5])}
+    if(t==='n'){const l=SL.lanes[n];tlCard(l.name,mergeSpans(l.segs).map(([s,e,a])=>a.includes('b')?`From long before Lehi to an unknown year, before about 350 years from Lehi`:spanText(s,e)).join('; '),l.note,l.v,l.segs.some(s=>s[2]))}
+    if(t==='f'){const f=SL.flows[n],a=SL.lanes.find(l=>l.id===f[0]),b=SL.lanes.find(l=>l.id===f[1]);tlCard(f[3],`${a.name} to ${b.name} · ${f[5]==='strand'?'The text gives no year':yearText(f[2])}`,f[6]||'',f[4],f[5]==='strand')}
     if(t==='b'){const b=SL.books[n];tlCard('The Book of '+b.name,b.s==='jar'?'No years given':spanText(b.s,b.e),b.note+((b.flash||[]).length?' Flashbacks (hatched): '+b.flash.map(f=>f[2]).join('; ')+'.':''),b.v,b.approx)}
     wrap.querySelectorAll('.hit').forEach(g=>g.classList.toggle('on',g.dataset.k===k))};
   wrap.querySelectorAll('.hit').forEach(g=>g.addEventListener('click',()=>sel(g.dataset.k)));
@@ -585,7 +588,7 @@ function drawGantt(wrap,rows,flows,er,leg){
   const live=s=>!(er&&(s.e<=er.start||s.s>=er.end));
   const cut={};const cutAt=(ri,si,side,xv)=>{const k=ri+':'+si;(cut[k]=cut[k]||{})[side]=xv};
   const ribbons=[],strands=[],RW=6;
-  flows.forEach(f=>{const a=rowIdx[f[0]],b=rowIdx[f[1]];if(a==null||b==null)return;if(f[5]){if(!er||(f[2]>er.start&&f[2]<er.end))strands.push({f,a:rows[a],b:rows[b],X:x(f[2]),Y1:yOf(a)+RH/2,Y2:yOf(b)+RH/2});return}if(er&&(f[2]<er.start||f[2]>er.end))return;
+  flows.forEach(f=>{const a=rowIdx[f[0]],b=rowIdx[f[1]];if(a==null||b==null)return;if(f[5]==='strand'){if(!er||(f[2]>er.start&&f[2]<er.end))strands.push({f,a:rows[a],b:rows[b],X:x(f[2]),Y1:yOf(a)+RH/2,Y2:yOf(b)+RH/2});return}if(er&&(f[2]<er.start||f[2]>er.end))return;
     const ra=rows[a],rb=rows[b],X=x(f[2]),Y1=yOf(a)+RH/2,Y2=yOf(b)+RH/2;if(Y1===Y2)return;
     const mates=flows.filter(o=>o[2]===f[2]&&(o[0]===f[0]||o[1]===f[1])&&rowIdx[o[0]]!=null&&rowIdx[o[1]]!=null);
     const dx=Math.max(...mates.map(o=>Math.max(10,Math.min(20,Math.abs(yOf(rowIdx[o[1]])-yOf(rowIdx[o[0]]))*.16))));
@@ -611,20 +614,21 @@ function drawGantt(wrap,rows,flows,er,leg){
     const bh=r.bh||(r.thick?14:12);
     r.segs.forEach((s,si)=>{if(!live(s))return;let X1=x(s.s),X2=x(s.e);if(X2-X1<7){const m=(X1+X2)/2;X1=m-3.5;X2=m+3.5}
       const c=cut[i+':'+si]||{};if(c.s!=null)X1=c.s;if(c.e!=null)X2=c.e;if(X2-X1<4)X2=X1+4;const early=s.a&&s.a.includes('b');if(early)X1=2;
-      let fill=r.color;const fs=s.a&&s.a.includes('s')&&c.s==null,fe=s.a&&s.a.includes('e')&&c.e==null;
+      let fill=r.color;const fs=s.a&&s.a.includes('s')&&c.s==null&&(!er||s.s>=er.start),fe=s.a&&s.a.includes('e')&&c.e==null&&(!er||s.e<=er.end);
       if(s.hatch)fill='url(#hatch)';
       else if(s.a&&s.a.includes('E')){const id='tg'+(gi++);defs+=`<linearGradient id="${id}"><stop offset="0" stop-color="${r.color}"/><stop offset=".08" stop-color="${r.color}"/><stop offset="1" stop-color="${r.color}" stop-opacity=".1"/></linearGradient>`;fill=`url(#${id})`}
       else if(fs||fe){const id='tg'+(gi++);defs+=`<linearGradient id="${id}"><stop offset="0" stop-color="${r.color}" stop-opacity="${fs?.18:1}"/><stop offset="${fs?.35:0}" stop-color="${r.color}" stop-opacity="1"/><stop offset="${fe?.65:1}" stop-color="${r.color}" stop-opacity="1"/><stop offset="1" stop-color="${r.color}" stop-opacity="${fe?.18:1}"/></linearGradient>`;fill=`url(#${id})`}
       const small=s.a&&s.a.includes('t'),hh=small?4:bh,y0=Y+(RH-hh)/2;
-      g+=`<g class="hit" data-k="${s.k}"><path d="${early?`M${X1+7},${y0}H${X2-bh/2}A${bh/2},${bh/2} 0 0 1 ${X2-bh/2},${y0+bh}H${X1+7}L${X1},${y0+bh/2}Z`:pill(X1,X2,y0,hh,c.s==null,c.e==null&&!small)}" fill="${fill}" ${s.hatch?'stroke="var(--warn)" stroke-width="1"':''}/><rect class="hl" x="${X1-3}" y="${y0-3}" width="${X2-X1+6}" height="${hh+6}" rx="${hh/2+3}" fill="none"/><rect x="${X1-4}" y="${Y}" width="${X2-X1+8}" height="${RH}" fill="transparent"/></g>`})});
+      g+=`<g class="hit" data-k="${s.k}"><path d="${early?`M${X1+7},${y0}H${X2-bh/2}A${bh/2},${bh/2} 0 0 1 ${X2-bh/2},${y0+bh}H${X1+7}L${X1},${y0+bh/2}Z`:pill(X1,X2,y0,hh,c.s==null&&!(s.a&&s.a.includes('q')),c.e==null&&!small&&!r.segs.some(t=>t.s===s.e))}" fill="${fill}" ${s.a&&s.a.includes('q')?'fill-opacity=".32"':''} ${s.hatch?'stroke="var(--warn)" stroke-width="1"':''}/><rect class="hl" x="${X1-3}" y="${y0-3}" width="${X2-X1+6}" height="${hh+6}" rx="${hh/2+3}" fill="none"/><rect x="${X1-4}" y="${Y}" width="${X2-X1+8}" height="${RH}" fill="transparent"/></g>`})});
   // ribbons: as wide as the bars, shading from one people's color into the other's; drawn under the bars
   let gf='';
   // each ribbon starts as wide as the bar it leaves, narrows in the middle, and widens to the bar it reaches
   const ease=t=>t*t*(3-2*t);
-  ribbons.forEach(R=>{const id='fg'+(gi++),ea=R.ja?1.5:R.wa,eb=R.jb?1.5:R.wb,m=(R.xa+R.xb)/2;
+  ribbons.forEach(R=>{const id='fg'+(gi++),ea=R.f[5]==='implied'?0:R.ja?1.5:R.wa,eb=R.jb?1.5:R.wb,m=(R.xa+R.xb)/2;
     defs+=`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${R.xa}" y1="${R.Y1}" x2="${R.xb}" y2="${R.Y2}"><stop offset=".15" stop-color="${R.ca}"/><stop offset=".85" stop-color="${R.cb}"/></linearGradient>`;
     const P=[[R.xa,R.Y1],[m,R.Y1],[m,R.Y2],[R.xb,R.Y2]],L=[],Rt=[],N=40;
-    const wAt=t=>t<.5?R.bw+(R.wa-R.bw)*(1-ease(Math.min(1,t/.42))):R.bw+(R.wb-R.bw)*ease(Math.max(0,(t-.58)/.42));
+    const short=Math.abs(R.Y2-R.Y1)<=RH*1.1&&(R.wa>14||R.wb>14);
+    const wAt=t=>short?R.wa+(R.wb-R.wa)*ease(t):t<.5?R.bw+(R.wa-R.bw)*(1-ease(Math.min(1,t/.42))):R.bw+(R.wb-R.bw)*ease(Math.max(0,(t-.58)/.42));
     const add=(x,y,nx,ny,w)=>{L.push([x+nx*w/2,y+ny*w/2]);Rt.push([x-nx*w/2,y-ny*w/2])};
     add(R.xa-ea,R.Y1,0,1,R.wa);
     for(let k=0;k<=N;k++){const t=k/N,u=1-t;
@@ -634,7 +638,7 @@ function drawGantt(wrap,rows,flows,er,leg){
     add(R.xb+eb,R.Y2,0,1,R.wb);
     const poly='M'+L.concat(Rt.reverse()).map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')+'Z';
     const d=`M${R.xa-ea},${R.Y1}H${R.xa}C${m},${R.Y1} ${m},${R.Y2} ${R.xb},${R.Y2}H${R.xb+eb}`;
-    gf+=`<g class="hit flow" data-k="f${D.storyline.flows.indexOf(R.f)}"><path d="${poly}" fill="url(#${id})"/><path d="${d}" fill="none" stroke="transparent" stroke-width="${R.bw+10}"/></g>`});
+    gf+=`<g class="hit flow" data-k="f${D.storyline.flows.indexOf(R.f)}"><path d="${poly}" fill="url(#${id})" ${R.f[5]==='implied'?'fill-opacity=".32"':''}/><path d="${d}" fill="none" stroke="transparent" stroke-width="${R.bw+10}"/></g>`});
   // one person moving from a people to another: a single strand, from the end of one bar to the edge of the other
   strands.forEach(S=>{const id='fg'+(gi++),x0=S.X-9,y2=S.Y2-(S.b.bh||12)/2+1,d=`M${x0},${S.Y1}H${S.X-2}C${S.X+4},${S.Y1} ${S.X+3},${S.Y1+6} ${S.X+4},${y2}`;
     defs+=`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${S.Y1}" y2="${y2}"><stop offset=".3" stop-color="${S.a.color}"/><stop offset="1" stop-color="${S.b.color}"/></linearGradient>`;

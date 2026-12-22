@@ -102,8 +102,9 @@ LANES = [
          note='Zeniff leads a group back to the land of Nephi. Under their third king, Limhi, the people escape to Zarahemla. The years follow from the age of Alma the Elder, worked out in the Tests tab.', v=['MOSIAH 9:1', 'MOSIAH 9:3', 'MOSIAH 22:13']),
     dict(id='almas', name='Alma\'s People', color='#D4537E', segs=[(455, 481, 'se')],
          note='About 450 believers flee King Noah with Alma, settle Helam, fall into bondage under Amulon, and escape to Zarahemla.', v=['MOSIAH 18:34', 'MOSIAH 18:35', 'MOSIAH 23:19', 'MOSIAH 24:25']),
-    dict(id='ammonites', name='People of Ammon', color='#993556', segs=[(J(10), J(42), 'se')],
-         note='Lamanite converts of the sons of Mosiah. They take a name of their own before the 11th year of the judges, move to Jershon among the Nephites after the 14th, and their sons later march with Helaman.', v=['ALMA 23:17', 'ALMA 27:26', 'ALMA 28:1', 'ALMA 53:22']),
+    dict(id='ammonites', name='People of Ammon', color='#993556', segs=[(J(10), J(46), 's'), (J(46), C(13), 'q')],
+         note='Lamanite converts of the sons of Mosiah. They take a name of their own before the 11th year of the judges and move to Jershon after the 14th. From then on they live “among the people of Nephi” but keep their own name, and their sons, who “called themselves Nephites,” march with Helaman. The last verse to name them has many of them moving north in the 46th year. The pale stretch covers the years when the text does not mention them. In year 13 after the sign, all the converted Lamanites unite with the Nephites and take their name.',
+         v=['ALMA 23:17', 'ALMA 27:26', 'ALMA 27:27', 'ALMA 53:16', 'HELAMAN 3:3', 'HELAMAN 3:12', '3 NEPHI 2:12', '3 NEPHI 2:16']),
     dict(id='robbers', name='Gadianton Robbers', color='#5E5E5E', segs=[(J(42), C(21), ''), (C(260), C(385), 's')],
          note='Gadianton takes over Kishkumen\'s band in the 42nd year. The Nephites destroy the robbers in the war of 3 Nephi 4-5. After year 260 the “secret oaths” return, and by Mormon\'s day robbers fill the land.', v=['HELAMAN 2:4', 'HELAMAN 2:13', '3 NEPHI 5:4', '4 NEPHI 1:41', '4 NEPHI 1:42', 'MORMON 2:8']),
     dict(id='one', name='One People', color='#3B8BD0', segs=[(C(34), C(231), '')],
@@ -111,7 +112,7 @@ LANES = [
     dict(id='lamanites', name='Lamanites', color='#D85A30', segs=[(20, C(34), 's'), (C(194), C(231), 'st'), (C(231), C(421), '')],
          note='Laman and Lemuel\'s followers. They merge into the one people after Christ\'s visit. By year 194 after his coming, “a small part of the people” has revolted and taken the name Lamanites again (the thin line). In the great division of year 231, those who reject the gospel take the name, at the same time that the believers become Nephites again.', v=['2 NEPHI 5:5', '4 NEPHI 1:17', '4 NEPHI 1:20', '4 NEPHI 1:35', '4 NEPHI 1:38', 'MORONI 10:1']),
 ]
-# (from lane, to lane, year, label, verses, 'strand' for one person whose year the text does not give). In a lane, 't' marks a thin line: a small group before it is a people of its own size.
+# (from lane, to lane, year, label, verses, then 'strand' for one person whose year the text does not give, or 'implied' and why). 'q' marks years when the text is silent about a people. In a lane, 't' marks a thin line: a small group before it is a people of its own size.
 FLOWS = [
     ('jaredites', 'mulekites', 310, 'Coriantumr, the last Jaredite king, lives with the people of Zarahemla', ['OMNI 1:21', 'ETHER 13:21', 'ETHER 15:32'], 'strand'),
     ('family', 'nephites', 20, 'Nephi\'s people separate', ['2 NEPHI 5:5', '2 NEPHI 5:6']),
@@ -123,6 +124,8 @@ FLOWS = [
     ('almas', 'nephites', 481, 'Alma\'s people reach Zarahemla', ['MOSIAH 24:25']),
     ('lamanites', 'ammonites', J(10), 'Lamanite converts', ['ALMA 23:16', 'ALMA 23:17', 'ALMA 27:26']),
     ('nephites', 'robbers', J(42), 'Gadianton\'s band', ['HELAMAN 2:4']),
+    ('ammonites', 'nephites', C(13), 'Converted Lamanites unite with the Nephites', ['3 NEPHI 2:12', '3 NEPHI 2:14', '3 NEPHI 2:16'], 'implied',
+     'These verses speak of all the Lamanites who had been converted. They do not name the people of Ammon, so the text implies this join but does not state it.'),
     ('nephites', 'one', C(34), 'One people after Christ\'s visit', ['4 NEPHI 1:2', '4 NEPHI 1:17']),
     ('lamanites', 'one', C(34), 'One people after Christ\'s visit', ['4 NEPHI 1:2', '4 NEPHI 1:17']),
     ('one', 'nephites', C(231), 'The great division: believers are called Nephites', ['4 NEPHI 1:35', '4 NEPHI 1:36', '4 NEPHI 1:37']),
