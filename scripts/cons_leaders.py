@@ -87,11 +87,15 @@ add('keepers', 'Mormon', C(334), C(385), ['MORMON 1:3', 'MORMON 2:17', 'MORMON 6
 add('keepers', 'Moroni', C(385), C(421), ['MORMON 6:6', 'MORMON 8:1', 'MORONI 10:1'], 'Finishes his father\'s record and seals it more than 420 years after the sign.', 'se')
 
 # Peoples as lanes with the years each exists as a distinct people, and the flows between them.
+# A lane marked 'b' begins before the chart does. One marked 'E' fades along its whole length, because the text gives only a range for its end.
 LANES = [
+    dict(id='jaredites', name='Jaredites', color='#8b6a12', segs=[(0, 350, 'bE')],
+         note='The first of the three groups that came from the Old World. They left the great tower long before Lehi, and they destroyed themselves in the land northward. The text gives no year for their end, but it gives a limit. Coriantumr, their last king, outlived his people and lived nine months with the people of Zarahemla, and Mosiah I, who reached Zarahemla around year 350, read a stone that told of him. Coriantumr was one survivor, so the chart shows no join between the two peoples.',
+         v=['ETHER 1:33', 'ETHER 15:29', 'ETHER 15:32', 'OMNI 1:20', 'OMNI 1:21', 'OMNI 1:22']),
     dict(id='family', name='Lehi\'s Family', color='#8a8a8a', segs=[(0, 20, 'e')],
          note='Lehi\'s family and Ishmael\'s family travel together until Lehi dies.', v=['1 NEPHI 7:5', '2 NEPHI 4:12', '2 NEPHI 5:5']),
-    dict(id='mulekites', name='People of Zarahemla', color='#7F77DD', segs=[(10, 350, 'se')],
-         note='They leave Jerusalem when Zedekiah is carried captive, after Lehi, and unite with Mosiah\'s people. The text gives no year for either.', v=['OMNI 1:15', 'OMNI 1:16', 'OMNI 1:19']),
+    dict(id='mulekites', name='People of Zarahemla (Mulekites)', color='#7F77DD', segs=[(10, 350, 'se')],
+         note='They leave Jerusalem when Zedekiah is carried captive, after Lehi, and unite with Mosiah\'s people. The text gives no year for either. Zarahemla, their leader, descends from Mulek, the son of King Zedekiah. The text calls them only the people of Zarahemla; readers later named them Mulekites after Mulek.', v=['OMNI 1:15', 'OMNI 1:16', 'OMNI 1:19', 'MOSIAH 25:2', 'HELAMAN 6:10']),
     dict(id='nephites', name='Nephites', color='#1D9E75', segs=[(20, C(34), 's'), (C(231), C(385), '')],
          note='Nephi leads his followers away after Lehi dies. After Christ\'s visit there are no “-ites” until the people divide again in year 231 after the sign. The Nephite nation ends at Cumorah.', v=['2 NEPHI 5:6', '4 NEPHI 1:17', '4 NEPHI 1:36', 'MORMON 6:5']),
     dict(id='colony', name='Zeniff\'s Colony', color='#BA7517', segs=[(409, 480, 'se')],

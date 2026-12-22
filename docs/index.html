@@ -111,7 +111,7 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 .gt{display:flex}.gtl{flex:none;border-right:1px solid var(--line);background:var(--panel)}
 .gl{box-sizing:border-box;margin:0;display:flex;align-items:center;gap:7px;padding:0 10px 0 12px;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden}
 .gl span{line-height:1.15}
-@media (max-width:640px){.gl{white-space:normal;font-size:12px;padding:0 6px 0 10px}.gl.glg{font-size:10px}}
+@media (max-width:640px){.gl{white-space:normal;font-size:12px;padding:0 6px 0 10px}.gl.long{font-size:10.3px;padding-right:0}.gl.glg{font-size:10px}}
 .gl i{flex:none;width:9px;height:9px;border-radius:50%}
 .gl.glg{border-top:1px solid var(--line);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .gtc{overflow-x:auto;flex:1;-webkit-overflow-scrolling:touch}
@@ -522,7 +522,7 @@ function drawTimeline(){
   const er=D.eras.find(e=>e.id===era);
   const NOTES={events:'Every dated event in the text, in order. Tap an event for its verses.',
     leaders:'Nephite and Lamanite kings, chief judges, chief captains, and record keepers, with the years each served. A faded end means the text gives no exact year.',
-    peoples:'Each row is a people, drawn for the years it exists as a separate people. The curves show where peoples split off or join together. Widths are rough. The text compares only a few groups: the Lamanites are more than twice the Nephites and the people of Zarahemla together (Mosiah 25:3), and Alma\'s group starts with about 450 people (Mosiah 18:35). The thin bars for Lehi\'s Family and Zeniff\'s Colony are estimates.',
+    peoples:'Three groups came from the Old World: the Jaredites, Lehi’s family, and the people of Zarahemla, often called Mulekites. Each row is a people, drawn for the years it exists as a separate people. The curves show where peoples split off or join together. Widths are rough. The text compares only a few groups: the Lamanites are more than twice the Nephites and the people of Zarahemla together (Mosiah 25:3), and Alma\'s group starts with about 450 people (Mosiah 18:35). The thin bars for Lehi\'s Family and Zeniff\'s Colony are estimates.',
     books:'Each book of the Book of Mormon and the years its story covers. Hatched stretches are flashbacks, told later in the book than they happened.',
     jaredites:'The text gives no years for the Jaredites. Each box is one generation in the king line from Ether 1, in order from Jared to Ether. The People tab has the Jaredite family tree.'};
   note.textContent=NOTES[tlview]+(er&&tlview!=='jaredites'?' '+er.note:'');
@@ -536,7 +536,7 @@ function drawTimeline(){
       rs.forEach(r=>rows.push({label:r.name,color:col,segs:[{s:r.s,e:r.e,a:r.a,k:'l'+r.i}]}))})}
   // bar widths follow the only size comparisons the text gives: Mosiah 25:2-3 and 18:35
   const PSIZE={lamanites:19,family:6,colony:6,almas:6};
-  if(tlview==='peoples'){const order=['mulekites','family','nephites','colony','almas','robbers','one','ammonites','lamanites'];
+  if(tlview==='peoples'){const order=['jaredites','mulekites','family','nephites','colony','almas','robbers','one','ammonites','lamanites'];
     order.forEach(id=>{const i=SL.lanes.findIndex(l=>l.id===id),l=SL.lanes[i];rows.push({label:l.name,color:l.color,id,segs:l.segs.map(([s,e,a])=>({s,e,a,k:'n'+i})),thick:true,bh:PSIZE[id]||12})});flows=SL.flows}
   if(tlview==='books'){SL.books.forEach((b,i)=>{if(b.s==='jar'){rows.push({label:b.name,color:'var(--accent)',undated:true,k:'b'+i});return}
     rows.push({label:b.name,color:'var(--accent)',segs:[{s:b.s,e:b.e,a:b.approx?'se':'',k:'b'+i},...(b.flash||[]).map(f=>({s:f[0],e:f[1],a:'',k:'b'+i,hatch:true}))]})})}
@@ -544,14 +544,15 @@ function drawTimeline(){
     fade=c=>`<svg width="30" height="12"><defs><linearGradient id="lgf"><stop offset="0" stop-color="${c}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".15"/></linearGradient></defs><rect x="1" y="1" width="28" height="10" rx="5" fill="url(#lgf)"/></svg>`,
     hatch=`<svg width="30" height="12"><rect x="1" y="1" width="28" height="10" rx="5" fill="url(#hatch)" stroke="var(--warn)"/></svg>`,
     sizes=`<svg width="34" height="20" aria-hidden="true"><rect x="1" y="1" width="32" height="4" rx="2" fill="var(--muted)"/><rect x="1" y="8" width="32" height="11" rx="5.5" fill="var(--muted)"/></svg>`,
+    early=`<svg width="30" height="12" aria-hidden="true"><path d="M8,1H24a5,5 0 0 1 0,10H8L1,6Z" fill="var(--muted)"/></svg>`,
     curve=`<svg width="32" height="20" aria-hidden="true"><defs><linearGradient id="lgc" x1="0" y1="0" x2="0" y2="1"><stop offset=".15" stop-color="var(--k-prophecy, #1f9d74)"/><stop offset=".85" stop-color="var(--muted)"/></linearGradient></defs><path d="M4,4 C15,4 14,15 27,15" fill="none" stroke="url(#lgc)" stroke-width="4" stroke-linecap="round"/></svg>`;
   const LEG={leaders:[[solid('var(--muted)'),'Years in office'],[fade('var(--muted)'),'Faded end: the text gives no exact year']],
-    peoples:[[solid('var(--muted)'),'Years as a separate people'],[sizes,'Width: smaller or larger group, only where the text compares sizes'],[curve,'Split off or joined another people'],[fade('var(--muted)'),'Faded end: approximate year']],
+    peoples:[[solid('var(--muted)'),'Years as a separate people'],[sizes,'Width: smaller or larger group, only where the text compares sizes'],[curve,'Split off or joined another people'],[fade('var(--muted)'),'Faded end: approximate year'],[early,'Begins before Lehi’s departure']],
     books:[[solid('var(--accent)'),'Years the story covers'],[hatch,'Flashback: earlier years the book tells later, such as Zeniff\'s colony in Mosiah 9-22'],[fade('var(--accent)'),'Faded end: approximate year']]};
   drawGantt(wrap,rows,flows,er,LEG[tlview]);
   const sel=k=>{const t=k[0],n=+k.slice(1);
     if(t==='l'){const r=D.leaders.rows[n],g=D.leaders.groups.find(x=>x[0]===r.g)[1];tlCard(r.name,g.replace(/s$/,'').replace(/Kings of/,'King of')+' · '+spanText(r.s,r.e),r.note,r.v,!!r.a)}
-    if(t==='n'){const l=SL.lanes[n];tlCard(l.name,l.segs.map(([s,e])=>spanText(s,e)).join('; '),l.note,l.v,l.segs.some(s=>s[2]))}
+    if(t==='n'){const l=SL.lanes[n];tlCard(l.name,l.segs.map(([s,e,a])=>a.includes('b')?`From long before Lehi to an unknown year, before about ${e} years from Lehi`:spanText(s,e)).join('; '),l.note,l.v,l.segs.some(s=>s[2]))}
     if(t==='f'){const f=SL.flows[n],a=SL.lanes.find(l=>l.id===f[0]),b=SL.lanes.find(l=>l.id===f[1]);tlCard(f[3],`${a.name} to ${b.name} · ${yearText(f[2])}`,'',[...new Set([...b.v])].slice(0,3))}
     if(t==='b'){const b=SL.books[n];tlCard('The Book of '+b.name,b.s==='jar'?'No years given':spanText(b.s,b.e),b.note+((b.flash||[]).length?' Flashbacks (hatched): '+b.flash.map(f=>f[2]).join('; ')+'.':''),b.v,b.approx)}
     wrap.querySelectorAll('.hit').forEach(g=>g.classList.toggle('on',g.dataset.k===k))};
@@ -607,12 +608,13 @@ function drawGantt(wrap,rows,flows,er,leg){
     if(r.undated){g+=`<g class="hit" data-k="${r.k}"><text x="${padL}" y="${Y+RH/2+4}" font-size="11.5" font-style="italic" fill="var(--muted)">No years given (Jaredite history before Lehi)</text></g>`;return}
     const bh=r.bh||(r.thick?14:12);
     r.segs.forEach((s,si)=>{if(!live(s))return;let X1=x(s.s),X2=x(s.e);if(X2-X1<7){const m=(X1+X2)/2;X1=m-3.5;X2=m+3.5}
-      const c=cut[i+':'+si]||{};if(c.s!=null)X1=c.s;if(c.e!=null)X2=c.e;if(X2-X1<4)X2=X1+4;
+      const c=cut[i+':'+si]||{};if(c.s!=null)X1=c.s;if(c.e!=null)X2=c.e;if(X2-X1<4)X2=X1+4;const early=s.a&&s.a.includes('b');if(early)X1=2;
       let fill=r.color;const fs=s.a&&s.a.includes('s')&&c.s==null,fe=s.a&&s.a.includes('e')&&c.e==null;
       if(s.hatch)fill='url(#hatch)';
+      else if(s.a&&s.a.includes('E')){const id='tg'+(gi++);defs+=`<linearGradient id="${id}"><stop offset="0" stop-color="${r.color}"/><stop offset=".08" stop-color="${r.color}"/><stop offset="1" stop-color="${r.color}" stop-opacity=".1"/></linearGradient>`;fill=`url(#${id})`}
       else if(fs||fe){const id='tg'+(gi++);defs+=`<linearGradient id="${id}"><stop offset="0" stop-color="${r.color}" stop-opacity="${fs?.18:1}"/><stop offset="${fs?.35:0}" stop-color="${r.color}" stop-opacity="1"/><stop offset="${fe?.65:1}" stop-color="${r.color}" stop-opacity="1"/><stop offset="1" stop-color="${r.color}" stop-opacity="${fe?.18:1}"/></linearGradient>`;fill=`url(#${id})`}
       const y0=Y+(RH-bh)/2;
-      g+=`<g class="hit" data-k="${s.k}"><path d="${pill(X1,X2,y0,bh,c.s==null,c.e==null)}" fill="${fill}" ${s.hatch?'stroke="var(--warn)" stroke-width="1"':''}/><rect class="hl" x="${X1-3}" y="${y0-3}" width="${X2-X1+6}" height="${bh+6}" rx="${bh/2+3}" fill="none"/><rect x="${X1-4}" y="${Y}" width="${X2-X1+8}" height="${RH}" fill="transparent"/></g>`})});
+      g+=`<g class="hit" data-k="${s.k}"><path d="${early?`M${X1+7},${y0}H${X2-bh/2}A${bh/2},${bh/2} 0 0 1 ${X2-bh/2},${y0+bh}H${X1+7}L${X1},${y0+bh/2}Z`:pill(X1,X2,y0,bh,c.s==null,c.e==null)}" fill="${fill}" ${s.hatch?'stroke="var(--warn)" stroke-width="1"':''}/><rect class="hl" x="${X1-3}" y="${y0-3}" width="${X2-X1+6}" height="${bh+6}" rx="${bh/2+3}" fill="none"/><rect x="${X1-4}" y="${Y}" width="${X2-X1+8}" height="${RH}" fill="transparent"/></g>`})});
   // ribbons: as wide as the bars, shading from one people's color into the other's; drawn under the bars
   let gf='';
   // each ribbon starts as wide as the bar it leaves, narrows in the middle, and widens to the bar it reaches
@@ -632,7 +634,7 @@ function drawGantt(wrap,rows,flows,er,leg){
     const d=`M${R.xa-ea},${R.Y1}H${R.xa}C${m},${R.Y1} ${m},${R.Y2} ${R.xb},${R.Y2}H${R.xb+eb}`;
     gf+=`<g class="hit flow" data-k="f${D.storyline.flows.indexOf(R.f)}"><path d="${poly}" fill="url(#${id})"/><path d="${d}" fill="none" stroke="transparent" stroke-width="${R.bw+10}"/></g>`});
   g=g.slice(0,gRows)+gf+g.slice(gRows);
-  const labels=rows.map(r=>r.group?`<div class="gl glg" style="height:${RH}px"><i style="background:${r.color}"></i>${esc(r.group)}</div>`:`<div class="gl" style="height:${RH}px" title="${esc(r.label)}">${r.thick?`<i style="background:${r.color}"></i>`:''}<span>${esc(r.label)}</span></div>`).join('');
+  const labels=rows.map(r=>r.group?`<div class="gl glg" style="height:${RH}px"><i style="background:${r.color}"></i>${esc(r.group)}</div>`:`<div class="gl${r.label.length>28?' long':''}" style="height:${RH}px" title="${esc(r.label)}">${r.thick?`<i style="background:${r.color}"></i>`:''}<span>${esc(r.label)}</span></div>`).join('');
   wrap.innerHTML=`<div class="gt"><div class="gtl" style="width:${LW}px;padding-top:${HH}px">${labels}</div><div class="gtc"><svg width="${W}" height="${H}" role="img" aria-label="Timeline chart"><defs>${defs}<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--warn-soft)"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--warn)" stroke-width="1.6"/></pattern></defs>${g}</svg></div></div>${leg?`<div class="tlleg">${leg.map(([sw,t])=>`<span>${sw}${esc(t)}</span>`).join('')}</div>`:''}<p class="tlaxis">Years from Lehi's departure. Judge year 1 is year 510; year 1 from the sign is year 601.${er?'':' The long quiet stretches are compressed so the busy years have room; pick an era to see it at an even scale.'}</p>`;
 }
 function drawEvents(wrap,er){

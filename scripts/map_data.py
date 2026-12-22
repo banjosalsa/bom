@@ -146,7 +146,7 @@ LAND_COLOR = {
 FAMILIES = [('Land northward', ['#d8bb45', '#d3921c', '#7d4f1c']), ('Nephite lands southward', ['#a4c25a', '#44a06a', '#1f8593', '#24588f']),
             ('Land of Nephi', ['#dba06c', '#b0451c', '#7f4b33']), ('Wilderness', [WILD_COLOR])]
 
-SIDES = {'nephite':'Nephite', 'lamanite':'Lamanite', 'jaredite':'Jaredite', 'mulekite':'People of Zarahemla',
+SIDES = {'nephite':'Nephite', 'lamanite':'Lamanite', 'jaredite':'Jaredite', 'mulekite':'People of Zarahemla (Mulekites)',
          'contested':'Changing Hands', 'wild':'Wilderness / Unsettled', 'lost':'Destroyed or Abandoned'}
 
 # Each era: which places appear, who holds what, what happens (with verses), and journeys to draw.
