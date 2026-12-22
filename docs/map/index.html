@@ -73,10 +73,9 @@ main{flex:1;min-height:0;position:relative;overflow:hidden;overflow:clip}
 .tag.inf{background:var(--warn-soft);color:var(--warn)}
 .tag.bad{background:var(--bad-soft);color:var(--bad)}
 .cuekey{margin:6px 0 8px;padding:7px 9px;border:1px solid var(--line);border-radius:5px;background:var(--panel);font-size:12.5px;line-height:1.9}
-.v{margin:6px 0 0;padding:6px 8px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 4px 4px 0}
-.v b{font:500 12px var(--font-mono);color:var(--accent);display:block}
+.v{margin:5px 0 0;padding:6px 9px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 5px 5px 0;font-size:14px;line-height:1.55}
+.v b{font:500 12px var(--font-mono);color:var(--accent);margin-right:6px}
 a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
-.v span{font-size:13px}
 .chip{display:inline-block;font:500 11.5px var(--font-mono);border:1px solid var(--line);border-radius:12px;padding:1px 8px;margin:2px 3px 0 0;background:var(--bg);color:var(--ink);cursor:pointer}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);position:absolute;left:12px;bottom:10px;background:color-mix(in srgb,var(--panel) 90%,transparent);padding:6px 10px;border-radius:6px;border:1px solid var(--line)}
@@ -95,7 +94,9 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 .vr>summary b{display:block;font:500 12.5px var(--font-mono);color:var(--accent)}
 .vr .facts{display:block;font-size:13.5px;line-height:1.4}
 .vr[open] .facts{display:none}
-.vr .txt{margin:0 0 8px;padding:7px 9px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 4px 4px 0;font-size:13.5px}
+.vr>.v{margin:0 0 8px}
+/* an open row is just the verse, with its − in the corner */
+.vr[open]:not(.more){padding-top:8px}.vr[open]:not(.more)>summary{float:right;width:38px;height:30px;padding:0;z-index:1}.vr[open]:not(.more)>summary>*{display:none}.vr[open]:not(.more)>summary:after{top:4px;right:11px}.vr[open]>ul{clear:both}
 .vr ul{margin:0 0 10px;padding-left:18px}.vr li{margin:5px 0;font-size:13.5px}.vr li .note{display:block;color:var(--muted);font-size:12.5px}
 .evbar{display:none}.tl-about,.railbtn{display:none}
 .lhide,.far .nl.dimmed{display:none!important}
@@ -139,7 +140,7 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 .tl-stop:first-child{transform:none} .tl-stop:last-child{transform:translateX(-100%)}
 .tl-stop.on{color:var(--accent);font-weight:600}
 .tl-stops.crowded{display:none}
-.enote{border-top:1px solid var(--line);padding:8px 0}
+.enote{border-top:1px solid var(--line);padding:8px 0}.enote .ir{margin:4px 5px 0 0}
 .eh{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .nb{cursor:default}
 .jsw{display:inline-block;width:22px;border-top:2.5px dashed var(--journey);flex:none}
@@ -215,9 +216,9 @@ nav .sm{display:none}
 .hits{margin:4px 0 0}.hit{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 2px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}.hit:hover{color:var(--accent)}.hit small{color:var(--muted)}
 .zbtns button:disabled{opacity:.45;cursor:default}
 .arel{margin:0 0 6px;padding-left:18px}.arel li{margin:6px 0}.arel .note{display:block;color:var(--muted);font-size:12.5px}.arel .ibk{margin-top:3px}
+.v a.plk{text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent)}.v a.plk:hover{text-decoration-color:var(--accent)}
 .plk{background:none;border:0;padding:0;font:inherit;color:var(--accent);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
 .v .selfp{font-weight:600;background:var(--accent-soft);border-radius:3px;box-shadow:0 0 0 2px var(--accent-soft)}
-a.plp{color:inherit;text-decoration:underline dotted;text-underline-offset:2px}
 @media (max-width:640px){.iph{grid-template-columns:1fr}.ipc{justify-self:start}.ibn{min-width:100%}}
 @media (max-width:640px){#v-graph .zbtns{left:8px;right:8px;flex-wrap:wrap}#gz-in,#gz-out,#mz-in,#mz-out{display:none}#ghint{top:46px}}
 .zbtns{position:absolute;right:10px;top:10px;display:flex;gap:4px;z-index:2}
@@ -264,7 +265,9 @@ function cssv(n){return getComputedStyle(document.documentElement).getPropertyVa
 var LDS={'1 NEPHI':'1-ne','2 NEPHI':'2-ne','JACOB':'jacob','ENOS':'enos','JAROM':'jarom','OMNI':'omni','WORDS OF MORMON':'w-of-m','MOSIAH':'mosiah','ALMA':'alma','HELAMAN':'hel','3 NEPHI':'3-ne','4 NEPHI':'4-ne','MORMON':'morm','ETHER':'ether','MORONI':'moro'};
 function ldsURL(r){var m=String(r).toUpperCase().match(/^(.*) (\d+):(\d+)(?:-(\d+))?$/);if(!m||!LDS[m[1]])return null;var p=m[4]?`p${m[3]}-p${m[4]}`:`p${m[3]}`;return `https://www.churchofjesuschrist.org/study/scriptures/bofm/${LDS[m[1]]}/${m[2]}?lang=eng&id=${p}#p${m[3]}`}
 function vlink(r,label){var u=ldsURL(r);return u?`<a class="vlink" href="${u}" target="_blank" rel="noopener" title="Open on ChurchofJesusChrist.org">${label}</a>`:label}
-function vhtml(ref){return '<div class="v"><b>'+vlink(ref,esc(ref))+'</b><span>'+esc(D.verses[ref]||'')+'</span></div>';}
+// Every verse on this page is drawn here, the same way as on the other tabs: the reference links to the
+// Church's site and sits on the same line as the text, and names in the verse are links.
+function vhtml(ref,self){return '<div class="v"><b>'+vlink(ref,esc(refCase(ref)))+'</b>'+placeText(ref,self)+'</div>';}
 // A place's name as it reads inside a sentence.
 var INTEXT={nephi:'the land of Nephi',nehor:'the land of Nehor',jeru_ow:'Jerusalem',jeru_l:'the Lamanite city of Jerusalem',bounty_ow:'Bountiful in the Old World',irreantum:'the sea Irreantum',promised:'Lehi’s landing',mormon:'the waters of Mormon',gideon:'Gideon',noah_l:'the land of Noah',south_wild:'the south wilderness',neck:'the narrow neck',land_south:'the land southward',land_north:'the land northward',many_waters:'the northern land of many waters',bones_land:'the land of Jaredite bones and ruins',mulek_landing:'the Mulekites’ first landing',cumorah:'the hill Cumorah',moriancumer:'Moriancumer',jar_landing:'the Jaredite landing',ablom:'Ablom',jar_east_shore:'the eastern seashore',ani_anti:'the village of Ani-Anti',onidah:'Onidah, the place of arms',sherrizah:'Sherrizah',redsea:'the Red Sea shore',hagoth:'Hagoth’s shipyard',lib_city:'Lib’s great city',lemuel_ow:'the Valley of Lemuel',hill_onidah:'the hill Onidah'};
 function nm(id){
@@ -307,6 +310,9 @@ function edgeTitle(e){
 fetch('../data/geo_out.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
   D=d; d.nodes.forEach(function(n){NODE[n.id]=n;}); EDGES=d.edges; REG=d.regions;
   buildGraph(); buildMap(); route();
+  // names inside verses need the link file; a verse opened before it arrives simply shows plain text
+  fetch('../data/links.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){AL.VL=AL.VL||j;}).catch(function(){});
+  document.addEventListener('click',function(ev){var a=ev.target.closest('.v a.plk[data-id]'); if(!a) return; ev.preventDefault(); var v=document.querySelector('.view.on').id; (v==='v-map'?goPlace:v==='v-graph'?graphGo:openAll)(a.dataset.id);});
   window.goPlace=goPlace;
   document.querySelectorAll('.evclose').forEach(function(b){b.addEventListener('click',function(){var a=b.closest('.evid'); a.classList.remove('open'); if(a.id==='side-map'&&M.sel){M.sel=null; paintMap(false); eraPanel();}});});
   document.querySelectorAll('.railbtn').forEach(function(b){b.addEventListener('click',function(){sheet(b.dataset.rail,!document.getElementById(b.dataset.rail).classList.contains('open'));});});
@@ -379,7 +385,7 @@ function verseRows(links,me){
     var es=by[v], d=el('details','vr'), names=[]; es.forEach(function(e){var t=F(e); if(names.indexOf(t)<0) names.push(t);});
     d.innerHTML='<summary><b>'+esc(refCase(v))+'</b><span class="facts">'+names.map(esc).join(' · ')+'</span></summary>'; rows[v]=d;
     d.addEventListener('toggle',function(){ if(!d.open||d._done) return; d._done=1;
-      var h='<div class="txt">'+esc(D.verses[v]||'')+' '+vlink(v,'<small>Open on ChurchofJesusChrist.org</small>')+'</div><ul>';
+      var h=vhtml(v,me)+'<ul>';
       es.forEach(function(e){h+='<li>'+esc(F(e))+(e.st==='inferred'?' <span class="tag inf">implied</span>':'')+(e.rel==='tension'?' <span class="tag bad">open question</span>':'')+
         (home[e.id]===v?'<span class="note">'+esc(e.note)+'</span>':'<span class="note">Explained at <button type="button" class="plk" data-v="'+home[e.id]+'">'+esc(refCase(home[e.id]))+'</button>.</span>')+'</li>';});
       d.insertAdjacentHTML('beforeend',h+'</ul>');});
@@ -405,7 +411,7 @@ function clueBlock(id,host){
   linksOf(id).forEach(function(e){e.v.forEach(function(v){seen[v]=1;});}); var vs=c.v.filter(function(r){return !seen[r];}); // verses under the links below are not repeated here
   host.appendChild(el('h3','panh','<span>'+k[1]+' <span class="tag'+(c.s==='region'?'':c.s==='likely'?'':' inf')+'">'+k[0]+'</span></span>'));
   host.appendChild(el('p','cluet',esc(c.t)+(NODE[id].approx?' The hollow marker on the map shows the region, not the exact spot.':'')));
-  vs.forEach(function(r){var d=el('details','vr'); d.innerHTML='<summary><b>'+esc(refCase(r))+'</b></summary>'; d.addEventListener('toggle',function(){if(!d.open||d._done) return; d._done=1; d.insertAdjacentHTML('beforeend','<div class="txt">'+esc(D.verses[r]||'')+' '+vlink(r,'<small>Open on ChurchofJesusChrist.org</small>')+'</div>');}); host.appendChild(d);});
+  vs.forEach(function(r){var d=el('details','vr'); d.innerHTML='<summary><b>'+esc(refCase(r))+'</b></summary>'; d.addEventListener('toggle',function(){if(!d.open||d._done) return; d._done=1; d.insertAdjacentHTML('beforeend',vhtml(r,id));}); host.appendChild(d);});
   return vs;
 }
 function nodeEvidence(id, host, go){
@@ -418,8 +424,8 @@ function nodeEvidence(id, host, go){
   var shown=verseList(rels,id,host);
   var rest=(D.index[id]||[]).filter(function(p){return shown.indexOf(p[0])<0&&cv.indexOf(p[0])<0;});
   if(rest.length){
-    var h=el('details','vr'); h.innerHTML='<summary><b style="font-family:var(--font-body)">'+rest.length+(rest.length===1?' more verse places it or takes':' more verses place it or take')+' someone there</b></summary>';
-    h.addEventListener('toggle',function(){if(!h.open||h._done) return; h._done=1; rest.forEach(function(p){h.insertAdjacentHTML('beforeend','<div class="v"><b>'+vlink(p[0],esc(refCase(p[0])))+'</b><span>'+esc(D.verses[p[0]]||'')+'</span></div>');});});
+    var h=el('details','vr more'); h.innerHTML='<summary><b style="font-family:var(--font-body)">'+rest.length+(rest.length===1?' more verse places it or takes':' more verses place it or take')+' someone there</b></summary>';
+    h.addEventListener('toggle',function(){if(!h.open||h._done) return; h._done=1; rest.forEach(function(p){h.insertAdjacentHTML('beforeend',vhtml(p[0],id));});});
     host.appendChild(h);
   }
   var aj=el('button','chip','See Every Verse That Names It →'); aj.type='button'; aj.style.margin='14px 0 0'; aj.addEventListener('click',function(){openAll(id);}); host.appendChild(aj);
@@ -865,8 +871,8 @@ function eraPanel(){
   E.notes.forEach(function(n){
     var d=el('div','enote'); d.appendChild(el('div','',esc(n.t)));
     var chips=el('div','');
-    n.v.forEach(function(ref){var c=el('button','chip',esc(ref)); c.type='button'; var open=null;
-      c.addEventListener('click',function(){ if(open){open.remove(); open=null; return;} open=el('div','',vhtml(ref)); d.appendChild(open);}); chips.appendChild(c);});
+    n.v.forEach(function(ref){var c=el('button','ir',esc(refCase(ref))); c.type='button'; var open=null;
+      c.addEventListener('click',function(){ c.classList.toggle('on',!open); if(open){open.remove(); open=null; return;} open=el('div','',vhtml(ref)); d.appendChild(open);}); chips.appendChild(c);});
     d.appendChild(chips); host.appendChild(d);
   });
   if(E.paths.length){
@@ -1025,16 +1031,14 @@ function fillPlace(body,id){
     if(b._v){b._v.remove(); b._v=null; b.classList.remove('on'); return;}
     b.classList.add('on'); var r=b.dataset.r, row=b.closest('.ibk'), at=row;
     while(at.nextElementSibling&&at.nextElementSibling.classList.contains('v')) at=at.nextElementSibling;
-    var v=el('div','v','<b>'+vlink(r,esc(refCase(r)))+'</b><span>'+placeText(r,id)+'</span>'); at.insertAdjacentElement('afterend',v); b._v=v;
-    v.querySelectorAll('.plk').forEach(function(x){x.addEventListener('click',function(){openAll(x.dataset.id);});});
+    at.insertAdjacentHTML('afterend',vhtml(r,id)); b._v=at.nextElementSibling;
   });
 }
 function placeText(r,self){
-  var txt=AL.TXT[r]; if(txt==null) return esc(D.verses[r]||'');
-  var S=AL.VL[r]||[], h='', i=0;
+  var txt=(AL.TXT&&AL.TXT[r])||D.verses[r]||'', S=(AL.VL&&AL.VL[r])||[], h='', i=0;
   S.forEach(function(x){if(x[0]<i) return; var w=esc(txt.slice(x[0],x[1])); h+=esc(txt.slice(i,x[0]));
-    if(x[2]==='l') h+=x[3]===self?'<span class="selfp">'+w+'</span>':(NODE[x[3]]?'<button type="button" class="plk" data-id="'+x[3]+'" title="Open '+esc(NODE[x[3]].label)+'">'+w+'</button>':w);
-    else h+='<a class="plp" href="/bom/#person='+encodeURIComponent(x[3])+'" target="_top" title="See '+esc(x[3])+' on the People tab">'+w+'</a>';
+    if(x[2]==='l') h+=x[3]===self?'<span class="selfp">'+w+'</span>':(NODE[x[3]]?'<a href="#" class="plk" data-id="'+x[3]+'" title="See this place">'+w+'</a>':w);
+    else h+='<a class="plk" href="/bom/#person='+encodeURIComponent(x[3])+'" target="_top" title="See '+esc(x[3])+' on the People tab">'+w+'</a>';
     i=x[1];});
   return h+esc(txt.slice(i));
 }
