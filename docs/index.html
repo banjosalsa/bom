@@ -102,7 +102,7 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 .tlwrap svg{display:block}
 .tlnote{font-size:13px;color:var(--muted);margin:6px 0 0}
 #tlinfo{margin-top:12px}
-.tlviews{margin:0 0 10px}.tlviews button{font-size:14px;padding:7px 14px}
+[hidden]{display:none!important}.tlviews{margin:0 0 10px}.tlviews button{font-size:14px;padding:7px 14px}
 .tleras{margin:0 0 10px}.tleras button,.tlkinds button{font-size:12.5px;padding:4px 10px}
 .tlkinds{margin:0 0 10px}.tlkinds button{display:inline-flex;align-items:center;gap:6px}.tlkinds button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
 .tlkinds button[aria-pressed="true"]{background:var(--panel);color:var(--ink);border-color:var(--line)}
@@ -241,10 +241,13 @@ body.mapmode main{max-width:none;padding:10px 12px 12px}
     <p class="tlnote" id="tlnote"></p>
     <div class="tlbox" id="tlwrap"></div>
     <div id="tlinfo"></div>
-    <h2 class="grp">Judge-Year Order Check</h2>
-    <p class="lede" id="jsnote"></p>
-    <div class="tlwrap" id="jswrap"></div>
-    <div id="jsinfo"></div>
+    <div id="tljudges" hidden>
+      <h2 class="grp">Do the Judge Years Stay in Order?</h2>
+      <p class="lede" id="jsnote"></p>
+      <div class="tlwrap" id="jswrap"></div>
+      <div id="jsinfo"></div>
+      <p class="tlnote" id="jsmore" style="margin-top:14px"></p>
+    </div>
   </section>
   <section class="view" id="v-people">
     <div class="seg" id="pseg" style="margin:0 0 16px"><button data-p="lineages" aria-pressed="true">Lineages</button><button data-p="keepers" aria-pressed="false">Record Keepers</button><button data-p="individuals" aria-pressed="false">Individuals</button></div>
@@ -438,7 +441,7 @@ function buildOverview(){
   <div class="gocards">
     ${go('tests','Tests',`${T.length} tests of geography, dates, names, storylines, prophecies, and the original headings. Each one shows its reasoning and the full text of every verse it cites.`)}
     ${go('map','Map',`An approximate map of every place the text locates, a diagram of the ${g.edges.length} links among ${g.nodes.length} places, and an A&#8209;to&#8209;Z list with every verse for each place.`)}
-    ${go('timeline','Timeline','Four timelines from Lehi to Moroni: dated events, leaders and record keepers, peoples splitting and joining, and the years each book covers.')}
+    ${go('timeline','Timeline','Five timelines from Lehi to Moroni: dated events, leaders and record keepers, peoples splitting and joining, the years each book covers, and every judge year in order.')}
     ${go('people','People',`All ${D.stats.individuals} individuals, each with every verse that names them and, where the text gives any relatives, a family tree, plus every family line the text gives and the chain of record keepers.`)}
   </div>
   <h2>Results</h2>
@@ -495,7 +498,7 @@ function renderTests(){
 
 // ---------------- timeline
 let era='all',tlview='events';const KOFF=new Set();
-const TLVIEWS=[['events','Events'],['leaders','Leaders'],['peoples','Peoples'],['books','Books']];
+const TLVIEWS=[['events','Events'],['leaders','Leaders'],['peoples','Peoples'],['books','Books'],['judges','Judge Years']];
 const BANDS=[['lehi',0,509],['judges',509,600],['christ',600,905],['mormon',905,1025]];
 function yearText(y){const p=[`${y} years from Lehi`];if(y>509&&y<=609)p.push(`judge year ${y-509}`);if(y>600)p.push(`year ${y-600} from the sign`);return p.join(' · ')}
 function spanText(a,b){return b!=null&&b!==a?`${yearText(a)} to ${yearText(b)}`:yearText(a)}
@@ -519,6 +522,8 @@ function tlCard(title,sub,txt,v,ap){const info=document.getElementById('tlinfo')
   const r=info.getBoundingClientRect();if(r.top>innerHeight-80||r.bottom<0)info.scrollIntoView({behavior:'smooth',block:'nearest'})}
 function drawTimeline(){
   const wrap=document.getElementById('tlwrap'),note=document.getElementById('tlnote'),info=document.getElementById('tlinfo');
+  // the judge-year chart is a view of its own: it has no eras or kinds to pick
+  const J=tlview==='judges';document.getElementById('tljudges').hidden=!J;['eras','kinds','tlnote','tlwrap','tlinfo'].forEach(i=>document.getElementById(i).hidden=J);if(J)return;
   document.getElementById('eras').style.display=tlview==='jaredites'?'none':'';
   document.getElementById('kinds').style.display=tlview==='events'?'':'none';
   info.innerHTML='';
@@ -661,8 +666,9 @@ function drawEvents(wrap,er){
 const JS_EPIS=[['ALMA',1,3,'Nehor and the Amlicites','Amlicites'],['ALMA',8,16,'Ammonihah','Ammonihah'],['ALMA',17,28,'Sons of Mosiah (told later)','Sons of Mosiah'],['ALMA',30,35,'Korihor and the Zoramites','Zoramites'],['ALMA',43,44,'War with Zerahemnah','Zerahemnah'],['ALMA',46,62,'Amalickiah and Ammoron wars','Amalickiah wars'],['HELAMAN',1,2,'Pahoran’s sons and Gadianton','Gadianton'],['HELAMAN',4,6,'Lands lost and regained','Lands lost'],['HELAMAN',13,16,'Samuel the Lamanite','Samuel'],['3 NEPHI',1,2,'The sign is given','The sign']];
 function drawJudgeScan(){
   const S=D.judgeScan,M=S.marks,wrap=document.getElementById('jswrap'),info=document.getElementById('jsinfo');
-  document.getElementById('jsnote').innerHTML=`Every judge-year date from Alma 1 to 3 Nephi 2 (${S.count} of them), plotted in the order the text gives them: left to right is reading order, from Alma 1 to 3 Nephi 2, and up is the judge year the verse names. If the dates were contradictory, the line would drop. The only drops are ${S.flashbacks.length} dates inside three stretches that the text itself introduces as told later (orange). Years never named on their own: ${S.missing.join(', ')}. Move across the chart, or drag a finger along it, to read each verse in turn. The test “<a href="#test-D5">About Ninety Years of Judge Dates in Strict Order</a>” covers it in full.`;
-  testLinks('#jsnote');
+  document.getElementById('jsnote').textContent=`Every judge-year date from Alma 1 to 3 Nephi 2 (${S.count} of them), in the order the text gives them. If the dates contradicted each other, the line would drop. Move across the chart, or drag a finger along it, to read each verse.`;
+  document.getElementById('jsmore').innerHTML=`Left to right is reading order, and up is the judge year the verse names. The only drops are ${S.flashbacks.length} dates (orange) inside three stretches that the text itself introduces as told later. The text never names these years on their own: ${S.missing.slice(0,-1).join(', ')}, and ${S.missing[S.missing.length-1]}. The test “<a href="#test-D5">About Ninety Years of Judge Dates in Strict Order</a>” covers it in full.`;
+  testLinks('#jsmore');
   const parse=r=>{const m=r.match(/^(.*) (\d+):(\d+)$/);return [m[1],+m[2],+m[3]]};
   let cur=-1,mark=()=>{},tall=0;
   // show one date: its year, the story it belongs to, and its verse
@@ -888,7 +894,7 @@ function buildAbout(){
   </ol>
   <h2>How the Consistency Tests Work</h2>
   <ol>
-   <li>The tests draw on every numbered year, age, and length of time in the book (about 330 statements) and all ${S.count} judge-year dates, and check that the judge years run in order. The Timeline tab shows the result.</li>
+   <li>The tests draw on every numbered year, age, and length of time in the book (about 330 statements) and all ${S.count} judge-year dates, and check that the judge years run in order. The Judge Years view on the Timeline tab shows the result.</li>
    <li>The tests compare each name list (the Jaredite kings, the record keepers, and the chief judges) with the story it sums up, scan every proper name for near-identical spellings, and look at each name the book gives to more than one person.</li>
    <li>The tests pair each prophecy with an outcome that the book dates or tells, and look for each promise to tell something “hereafter” in the later text.</li>
    <li>Where the book tells an event more than once, such as Alma’s conversion or the arrival of Ammon’s party, the tests read every account in full and compare them.</li>
