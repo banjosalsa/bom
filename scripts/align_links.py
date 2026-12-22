@@ -26,6 +26,9 @@ PERSON_TO_PLACE = {}
 PERSON_FIX = {
     'MOSIAH 27:8': [('Alma', 0, 'Alma the Elder'), ('Alma', 1, 'Alma the Younger')],
     'MOSIAH 28:20': [('Alma', 0, 'Alma the Younger'), ('Alma', 1, 'Alma the Elder')],
+    'ALMA 63:11': [('Helaman', 0, 'Helaman'), ('Helaman', 1, 'Helaman (son of Helaman)')],
+    '3 NEPHI 1:10': [('Nephi', 0, 'Nephi (the disciple)'), ('Nephi', 1, 'Nephi (son of Helaman)')],
+    'ETHER 10:3': [('Shez', 0, 'Shez (son of Shez)'), ('Shez', 1, 'Shez (son of Shez)')],
     'HELAMAN 2:2': [('Helaman', 0, 'Helaman (son of Helaman)'), ('Helaman', 1, 'Helaman')],
     'HELAMAN 2:3': [('Pahoran', 0, 'Pahoran (son of Pahoran)')],
     '3 NEPHI 2:9': [('Nephi', 0, 'Nephi (son of Helaman)'), ('Nephi', 1, 'Nephi (the disciple)')],

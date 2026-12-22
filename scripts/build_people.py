@@ -30,6 +30,7 @@ def occurrences(token, text):
         if after.startswith('-') and token != 'Maher-shalal': continue
         if m.start() > 0 and t[m.start() - 1] == '-' and '-' not in token: continue
         if re.search(r"\b(people|plates|large plates|small plates)\s+of\s+(the\s+)?$", t[max(0, m.start() - 30):m.start()]): continue
+        if re.search(r"\b[Bb]ook of $", t[max(0, m.start() - 10):m.start()]): continue  # a book title, not the person
         if PLACE.search(t[max(0, m.start() - 40):m.start()]): continue
         out.append((m.start(), m.end()))
     return out
