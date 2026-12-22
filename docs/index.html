@@ -199,6 +199,8 @@ body.mapmode main{max-width:none;padding:10px 12px 12px}
 .pop{position:fixed;z-index:20;left:0;max-width:min(420px,calc(100vw - 16px));max-height:60vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:10px 12px;font-size:14px}
 /* Only the Overview tab carries the title, tagline, and counts; every other tab starts at the tab bar. */
 body.inner header{display:none}
+footer.site{margin:0 auto;padding:14px 20px 24px;max-width:80ch;text-align:center;font-size:12px;line-height:1.5;color:var(--muted)}footer.site p{margin:4px 0}
+@media (max-width:640px){body.mapmode footer.site{display:none}}
 @media (max-height:500px){body.mapmode .maplede{display:none}}
 @media (max-width:640px){body.mapmode .maplede{display:none}body.mapmode main{padding:0}body.mapmode #mapframe{border:0;border-radius:0}}
 @media (max-width:640px){nav{padding:0 4px;gap:0}nav button{padding:11px 8px;font-size:13.5px}header h1{font-size:21px}.tiles{margin-left:0}main{padding:14px 12px 50px}}
@@ -262,6 +264,7 @@ body.inner header{display:none}
   </section>
   <section class="view method" id="v-about"></section>
 </main>
+<footer class="site"><p>Book of Mormon Codex is an independent project. It is not an official product of The Church of Jesus Christ of Latter-day Saints, and the Church has not reviewed or endorsed it.</p><p>© 2026 Tyler Winterton. No claim is made to the scripture text.</p></footer>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const VERD={consistent:['Consistent','The passages agree plainly; nothing needs explaining.'],noteworthy:['Noteworthy','The passages agree, but they reveal something unusual or interesting about the underlying facts.'],minor:['Minor Tension','A small discrepancy in a name or number, not a story conflict.'],open:['Open Tension','Two passages that appear to contradict from the text alone.'],observation:['Observation','A remark about the text or the map, not a test of the story.']};
