@@ -30,12 +30,9 @@
   --edge:#6d808b; --land:#28322f; --sea:#0f2530; --sea2:#0b1d26; --coast:#4c5a50; --water:#5fb3d6; --journey:#d98be8; --nephite:#5cc0cc; --lamanite:#e08850; --jaredite:#d4b04a; --mulekite:#a993e0; --contested:#e6b244; --wild:#9cbf86; --lost:#9a9a9a; color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
+html,body{height:100%;margin:0;overflow:hidden;overflow:clip}
 body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--font-body);display:flex;flex-direction:column}
 h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:balance}
-header{padding:14px 20px 10px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end}
-header h1{font-size:24px;line-height:1.15}
-header p{margin:2px 0 0;color:var(--muted);max-width:60ch}
 .tiles{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
 .tile{border:1px solid var(--line);border-radius:6px;padding:6px 12px;min-width:92px}
 .tile b{display:block;font:600 20px var(--font-display);font-variant-numeric:tabular-nums}
@@ -53,7 +50,7 @@ nav{display:flex;gap:2px;padding:0 20px;background:var(--panel);border-bottom:1p
 nav button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:500 14px var(--font-body);color:var(--muted);cursor:pointer;white-space:nowrap}
 nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 nav button:focus-visible,.chip:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-main{flex:1;min-height:0;position:relative}
+main{flex:1;min-height:0;position:relative;overflow:hidden;overflow:clip}
 .view{position:absolute;inset:0;display:none}
 .view.on{display:flex}
 .rail{width:230px;flex:none;border-right:1px solid var(--line);background:var(--panel);padding:12px;overflow-y:auto}
@@ -83,6 +80,25 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 .chip{display:inline-block;font:500 11.5px var(--font-mono);border:1px solid var(--line);border-radius:12px;padding:1px 8px;margin:2px 3px 0 0;background:var(--bg);color:var(--ink);cursor:pointer}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);position:absolute;left:12px;bottom:10px;background:color-mix(in srgb,var(--panel) 90%,transparent);padding:6px 10px;border-radius:6px;border:1px solid var(--line)}
+.glance{margin:0 0 4px;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13.5px;line-height:1.45}
+.glance dt{color:var(--muted);font-size:12.5px;padding-top:1px}.glance dd{margin:0}
+.glance .imp,.vr .imp{font-style:italic}
+.panh{margin:16px 0 2px;font:600 14px var(--font-body);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.panh button,.morev{background:none;border:0;padding:0;font:500 12.5px var(--font-body);color:var(--accent);cursor:pointer}
+.morev{display:block;margin:10px 0 4px;font-size:13.5px}
+.vr{border-top:1px solid var(--line)}
+.vr>summary,.card .vr>summary{color:var(--ink);font-weight:400}.panh,.card .panh{font-size:14px}
+.vr>summary{list-style:none;cursor:pointer;padding:8px 18px 8px 0;position:relative}
+.vr>summary::-webkit-details-marker{display:none}
+.vr>summary:after{content:"+";position:absolute;right:2px;top:8px;color:var(--muted);font-size:15px;line-height:1.3}
+.vr[open]>summary:after{content:"−"}
+.vr>summary b{display:block;font:500 12.5px var(--font-mono);color:var(--accent)}
+.vr .facts{display:block;font-size:13.5px;line-height:1.4}
+.vr[open] .facts{display:none}
+.vr .txt{margin:0 0 8px;padding:7px 9px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 4px 4px 0;font-size:13.5px}
+.vr ul{margin:0 0 10px;padding-left:18px}.vr li{margin:5px 0;font-size:13.5px}.vr li .note{display:block;color:var(--muted);font-size:12.5px}
+.evbar{display:none}.tl-about,.railbtn{display:none}
+.lhide,.far .nl.dimmed{display:none!important}
 .legend i{display:inline-block;width:22px;border-top:2px solid var(--edge);vertical-align:middle;margin-right:5px}
 .pad{overflow-y:auto;padding:18px 24px;width:100%}
 .wrap{max-width:900px;margin:0 auto}
@@ -139,32 +155,37 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 #svg-map .lbl.faint{opacity:.6;font-size:11px}
 #svg-map .lbl.rlbl{font:600 10.5px var(--font-body);letter-spacing:.06em;text-transform:uppercase;fill:var(--muted)}
 #svg-map .lbl.compassn{font:600 12px var(--font-display);fill:var(--muted);stroke:none}
-#svg-map .lbl.jl{font:600 11px var(--font-body);fill:var(--journey)}
+#svg-map .lbl.jl{font:600 calc(11px*var(--s,1)) var(--font-body);stroke-width:calc(3px*var(--s,1));fill:var(--journey)}
 #svg-map .lostx{stroke:var(--bad);stroke-width:2.4}
-#svg-map .journey{fill:none;stroke:var(--journey);stroke-width:2.6;stroke-dasharray:9 6;animation:march 1.4s linear infinite}
+#svg-map .journey{fill:none;stroke:var(--journey);stroke-width:calc(2.2px*var(--s,1));stroke-dasharray:9 6;animation:march 1.4s linear infinite}
 #svg-map .journey.jdash{stroke-dasharray:3 6}
 @keyframes march{to{stroke-dashoffset:-30}}
-.selring{fill:none;stroke:var(--accent);stroke-width:4}
+.selring{fill:none;stroke:var(--accent);stroke-width:2.6}
 .selpulse{fill:none;stroke:var(--accent);stroke-width:2;transform-origin:center;transform-box:fill-box;animation:selp 1.6s ease-out infinite}
 @keyframes selp{from{transform:scale(1);opacity:.7}to{transform:scale(2.1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.selpulse{animation:none;opacity:0}}
 @media (prefers-reduced-motion:reduce){#svg-map .journey{animation:none}}
 @media (max-width:640px){
-  header p{display:none} .tiles{gap:6px} .tile{min-width:0;padding:3px 8px} .tile b{font-size:16px} .tile span{font-size:9.5px}
   .maphint{max-width:calc(100% - 24px);font-size:10.5px;padding:3px 7px;z-index:2}
 }
-@media (max-width:900px){.evid{position:absolute;right:0;top:0;bottom:0;width:min(380px,92vw);box-shadow:-6px 0 18px rgba(0,0,0,.18)} .rail{width:170px}}
-/* up to tablet width the map and graph stack: the panel goes below the picture instead of covering part of it */
+/* On phones and small tablets the picture fills the view, and the panel and the search column slide up over it. */
 @media (max-width:900px){
-  #v-map.on,#v-graph.on{flex-direction:column;overflow-y:auto}
-  #v-map .rail,#v-graph .rail{display:none}
-  #v-map .canvas,#v-graph .canvas{flex:none;height:72vh}
+  .evid,.rail{position:absolute;left:0;right:0;bottom:0;width:auto;max-height:62%;z-index:6;border:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;box-shadow:0 -6px 22px rgba(0,0,0,.22);transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility .25s;padding:0 16px 20px;overscroll-behavior:contain}
+  .evid.open,.rail.open{transform:none;visibility:visible}
+  .evbar{display:flex;justify-content:center;align-items:center;position:sticky;top:0;background:var(--panel);z-index:1;padding:16px 0 8px;margin:0 -16px 4px}
+  .evbar:before{content:"";position:absolute;top:7px;width:38px;height:4px;border-radius:2px;background:var(--line)}
+  .evclose{margin-left:auto;margin-right:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:6px 14px;font:500 13px var(--font-body);cursor:pointer}
+  .tl-about,.railbtn{display:inline-block}
+  .tl-about{border:1px solid var(--line);background:var(--bg);color:var(--accent);border-radius:16px;padding:6px 11px;font:500 12.5px var(--font-body);cursor:pointer;white-space:nowrap}
+  .tl-top>div{line-height:1.2}#tl-when{display:block;margin:0;font-size:11.5px}
+  .timeline{padding:7px 10px 8px}
   .mapc .maphint{position:static;max-width:none;border:0;border-radius:0}
-  #v-map .evid,#v-graph .evid{position:static;width:auto;box-shadow:none;border-left:0;border-top:1px solid var(--line);overflow:visible}
+  .chip.back{display:none}
+  .chip,.ir{padding:5px 9px;font-size:12.5px}
+  .row{padding:7px 0;font-size:14px}
 }
-@media (max-width:640px){.rail{display:none} header{padding:10px 16px}.tiles{margin-left:0}}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.evid,.rail{transition:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-header{display:none!important}#v-home,#v-tests,#v-about{display:none!important}
 nav{padding:0 12px}
 nav .sm{display:none}
 @media (max-width:640px){nav{padding:0 2px;gap:0}nav button{padding:10px 9px;font-size:13px}nav .lg{display:none}nav .sm{display:inline}}
@@ -190,62 +211,51 @@ nav .sm{display:none}
 .ibn{font-size:12px;color:var(--muted);margin-right:4px;min-width:78px}
 .ir{font:500 11.5px var(--font-mono);padding:2px 6px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--accent);cursor:pointer}
 .ir.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hits{margin:4px 0 0}.hit{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 2px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}.hit:hover{color:var(--accent)}.hit small{color:var(--muted)}
+.zbtns button:disabled{opacity:.45;cursor:default}
 .arel{margin:0 0 6px;padding-left:18px}.arel li{margin:6px 0}.arel .note{display:block;color:var(--muted);font-size:12.5px}.arel .ibk{margin-top:3px}
 .plk{background:none;border:0;padding:0;font:inherit;color:var(--accent);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
 .v .selfp{font-weight:600;background:var(--accent-soft);border-radius:3px;box-shadow:0 0 0 2px var(--accent-soft)}
 a.plp{color:inherit;text-decoration:underline dotted;text-underline-offset:2px}
 @media (max-width:640px){.iph{grid-template-columns:1fr}.ipc{justify-self:start}.ibn{min-width:100%}}
-@media (max-width:640px){.zbtns{top:auto;bottom:10px}}
+@media (max-width:640px){#v-graph .zbtns{left:8px;right:8px;flex-wrap:wrap}#gz-in,#gz-out,#mz-in,#mz-out{display:none}#ghint{top:46px}}
 .zbtns{position:absolute;right:10px;top:10px;display:flex;gap:4px;z-index:2}
 .zbtns button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;min-width:32px;height:30px;padding:0 9px;font:500 13px var(--font-body);cursor:pointer}
 </style>
 </head>
 <body>
-<header>
-  <div>
-    <h1><a href="#home" data-go="home" class="home-link" title="Back to the Overview">Book of Mormon Geography Web</a></h1>
-    <p>Every direction, distance, and place reference in the text, linked into one web and tested for contradictions. Built only from the text, with no outside maps. Companion site: <a href="/bom/consistency/" target="_self">Internal Consistency and Timeline</a>.</p>
-  </div>
-  <div class="tiles" id="tiles"></div>
-</header>
 <nav role="tablist" id="tabs">
   <button role="tab" aria-selected="true" data-v="map"><span class="lg">Approximate Map and Eras</span><span class="sm">Map and Eras</span></button>
   <button role="tab" aria-selected="false" data-v="graph"><span class="lg">Connections Diagram</span><span class="sm">Connections</span></button>
   <button role="tab" aria-selected="false" data-v="all"><span class="lg">All Locations</span><span class="sm">Places</span></button>
-  <button role="tab" aria-selected="false" data-v="loc"><span class="lg">Verses by Place</span><span class="sm">Verses</span></button>
 </nav>
 <main>
-  <section class="view" id="v-home"><div class="pad"><div class="wrap home" id="home-body"></div></div></section>
   <section class="view" id="v-graph">
     <aside class="rail" id="rail-graph"></aside>
-    <div class="canvas"><div class="maphint">The layout positions places to show links, not real locations.</div><svg id="svg-graph" role="img" aria-label="Diagram of places and their links"></svg><div class="zbtns"><button type="button" id="gz-in" aria-label="Zoom in">+</button><button type="button" id="gz-out" aria-label="Zoom out">−</button><button type="button" id="gz-fit">Fit All</button></div>
+    <div class="canvas"><div class="maphint" id="ghint"></div><svg id="svg-graph" role="img" aria-label="Diagram of places and their links"></svg><div class="zbtns"><button type="button" class="railbtn" data-rail="rail-graph">Find and Filter</button><button type="button" id="g-back" disabled>← Back</button><button type="button" id="g-all" aria-pressed="false">Show All Places</button><button type="button" id="gz-in" aria-label="Zoom in">+</button><button type="button" id="gz-out" aria-label="Zoom out">−</button><button type="button" id="gz-fit">Fit</button></div>
       <div class="legend" id="legend-graph"></div></div>
-    <aside class="evid" id="evid-graph"><p class="hint">Click a place to see every link and verse that involves it. Click a link to see its verses. Drag places to rearrange; scroll to zoom.</p></aside>
+    <aside class="evid" id="side-graph"><div class="evbar"><button type="button" class="evclose">Close</button></div><div id="evid-graph"></div></aside>
   </section>
   <section class="view" id="v-map">
     <aside class="rail" id="rail-map"></aside>
     <div class="canvas mapc">
-      <div class="maphint">Locations are approximate and fit only what the text says about direction.</div>
-      <div class="mpan" id="mpan"><div class="mpan-in" id="mpan-in"><svg id="svg-map" role="img" aria-label="Schematic map of regions, cities, rivers, and seas, with an era timeline"></svg></div></div>
+      <div class="maphint">Locations are approximate and fit only what the text says about direction. Zoom in to see more names.</div>
+      <div class="mpan" id="mpan"><div class="zbtns"><button type="button" class="railbtn" data-rail="rail-map">Find and Key</button><button type="button" id="mz-in" aria-label="Zoom in">+</button><button type="button" id="mz-out" aria-label="Zoom out">−</button></div><div class="mpan-in" id="mpan-in"><svg id="svg-map" role="img" aria-label="Schematic map of regions, cities, rivers, and seas, with an era timeline"></svg></div></div>
       <div class="timeline">
-        <div class="tl-top"><button type="button" class="tl-arrow" id="tl-prev" aria-label="Previous era">‹</button><div><b id="tl-title">All Eras</b> <span id="tl-when"></span></div><button type="button" class="tl-arrow" id="tl-next" aria-label="Next era">›</button></div>
+        <div class="tl-top"><button type="button" class="tl-arrow" id="tl-prev" aria-label="Previous era">‹</button><div><b id="tl-title">All Eras</b> <span id="tl-when"></span></div><button type="button" class="tl-about" id="tl-about">About This Era</button><button type="button" class="tl-arrow" id="tl-next" aria-label="Next era">›</button></div>
         <input type="range" id="tl" min="0" max="7" step="1" value="0" aria-label="Era timeline">
         <div class="tl-stops" id="tl-stops"></div>
       </div>
     </div>
-    <aside class="evid" id="evid-map"></aside>
+    <aside class="evid" id="side-map"><div class="evbar"><button type="button" class="evclose">Close</button></div><div id="evid-map"></div></aside>
   </section>
   <section class="view" id="v-all"><div class="pad"><div class="wrap" id="all-body"></div></div></section>
-  <section class="view" id="v-loc"><div class="pad"><div class="wrap" id="loc-body"></div></div></section>
-  <section class="view" id="v-tests"><div class="pad"><div class="wrap" id="tests-body"></div></div></section>
-  <section class="view" id="v-about"><div class="pad"><div class="wrap" id="about-body"></div></div></section>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script>
 (function(){
 "use strict";
 var D, NODE = {}, EDGES = [], REG = {};
-var REL_NAME = {N:'is north of',S:'is south of',E:'is east of',W:'is west of',adj:'borders / is near',in:'lies within',days:'travel time',link:'same as',route:'journey between',tension:'tension with',group:'listed with'};
 var DIR = {N:1,S:1,E:1,W:1};
 function el(t,c,h){var e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e;}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -254,35 +264,55 @@ var LDS={'1 NEPHI':'1-ne','2 NEPHI':'2-ne','JACOB':'jacob','ENOS':'enos','JAROM'
 function ldsURL(r){var m=String(r).toUpperCase().match(/^(.*) (\d+):(\d+)(?:-(\d+))?$/);if(!m||!LDS[m[1]])return null;var p=m[4]?`p${m[3]}-p${m[4]}`:`p${m[3]}`;return `https://www.churchofjesuschrist.org/study/scriptures/bofm/${LDS[m[1]]}/${m[2]}?lang=eng&id=${p}#p${m[3]}`}
 function vlink(r,label){var u=ldsURL(r);return u?`<a class="vlink" href="${u}" target="_blank" rel="noopener" title="Open on ChurchofJesusChrist.org">${label}</a>`:label}
 function vhtml(ref){return '<div class="v"><b>'+vlink(ref,esc(ref))+'</b><span>'+esc(D.verses[ref]||'')+'</span></div>';}
-function daysLabel(e){return e.n==null?'many days':(e.n+(e.n===1?' day':' days'));}
+// A place's name as it reads inside a sentence.
+var INTEXT={nephi:'the land of Nephi',nehor:'the land of Nehor',jeru_ow:'Jerusalem',jeru_l:'the Lamanite city of Jerusalem',bounty_ow:'Bountiful in the Old World',irreantum:'the sea Irreantum',promised:'Lehi’s landing',mormon:'the waters of Mormon',gideon:'Gideon',noah_l:'the land of Noah',south_wild:'the south wilderness',neck:'the narrow neck',land_south:'the land southward',land_north:'the land northward',many_waters:'the northern land of many waters',bones_land:'the land of Jaredite bones and ruins',mulek_landing:'the Mulekites’ first landing',cumorah:'the hill Cumorah',moriancumer:'Moriancumer',jar_landing:'the Jaredite landing',ablom:'Ablom',jar_east_shore:'the eastern seashore',ani_anti:'the village of Ani-Anti',onidah:'Onidah, the place of arms',sherrizah:'Sherrizah',redsea:'the Red Sea shore',hagoth:'Hagoth’s shipyard',lib_city:'Lib’s great city',lemuel_ow:'the Valley of Lemuel',hill_onidah:'the hill Onidah'};
+function nm(id){
+  if(INTEXT[id]) return INTEXT[id];
+  var l=NODE[id].label, c=/ \(city\)$/.test(l); l=l.replace(/ \(.*\)$/,'').replace(/ & /g,' and ');
+  if(c) return 'the city of '+l;
+  if(/^(Land|Valley|Plains|Wilderness|Waters|City|Head|River|Hill|Garden|East|West|Narrow|Sea|Place|Back|Seashore|The)\b/.test(l)) return (/^The /.test(l)?'':'the ')+l.charAt(0).toLowerCase()+l.slice(1);
+  return l;
+}
+var OPP={N:'S',S:'N',E:'W',W:'E'}, DWORD={N:'North',S:'South',E:'East',W:'West'};
+function daysWords(e){return e.n==null?'Many days’ travel':e.n===1?'One day’s travel':e.n===1.5?'A day and a half’s travel':e.n+' days’ travel'+(e.n===40?', lost on the way,':'');}
+// What a link says about one of its two places, such as “South of the land Bountiful.”
+function fact(e,me,name){
+  var a=e.a===me, o=name||nm(a?e.b:e.a);
+  switch(e.rel){
+    case 'N':case 'S':case 'E':case 'W': return DWORD[a?e.rel:OPP[e.rel]]+' of '+o;
+    case 'adj': return 'Next to or near '+o;
+    case 'in': return (a?'Lies within ':'Contains ')+o;
+    case 'days': return daysWords(e)+' from '+o;
+    case 'route': return 'People travel between here and '+o;
+    case 'group': return 'Listed together with '+o;
+    case 'link': return 'Another name for '+o;
+    default: return 'The text leaves a question about '+o;
+  }
+}
 function edgeTitle(e){
-  var a=NODE[e.a].label,b=NODE[e.b].label;
-  if(e.rel==='days') return a+' to '+b+': '+daysLabel(e);
-  return a+' '+REL_NAME[e.rel]+' '+b;
+  var A=nm(e.a),b=nm(e.b),C=A.charAt(0).toUpperCase()+A.slice(1);
+  switch(e.rel){
+    case 'N':case 'S':case 'E':case 'W': return C+' is '+DWORD[e.rel].toLowerCase()+' of '+b;
+    case 'adj': return C+' is next to or near '+b;
+    case 'in': return C+' lies within '+b;
+    case 'days': return daysWords(e)+' between '+A+' and '+b;
+    case 'route': return 'People travel between '+A+' and '+b;
+    case 'group': return C+' and '+b+' are listed together';
+    case 'link': return C+' is another name for '+b;
+    default: return 'An open question: '+A+' and '+b;
+  }
 }
 
 fetch('../data/geo_out.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
   D=d; d.nodes.forEach(function(n){NODE[n.id]=n;}); EDGES=d.edges; REG=d.regions;
-  tiles(); buildHome(); buildGraph(); buildMap(); buildLoc(); buildTests(); buildAbout(); route();
+  buildGraph(); buildMap(); route();
   window.goPlace=goPlace;
+  document.querySelectorAll('.evclose').forEach(function(b){b.addEventListener('click',function(){var a=b.closest('.evid'); a.classList.remove('open'); if(a.id==='side-map'&&M.sel){M.sel=null; paintMap(false); eraPanel();}});});
+  document.querySelectorAll('.railbtn').forEach(function(b){b.addEventListener('click',function(){sheet(b.dataset.rail,!document.getElementById(b.dataset.rail).classList.contains('open'));});});
   function goPlace(id){if(NODE[id].px==null){openAll(id);return;} show('map'); var E=M.era>0?D.map.eras[M.era-1]:null; if(E&&E.show.indexOf(id)<0){document.getElementById('tl').value=0; setEra(0);} selectNode(id);}
   var pq=new URLSearchParams(location.search).get('place'); if(pq&&NODE[pq]) goPlace(pq);
   window.addEventListener('message',function(e){if(e.data&&e.data.place&&NODE[e.data.place]) goPlace(e.data.place);});
 }).catch(function(e){document.body.insertAdjacentHTML('beforeend','<p style="padding:20px">The page could not load the data file: '+esc(e.message)+'</p>');});
-
-function tiles(){
-  var s=D.stats, t=document.getElementById('tiles');
-  var tens=D.tests.filter(function(x){return x.verdict==='minor tension'||x.verdict==='tension';});
-  var first=(D.tests.filter(function(x){return x.verdict==='tension';})[0]||tens[0]||{}).id;
-  var ok=D.tests.filter(function(x){return x.verdict==='consistent';}).length;
-  var notes=D.tests.filter(function(x){return x.verdict==='note';}), nTests=D.tests.length-notes.length;
-  [['ok',s.nodes,'Places','loc','See every place, with its verses'],
-   ['ok',s.edges,'Links','graph','See the links between places'],
-   ['ok',ok+'/'+nTests,'Tests Consistent','tests','Read the consistency tests'],
-   ['warn',tens.length,'Tensions','tests'+(first?':'+first:''),'Jump to the first tension']].forEach(function(x){
-    var a=el('a','tile '+(x[0]==='warn'?'warn':''),'<b>'+x[1]+'</b><span>'+x[2]+'</span>');
-    a.href='#'+x[3].split(':')[0]; a.setAttribute('data-go',x[3]); a.title=x[4]; t.appendChild(a);});
-}
 
 /* ---------- tabs ---------- */
 var tabs=document.getElementById('tabs');
@@ -291,73 +321,113 @@ function show(v){
   Array.prototype.forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',String(b.dataset.v===v));});
   Array.prototype.forEach.call(document.querySelectorAll('.view'),function(s){s.classList.toggle('on',s.id==='v-'+v);});
   if(location.hash!=='#'+v) { try{history.replaceState(null,'','#'+v);}catch(x){} }
-  if(v==='graph'&&G.sim&&!G.fit){ var gn=document.getElementById('svg-graph'), gw=gn.clientWidth, gh=gn.clientHeight;
-    if(gw&&gh){ G.fit=true; G.home(gw,gh); G.sim.alpha(1).restart(); G.sim.on('end.fit',function(){G.sim.on('end.fit',null); fitGraph();}); setTimeout(fitGraph,3500); } }
-  else if(v==='graph'&&G.sim) G.sim.alpha(0.01).restart();
+  if(v==='graph'&&!G.ready){G.ready=true; graphStart('bountiful');}
+  if(v==='map'&&M.svg) layoutLabels();
   if(v==='all') buildAll();
 }
-var VIEWS=['map','graph','all','loc'];
-function route(){var h=location.hash.slice(1); show(VIEWS.indexOf(h)>=0?h:'map');}
-function go(spec){
-  var p=String(spec).split(':');
-  if(VIEWS.indexOf(p[0])<0){ /* tests, overview, and method live in the main page */ window.top.location.href='/bom/#'+(p[0]==='tests'&&p[1]?'test-G'+p[1]:(p[0]==='tests'?'tests':(p[0]==='about'?'method':'overview'))); return; }
-  show(p[0]);
-  if(p[1]){ setTimeout(function(){var c=document.getElementById('t-'+p[1]); if(!c) return;
-    var d=c.querySelector('details'); if(d) d.open=true;
-    c.scrollIntoView({behavior:'smooth',block:'start'}); c.classList.add('flash'); setTimeout(function(){c.classList.remove('flash');},2200);},60); }
-  else { window.scrollTo(0,0); }
-}
-document.addEventListener('click',function(e){var a=e.target.closest('[data-go]'); if(!a) return; e.preventDefault(); go(a.getAttribute('data-go'));});
+var VIEWS=['map','graph','all'];
+function route(){var h=location.hash.slice(1); if(h==='loc') h='all'; show(VIEWS.indexOf(h)>=0?h:'map');}
 window.addEventListener('hashchange',route);
 
 /* ---------- shared detail panel ---------- */
-function nodeEvidence(id, host){
-  var n=NODE[id]; host.innerHTML='';
-  host.appendChild(el('h2','',esc(n.label)));
-  host.appendChild(el('div','sub','<span class="sw" style="display:inline-block;background:'+REG[n.region].color+';vertical-align:-1px"></span> '+esc(REG[n.region].name)+' · '+esc(n.kind)));
-  var aj=el('button','chip','See Every Verse for This Place →'); aj.type='button'; aj.style.margin='0 0 8px'; aj.addEventListener('click',function(){openAll(id);}); host.appendChild(aj);
-  var rels=EDGES.filter(function(e){return e.a===id||e.b===id;});
-  if(!rels.length) host.appendChild(el('p','hint','No links for this place; see the verses below.'));
-  // links that rest on exactly the same verses share one card, so a verse is quoted once
-  var groups=[],gk={};
-  rels.forEach(function(e){var k=e.v.slice().sort().join('|')+'#'+(e.rel==='tension'?'t':e.st==='inferred'?'i':'s'); if(!(k in gk)){gk[k]=groups.length; groups.push([]);} groups[gk[k]].push(e);});
-  groups.forEach(function(gr){host.appendChild(gr.length>1?relGroupBlock(gr):relBlock(gr[0]));});
-  var ix=D.index[id]||[];
-  if(ix.length){
-    var det=el('details'); det.innerHTML='<summary>'+(ix.length===1?'The one verse':'All '+ix.length+' verses')+' that '+(ix.length===1?'mentions':'mention')+' this place with a geographic cue</summary>';
-    var key=el('div','hint','<span class="badge">D</span>direction <span class="badge">R</span>border/near <span class="badge">J</span>distance <span class="badge">M</span>movement');
-    det.appendChild(key);
-    ix.forEach(function(p){var d=el('div','v','<b>'+vlink(p[0],esc(p[0]))+' '+cueTags(p[1])+'</b><span>'+esc(D.verses[p[0]]||'')+'</span>'); det.appendChild(d);});
-    host.appendChild(det);
-  }
-}
-function relBlock(e){
-  var d=el('div','rel');
-  var tag=e.st==='inferred'?'<span class="tag inf">inferred</span>':'<span class="tag">stated</span>';
-  if(e.rel==='tension') tag='<span class="tag bad">tension</span>';
-  d.innerHTML='<div class="head">'+esc(edgeTitle(e))+tag+'</div><div class="note">'+esc(e.note)+'</div>';
-  e.v.forEach(function(r){d.insertAdjacentHTML('beforeend',vhtml(r));});
-  return d;
+function small(){return window.matchMedia('(max-width:900px)').matches;}
+// On small screens the side panel and the search column are sheets; only one is open at a time.
+function sheet(id,open){
+  ['side-map','side-graph','rail-map','rail-graph'].forEach(function(x){document.getElementById(x).classList.toggle('open',x===id&&open);});
+  var n=document.getElementById(id); if(open) n.scrollTop=0;
 }
 function refCase(r){return r.replace(/^([1-4] )?([A-Z]+(?: OF [A-Z]+)?)/,function(m,n,b){return (n||'')+b.toLowerCase().replace(/\b[a-z]/g,function(c){return c.toUpperCase();}).replace(/ Of /,' of ');});}
-function relGroupBlock(gr){
-  var e0=gr[0], d=el('div','rel');
-  var tag=e0.st==='inferred'?'<span class="tag inf">inferred</span>':'<span class="tag">stated</span>';
-  var me=NODE[e0.a]&&gr.every(function(e){return e.a===e0.a;})?e0.a:(gr.every(function(e){return e.b===e0.b;})?e0.b:null);
-  var line=function(e){if(!me||e.rel==='days') return edgeTitle(e); var t=(e.a===me?REL_NAME[e.rel]+' '+NODE[e.b].label:NODE[e.a].label+' '+REL_NAME[e.rel]); return t.charAt(0).toUpperCase()+t.slice(1);};
-  d.innerHTML='<div class="head">'+esc(NODE[me]?NODE[me].label+' · ':'')+e0.v.map(function(r){return vlink(r,esc(refCase(r)));}).join(', ')+tag+'</div><ul class="rlist">'+gr.map(function(e){return '<li><b>'+esc(line(e))+'</b><span class="note">'+esc(e.note)+'</span></li>';}).join('')+'</ul>';
-  e0.v.forEach(function(r){d.insertAdjacentHTML('beforeend',vhtml(r));});
-  return d;
-}
-function edgeEvidence(e, host){host.innerHTML=''; host.appendChild(el('h2','','Link')); host.appendChild(relBlock(e));}
+var VORD=null;
+function vord(r){if(!VORD){VORD={}; Object.keys(D.verses).forEach(function(k,i){VORD[k]=i;});} return r in VORD?VORD[r]:1e9;}
+function linksOf(id){return EDGES.filter(function(e){return e.a===id||e.b===id;});}
+function cap(t){return t.charAt(0).toUpperCase()+t.slice(1);}
 
-/* ---------- Mind map ---------- */
-var G={sel:null,hide:{},regOff:{},q:''};
+// The short summary: one line for each kind of link, naming each place once.
+function glance(id,go){
+  var rels=linksOf(id), dl=el('dl','glance');
+  function other(e){return e.a===id?e.b:e.a;}
+  function line(title,list,word){
+    if(!list.length) return; var seen={},order=[];
+    list.forEach(function(e){var o=other(e),k=(word?word(e):'')+'|'+o; if(!seen[k]){seen[k]={o:o,w:word?word(e):'',st:false}; order.push(k);} if(e.st!=='inferred') seen[k].st=true;});
+    dl.appendChild(el('dt','',title)); var dd=el('dd'); dl.appendChild(dd);
+    // names that share a wording go together: “South of A and B; north of C”
+    var html=function(ks){var gs=[],gi={}; ks.forEach(function(k){var x=seen[k]; if(!(x.w in gi)){gi[x.w]=gs.length; gs.push([]);} gs[gi[x.w]].push(x);});
+      return gs.map(function(g,i){var w=g[0].w; return (w?esc(i?w.charAt(0).toLowerCase()+w.slice(1):cap(w))+' ':'')+g.map(function(x){return '<a href="#" class="plk'+(x.st?'':' imp')+'" data-id="'+x.o+'">'+esc(nm(x.o))+'</a>';}).join(', ');}).join('; ');};
+    var max=10; dd.innerHTML=html(order.slice(0,order.length>max+2?max:order.length));
+    if(order.length>max+2){var more=el('a','plk','and '+(order.length-max)+' more'); more.href='#'; more.style.textDecoration='none'; more.addEventListener('click',function(ev){ev.preventDefault(); ev.stopPropagation(); dd.innerHTML=html(order);}); dd.appendChild(document.createTextNode(', ')); dd.appendChild(more);}
+  }
+  function pick(f){return rels.filter(f);}
+  line('Direction',pick(function(e){return DIR[e.rel];}),function(e){return DWORD[e.a===id?e.rel:OPP[e.rel]].toLowerCase()+' of';});
+  line('Next to or near',pick(function(e){return e.rel==='adj';}));
+  line('Lies within',pick(function(e){return e.rel==='in'&&e.a===id;}));
+  line('Contains',pick(function(e){return e.rel==='in'&&e.b===id;}));
+  line('Distance',pick(function(e){return e.rel==='days';}),function(e){return daysWords(e)+' from';});
+  line('Travel to or from',pick(function(e){return e.rel==='route';}));
+  line('Listed with',pick(function(e){return e.rel==='group';}));
+  line('Another name for',pick(function(e){return e.rel==='link';}));
+  line('Open question with',pick(function(e){return e.rel==='tension';}));
+  dl.addEventListener('click',function(ev){var b=ev.target.closest('.plk[data-id]'); if(b){ev.preventDefault(); go(b.dataset.id);}});
+  return dl;
+}
+// Each verse appears once, with everything it says about the place. A note that covers several verses sits with the first of them.
+function verseRows(links,me){
+  var by={}, home={};
+  links.forEach(function(e){var vs=e.v.slice().sort(function(a,b){return vord(a)-vord(b);}); home[e.id]=vs[0]; vs.forEach(function(v){(by[v]=by[v]||[]).push(e);});});
+  var box=el('div','vrs'), refs=Object.keys(by).sort(function(a,b){return vord(a)-vord(b);}), rows={}, F=function(e){return me?fact(e,me):edgeTitle(e);};
+  refs.forEach(function(v){
+    var es=by[v], d=el('details','vr'), names=[]; es.forEach(function(e){var t=F(e); if(names.indexOf(t)<0) names.push(t);});
+    d.innerHTML='<summary><b>'+esc(refCase(v))+'</b><span class="facts">'+names.map(esc).join(' · ')+'</span></summary>'; rows[v]=d;
+    d.addEventListener('toggle',function(){ if(!d.open||d._done) return; d._done=1;
+      var h='<div class="txt">'+esc(D.verses[v]||'')+' '+vlink(v,'<small>Open on ChurchofJesusChrist.org</small>')+'</div><ul>';
+      es.forEach(function(e){h+='<li>'+esc(F(e))+(e.st==='inferred'?' <span class="tag inf">implied</span>':'')+(e.rel==='tension'?' <span class="tag bad">open question</span>':'')+
+        (home[e.id]===v?'<span class="note">'+esc(e.note)+'</span>':'<span class="note">Explained at <button type="button" class="plk" data-v="'+home[e.id]+'">'+esc(refCase(home[e.id]))+'</button>.</span>')+'</li>';});
+      d.insertAdjacentHTML('beforeend',h+'</ul>');});
+    box.appendChild(d);
+  });
+  box.addEventListener('click',function(ev){var b=ev.target.closest('[data-v]'); if(!b) return; var d=rows[b.dataset.v]; if(!d) return; d.classList.remove('lhide'); d.open=true; d.scrollIntoView({behavior:'smooth',block:'nearest'});});
+  box.refs=refs; box.rows=rows; return box;
+}
+function verseList(links,me,host){
+  if(!links.length) return [];
+  var box=verseRows(links,me), n=box.refs.length, max=8, all=[].slice.call(box.children);
+  var h=el('h3','panh','<span>What '+(n===1?'the Verse Says':'Each Verse Says')+'</span>'), ob=el('button','','Open All'); ob.type='button';
+  ob.addEventListener('click',function(){var o=ob.textContent==='Open All'; all.forEach(function(d){if(!d.classList.contains('lhide')) d.open=o;}); ob.textContent=o?'Close All':'Open All';});
+  if(n>3) h.appendChild(ob); host.appendChild(h); host.appendChild(box);
+  if(n>max+2){all.slice(max).forEach(function(d){d.classList.add('lhide');}); var m=el('button','morev','Show All '+n+' Verses'); m.type='button'; m.addEventListener('click',function(){all.forEach(function(d){d.classList.remove('lhide');}); m.remove();}); host.appendChild(m);}
+  if(n<=3) all.forEach(function(d){d.open=true;});
+  return box.refs;
+}
+function nodeEvidence(id, host, go){
+  var n=NODE[id], rels=linksOf(id); host.innerHTML='';
+  host.appendChild(el('h2','',esc(n.label)));
+  host.appendChild(el('div','sub','<span class="sw" style="display:inline-block;background:'+REG[n.region].color+';vertical-align:-1px"></span> '+esc(REG[n.region].name)+' · '+esc(KIND[n.kind]||n.kind)));
+  if(rels.length){host.appendChild(glance(id,go)); if(rels.some(function(e){return e.st==='inferred';})) host.appendChild(el('p','hint','The story implies the places in <i>italics</i>; the text states the rest outright.'));}
+  else host.appendChild(el('p','hint','The text does not link this place to any other.'));
+  var shown=verseList(rels,id,host);
+  var rest=(D.index[id]||[]).filter(function(p){return shown.indexOf(p[0])<0;});
+  if(rest.length){
+    var h=el('details','vr'); h.innerHTML='<summary><b style="font-family:var(--font-body)">'+rest.length+(rest.length===1?' more verse places it or takes':' more verses place it or take')+' someone there</b></summary>';
+    h.addEventListener('toggle',function(){if(!h.open||h._done) return; h._done=1; rest.forEach(function(p){h.insertAdjacentHTML('beforeend','<div class="v"><b>'+vlink(p[0],esc(refCase(p[0])))+'</b><span>'+esc(D.verses[p[0]]||'')+'</span></div>');});});
+    host.appendChild(h);
+  }
+  var aj=el('button','chip','See Every Verse That Names It →'); aj.type='button'; aj.style.margin='14px 0 0'; aj.addEventListener('click',function(){openAll(id);}); host.appendChild(aj);
+}
+// The links between two places, together.
+function pairEvidence(a,b,host){
+  var es=EDGES.filter(function(e){return (e.a===a&&e.b===b)||(e.a===b&&e.b===a);}); host.innerHTML='';
+  host.appendChild(el('h2','',esc(cap(nm(a))+' and '+nm(b))));
+  verseList(es,null,host);
+}
+
+/* ---------- Connections Diagram ----------
+   Opens on one place with its neighbors around it. Tapping a neighbor moves the diagram to that place;
+   Show All Places lays out every link at once. */
+var G={focus:null,all:false,trail:[],hide:{},regOff:{},q:''};
 function railHTML(rail, state, onChange){
   rail.innerHTML='';
   rail.appendChild(el('h3','','Find'));
   var inp=el('input'); inp.type='search'; inp.placeholder='Search places…'; inp.id='q-'+rail.id; inp.setAttribute('aria-label','Search places');
-  inp.addEventListener('input',function(){state.q=inp.value.toLowerCase(); onChange();}); rail.appendChild(inp);
+  var hits=el('div','hits'); inp.addEventListener('input',function(){state.q=inp.value.trim().toLowerCase(); onChange(); findList(hits,state.q,function(id){inp.value=''; state.q=''; hits.innerHTML=''; graphGo(id); sheet('side-graph',true);});}); rail.appendChild(inp); rail.appendChild(hits);
   rail.appendChild(el('h3','','Regions'));
   Object.keys(REG).forEach(function(k){
     var r=el('label','row','<input type="checkbox" checked><i class="sw" style="background:'+REG[k].color+'"></i>'+esc(REG[k].name));
@@ -368,75 +438,125 @@ function railHTML(rail, state, onChange){
 }
 var REL_TOGGLES=[['dir','Direction (N S E W)'],['adj','Borders / Near'],['in','Contains'],['days','Travel Time'],['route','Journeys'],['tension','Tensions']];
 function relGroup(e){return DIR[e.rel]?'dir':(e.rel==='group'||e.rel==='link'?'adj':e.rel);}
+// Search results as buttons: names that match exactly, then names that begin with the words, then the rest.
+function rankName(label,q){var l=label.toLowerCase(), k=plKey(label), b=k.replace(/ \(.*$/,''); return l===q||b===q?0:k.indexOf(q)===0||l.indexOf(q)===0?1:l.indexOf(q)>=0?2:3;}
+function findList(box,q,pick){
+  box.innerHTML=''; if(!q) return;
+  var m=D.nodes.filter(function(n){return n.label.toLowerCase().indexOf(q)>=0;}).sort(function(a,b){return rankName(a.label,q)-rankName(b.label,q)||(plKey(a.label)<plKey(b.label)?-1:1);});
+  if(!m.length){box.innerHTML='<p class="hint" style="margin:6px 0 0">No place matches.</p>'; return;}
+  m.slice(0,8).forEach(function(n){var b=el('button','hit','<i class="sw" style="background:'+REG[n.region].color+'"></i><span>'+esc(n.label)+(n.px==null?' <small>(not on the map)</small>':'')+'</span>'); b.type='button'; b.addEventListener('click',function(){pick(n.id);}); box.appendChild(b);});
+}
+var DEG={};
+function nodeR(id){return 6+Math.min(12,(DEG[id]||0)*1.1);}
 function buildGraph(){
-  var rail=document.getElementById('rail-graph'); railHTML(rail,G,applyGraphFilter);
+  var rail=document.getElementById('rail-graph'); railHTML(rail,G,graphDraw);
   rail.appendChild(el('h3','','Link Types'));
   REL_TOGGLES.forEach(function(t){
-    var r=el('label','row','<input type="checkbox" checked>'+esc(t[1])); r.querySelector('input').addEventListener('change',function(ev){G.hide[t[0]]=!ev.target.checked; applyGraphFilter();}); rail.appendChild(r);
+    var r=el('label','row','<input type="checkbox" checked>'+esc(t[1])); r.querySelector('input').addEventListener('change',function(ev){G.hide[t[0]]=!ev.target.checked; graphDraw();}); rail.appendChild(r);
   });
-  rail.appendChild(el('h3','','Sizing'));
-  rail.appendChild(el('p','hint','Larger dots are places with more links.'));
-  var svg=d3.select('#svg-graph'), w=svg.node().clientWidth||800, h=svg.node().clientHeight||600;
-  svg.append('defs').html('<marker id="ar" viewBox="0 0 10 10" refX="19" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>');
-  var root=svg.append('g'); G.root=root;
-  G.zoom=d3.zoom().scaleExtent([0.25,4]).extent(function(){var w=this.clientWidth||1100,h=this.clientHeight||800;return [[0,0],[w,h]];}).on('zoom',function(ev){root.attr('transform',ev.transform);});
-  svg.call(G.zoom);
-  svg.on('click',function(ev){if(ev.target===svg.node()){G.sel=null; applyGraphFilter(); document.getElementById('evid-graph').innerHTML='<p class="hint">Click a place to see its links and verses.</p>';}});
-  var deg={}; EDGES.forEach(function(e){deg[e.a]=(deg[e.a]||0)+1; deg[e.b]=(deg[e.b]||0)+1;});
-  // Start each place near its spot on the approximate map, so the diagram keeps a rough geographic order, and spread
-  // the whole layout well beyond the window; the view zooms to fit. Places with no links wait in a row along the bottom.
-  G.lonely=D.nodes.filter(function(n){return !deg[n.id];});
-  var nodes=D.nodes.filter(function(n){return deg[n.id];}).map(function(n){return {id:n.id,label:n.label,region:n.region,deg:deg[n.id]||0,px:n.px,py:n.py};});
-  // Home positions follow the approximate map, stretched to the window's shape and well beyond it (the view zooms to fit).
-  G.home=function(w,h){var sx=w*1.55/1100, sy=h*1.55/1250;
-    nodes.forEach(function(d){var x,y;
-      if(d.px!=null&&d.px>=0){x=w/2+(d.px-500)*sx; y=h/2+(d.py-600)*sy;}
-      else if(d.px!=null){x=w/2+(-640+(d.px+300)*0.5)*sx; y=h/2+(d.py-600)*sy;}
-      else {var r=nodes.indexOf(d); x=w/2+((r*97)%600-300)*sx; y=h/2+((r*53)%500-250)*sy;}
-      d.hx=x; d.hy=y; d.x=x+(Math.random()-.5)*20; d.y=y+(Math.random()-.5)*20;});};
-  G.home(w,h);
-  var links=EDGES.map(function(e){return {e:e,source:e.a,target:e.b};});
-  G.nodes=nodes; G.links=links;
-  var lg=root.append('g').attr('class','links');
-  G.linkSel=lg.selectAll('g').data(links).enter().append('g').style('cursor','pointer').on('click',function(ev,d){ev.stopPropagation(); edgeEvidence(d.e,document.getElementById('evid-graph'));});
-  G.linkSel.append('line').attr('class','vis').attr('stroke','currentColor').each(function(d){styleLink(d3.select(this),d.e);});
-  G.linkSel.append('line').attr('stroke','transparent').attr('stroke-width',10);
-  G.linkLbl=G.linkSel.append('text').attr('font-size',9.5).attr('text-anchor','middle').attr('fill','currentColor').style('pointer-events','none').text(function(d){var e=d.e; if(DIR[e.rel]) return e.rel; if(e.rel==='days') return e.n==null?'many d':e.n+'d'; return '';});
-  var ng=root.append('g');
-  G.nodeSel=ng.selectAll('g').data(nodes).enter().append('g').style('cursor','pointer').call(d3.drag().on('start',function(ev,d){if(!ev.active)G.sim.alphaTarget(.25).restart(); d.fx=d.x; d.fy=d.y;}).on('drag',function(ev,d){d.fx=ev.x;d.fy=ev.y;}).on('end',function(ev,d){if(!ev.active)G.sim.alphaTarget(0); d.fx=null;d.fy=null;}))
-    .on('click',function(ev,d){ev.stopPropagation(); G.sel=d.id; applyGraphFilter(); nodeEvidence(d.id,document.getElementById('evid-graph'));});
-  G.nodeSel.append('circle').attr('r',function(d){return 6+Math.min(12,d.deg*1.1);}).attr('fill',function(d){return REG[d.region].color;}).attr('stroke',cssv('--panel')).attr('stroke-width',2);
-  G.nodeSel.append('text').attr('dy',function(d){return -(10+Math.min(12,d.deg*1.1));}).attr('text-anchor','middle').attr('font-size',11).attr('fill','currentColor').style('paint-order','stroke').attr('stroke',cssv('--panel')).attr('stroke-width',3).style('pointer-events','none').text(function(d){return d.label;});
-  G.sim=d3.forceSimulation(nodes).force('link',d3.forceLink(links).id(function(d){return d.id;}).distance(function(d){var base=d.e.rel==='tension'?190:(DIR[d.e.rel]?150:120); return base*0.8+3.5*Math.min(14,(deg[d.e.a]||0))+3.5*Math.min(14,(deg[d.e.b]||0));}).strength(function(d){return .5/Math.max(1,Math.min(deg[d.e.a]||1,deg[d.e.b]||1));}))
-    .force('charge',d3.forceManyBody().strength(function(d){return -420-40*Math.min(20,d.deg);}).distanceMax(700))
-    .force('collide',d3.forceCollide(function(d){return 18+Math.min(12,d.deg*1.1)+Math.min(40,d.label.length*2.2);}).strength(.9))
-    .force('x',d3.forceX(function(d){return d.hx;}).strength(.025))
-    .force('y',d3.forceY(function(d){return d.hy;}).strength(.025))
-    .alphaDecay(.02)
-    .on('tick',function(){
-      G.linkSel.selectAll('line').attr('x1',function(d){return d.source.x;}).attr('y1',function(d){return d.source.y;}).attr('x2',function(d){return d.target.x;}).attr('y2',function(d){return d.target.y;});
-      G.linkLbl.attr('x',function(d){return (d.source.x+d.target.x)/2;}).attr('y',function(d){return (d.source.y+d.target.y)/2-3;});
-      G.nodeSel.attr('transform',function(d){return 'translate('+d.x+','+d.y+')';});
-    });
-  if(G.lonely.length){var nl=el('p','hint',G.lonely.length+' places have no links to other places, so the diagram leaves them out. They are listed in All Locations.'); rail.appendChild(nl);}
-  document.getElementById('legend-graph').innerHTML='<span><i style="border-top-style:solid"></i>Border / Near</span><span><i style="border-top:2px dotted var(--edge)"></i>Contains</span><span>→ Direction (A is N/S/E/W of B)</span><span><i style="border-top:2px dashed var(--edge)"></i>Travel Time / Journey</span><span><i style="border-top:2px dashed var(--bad)"></i>Tension</span>';
+  rail.appendChild(el('h3','','Sizing')); rail.appendChild(el('p','hint','Larger dots are places with more links.'));
+  EDGES.forEach(function(e){DEG[e.a]=(DEG[e.a]||0)+1; DEG[e.b]=(DEG[e.b]||0)+1;});
+  var lonely=D.nodes.filter(function(n){return !DEG[n.id];}).length;
+  if(lonely) rail.appendChild(el('p','hint',lonely+' places have no links to other places, so the diagram leaves them out. All Locations lists them.'));
+  var svg=d3.select('#svg-graph');
+  svg.append('defs').html('<marker id="ar" viewBox="0 0 10 10" refX="19" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>');
+  G.root=svg.append('g');
+  G.zoom=d3.zoom().scaleExtent([0.2,4]).extent(function(){var w=this.clientWidth||1100,h=this.clientHeight||800;return [[0,0],[w,h]];}).on('zoom',function(ev){G.root.attr('transform',ev.transform); G.root.style('--gz',Math.max(1,.85/ev.transform.k)).classed('far',ev.transform.k<.62);}).on('end',graphNames);
+  svg.call(G.zoom).on('dblclick.zoom',null);
+  G.lg=G.root.append('g'); G.ng=G.root.append('g'); G.pos={};
+  document.getElementById('legend-graph').innerHTML='<span><i style="border-top-style:solid"></i>Next to or Near</span><span><i style="border-top:2px dotted var(--edge)"></i>Contains</span><span>→ Direction</span><span><i style="border-top:2px dashed var(--accent)"></i>Travel</span><span><i style="border-top:2px dashed var(--bad)"></i>Open Question</span>';
   document.getElementById('gz-in').addEventListener('click',function(){svg.transition().duration(300).call(G.zoom.scaleBy,1.4);});
   document.getElementById('gz-out').addEventListener('click',function(){svg.transition().duration(300).call(G.zoom.scaleBy,1/1.4);});
-  document.getElementById('gz-fit').addEventListener('click',function(){fitGraph(true);});
-  applyGraphFilter();
+  document.getElementById('gz-fit').addEventListener('click',fitGraph);
+  document.getElementById('g-back').addEventListener('click',function(){var p=G.trail.pop(); if(p) graphGo(p,true);});
+  document.getElementById('g-all').addEventListener('click',function(){G.all=!G.all; graphDraw();});
+  var last=[0,0]; window.addEventListener('resize',function(){var n=svg.node(); if(n.clientWidth&&(Math.abs(n.clientWidth-last[0])>30||Math.abs(n.clientHeight-last[1])>120)){last=[n.clientWidth,n.clientHeight]; graphDraw();}});
+}
+function graphStart(id){G.focus=id; graphDraw(); nodeEvidence(id,document.getElementById('evid-graph'),graphGo);}
+function graphGo(id,back){
+  if(!DEG[id]){openAll(id); return;}
+  if(!back&&G.focus&&G.focus!==id&&!G.all) G.trail.push(G.focus);
+  G.focus=id; graphDraw(); nodeEvidence(id,document.getElementById('evid-graph'),graphGo);
+}
+function graphLinks(){return EDGES.filter(function(e){return !G.hide[relGroup(e)]&&!G.regOff[NODE[e.a].region]&&!G.regOff[NODE[e.b].region];});}
+// How a neighbor relates to the place in the middle, in a word or two.
+function whyWords(id){
+  var W={adj:'near',route:'travel',group:'listed with',link:'another name',tension:'open question'}, out=[];
+  graphLinks().forEach(function(e){ if(!((e.a===id&&e.b===G.focus)||(e.b===id&&e.a===G.focus))) return;
+    var w=DIR[e.rel]?DWORD[e.a===id?e.rel:OPP[e.rel]].toLowerCase():e.rel==='days'?(e.n==null?'many days':e.n===1?'1 day':(e.n===1.5?'1½':e.n)+' days'):e.rel==='in'?(e.a===id?'inside it':'around it'):W[e.rel]; if(out.indexOf(w)<0) out.push(w);});
+  return out.join(', ');
+}
+function graphDraw(){
+  var svg=d3.select('#svg-graph'), w=svg.node().clientWidth, h=svg.node().clientHeight; if(!w||!h||!G.focus) return;
+  var links=graphLinks(), ids={}, f=G.focus, one=!G.all;
+  if(one){links=links.filter(function(e){return e.a===f||e.b===f;}); var pair={}; links=links.filter(function(e){var k=e.a===f?e.b:e.a; if(pair[k]) return false; return pair[k]=1;}); ids[f]=1;}
+  links.forEach(function(e){ids[e.a]=1; ids[e.b]=1;});
+  var nodes=Object.keys(ids).map(function(id){return {id:id};});
+  if(one) ringLayout(nodes,f,w,h); else wideLayout(nodes,links,w,h);
+  var P2={}; nodes.forEach(function(d){P2[d.id]=d; if(!G.pos[d.id]) G.pos[d.id]=P2[f]?{x:P2[f].x,y:P2[f].y}:{x:w/2,y:h/2};});
+  var L=G.lg.selectAll('g').data(links,function(e){return e.id;}); L.exit().remove();
+  var Le=L.enter().append('g').style('cursor','pointer').on('click',function(ev,e){ev.stopPropagation(); pairEvidence(e.a,e.b,document.getElementById('evid-graph')); sheet('side-graph',true);});
+  Le.append('line').attr('class','vis').each(function(e){styleLink(d3.select(this),e);}); Le.append('line').attr('stroke','transparent').attr('stroke-width',12);
+  L=Le.merge(L);
+  L.select('.vis').attr('marker-end',function(e){return G.all&&DIR[e.rel]?'url(#ar)':null;});
+  var N=G.ng.selectAll('g').data(nodes,function(d){return d.id;}); N.exit().remove();
+  var Ne=N.enter().append('g').style('cursor','pointer').attr('transform',function(d){var q=G.pos[d.id]; return 'translate('+q.x+','+q.y+')';});
+  Ne.append('circle').attr('class','tap').style('fill','transparent'); Ne.append('circle').attr('class','dot'); 
+  Ne.append('text').attr('class','nl').attr('text-anchor','middle').attr('fill','currentColor').style('paint-order','stroke').attr('stroke',cssv('--bg')).attr('stroke-width',4);
+  Ne.append('text').attr('class','why').attr('text-anchor','middle').style('fill','var(--muted)').attr('font-size',11).style('paint-order','stroke').attr('stroke',cssv('--bg')).attr('stroke-width',4);
+  N=Ne.merge(N);
+  var place=function(){L.selectAll('line').attr('x1',function(){var e=d3.select(this.parentNode).datum(); return G.pos[e.b].x;}).attr('y1',function(){return G.pos[d3.select(this.parentNode).datum().b].y;}).attr('x2',function(){return G.pos[d3.select(this.parentNode).datum().a].x;}).attr('y2',function(){return G.pos[d3.select(this.parentNode).datum().a].y;});
+    N.attr('transform',function(d){var q=G.pos[d.id]; return 'translate('+q.x+','+q.y+')';});};
+  N.on('click',function(ev,d){ev.stopPropagation(); if(d.id!==G.focus) graphGo(d.id); sheet('side-graph',true);})
+   .call(d3.drag().on('drag',function(ev,d){G.pos[d.id]={x:ev.x,y:ev.y}; place();}).subject(function(ev,d){return G.pos[d.id];}));
+  var nb={}; nb[f]=1; EDGES.forEach(function(e){if(e.a===f)nb[e.b]=1; if(e.b===f)nb[e.a]=1;});
+  var dim=function(id){return G.q?NODE[id].label.toLowerCase().indexOf(G.q)<0:(G.all&&!nb[id]);};
+  N.style('opacity',function(d){return dim(d.id)?.4:1;});
+  L.style('opacity',function(e){return G.all?(e.a===f||e.b===f?1:.16):(G.q?.4:1);});
+  N.select('.tap').attr('r',22);
+  N.select('.dot').attr('r',function(d){return nodeR(d.id)*(d.id===f&&one?1.35:1);}).attr('fill',function(d){return REG[NODE[d.id].region].color;}).attr('stroke',function(d){return d.id===f?cssv('--ink'):cssv('--panel');}).attr('stroke-width',function(d){return d.id===f?3:2;});
+  N.select('.nl').attr('dy',function(d){return -(nodeR(d.id)*(d.id===f&&one?1.35:1)+6);}).style('font-size',function(d){return 'calc('+(d.id===f?15:13)+'px*var(--gz,1))';}).classed('dimmed',function(d){return dim(d.id);}).attr('font-weight',function(d){return d.id===f?600:500;}).text(function(d){return shortLabel(NODE[d.id]);});
+  N.select('.why').attr('dy',function(d){return nodeR(d.id)+13;}).text(function(d){return one&&d.id!==f?whyWords(d.id):'';});
+  // move everything to its new spot together
+  var from={}; nodes.forEach(function(d){from[d.id]=G.pos[d.id];});
+  d3.select(svg.node()).interrupt('move').transition('move').duration(window.matchMedia('(prefers-reduced-motion:reduce)').matches?0:450).tween('p',function(){return function(t){nodes.forEach(function(d){var a=from[d.id]; G.pos[d.id]={x:a.x+(d.x-a.x)*t,y:a.y+(d.y-a.y)*t};}); place();};}).on('end',graphNames);
+  G.box=nodes; fitGraph();
+  document.getElementById('g-back').disabled=G.all||!G.trail.length;
+  var ab=document.getElementById('g-all'); ab.textContent=G.all?'Show One Place':'Show All Places'; ab.setAttribute('aria-pressed',String(G.all));
+  document.getElementById('ghint').textContent=G.all?'Every place and link at once. Tap a place to pick it out, and zoom in to see every name.':cap(nm(f))+' and the places the text links to it. Tap a neighbor to move there.';
+}
+// One place in the middle, neighbors around it in the order they would come on the map.
+function ringLayout(nodes,f,w,h){
+  var c=NODE[f], N=nodes.filter(function(d){return d.id!==f;}), tall=h>w*1.1, n=N.length;
+  N.forEach(function(d){var m=NODE[d.id]; d.b=(m.px!=null&&c.px!=null&&(m.px>=0)===(c.px>=0))?Math.atan2(m.py-c.py,m.px-c.px):null;});
+  N.sort(function(a,b){return (a.b==null?9:a.b)-(b.b==null?9:b.b);});
+  var sx=0,sy=0; N.forEach(function(d,i){if(d.b==null) return; var z=d.b-i*2*Math.PI/n; sx+=Math.cos(z); sy+=Math.sin(z);}); var a0=Math.atan2(sy,sx);
+  var two=n>(tall?9:12), R=Math.max(1,n/(two?20:12)), rx=(tall?190:330)*R, ry=(tall?270:215)*R;
+  N.forEach(function(d,i){var a=a0+i*2*Math.PI/n, k=two&&i%2?.56:1; d.x=Math.cos(a)*rx*k; d.y=Math.sin(a)*ry*k;});
+  var me=nodes.filter(function(d){return d.id===f;})[0]; me.x=0; me.y=0;
+  d3.forceSimulation(nodes).force('c',d3.forceCollide(function(d){return 26+Math.min(34,shortLabel(NODE[d.id]).length*2.3);}).strength(.7)).force('x',d3.forceX(function(d){return d.x;}).strength(.2)).stop().tick(60);
+  var ox=me.x, oy=me.y; nodes.forEach(function(d){d.x-=ox; d.y-=oy;});
+}
+// Every place, starting near its spot on the approximate map and spread out so the links can be followed.
+function wideLayout(nodes,links,w,h){
+  var sx=w*1.7/1100, sy=h*1.7/1250;
+  nodes.forEach(function(d,i){var m=NODE[d.id]; if(m.px!=null&&m.px>=0){d.x=(m.px-500)*sx; d.y=(m.py-600)*sy;} else if(m.px!=null){d.x=(-640+(m.px+300)*.5)*sx; d.y=(m.py-600)*sy;} else {d.x=((i*97)%600-300)*sx; d.y=((i*53)%500-250)*sy;} d.hx=d.x; d.hy=d.y;});
+  var lk=links.map(function(e){return {source:e.a,target:e.b};});
+  d3.forceSimulation(nodes).force('link',d3.forceLink(lk).id(function(d){return d.id;}).distance(120).strength(.05)).force('charge',d3.forceManyBody().strength(-420).distanceMax(600))
+    .force('collide',d3.forceCollide(function(d){return 22+Math.min(44,shortLabel(NODE[d.id]).length*2.6);}))
+    .force('x',d3.forceX(function(d){return d.hx;}).strength(.06)).force('y',d3.forceY(function(d){return d.hy;}).strength(.06)).stop().tick(220);
+}
+// In the full diagram, hide a name that would run into a better-connected one until there is room for it.
+function graphNames(){
+  var L=[]; G.ng.selectAll('.nl').classed('lhide',false).each(function(d){if(!G.all||this.classList.contains('dimmed')&&G.root.classed('far')) return; var b=this.getBoundingClientRect(); if(b.width) L.push({t:this,b:b,w:(d.id===G.focus?1e6:0)+(this.classList.contains('dimmed')?0:1e3)+(DEG[d.id]||0)});});
+  L.sort(function(a,b){return b.w-a.w;}); var k=[];
+  L.forEach(function(o){var hit=k.some(function(x){return o.b.left<x.right&&o.b.right>x.left&&o.b.top<x.bottom-3&&o.b.bottom-3>x.top;}); o.t.classList.toggle('lhide',hit); if(!hit) k.push(o.b);});
 }
 function fitGraph(){
-  var svg=d3.select('#svg-graph'), n=svg.node(), w=n.clientWidth, h=n.clientHeight; if(!w||!h||!G.zoom||!G.nodes) return;
-  var ok=G.nodes.filter(function(d){return isFinite(d.x)&&isFinite(d.y);}); if(!ok.length) return;
-  function span(key){var v=ok.map(function(d){return d[key];}).sort(function(a,b){return a-b;}), i=0, j=v.length-1; return [v[i],v[j]];}
-  var X=span('x'), Y=span('y'), bw=(X[1]-X[0])+170, bh=(Y[1]-Y[0])+60; if(bw<=0||bh<=0) return;
-  var all=arguments[0]===true, k=Math.min(1,0.97*Math.min(w/bw,h/bh)), cx=(X[0]+X[1])/2, cy=(Y[0]+Y[1])/2;
-  if(!all&&k<0.6){ // too small to read: center on the busiest places instead
-    var top=ok.slice().sort(function(a,b){return b.deg-a.deg;}).slice(0,12);
-    cx=d3.mean(top,function(d){return d.x;}); cy=d3.mean(top,function(d){return d.y;}); k=0.6; }
-  k=Math.max(0.2,k);
-  var tx=w/2-k*cx, ty=h/2-k*cy; if(!isFinite(k)||!isFinite(tx)||!isFinite(ty)) return;
-  svg.transition().duration(600).call(G.zoom.transform,d3.zoomIdentity.translate(tx,ty).scale(k));
+  var svg=d3.select('#svg-graph'), n=svg.node(), w=n.clientWidth, h=n.clientHeight; if(!w||!h||!G.box||!G.box.length) return;
+  var X=d3.extent(G.box,function(d){return d.x;}), Y=d3.extent(G.box,function(d){return d.y;}), bw=X[1]-X[0]+150, bh=Y[1]-Y[0]+70, top=small()?92:52, bot=small()?74:52;
+  var k=Math.max(.2,Math.min(1.25,(w-10)/bw,(h-top-bot)/bh));
+  svg.transition().duration(450).call(G.zoom.transform,d3.zoomIdentity.translate(w/2-k*(X[0]+X[1])/2,top+(h-top-bot)/2-k*(Y[0]+Y[1])/2).scale(k));
 }
 function styleLink(s,e){
   var c='currentColor', col=cssv('--edge'), da=null, wd=1.4, op=.8;
@@ -444,21 +564,11 @@ function styleLink(s,e){
   else if(e.rel==='in'){da='2 3';}
   else if(e.rel==='days'||e.rel==='route'){da='6 4'; col=cssv('--accent'); wd=e.rel==='days'?1.8:1.2;}
   else if(e.rel==='group'||e.rel==='link'){da='1 4'; op=.6;}
-  if(DIR[e.rel]){col=cssv('--ink'); wd=1.4; op=.6; s.attr('marker-end','url(#ar)');}
+  if(DIR[e.rel]){col=cssv('--ink'); wd=1.4; op=.6;}
   if(e.st==='inferred'&&!da) da='9 3';
   s.attr('stroke',col).attr('stroke-width',wd).attr('stroke-opacity',op).attr('stroke-dasharray',da);
   s.style('color',col);
 }
-function applyGraphFilter(){
-  var nbr={}; if(G.sel){nbr[G.sel]=1; EDGES.forEach(function(e){if(e.a===G.sel)nbr[e.b]=1; if(e.b===G.sel)nbr[e.a]=1;});}
-  function nodeOn(d){return !G.regOff[d.region]&&(!G.q||d.label.toLowerCase().indexOf(G.q)>=0||(G.sel===d.id));}
-  G.nodeSel.style('display',function(d){return G.regOff[d.region]?'none':null;})
-    .style('opacity',function(d){if(G.sel) return nbr[d.id]?1:.18; if(G.q) return d.label.toLowerCase().indexOf(G.q)>=0?1:.2; return 1;});
-  G.nodeSel.select('circle').attr('stroke',function(d){return d.id===G.sel?cssv('--ink'):cssv('--panel');}).attr('stroke-width',function(d){return d.id===G.sel?3:2;});
-  G.linkSel.style('display',function(d){var a=d.source.region||NODE[d.e.a].region,b=d.target.region||NODE[d.e.b].region; return (G.hide[relGroup(d.e)]||G.regOff[a]||G.regOff[b])?'none':null;})
-    .style('opacity',function(d){if(!G.sel) return 1; return (d.e.a===G.sel||d.e.b===G.sel)?1:.08;});
-}
-
 /* ---------- Region map with timeline ---------- */
 var M={era:0,sel:null,q:'',layers:{regions:true,water:true,places:true,labels:true,journeys:true,arrows:false,inset:false}};
 var SIDE_VAR={nephite:'--nephite',lamanite:'--lamanite',jaredite:'--jaredite',mulekite:'--mulekite',contested:'--contested',wild:'--wild',lost:'--lost'};
@@ -466,19 +576,12 @@ function sideFill(s){return s==='contested'?'url(#pat-contested)':'var('+SIDE_VA
 function P(id){var n=NODE[id]; return [n.px,n.py];}
 function pt(p){return typeof p==='string'?P(p):p;}
 function buildMap(){
-  var MP=D.map;
+  var MP=D.map; M.k=1;
   var rail=document.getElementById('rail-map'); rail.innerHTML='';
   rail.appendChild(el('h3','','Find'));
   var inp=el('input'); inp.type='search'; inp.id='q-map'; inp.placeholder='Search places…'; inp.setAttribute('aria-label','Search places');
-  var fh=el('div','hint'); fh.id='q-map-hint'; fh.style.margin='6px 0 0';
-  inp.addEventListener('input',function(){M.q=inp.value.toLowerCase(); paintMap(false); findHint();}); rail.appendChild(inp); rail.appendChild(fh);
-  function findHint(){
-    var q=M.q.trim(); if(!q){fh.innerHTML=''; return;}
-    var m=D.nodes.filter(function(n){return n.label.toLowerCase().indexOf(q)>=0;}), off=m.filter(function(n){return n.px==null;});
-    if(!m.length){fh.textContent='No place matches.'; return;}
-    fh.innerHTML=off.length?'Not on the map, because the text does not locate '+(off.length>1?'them':'it')+': '+off.map(function(n){return '<button type="button" class="plk" data-id="'+n.id+'">'+esc(n.label)+'</button>';}).join(', ')+'.':'';
-    fh.querySelectorAll('.plk').forEach(function(b){b.addEventListener('click',function(){openAll(b.dataset.id);});});
-  }
+  var fh=el('div','hits'); fh.id='q-map-hint';
+  inp.addEventListener('input',function(){M.q=inp.value.trim().toLowerCase(); paintMap(false); findList(fh,M.q,function(id){inp.value=''; M.q=''; fh.innerHTML=''; paintMap(false); goPlace(id);});}); rail.appendChild(inp); rail.appendChild(fh);
   rail.appendChild(el('h3','','Layers'));
   [['regions','Regions'],['water','Rivers, Seas, Strip & Neck'],['places','Cities & Places'],['labels','Labels'],['journeys','Journeys (per Era)'],['arrows','Direction Links (Arrows)'],['inset','Old World Inset']].forEach(function(t){
     var r=el('label','row','<input type="checkbox" id="lay-'+t[0]+'" '+(M.layers[t[0]]?'checked':'')+'>'+esc(t[1]));
@@ -489,7 +592,7 @@ function buildMap(){
     var bg=k==='contested'?'repeating-linear-gradient(45deg,var(--contested) 0 3px,transparent 3px 6px)':'var('+SIDE_VAR[k]+')';
     rail.appendChild(el('div','row','<i class="sw sq" style="background:'+bg+'"></i>'+esc(MP.sides[k])));
   });
-  rail.appendChild(el('p','hint','Colors by holder when an era is picked. In "All Eras," regions use their group color.'));
+  rail.appendChild(el('p','hint','Pick an era to color the land by who holds it. Under “All Eras,” colors only mark regions.'));
   rail.appendChild(el('h3','','Markers'));
   rail.appendChild(el('div','hint','<svg width="150" height="62" aria-hidden="true" style="color:var(--ink)"><circle cx="8" cy="9" r="5.5" fill="currentColor"/><text x="20" y="13" font-size="12" fill="currentColor">city</text><path d="M78 3.5L83.5 13.5H72.5Z" fill="currentColor"/><text x="90" y="13" font-size="12" fill="currentColor">hill</text><path d="M3 26L8 34L13 26" fill="none" stroke="currentColor" stroke-width="2"/><text x="20" y="34" font-size="12" fill="currentColor">valley</text><rect x="74" y="25" width="8" height="8" fill="currentColor"/><text x="90" y="34" font-size="12" fill="currentColor">place</text><text x="3" y="55" font-size="12" font-style="italic" fill="currentColor">Land name</text></svg>'));
 
@@ -516,7 +619,7 @@ function buildMap(){
       var m=svg.node().getScreenCTM(), r=host.getBoundingClientRect(); if(!m||!m.a) return;
       var ox=m.e-r.left, oy=m.f-r.top;
       root.attr('transform','translate('+((t.k*ox+t.x-ox)/m.a)+','+((t.k*oy+t.y-oy)/m.a)+') scale('+t.k+')');
-      done=t;
+      done=t; M.k=t.k; layoutLabels();
     }
     var z=d3.zoom().scaleExtent([0.6,6])
       .on('zoom',function(ev){ last=ev.transform; var q=last.k/done.k;
@@ -526,7 +629,9 @@ function buildMap(){
         inner.style.transform='translate('+dx+'px,'+dy+'px) scale('+q+')';
         clearTimeout(tmr); tmr=setTimeout(commit,160); })
       .on('end',commit);
-    d3.select(host).call(z);
+    d3.select(host).call(z); M.zoom=z; M.host=host;
+    document.getElementById('mz-in').addEventListener('click',function(){d3.select(host).transition().duration(250).call(z.scaleBy,1.6);});
+    document.getElementById('mz-out').addEventListener('click',function(){d3.select(host).transition().duration(250).call(z.scaleBy,1/1.6);});
   })();
   svg.on('click',function(ev){ if(ev.target===svg.node()||ev.target.classList.contains('sea')){M.sel=null; paintMap(false); eraPanel();} });
   var closed=d3.line().curve(d3.curveCatmullRomClosed.alpha(.5)), open=d3.line().curve(d3.curveCatmullRom.alpha(.5));
@@ -615,7 +720,7 @@ function buildMap(){
   EDGES.filter(function(e){return DIR[e.rel]&&NODE[e.a].px!=null&&NODE[e.b].px!=null&&(NODE[e.a].px>=0)===(NODE[e.b].px>=0);}).forEach(function(e){
     var a=P(e.a),b=P(e.b);
     M.gA.append('line').attr('x1',b[0]).attr('y1',b[1]).attr('x2',a[0]).attr('y2',a[1]).style('stroke','var(--accent)').style('stroke-width',1.5).style('stroke-opacity',.75).attr('marker-end','url(#darw)').style('cursor','pointer')
-      .on('click',function(ev){ev.stopPropagation(); edgeEvidence(e,document.getElementById('evid-map'));}).append('title').text(edgeTitle(e));
+      .on('click',function(ev){ev.stopPropagation(); pairEvidence(e.a,e.b,document.getElementById('evid-map')); sheet('side-map',true);}).append('title').text(edgeTitle(e));
   });
   // journeys
   M.gJ=root.append('g');
@@ -658,10 +763,56 @@ function buildMap(){
     rail.appendChild(ul);
   }
   buildTimeline(); paintMap(false); eraPanel();
+  if(window.ResizeObserver) new ResizeObserver(function(){layoutLabels();}).observe(M.host); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){M.boxes=null; layoutLabels();});
+  document.getElementById('tl-about').addEventListener('click',function(){sheet('side-map',true);});
 }
+/* Names stay a readable size at any zoom. When two would overlap, the better-connected place keeps its name
+   until there is room for both. */
+function measureLabels(){
+  var out=[];
+  M.svg.selectAll('.lbl').each(function(){
+    if(this.classList.contains('jl')||this.classList.contains('compassn')) return;
+    var bb; try{bb=this.getBBox();}catch(x){return;} if(!bb.width) return;
+    var mk=this.closest('.mk'), n=mk?d3.select(mk).datum():null, base=this.getAttribute('data-t'); if(base==null){base=this.getAttribute('transform')||''; this.setAttribute('data-t',base);}
+    var t=/translate\(([-\d.]+),([-\d.]+)\)(?: rotate\(([-\d.]+)\))?/.exec(base), o={el:this,mk:mk,n:n,bb:bb};
+    if(n){o.x=n.px;o.y=n.py;o.r=0;o.p=(DEG[n.id]||0)+(n.mark==='macro'?60:n.mark==='city'?6:0);}
+    else if(t){o.x=+t[1];o.y=+t[2];o.r=(+t[3]||0)*Math.PI/180;o.p=26; o.wl=this.getAttribute('data-id');}
+    else {o.x=+this.getAttribute('x');o.y=+this.getAttribute('y');o.r=0;o.p=24;o.own=true;o.bb={x:bb.x-o.x,y:bb.y-o.y,width:bb.width,height:bb.height};}
+    out.push(o);});
+  return out;
+}
+function layoutLabels(){
+  if(!M.svg||!M.svg.node().clientWidth) return; var m=M.svg.node().getScreenCTM(); if(!m||!m.a) return;
+  if(!M.boxes){M.svg.selectAll('.lhide').classed('lhide',false); M.boxes=measureLabels();}
+  var px=11*m.a*(M.k||1), s=Math.min(13,Math.max(small()?11:10.5,px))/px, E=M.era>0?D.map.eras[M.era-1]:null, show=E?new Set(E.show):null;
+  M.svg.style('--s',s); M.s=s;
+  M.mkSel.attr('transform',function(n){return 'translate('+n.px+','+n.py+') scale('+s+')';});
+  M.gSel.select('g').attr('transform',function(){return M.sel&&NODE[M.sel]?'translate('+P(M.sel)[0]+','+P(M.sel)[1]+') scale('+s+')':null;});
+  var dots=[]; M.mkSel.each(function(n){if(['city','hill','place','valley'].indexOf(n.mark)<0||this.style.display==='none'||(show&&!show.has(n.id))) return; dots.push({id:n.id,x0:n.px-5*s,x1:n.px+5*s,y0:n.py-5*s,y1:n.py+5*s});});
+  var L=M.boxes.filter(function(o){return o.el.style.display!=='none'&&!(o.mk&&o.mk.style.display==='none');});
+  L.forEach(function(o){
+    var b=o.bb,c=Math.cos(o.r),q=Math.sin(o.r),xs=[],ys=[]; [[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].forEach(function(v){xs.push(o.x+s*(v[0]*c-v[1]*q)); ys.push(o.y+s*(v[0]*q+v[1]*c));});
+    if(o.n&&o.n.mark==='macro'){xs=[o.x+s*.72*b.x,o.x+s*.72*(b.x+b.width)]; ys=[o.y+s*.72*b.y,o.y+s*.72*(b.y+b.height)]; o.el.setAttribute('transform','scale(.72)');}
+    o.x0=Math.min.apply(0,xs);o.x1=Math.max.apply(0,xs);o.y0=Math.min.apply(0,ys)+2*s;o.y1=Math.max.apply(0,ys)-2*s;
+    var id=o.n?o.n.id:o.wl; o.w=o.p+(id&&id===M.sel?1e6:0)+(M.q&&o.n&&o.n.label.toLowerCase().indexOf(M.q)>=0?1e5:0)+(show&&id&&show.has(id)?1000:0);
+    o.off=!!(show&&o.n&&!show.has(id)&&id!==M.sel&&s>1.25);
+    if(!o.n) o.el.setAttribute('transform',o.own?'translate('+o.x*(1-s)+','+o.y*(1-s)+') scale('+s+')':o.el.getAttribute('data-t')+' scale('+s+')');});
+  L.sort(function(a,b){return b.w-a.w;}); var kept=[];
+  L.forEach(function(o){
+    var hit=o.off||kept.some(function(k){return o.x0<k.x1&&o.x1>k.x0&&o.y0<k.y1&&o.y1>k.y0;})||(o.w<1e5&&dots.some(function(d){return !(o.n&&o.n.id===d.id)&&o.x0<d.x1&&o.x1>d.x0&&o.y0<d.y1&&o.y1>d.y0;}));
+    o.el.classList.toggle('lhide',hit); if(!hit) kept.push(o);});
+}
+// On a phone, slide the map so the chosen place stays in view above the sheet.
+function revealSel(){
+  if(!M.sel||!M.host) return; var g=M.root.node().getScreenCTM(), h=M.host.getBoundingClientRect(), side=document.getElementById('side-map'), q=P(M.sel); if(!g) return;
+  var x=g.a*q[0]+g.e-h.left, y=g.d*q[1]+g.f-h.top, H=small()&&side.classList.contains('open')?h.height-Math.max(0,h.bottom-(side.parentElement.getBoundingClientRect().bottom-side.offsetHeight)):h.height;
+  if(x>30&&x<h.width-30&&y>30&&y<H-24) return;
+  d3.select(M.host).transition().duration(300).call(M.zoom.translateBy,(h.width/2-x)/(M.k||1),(H/2-y)/(M.k||1));
+}
+
 // Labels moved off their usual spot above the marker so that they do not cover a neighbor: [right, down, anchor].
 var LABEL_AT={lib_city:[8,-9],zeezrom:[0,20],garden_nephi:[0,18],hagoth:[0,20],neck:[0,5],back_pass:[-9,4,'end'],zeniff_camp:[-9,4,'end'],sebus:[0,18],east_wild:[-72,0],hill_onidah:[10,4,'start'],mulek_wild:[-32,12],lib_shore:[0,18],valley_w:[-10,4,'end'],valley_e:[6,17,'start'],plains_nephihah:[0,18],ani_anti:[-9,4,'end'],antipas:[10,5,'start'],antipas_v:[-10,4,'end']};
-function shortLabel(n){var o={nehor:'Nehor',nephi:'Nephi',promised:"Lehi's landing",hermounts:'Hermounts',cumorah:'Cumorah / Ramah',jar_landing:'Jaredite landing'}; if(o[n.id]) return o[n.id]; return n.label.replace(/ \(.*\)$/,'').replace(/^Land (of )?/,'').replace(/^Wilderness of /,'');}
+function shortLabel(n){var o={land_north:'Land northward',land_south:'Land southward',nehor:'Nehor',nephi:'Nephi',promised:"Lehi's landing",hermounts:'Hermounts',cumorah:'Cumorah / Ramah',jar_landing:'Jaredite landing'}; if(o[n.id]) return o[n.id]; return n.label.replace(/ \(.*\)$/,'').replace(/^Land (of )?/,'').replace(/^Wilderness of /,'');}
 function buildTimeline(){
   var eras=D.map.eras, host=document.getElementById('tl-stops'), r=document.getElementById('tl');
   r.max=eras.length;
@@ -684,9 +835,9 @@ function eraPanel(){
   var host=document.getElementById('evid-map'), E=M.era>0?D.map.eras[M.era-1]:null; host.innerHTML='';
   Array.prototype.forEach.call(document.querySelectorAll('.tl-stop'),function(b,i){b.classList.toggle('on',i===M.era);});
   document.getElementById('tl-title').textContent=E?E.label:'All Eras';
-  document.getElementById('tl-when').textContent=E?E.when:'Every place at once';
+  document.getElementById('tl-when').textContent=E?E.when:'Every place at once'; document.getElementById('tl-about').textContent=E?'About This Era':'About This Map';
   if(!E){
-    host.innerHTML='<h2>All Eras</h2><p class="sub">Every place the text locates, shown together.</p><p>Drag the timeline to see the land era by era. Each stop shows only the places named in that part of the book, colors regions by who holds them, and draws the journeys and campaigns, with the verses below.</p><p class="hint">Click any region, city, or feature for its relations and verses. On a larger screen, toggle the direction arrows in the left panel to see exactly what the map rests on.</p>';
+    host.innerHTML='<h2>All Eras</h2><p class="sub">Every place the text locates, shown together.</p><p>Move the era bar under the map to see the land era by era. Each stop shows only the places named in that part of the book, colors regions by who holds them, and draws the journeys and campaigns, with the verses below.</p><p class="hint">Pick any region, city, or feature for a summary and its verses. Turn on the direction arrows in the search and key column to see what the map rests on.</p><p class="hint">Most lands change hands during the Reign of the Judges, so the map gives those years three stops.</p>';
     return;
   }
   host.appendChild(el('h2','',esc(E.label)));
@@ -705,8 +856,9 @@ function eraPanel(){
 }
 function selectNode(id){
   if(NODE[id].px==null){openAll(id); return;}
+  if(NODE[id].px<0&&!M.layers.inset){M.layers.inset=true; document.getElementById('lay-inset').checked=true;}
   M.sel=id; paintMap(false);
-  var host=document.getElementById('evid-map'); nodeEvidence(id,host);
+  var host=document.getElementById('evid-map'); nodeEvidence(id,host,goPlace); document.getElementById('side-map').scrollTop=0; sheet('side-map',true); setTimeout(revealSel,small()?280:0);
   var back=el('button','chip back','← Back to '+(M.era>0?D.map.eras[M.era-1].label:'All Eras')); back.type='button';
   back.addEventListener('click',function(){M.sel=null; paintMap(false); eraPanel();});
   host.insertBefore(back,host.firstChild);
@@ -746,10 +898,11 @@ function paintMap(anim){
   M.gSel.selectAll('*').remove();
   if(M.sel&&NODE[M.sel]&&NODE[M.sel].px!=null&&(NODE[M.sel].px>=0||insetOn)){
     var sp=P(M.sel), sg=M.gSel.append('g').attr('transform','translate('+sp[0]+','+sp[1]+')');
-    sg.append('circle').attr('class','selpulse').attr('r',20);
-    sg.append('circle').attr('class','selring').attr('r',20);
+    sg.attr('transform','translate('+sp[0]+','+sp[1]+') scale('+(M.s||1)+')'); sg.append('circle').attr('class','selpulse').attr('r',11);
+    sg.append('circle').attr('class','selring').attr('r',11);
   }
   M.svg.selectAll('.wl').each(function(){var s=d3.select(this), id=this.getAttribute('data-id'); s.style('display',(NODE[id].px>=0||insetOn)&&L.labels?null:'none'); T(s).style('opacity',(!E||show.has(id))?1:.2);});
+  layoutLabels(); if(anim) setTimeout(layoutLabels,700);
   // journeys
   M.gJ.selectAll('*').remove();
   M.gJ.style('display',L.journeys?null:'none');
@@ -780,50 +933,8 @@ function paintMap(anim){
   M.gJ.selectAll('.lbl').style('display',L.labels?null:'none');
 }
 
-/* ---------- Verses by Location ---------- */
-var CUE={d:['Direction / distance','compass direction (northward, southward) or a distance in days'],r:['Border / near','borders, nearness, or adjacency'],m:['Movement','travel, going up or down, or moving between places']};
-function cueTags(code){
-  var seen={},out='';
-  ['d','r','m'].forEach(function(k){ if(String(code).toLowerCase().indexOf(k)>=0&&!seen[k]){seen[k]=1; out+='<span class="tag" title="'+CUE[k][1]+'">'+CUE[k][0]+'</span>';} });
-  return out||'<span class="tag">'+esc(code)+'</span>';
-}
-function cueKey(){
-  var k=el('div','cuekey','<b>Key:</b> '+['d','r','m'].map(function(c){return '<span class="tag">'+CUE[c][0]+'</span> '+CUE[c][1];}).join(' &nbsp;·&nbsp; ')+'. A verse can carry more than one.');
-  return k;
-}
-function buildLoc(){
-  var host=document.getElementById('loc-body'); host.innerHTML='';
-  host.appendChild(el('h2','','Verses by Place'));
-  host.appendChild(el('p','hint','Each place lists its links to other places first, then every verse that says where it is or that someone travels to or from it, as read in context. For every verse that names a place, open All Locations.'));
-  host.appendChild(cueKey());
-  var q=el('input'); q.type='search'; q.placeholder='Filter places…'; q.id='loc-q'; q.setAttribute('aria-label','Filter places'); q.style.cssText='width:100%;max-width:340px;padding:7px 9px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink);font:inherit;margin:8px 0 4px';
-  host.appendChild(q);
-  var secs=[];
-  Object.keys(REG).forEach(function(rk){
-    var h=el('div','grp',esc(REG[rk].name)); host.appendChild(h);
-    var items=D.nodes.filter(function(n){return n.region===rk;});
-    items.forEach(function(n){
-      var rels=EDGES.filter(function(e){return e.a===n.id||e.b===n.id;}), ix=D.index[n.id]||[];
-      var d=el('details','loc'); d.dataset.name=n.label.toLowerCase(); d.id='loc-'+n.id;
-      d.innerHTML='<summary><i class="sw" style="background:'+REG[rk].color+'"></i>'+esc(n.label)+'<span class="n">'+rels.length+(rels.length===1?' link':' links')+' · '+ix.length+(ix.length===1?' verse':' verses')+'</span></summary>';
-      var inn=el('div','in'); d.appendChild(inn);
-      var built=false;
-      d.addEventListener('toggle',function(){ if(!d.open||built) return; built=true;
-        if(rels.length){inn.appendChild(el('h4','','Links to Other Places')); rels.forEach(function(e){inn.appendChild(relBlock(e));});}
-        if(ix.length){inn.appendChild(el('h4','','All Verses Naming This Place with a Geographic Cue')); ix.forEach(function(p){inn.insertAdjacentHTML('beforeend','<div class="v"><b>'+vlink(p[0],esc(p[0]))+' '+cueTags(p[1])+'</b><span>'+esc(D.verses[p[0]]||'')+'</span></div>');});}
-        if(!rels.length&&!ix.length) inn.appendChild(el('p','hint','The text gives no verse that says where this place is. See All Locations for every verse that names it.'));
-      });
-      host.appendChild(d); secs.push({d:d,h:h});
-    });
-  });
-  var none=el('p','hint','No place matches.'); none.style.display='none'; host.appendChild(none);
-  q.addEventListener('input',function(){var s=q.value.toLowerCase(), shown=new Map(), any=false;
-    secs.forEach(function(x){var on=!s||x.d.dataset.name.indexOf(s)>=0; x.d.style.display=on?'':'none'; if(on){shown.set(x.h,1); any=true;}});
-    secs.forEach(function(x){x.h.style.display=shown.has(x.h)?'':'none';}); none.style.display=any?'none':'';});
-}
-
 /* ---------- All Locations ---------- */
-var AL={P:null,VL:null,TXT:null,era:'all',wait:null};
+var AL={sort:'az',P:null,VL:null,TXT:null,era:'all',wait:null};
 var KIND={city:'City',land:'Land',place:'Place',sea:'Sea',feature:'Feature',valley:'Valley',hill:'Hill',river:'River'};
 function plKey(label){return label.replace(/^(Land \/ city of |Land of the |Land of |Land |City of |Hill |Valley of |River |Wilderness of |Waters of |Plains of )(?=[A-Z])/,'').toLowerCase();}
 function buildAll(){
@@ -842,8 +953,9 @@ function buildAll(){
       rels.forEach(function(e){e.v.forEach(function(r){if(!has[r]) more[r]=1;});});
       return {n:n,named:nm,more:Object.keys(more).sort(byOrd),rels:rels,eras:eras[n.id]||[],toks:(NM&&NM.places[n.id])||[],key:plKey(n.label)};
     }).sort(function(a,b){return a.key<b.key?-1:a.key>b.key?1:0;});
-    host.innerHTML='<h2>All Locations</h2><p class="hint">All '+AL.P.length+' places in the Book of Mormon, from A to Z. Tap a place to see every verse that names it, the verses that point to it another way (such as “the sea west” or “thither”), and its links to other places. Every list comes from a full reading of each chapter. Places the text names but never locates, such as most of the cities destroyed in 3 Nephi 9, appear here but not on the map. Verses by Place groups the same places by region.</p>'+
-      '<div class="card lpick"><input type="search" id="all-q" placeholder="Find a place, such as Manti" aria-label="Find a place"><div class="seg" id="all-era"><button data-e="all" aria-pressed="true">All Eras</button>'+D.map.eras.map(function(E){return '<button data-e="'+E.id+'" aria-pressed="false">'+esc(E.label)+'</button>';}).join('')+'</div></div><div id="all-list" class="card ilist"></div>';
+    host.innerHTML='<h2>All Locations</h2><p class="hint">All '+AL.P.length+' places in the Book of Mormon. Pick one for a summary, what each verse says about it, and every verse that names it. The list includes places the text names but never locates, such as most of the cities destroyed in 3 Nephi 9, which the map leaves out.</p>'+
+      '<div class="card lpick"><input type="search" id="all-q" placeholder="Find a place, such as Manti" aria-label="Find a place"><div class="seg" id="all-sort"><button type="button" data-s="az" aria-pressed="true">A to Z</button><button type="button" data-s="reg" aria-pressed="false">By Region</button></div><div class="seg" id="all-era" style="margin-top:8px"><button data-e="all" aria-pressed="true">All Eras</button>'+D.map.eras.map(function(E){return '<button data-e="'+E.id+'" aria-pressed="false">'+esc(E.label)+'</button>';}).join('')+'</div></div><div id="all-list" class="card ilist"></div>';
+    document.querySelectorAll('#all-sort button').forEach(function(b){b.addEventListener('click',function(){AL.sort=b.dataset.s; document.querySelectorAll('#all-sort button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));}); drawAll();});});
     document.getElementById('all-q').addEventListener('input',drawAll);
     document.querySelectorAll('#all-era button').forEach(function(b){b.addEventListener('click',function(){AL.era=b.dataset.e; document.querySelectorAll('#all-era button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));}); drawAll();});});
     drawAll();
@@ -858,10 +970,12 @@ function drawAll(){
     if(!q) return true;
     return p.n.label.toLowerCase().indexOf(q)>=0||p.toks.some(function(t){return t.toLowerCase().indexOf(q)>=0;})||REG[p.n.region].name.toLowerCase().indexOf(q)>=0;
   });
+  if(q) L.sort(function(a,b){return rankName(a.n.label,q)-rankName(b.n.label,q)||(a.key<b.key?-1:1);});
+  else if(AL.sort==='reg'){var ro=Object.keys(REG); L=L.slice().sort(function(a,b){return ro.indexOf(a.n.region)-ro.indexOf(b.n.region)||(a.key<b.key?-1:1);});}
   var h='',cur='';
-  L.forEach(function(p){var n=p.n,l=p.key.charAt(0).toUpperCase();
-    if(l!==cur&&!q){cur=l; h+='<div class="iletter">'+l+'</div>';}
-    var c=[]; if(p.named.length) c.push(p.named.length+' named'); if(p.more.length) c.push(p.named.length?p.more.length+' more':plural(p.more.length,'verse')); c.push(plural(p.rels.length,'link'));
+  L.forEach(function(p){var n=p.n,l=AL.sort==='reg'?REG[n.region].name:p.key.charAt(0).toUpperCase();
+    if(l!==cur&&!q){cur=l; h+='<div class="iletter">'+esc(l)+'</div>';}
+    var c=[]; if(p.named.length) c.push('Named in '+plural(p.named.length,'verse')); if(p.more.length) c.push(p.named.length?p.more.length+' related':plural(p.more.length,'related verse'));
     var d=[KIND[n.kind]||n.kind,REG[n.region].name]; if(n.px==null) d.push('Not on the map'); if(p.eras.length) d.push(p.eras.map(function(E){return E.label;}).join(', '));
     h+='<div class="ip" data-id="'+n.id+'"><button class="iph" aria-expanded="false"><span class="ipn"><i class="sw" style="background:'+REG[n.region].color+'"></i>'+esc(n.label)+'</span><span class="ipc">'+c.join(' · ')+'</span><span class="ipd">'+esc(d.join(' · '))+'</span></button><div class="ipb" hidden></div></div>';
   });
@@ -876,21 +990,15 @@ function refChips(refs){var by={},order=[];
   refs.forEach(function(r){var b=r.replace(/ \d+:\d+(-\d+)?$/,''); if(!by[b]){by[b]=[];order.push(b);} by[b].push(r);});
   return order.map(function(b){return '<div class="ibk"><span class="ibn">'+esc(refCase(b+' 1:1').replace(/ 1:1$/,''))+'</span>'+by[b].map(function(r){return '<button class="ir" data-r="'+r+'">'+r.match(/\d+:\d+(-\d+)?$/)[0]+'</button>';}).join('')+'</div>';}).join('');}
 function fillPlace(body,id){
-  var p=AL.P.filter(function(x){return x.n.id===id;})[0], onMap=NODE[id].px!=null, h='<div class="iact">'+(onMap?'<button type="button" class="chip" data-act="map">Show on the Map</button>':'<span class="hint" style="margin:0">Not on the map: the text does not tie it to any place the map shows.</span>')+((D.index[id]||[]).length||p.rels.length?'<button type="button" class="chip" data-act="loc">Open in Verses by Place</button>':'')+'</div>';
+  var p=AL.P.filter(function(x){return x.n.id===id;})[0], onMap=NODE[id].px!=null, h='<div class="iact">'+(onMap?'<button type="button" class="chip" data-act="map">Show on the Map</button>':'<span class="hint" style="margin:0">Not on the map: the text does not tie it to any place the map shows.</span>')+'</div><div class="psum"></div>';
   if(p.named.length) h+='<div class="igrp"><h4>Named in '+plural(p.named.length,'Verse')+'</h4>'+refChips(p.named)+'</div>';
-  if(p.more.length) h+='<div class="igrp"><h4>'+(p.named.length?'Located Another Way in '+plural(p.more.length,'More Verse'):'Located in '+plural(p.more.length,'Verse'))+'</h4><p class="ifnote">These verses point to it without its name (“the city,” “thither,” “the sea west”), or back up one of its links.</p>'+refChips(p.more)+'</div>';
-  if(p.rels.length) h+='<div class="igrp"><h4>'+plural(p.rels.length,'Link')+' to Other Places</h4><ul class="arel">'+p.rels.map(function(e){
-      var nm=function(k){return k===id?esc(NODE[k].label):'<button type="button" class="plk" data-id="'+k+'">'+esc(NODE[k].label)+'</button>';};
-      var t=e.rel==='days'?nm(e.a)+' to '+nm(e.b)+': '+daysLabel(e):nm(e.a)+' '+REL_NAME[e.rel]+' '+nm(e.b);
-      var tag=e.rel==='tension'?' <span class="tag bad">tension</span>':(e.st==='inferred'?' <span class="tag inf">implied</span>':'');
-      return '<li><b>'+t+'</b>'+tag+(e.note?'<span class="note">'+esc(e.note)+'</span>':'')+refChips(e.v)+'</li>';}).join('')+'</ul></div>';
+  if(p.more.length) h+='<div class="igrp"><h4>'+plural(p.more.length,'Related Verse')+'</h4><p class="ifnote">These verses point to it without its name (“the city,” “thither,” “the sea west”), or help show where it is.</p>'+refChips(p.more)+'</div>';
   if(!p.named.length&&!p.more.length&&!p.rels.length) h+='<p class="hint">The text gives no verses for this place on its own.</p>';
   body.innerHTML=h;
   var mb=body.querySelector('[data-act="map"]'); if(mb) mb.addEventListener('click',function(){window.goPlace(id);});
-  var lb=body.querySelector('[data-act="loc"]'); if(lb) lb.addEventListener('click',function(){openLoc(id);});
+  if(p.rels.length){var ps=body.querySelector('.psum'); ps.appendChild(glance(id,openAll)); if(p.rels.some(function(e){return e.st==='inferred';})) ps.appendChild(el('p','hint','The story implies the places in <i>italics</i>; the text states the rest outright.')); verseList(p.rels,id,ps);}
   body.addEventListener('click',function(ev){
-    var k=ev.target.closest('.plk'); if(k&&!k.closest('.v')){openAll(k.dataset.id); return;}
-    var b=ev.target.closest('.ir'); if(!b) return;
+        var b=ev.target.closest('.ir'); if(!b) return;
     if(b._v){b._v.remove(); b._v=null; b.classList.remove('on'); return;}
     b.classList.add('on'); var r=b.dataset.r, row=b.closest('.ibk'), at=row;
     while(at.nextElementSibling&&at.nextElementSibling.classList.contains('v')) at=at.nextElementSibling;
@@ -916,80 +1024,6 @@ function openAll(id){
     var b=row.querySelector('.iph'); if(b.getAttribute('aria-expanded')!=='true') b.click();
     row.scrollIntoView({behavior:'smooth',block:'start'}); row.classList.add('flash'); setTimeout(function(){row.classList.remove('flash');},1600);
   });
-}
-function openLoc(id){
-  show('loc'); var q=document.getElementById('loc-q'); if(q.value){q.value=''; q.dispatchEvent(new Event('input'));}
-  var d=document.getElementById('loc-'+id); if(!d) return; d.open=true;
-  setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'start'}); d.classList.add('flash'); setTimeout(function(){d.classList.remove('flash');},1600);},30);
-}
-
-/* ---------- Tests ---------- */
-function buildTests(){
-  var host=document.getElementById('tests-body'); host.innerHTML='';
-  host.appendChild(el('h2','','Consistency Tests'));
-  var c=D.tests.filter(function(t){return t.verdict==='consistent';}).length, m=D.tests.filter(function(t){return t.verdict==='minor tension';}).length, tn=D.tests.filter(function(t){return t.verdict==='tension';}).length, nt=D.tests.filter(function(t){return t.verdict==='note';}).length;
-  host.appendChild(el('p','', '<b>'+c+' of '+(D.tests.length-nt)+'</b> tests came out consistent. <b>'+tn+'</b> is a real tension the text leaves unresolved (Nephihah), and <b>'+m+'</b> is a minor numeric tension (the width of the neck). The other <b>'+nt+'</b> entries are notes on open points, not tests. The layout puts no place in two incompatible positions.'));
-  var tests=D.tests.filter(function(t){return t.verdict!=='note';}), notes=D.tests.filter(function(t){return t.verdict==='note';});
-  function addCard(t){
-    var cls=t.verdict==='consistent'?'consistent':(t.verdict==='note'?'note':(t.verdict==='tension'?'tension':'minor'));
-    var card=el('div','card'); card.id='t-'+t.id;
-    var top='<div class="top"><h3>'+esc(t.title)+'</h3><span class="pill '+cls+'">'+esc(t.verdict)+'</span></div><p>'+esc(t.summary)+'</p>';
-    card.innerHTML=top;
-    var det=el('details'); det.innerHTML='<summary>Reasoning and Evidence</summary>';
-    t.detail.forEach(function(p){det.appendChild(el('p','',esc(p)));});
-    (t.rows||[]).forEach(function(r){var b=el('div','rel','<div class="head">'+esc(r.label)+'</div>'); r.v.forEach(function(ref){b.insertAdjacentHTML('beforeend',vhtml(ref));}); det.appendChild(b);});
-    card.appendChild(det); host.appendChild(card);
-  }
-  var order=[]; tests.forEach(function(t){if(order.indexOf(t.group)<0) order.push(t.group);});
-  order.forEach(function(g){
-    host.appendChild(el('div','grp',esc(g)));
-    tests.filter(function(t){return t.group===g;}).forEach(addCard);
-  });
-  if(notes.length){
-    var h=el('h2','notes-h','Notes'); h.id='notes'; host.appendChild(h);
-    host.appendChild(el('p','hint','Observations on open points. They have no pass-or-fail result, so the test counts above leave them out.'));
-    notes.forEach(addCard);
-  }
-}
-
-/* ---------- Method ---------- */
-function buildHome(){
-  var s=D.stats, host=document.getElementById('home-body'), T=D.tests, NT=T.filter(function(t){return t.verdict==='note';}), N=T.length-NT.length;
-  var c=T.filter(function(t){return t.verdict==='consistent';}).length;
-  var tn=T.filter(function(t){return t.verdict==='tension';})[0], mn=T.filter(function(t){return t.verdict==='minor tension';})[0];
-  var link=function(id,txt){return '<a href="#tests" data-go="tests:'+id+'">'+txt+'</a>';};
-  host.innerHTML=
-   '<h2>Project Overview</h2>'+
-   '<p>A study of every direction, distance, and place reference in the Book of Mormon, linked into one web and tested for contradictions. It draws only on the text, with no outside maps, no commentary, and no real-world locations.</p>'+
-   '<h2>Internal Consistency Testing</h2>'+
-   '<p>Does the text contradict itself about where things are? For example, if one verse puts A three days from B, another puts B one day from C, and a third puts A ten days from C, those statements cannot all be true. The verses that locate places form a web of '+s.nodes+' places and '+s.edges+' relations, and the tests check them against each other.</p>'+
-   '<h2>Results</h2><ul>'+
-   '<li><b>Directions never go in circles.</b> The text gives '+s.ns_constraints+' north-south and '+s.ew_constraints+' east-west statements. A circular chain (A north of B, B north of C, C north of A) would be impossible, and none exists. One hand-placed map fits all of them at once.</li>'+
-   '<li><b>The text uses &ldquo;up&rdquo; and &ldquo;down&rdquo; consistently.</b> Across about 60 verses, going toward Nephi is always &ldquo;up&rdquo; and going toward Zarahemla is always &ldquo;down.&rdquo; The text&rsquo;s other uses of the words, such as going &ldquo;down&rdquo; to the seashore in either direction and &ldquo;up&rdquo; into the mountains, point to elevation: the land of Nephi was higher ground.</li>'+
-   '<li><b>Travel times are scarce.</b> Only twelve numeric travel times appear in the whole book, and only one pair of places gets two different numbers.</li>'+
-   '<li><b>'+c+' of '+N+' tests came out consistent.</b> The rest show the tension'+((tn&&mn)?'s':'')+' below.</li>'+
-   (tn?'<li><b>One unresolved tension:</b> '+link(tn.id,'Nephihah')+'. Alma 51 both says Amalickiah would not attack it and lists it among the cities he took, while Alma 59 has it still Nephite.</li>':'')+
-   (mn?'<li><b>One minor tension:</b> '+link(mn.id,'the width of the narrow neck')+', given as a day and a half in one verse and a day in another. They may describe two different lines.</li>':'')+
-   (NT.length?'<li><b>'+NT.length+' notes on open points.</b> These entries record observations that have no pass-or-fail result, such as '+link(NT[0].id,NT[0].title.charAt(0).toLowerCase()+NT[0].title.slice(1))+'.</li>':'')+
-   '</ul>'+
-   '<h2>Limitations</h2>'+
-   '<p>Passing a test means the verses do not contradict each other, not that the text pins down the geography uniquely. The text gives few absolute directions and very few numbers. Relations come from close reading, so a relation the reading overlooked goes untested. Of the '+s.edges+' relations, the text states '+s.explicit+' outright; the map infers the rest and marks them as such. Positions on the Connections Diagram and the Approximate Map are not real locations.</p>'+
-   '<h2>Explore</h2><div class="gocards">'+
-   [['graph','Connections Diagram','Every place and the relations between them. Click a place or a link to see its verses.'],
-    ['map','Approximate Map & Timeline','A hand-placed sketch that fits every recorded direction, with a timeline of seven eras.'],
-    ['loc','Verses by Location','Each place with the verses that name it alongside a direction, distance, border, or movement cue.'],
-    ['tests','Consistency Tests','All '+N+' tests and '+NT.length+' notes, with the evidence for each.'],
-    ['about','Method','How the relations come from the text, and the limits.']].map(function(x){
-      return '<button type="button" class="gocard" data-go="'+x[0]+'"><b>'+esc(x[1])+'</b>'+esc(x[2])+'</button>';}).join('')+
-   '</div>';
-}
-function buildAbout(){
-  var s=D.stats, host=document.getElementById('about-body');
-  host.innerHTML='<h2>Method</h2><ol class="method">'+
-   '<li><b>Source.</b> The Book of Mormon text alone. No outside maps, commentary, or real-world locations.</li>'+
-   '<li><b>Reading.</b> Every chapter of the book was read in full, and a second reader checked the work. The reading records every verse that names or points to a place, the verses that say where it is or that someone travels to or from it, and '+s.edges+' links among '+s.nodes+' places. The text states '+s.explicit+' of the links outright; the map draws the rest, which the story implies, with long dashes.</li>'+
-   '<li><b>Tests.</b> The '+s.ns_constraints+' north-south and '+s.ew_constraints+' east-west links never run in a circle, and the hand-placed map satisfies all of them.</li>'+
-   '<li><b>Limits.</b> The text gives few absolute directions and very few numbers, so passing the tests means the verses do not contradict each other, not that the text settles the geography.</li></ol>';
 }
 })();
 </script>

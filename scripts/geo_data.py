@@ -12,7 +12,7 @@
 
 REGIONS = {
     "ow":     ("Old World & Voyage",            "#7a6a9a"),
-    "nephi":  ("Land of Nephi Cluster",         "#b5651d"),
+    "nephi":  ("Land of Nephi",         "#b5651d"),
     "zar":    ("Zarahemla & the Sidon",         "#2a7f62"),
     "east":   ("East Coast",                    "#2c6fb0"),
     "west":   ("West / South-West Frontier",    "#9b4d7c"),

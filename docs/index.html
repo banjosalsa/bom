@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Same survey-sheet palette as the Geography Web, so the two sites read as siblings. */
 :root{
   --bg:#f3f5f6; --panel:#ffffff; --ink:#18262e; --muted:#5b6b74; --line:#d5dde1;
   --accent:#1d6a87; --accent-soft:#dcecf2;
@@ -84,6 +83,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 20px 60px}
 .calc{margin:10px 0 0;padding:8px 10px;background:var(--bg);border-radius:6px;font:13px/1.6 var(--font-mono)}
 .head1830{margin:10px 0 0;padding:8px 10px;border:1px dashed var(--line);border-radius:6px;font-size:14px}
 .head1830 b{font:500 11px var(--font-mono);color:var(--muted);display:block;text-transform:uppercase;letter-spacing:.04em}
+.tcat{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:0 0 10px}.tcat>summary{list-style:none;cursor:pointer;padding:13px 40px 13px 14px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;position:relative}.tcat>summary::-webkit-details-marker{display:none}.tcat>summary h3{font-size:18px}.tcat>summary:after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--muted)}.tcat[open]>summary:after{content:"−"}.tcat[open]>summary{border-bottom:1px solid var(--line)}.tcat>div{padding:12px 12px 2px;background:var(--bg);border-radius:0 0 8px 8px}
 .row{margin:12px 0 0}
 .row .lab{font-weight:600;font-size:14px}
 .v{margin:5px 0 0;padding:6px 9px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 5px 5px 0;font-size:14px}
@@ -190,12 +190,13 @@ th{font:500 12px var(--font-body);text-transform:uppercase;letter-spacing:.04em;
 .lnode b.hl{background:var(--accent-soft);border-radius:3px;padding:0 3px}
 #mapframe{display:block;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
 body.mapmode main{max-width:none;padding:10px 12px 12px}
-.maplede{margin:0 0 8px;font-size:14px}
+.maplede{margin:0 0 8px;font-size:14px;max-width:none}
 .sub{font:500 11px var(--font-mono);padding:1px 7px;border-radius:9px;background:var(--line);color:var(--muted)}
 .go{display:inline-block;background:var(--accent);color:var(--panel);text-decoration:none;border-radius:7px;padding:9px 15px;font-weight:600;font-size:14px}
 .go:hover{filter:brightness(1.08)}
 .method h2{font-size:20px;margin:24px 0 6px}.method h2:first-child{margin-top:4px}.method p,.method li{max-width:78ch}
 .pop{position:fixed;z-index:20;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:10px 12px;font-size:14px}
+@media (max-width:640px){body.inner header{padding:9px 14px 7px}body.inner header h1{font-size:18px}body.inner header p,body.inner .tiles,body.mapmode .maplede{display:none}body.mapmode main{padding:0}body.mapmode #mapframe{border:0;border-radius:0}}
 @media (max-width:640px){nav{padding:0 4px;gap:0}nav button{padding:11px 8px;font-size:13.5px}header h1{font-size:21px}.tiles{margin-left:0}main{padding:14px 12px 50px}}
 .jsax{font:500 10.5px var(--font-body);fill:var(--muted)}.jsax.jsbk{font-weight:700;fill:var(--ink)}.jsep{font:600 10px var(--font-body);fill:var(--accent)}.jsd{cursor:pointer;outline:none}.jsd:hover .jsdot,.jsd:focus .jsdot,.jsd.on .jsdot{r:5;stroke:var(--ink);stroke-width:1.5}
 </style>
@@ -228,8 +229,8 @@ body.mapmode main{max-width:none;padding:10px 12px 12px}
     <div id="tlist"></div>
   </section>
   <section class="view" id="v-map">
-    <p class="lede maplede">An approximate map of every place the text locates, a diagram of how places connect, and every verse for each place. Select a place for its links and verses; use the era bar under the map to see who holds each land. The map fits what the text says about direction and is not to scale.</p>
-    <iframe id="mapframe" title="Approximate map, connections diagram, all locations, and verses by place" loading="lazy"></iframe>
+    <p class="lede maplede">Pick a place for a summary and its verses, or use the era bar under the map to see who holds each land. Positions fit what the text says and are not to scale.</p>
+    <iframe id="mapframe" title="Approximate map, connections diagram, and all locations" loading="lazy"></iframe>
   </section>
   <section class="view" id="v-timeline">
     <p class="lede">The Book of Mormon's dates, people, and peoples, one view at a time. Pick a view and an era, then tap anything to read its verses.</p>
@@ -303,7 +304,7 @@ function expTarget(word,before,after,geo,names){const e=EXP.tok[word];if(!e)retu
   if(e.p.length===1&&!(word==='Ether'||word==='Jacob'&&false))return['p',e.p[0]];
   if(!e.p.length&&e.l.length)return['l',e.l[0]];
   return null}
-function linkifyEl(root){if(!EXP)return;const geo=!!root.closest('details')&&/^t-G/.test(root.closest('details').id);const names=!!root.closest('#t-GM1');const W=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('a,button,.v,.ref,code,.calc,.id,h3,.vtag,.tag,.head1830')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+function linkifyEl(root){if(!EXP)return;const geo=!!root.closest('details.card')&&/^t-G/.test(root.closest('details.card').id);const names=!!root.closest('#t-GM1');const W=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('a,button,.v,.ref,code,.calc,.id,h3,.vtag,.tag,.head1830')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   const nodes=[];while(W.nextNode())nodes.push(W.currentNode);
   const fullRe=new RegExp('\\b('+EXP.full.map(f=>f[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\w-])','g');
   nodes.forEach(n=>{const t=n.nodeValue;if(!/[A-Z]/.test(t))return;const parts=[];let i=0;const taken=[];
@@ -381,12 +382,14 @@ function openPerson(lname){const iname=LN2I[lname]||lname;pera='all';document.qu
   const row=[...document.querySelectorAll('#ilist .ip')].find(r=>PPL[+r.dataset.i].name===iname);
   if(row){const h=row.querySelector('.iph');if(h.getAttribute('aria-expanded')!=='true')h.click();row.scrollIntoView({behavior:'smooth',block:'start'})}}
 function sortKey(n){return n.replace(/^(The|Wife of) /,'').toLowerCase()}
+// Search order: the exact name, names that begin with it, names that contain it, then descriptions that mention it.
+function hitRank(p,q){const n=p.name.toLowerCase(),b=sortKey(p.name).replace(/ \(.*$/,'');return n===q?0:b===q?1:b.startsWith(q)?2:n.includes(q)?3:4}
 function drawIndividuals(){
   const q=document.getElementById('iq').value.trim().toLowerCase();
-  const L=PPL.filter(p=>(pera==='all'||p.era===pera)&&(!q||p.name.toLowerCase().includes(q)||p.note.toLowerCase().includes(q))).sort((a,b)=>sortKey(a.name)<sortKey(b.name)?-1:1);
+  const L=PPL.filter(p=>(pera==='all'||p.era===pera)&&(!q||p.name.toLowerCase().includes(q)||p.note.toLowerCase().includes(q))).sort((a,b)=>(q?hitRank(a,q)-hitRank(b,q):0)||(sortKey(a.name)<sortKey(b.name)?-1:1));
   let h='',cur='';
   L.forEach(p=>{const i=PPL.indexOf(p),l=sortKey(p.name)[0].toUpperCase();if(l!==cur&&!q){cur=l;h+=`<div class="iletter">${l}</div>`}
-    h+=`<div class="ip" data-i="${i}"><button class="iph" aria-expanded="false"><span class="ipn">${esc(p.name)}</span><span class="ipc">${p.named.length} named${p.imp?` · ${p.imp} implied`:''}</span><span class="ipd">${esc(p.note)}</span></button><div class="ipb" hidden></div></div>`});
+    h+=`<div class="ip" data-i="${i}"><button class="iph" aria-expanded="false"><span class="ipn">${esc(p.name)}</span><span class="ipc">${p.named.length?`Named in ${p.named.length} ${p.named.length===1?'verse':'verses'}`:''}${p.imp?`${p.named.length?' · ':''}${p.imp} ${p.named.length?'':p.imp===1?'verse ':'verses '}without the name`:''}</span><span class="ipd">${esc(p.note)}</span></button><div class="ipb" hidden></div></div>`});
   const el=document.getElementById('ilist');el.innerHTML=h||'<p class="sum" style="padding:12px">No one matches.</p>';
   el.querySelectorAll('.iph').forEach(b=>b.addEventListener('click',()=>{const box=b.nextElementSibling,open=box.hidden;box.hidden=!open;b.setAttribute('aria-expanded',open);if(open&&!box.dataset.done){const i=+b.parentElement.dataset.i,p=PPL[i];box.innerHTML=personBody(p);box.dataset.done=1;wireIRefs(box);
     const fam=box.querySelector('.ifamily');fam.innerHTML=`<h4>Family</h4><div class="treewrap" id="twP${i}"></div><p class="ifnote">Tap a name to open that person.</p>`;
@@ -406,22 +409,22 @@ function wireIRefs(box){
 }
 
 function sizeMap(){if(!document.body.classList.contains('mapmode'))return;const f=document.getElementById('mapframe');
-  const top=f.getBoundingClientRect().top+window.scrollY;f.style.height=Math.max(460,window.innerHeight-(document.getElementById('tabs').offsetHeight)-70)+'px'}
+  const nav=document.getElementById('tabs'),above=f.getBoundingClientRect().top-nav.getBoundingClientRect().bottom;f.style.height=Math.max(460,window.innerHeight-nav.offsetHeight-Math.max(0,above)-(innerWidth<=640?0:12))+'px'}
 const ALIAS={method:'about',lineages:'people',keepers:'people',headings:'tests',consistency:'tests'};
-function show(v,push=true){v=ALIAS[v]||v;document.body.classList.toggle('mapmode',v==='map');
-  if(v==='map'){const f=document.getElementById('mapframe');if(!f.src)f.src='map/';setTimeout(sizeMap,0)}
+function show(v,push=true){v=ALIAS[v]||v;document.body.classList.toggle('mapmode',v==='map');document.body.classList.toggle('inner',v!=='overview');
+  if(v==='map'){const f=document.getElementById('mapframe');if(!f.src)f.src='map/';window.scrollTo(0,0);setTimeout(()=>{sizeMap();if(document.body.classList.contains('mapmode'))window.scrollTo(0,document.querySelector('header').offsetHeight)},0)}
   if(ALIAS[location.hash.slice(1)]==='people')peopleView(location.hash.slice(1)==='keepers'?'keepers':'lineages');
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
   if(push&&location.hash.slice(1).split('/')[0]!==v)history.replaceState(null,'','#'+v);
-  if(v==='timeline')drawTimeline();window.scrollTo(0,v==='map'?document.querySelector('header').offsetHeight:0)}
+  if(v==='timeline')drawTimeline();window.scrollTo(0,0)}
 function route(){const h=location.hash.slice(1);if(!h){show('overview',false);return}
   if(h.startsWith('test-')){gotoTest(h.slice(5));return}
   if(h.startsWith('person=')){gotoPerson(decodeURIComponent(h.slice(7)));return}
   if(h.startsWith('place=')){gotoPlace(decodeURIComponent(h.slice(6)));return}
   if(document.getElementById('v-'+(ALIAS[h]||h)))show(h,false)}
 function gotoTest(id){document.getElementById('fver').value='';document.getElementById('fcat').value='';document.getElementById('q').value='';renderTests();
-  show('tests',false);history.replaceState(null,'','#test-'+id);const el=document.getElementById('t-'+id);if(!el)return;el.open=true;
+  show('tests',false);history.replaceState(null,'','#test-'+id);const el=document.getElementById('t-'+id);if(!el)return;const cat=el.closest('.tcat');if(cat)cat.open=true;el.open=true;
   setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)},30)}
 
 function buildOverview(){
@@ -481,7 +484,10 @@ function renderTests(){
   const grp={};
   const L=D.tests.filter(t=>(!c||t.cat===c)&&(!v||(grp[v]?grp[v].includes(t.verdict):t.verdict===v))&&(!q||JSON.stringify([t.id,t.sub,t.title,t.summary,t.detail,t.rows.map(r=>[r.label,r.v.map(fmtRef)])]).toLowerCase().includes(q)));
   document.getElementById('tcount').textContent=`${L.length} of ${D.tests.length} tests`;
-  document.getElementById('tlist').innerHTML=CATS.map(cat=>{const G=L.filter(t=>t.cat===cat);return G.length?`<h2 class="grp">${cat}</h2>`+G.map(testHTML).join(''):''}).join('')||'<p>No tests match.</p>';
+  const all=!q&&!c&&!v,RANK={open:0,minor:1,noteworthy:2},look=all?L.filter(t=>t.verdict in RANK).sort((a,b)=>RANK[a.verdict]-RANK[b.verdict]):[];
+  document.getElementById('tlist').innerHTML=(all?`<h2 class="grp">Worth a Closer Look</h2><p class="lede">These ${look.length} tests turn up a tension or something noteworthy. The other ${L.length-look.length} follow by category.</p>${look.map(testHTML).join('')}<h2 class="grp">All Other Tests</h2>`:'')
+    +(CATS.map(cat=>{const G=L.filter(t=>t.cat===cat&&!look.includes(t));if(!G.length)return'';const n={};G.forEach(t=>n[t.verdict]=(n[t.verdict]||0)+1);
+      return all?`<details class="tcat"><summary><h3>${cat}</h3><span>${Object.keys(n).map(k=>`<span class="tag v-${k}">${n[k]} ${VERD[k][0]}${k==='observation'&&n[k]>1?'s':''}</span>`).join(' ')}</span></summary><div>${G.map(testHTML).join('')}</div></details>`:`<h2 class="grp">${cat}</h2>`+G.map(testHTML).join('')}).join('')||'<p>No tests match.</p>');
   document.querySelectorAll('#tlist .sum, #tlist .body > p, #tlist .row .lab').forEach(linkifyEl);
   document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const u=location.href.split('#')[0]+'#test-'+b.dataset.link;navigator.clipboard?.writeText(u).then(()=>{b.textContent='Copied'})}));
 }
@@ -843,10 +849,10 @@ function buildAbout(){
   <ol>
    <li>The geography comes from reading the text, not from word searches. That reading covered every chapter of the book, all 239, from start to finish, so that each verse could be weighed with the verses around it. “The city” in one verse often means a city named three verses earlier, and a journey can begin in one verse and end in another.</li>
    <li>For each chapter, the reading recorded every verse that names or points to a place, whether the verse says where the place is or describes someone traveling to or from it, and every link between two places that the chapter states or implies. It also sorted out names that belong to both a person and a place, such as Zarahemla, Moroni, and Morianton, and set aside places named only in sermons or prophecy.</li>
-   <li>A second reader, working separately, checked every changed or new link, every place tag in the chapters that name few places, and samples of the rest. Where a sample turned up missed clues, a further reading went back over every verse of that kind.</li>
+   <li>A second reader, working separately, checked the links, every place tag in the chapters that name few places, and samples of the rest.</li>
    <li>The result is ${g.edges} links among ${g.nodes} places. The text states ${g.explicit} of them outright. The rest follow from the story, such as an army marching from one city and reaching another. Each link is one of a few kinds: a direction (north, south, east, or west), a shared border or nearness, one place inside another, a travel time, a journey, places listed together, two names for one place, or a tension between verses. Every link opens to its verses.</li>
    <li>The site records ${g.ns_constraints} north-south and ${g.ew_constraints} east-west links. The text states some of them outright, and the story implies the rest. If they ever ran in a circle (A north of B, B north of C, and C north of A), no map could fit them. None do, and a computer check confirms that the approximate map agrees with all of them. The text never draws borders, so the map shows each region as a soft area around its places.</li>
-   <li>The All Locations list on the Map tab gives every place from A to Z, with every verse that names it and every verse that points to it another way. It also includes the places the text names but never locates, such as most of the cities destroyed in 3 Nephi 9, which the map leaves out. Verses by Place groups the same places by region and shows only the verses that say where a place is or that someone travels to or from it.</li>
+   <li>The All Locations list on the Map tab gives every place from A to Z, with every verse that names it and every verse that points to it another way. It also includes the places the text names but never locates, such as most of the cities destroyed in 3 Nephi 9, which the map leaves out. The list can also sort places by region. On the map, in the diagram, and in the list, each place opens to a short summary and then to its verses, with everything a verse says about the place gathered under that verse.</li>
   </ol>
   <h2>How the Consistency Tests Work</h2>
   <ol>
