@@ -98,7 +98,7 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 .clues .cr.on{background:var(--accent);border-color:var(--accent);color:var(--panel)}
 .clues .open .v{margin:8px 0 0}.clues .why{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:var(--muted)}
 .evbar{display:none}.tl-about,.railbtn{display:none}
-.lhide,.far .nl.dimmed{display:none!important}
+.lhide{display:none!important}
 .legend i{display:inline-block;width:22px;border-top:2px solid var(--edge);vertical-align:middle;margin-right:5px}
 .pad{overflow-y:auto;padding:18px 24px;width:100%}
 .wrap{max-width:900px;margin:0 auto}
@@ -569,7 +569,7 @@ function graphDraw(){
   L.style('opacity',function(e){return G.all?(e.a===f||e.b===f?1:.16):(G.q?.4:1);});
   N.select('.tap').attr('r',22);
   N.select('.dot').attr('r',function(d){return nodeR(d.id)*(d.id===f&&one?1.35:1);}).attr('fill',function(d){return REG[NODE[d.id].region].color;}).attr('stroke',function(d){return d.id===f?cssv('--ink'):cssv('--panel');}).attr('stroke-width',function(d){return d.id===f?3:2;});
-  N.select('.nl').attr('dy',function(d){return -(nodeR(d.id)*(d.id===f&&one?1.35:1)+6);}).style('font-size',function(d){return 'calc('+(d.id===f?15:13)+'px*var(--gz,1))';}).classed('dimmed',function(d){return dim(d.id);}).attr('font-weight',function(d){return d.id===f?600:500;}).text(function(d){return shortLabel(NODE[d.id]);});
+  N.select('.nl').attr('dy',function(d){return -(nodeR(d.id)*(d.id===f&&one?1.35:1)+6);}).style('font-size',function(d){return 'calc('+(d.id===f?15:G.all&&dim(d.id)?11:13)+'px*var(--gz,1))';}).classed('dimmed',function(d){return dim(d.id);}).attr('font-weight',function(d){return d.id===f?600:500;}).text(function(d){return shortLabel(NODE[d.id]);});
   N.select('.why').attr('dy',function(d){return nodeR(d.id)+13;}).text(function(d){return one&&d.id!==f?whyWords(d.id):'';});
   // move everything to its new spot together
   var from={}; nodes.forEach(function(d){from[d.id]=G.pos[d.id];});
@@ -577,7 +577,7 @@ function graphDraw(){
   G.box=nodes; fitGraph();
   document.getElementById('g-back').disabled=G.all||!G.trail.length;
   var ab=document.getElementById('g-all'); ab.textContent=G.all?'Show One Place':'Show All Places'; ab.setAttribute('aria-pressed',String(G.all));
-  document.getElementById('ghint').textContent=G.all?'Every place and link at once. Tap a place to pick it out, and zoom in to see every name.':cap(nm(f))+' and the places the text links to it. Tap a neighbor to move there.';
+  document.getElementById('ghint').textContent=G.all?'Every place and link at once. Tap a place to pick it out, and zoom in to spread the names apart.':cap(nm(f))+' and the places the text links to it. Tap a neighbor to move there.';
 }
 // One place in the middle, neighbors around it in the order they would come on the map.
 function ringLayout(nodes,f,w,h){
@@ -597,14 +597,35 @@ function wideLayout(nodes,links,w,h){
   nodes.forEach(function(d,i){var m=NODE[d.id]; if(m.px!=null&&m.px>=0){d.x=(m.px-500)*sx; d.y=(m.py-600)*sy;} else if(m.px!=null){d.x=(-640+(m.px+300)*.5)*sx; d.y=(m.py-600)*sy;} else {d.x=((i*97)%600-300)*sx; d.y=((i*53)%500-250)*sy;} d.hx=d.x; d.hy=d.y;});
   var lk=links.map(function(e){return {source:e.a,target:e.b};});
   d3.forceSimulation(nodes).force('link',d3.forceLink(lk).id(function(d){return d.id;}).distance(120).strength(.05)).force('charge',d3.forceManyBody().strength(-420).distanceMax(600))
-    .force('collide',d3.forceCollide(function(d){return 22+Math.min(44,shortLabel(NODE[d.id]).length*2.6);}))
+    .force('collide',d3.forceCollide(function(d){return 30+Math.min(52,shortLabel(NODE[d.id]).length*3);}))
     .force('x',d3.forceX(function(d){return d.hx;}).strength(.06)).force('y',d3.forceY(function(d){return d.hy;}).strength(.06)).stop().tick(220);
 }
-// In the full diagram, hide a name that would run into a better-connected one until there is room for it.
+// In the full diagram every place keeps its name, faded if it is outside the picked group. Each name takes
+// the side of its dot with the most room, starting with the picked and best-connected places.
 function graphNames(){
-  var L=[]; G.ng.selectAll('.nl').classed('lhide',false).each(function(d){if(!G.all||this.classList.contains('dimmed')&&G.root.classed('far')) return; var b=this.getBoundingClientRect(); if(b.width) L.push({t:this,b:b,w:(d.id===G.focus?1e6:0)+(this.classList.contains('dimmed')?0:1e3)+(DEG[d.id]||0)});});
-  L.sort(function(a,b){return b.w-a.w;}); var k=[];
-  L.forEach(function(o){var hit=k.some(function(x){return o.b.left<x.right&&o.b.right>x.left&&o.b.top<x.bottom-3&&o.b.bottom-3>x.top;}); o.t.classList.toggle('lhide',hit); if(!hit) k.push(o.b);});
+  var all=G.ng.selectAll('g'); all.select('.nl').attr('x',0).attr('text-anchor','middle').attr('dy',function(d){return -(nodeR(d.id)*(d.id===G.focus&&!G.all?1.35:1)+6);});
+  if(!G.all) return;
+  var k=d3.zoomTransform(document.getElementById('svg-graph')).k, L=[], taken=[];
+  all.each(function(d){
+    var t=this.querySelector('.nl'), dot=this.querySelector('.dot').getBoundingClientRect(), b=t.getBoundingClientRect(); if(!b.width) return;
+    taken.push(dot);
+    L.push({t:t,d:d,w:b.width,h:b.height*.8,x:dot.left+dot.width/2,y:dot.top+dot.height/2,r:dot.width/2,p:(d.id===G.focus?1e6:0)+(t.classList.contains('dimmed')?0:1e3)+(DEG[d.id]||0)});
+  });
+  L.sort(function(a,b){return b.p-a.p;});
+  function over(a,b){return Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));}
+  L.forEach(function(o){
+    var g=2, spots=[[0,-(o.r+g+o.h/2),'middle'],[0,o.r+g+o.h/2,'middle'],[o.r+g,0,'start'],[-(o.r+g),0,'end'],
+      [o.r,-(o.r+o.h/2),'start'],[-o.r,-(o.r+o.h/2),'end'],[o.r,o.r+o.h/2,'start'],[-o.r,o.r+o.h/2,'end'],
+      [0,-(o.r+g+o.h*1.5),'middle'],[0,o.r+g+o.h*1.5,'middle']], best=null;
+    for(var i=0;i<spots.length;i++){
+      var s=spots[i], left=o.x+s[0]-(s[2]==='middle'?o.w/2:s[2]==='end'?o.w:0), box={left:left,right:left+o.w,top:o.y+s[1]-o.h/2,bottom:o.y+s[1]+o.h/2};
+      var cost=0; for(var j=0;j<taken.length;j++) cost+=over(box,taken[j]);
+      if(!best||cost<best.cost) best={s:s,box:box,cost:cost};
+      if(!cost) break;
+    }
+    taken.push(best.box);
+    d3.select(o.t).attr('x',best.s[0]/k).attr('text-anchor',best.s[2]).attr('dy',(best.s[1]+o.h*.3)/k);
+  });
 }
 function fitGraph(){
   var svg=d3.select('#svg-graph'), n=svg.node(), w=n.clientWidth, h=n.clientHeight; if(!w||!h||!G.box||!G.box.length) return;
