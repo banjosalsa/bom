@@ -203,6 +203,7 @@ body.inner header{display:none}
 @media (max-width:640px){body.mapmode .maplede{display:none}body.mapmode main{padding:0}body.mapmode #mapframe{border:0;border-radius:0}}
 @media (max-width:640px){nav{padding:0 4px;gap:0}nav button{padding:11px 8px;font-size:13.5px}header h1{font-size:21px}.tiles{margin-left:0}main{padding:14px 12px 50px}}
 .jsstep{float:right;display:flex;align-items:center;gap:8px;font:500 12px var(--font-mono);color:var(--muted);margin-left:10px}.jsstep button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:7px;width:36px;height:32px;font-size:18px;line-height:1;cursor:pointer}.jsstep button:disabled{opacity:.4;cursor:default}#jswrap:focus{outline:none}#jswrap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#jswrap{overflow:hidden}
 .jsax{font:500 10.5px var(--font-body);fill:var(--muted)}.jsax.jsbk{font-weight:700;fill:var(--ink)}.jsep{font:600 10px var(--font-body);fill:var(--accent)}.jsd{cursor:pointer;outline:none}.jsd:hover .jsdot,.jsd:focus .jsdot,.jsd.on .jsdot{r:5;stroke:var(--ink);stroke-width:1.5}
 </style>
 </head>
@@ -687,7 +688,7 @@ function drawJudgeScan(){
   wrap.tabIndex=0;wrap.setAttribute('aria-label','Judge-year dates. Use the left and right arrow keys to step through them.');
   wrap.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();pickJ(cur<0?0:cur+d)};
   const draw=()=>{
-    const W=Math.max(wrap.clientWidth||900,320),phone=W<560,H=phone?270:310,pl=44,pr=14,pt=50,pb=38,x=i=>pl+i/(M.length-1)*(W-pl-pr),y=v=>pt+(1-v/100)*(H-pt-pb);
+    const W=Math.max(wrap.clientWidth||900,260),phone=W<560,H=phone?270:310,pl=44,pr=14,pt=50,pb=38,x=i=>pl+i/(M.length-1)*(W-pl-pr),y=v=>pt+(1-v/100)*(H-pt-pb);
     const P=M.map(m=>parse(m.ref));
     const first=(b,c)=>P.findIndex(p=>p[0]===b&&p[1]>=c), last=(b,c)=>{let k=-1;P.forEach((p,i)=>{if(p[0]===b&&p[1]<=c)k=i});return k};
     let bands='',lab='';const rows=[-1e9,-1e9,-1e9];
@@ -721,7 +722,7 @@ function drawJudgeScan(){
     if(cur>=0)mark(cur);
   };
   draw();pickJ(0);  // the first date shows from the start, so the card always has its place under the chart
-  if(!wrap._ro&&window.ResizeObserver){let lw=0;wrap._ro=new ResizeObserver(()=>{const w=wrap.clientWidth;if(w&&Math.abs(w-lw)>20){if(lw){tall=0;const c=info.firstElementChild;if(c)c.style.minHeight=''}lw=w;draw()}});wrap._ro.observe(wrap)}
+  if(!wrap._ro&&window.ResizeObserver){let lw=0;wrap._ro=new ResizeObserver(()=>{const w=wrap.clientWidth;if(w&&Math.abs(w-lw)>=1){if(lw){tall=0;const c=info.firstElementChild;if(c)c.style.minHeight=''}lw=w;draw()}});wrap._ro.observe(wrap)}
 }
 
 // ---------------- lineages
