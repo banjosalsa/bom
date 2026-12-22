@@ -191,9 +191,10 @@ def build_tests(ctx):
         title='The Scouts: Did They Think They Had Found Zarahemla?',
         summary="Mosiah 8:8 says Limhi's scouts “found not the land of Zarahemla.” Mosiah 21:26 says they found the bones land and, “having supposed it to be the land of Zarahemla,” went home.",
         detail=["Mosiah 8:8 is Limhi speaking after Ammon has arrived, so by then he knows the scouts missed Zarahemla. Mosiah 21:26 is the narrator explaining what the scouts believed at the time. Both statements are true together, so this is not a tension.",
-                "It also shows the scouts lost their way, which fits Mosiah 21:25."],
+                "The geography explains the mistake. The scouts start from Nephi, south of Zarahemla, so finding Zarahemla means going north. The land of bones lies “in the land northward” (Omni 1:22), which Alma 22:30-31 puts beyond Bountiful. They had gone past Zarahemla without finding it, which fits Mosiah 21:25, where they “were lost in the wilderness.”"],
         rows=[dict(label='“found not the land of Zarahemla”', v=['MOSIAH 8:8']),
-              dict(label='“having supposed it to be the land of Zarahemla”', v=['MOSIAH 21:26'])]))
+              dict(label='“having supposed it to be the land of Zarahemla”', v=['MOSIAH 21:25', 'MOSIAH 21:26']),
+              dict(label='The land of bones lies in the north, past Zarahemla and Bountiful', v=['OMNI 1:22', 'ALMA 22:30', 'ALMA 22:31'])]))
 
     T.append(dict(
         id='X5', group='Cross-reference', verdict='consistent',
