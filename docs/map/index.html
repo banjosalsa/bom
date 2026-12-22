@@ -124,6 +124,8 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 .mapc svg{flex:1;min-height:0}
 .mpan{flex:1;min-height:0;position:relative;overflow:hidden;background:var(--sea);touch-action:none}
 .mpan-in{width:100%;height:100%;transform-origin:0 0}
+/* draw past the edges, so a drag brings in map that is already there */
+#svg-map{overflow:visible}
 .mpan.panning .mpan-in{will-change:transform}
 .mpan.panning .journey{animation-play-state:paused}
 .maphint{pointer-events:none;position:absolute;left:12px;top:10px;max-width:430px;font-size:11.5px;color:var(--muted);background:color-mix(in srgb,var(--panel) 88%,transparent);padding:5px 9px;border-radius:6px;border:1px solid var(--line)}
@@ -684,7 +686,7 @@ function buildMap(){
     var z=d3.zoom().wheelDelta(wheelStep).scaleExtent([0.6,6])
       .on('zoom',function(ev){ last=ev.transform; var q=last.k/done.k;
         var dx=last.x-q*done.x, dy=last.y-q*done.y;
-        if(Math.abs(dx)>host.clientWidth*.3||Math.abs(dy)>host.clientHeight*.3||q>1.6||q<.62){ commit(); return; }
+        if(Math.abs(dx)>host.clientWidth*.7||Math.abs(dy)>host.clientHeight*.7||q>1.6||q<.62){ commit(); return; }
         host.classList.add('panning');
         inner.style.transform='translate('+dx+'px,'+dy+'px) scale('+q+')';
         clearTimeout(tmr); tmr=setTimeout(commit,160); })

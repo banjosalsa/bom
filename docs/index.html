@@ -494,8 +494,8 @@ function renderTests(){
   const grp={};
   const L=D.tests.filter(t=>(!c||t.cat===c)&&(!v||(grp[v]?grp[v].includes(t.verdict):t.verdict===v))&&(!q||JSON.stringify([t.id,t.sub,t.title,t.summary,t.detail,t.rows.map(r=>[r.label,r.v.map(fmtRef)])]).toLowerCase().includes(q)));
   document.getElementById('tcount').textContent=`${L.length} of ${D.tests.length} tests`;
-  const all=!q&&!c&&!v,RANK={open:0,minor:1,noteworthy:2},look=all?L.filter(t=>t.verdict in RANK).sort((a,b)=>RANK[a.verdict]-RANK[b.verdict]):[];
-  document.getElementById('tlist').innerHTML=(all?`<h2 class="grp">Worth a Closer Look</h2><p class="lede">These ${look.length} tests turn up a tension or something noteworthy. The other ${L.length-look.length} follow by category.</p>${look.map(testHTML).join('')}<h2 class="grp">All Other Tests</h2>`:'')
+  const all=!q&&!c&&!v,RANK={noteworthy:0,minor:1,open:2},look=all?L.filter(t=>t.verdict in RANK).sort((a,b)=>RANK[a.verdict]-RANK[b.verdict]):[];
+  document.getElementById('tlist').innerHTML=(all?`<h2 class="grp">Worth a Closer Look</h2><p class="lede">These ${look.length} tests turn up something noteworthy or a tension. The other ${L.length-look.length} follow by category.</p>${look.map(testHTML).join('')}<h2 class="grp">All Other Tests</h2>`:'')
     +(CATS.map(cat=>{const G=L.filter(t=>t.cat===cat&&!look.includes(t));if(!G.length)return'';const n={};G.forEach(t=>n[t.verdict]=(n[t.verdict]||0)+1);
       return all?`<details class="tcat"><summary><h3>${cat}</h3><span>${Object.keys(n).map(k=>`<span class="tag v-${k}">${n[k]} ${VERD[k][0]}${k==='observation'&&n[k]>1?'s':''}</span>`).join(' ')}</span></summary><div>${G.map(testHTML).join('')}</div></details>`:`<h2 class="grp">${cat}</h2>`+G.map(testHTML).join('')}).join('')||'<p>No tests match.</p>');
   document.querySelectorAll('#tlist .sum, #tlist .body > p, #tlist .row .lab').forEach(linkifyEl);
