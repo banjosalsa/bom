@@ -105,7 +105,7 @@ fam('Mormon and Moroni', 'The last Nephite record keepers.', [
     ('Mormon', 'Moroni (son of Mormon)', 'son', ['MORMON 6:6', 'MORMON 8:1', 'MORMON 8:13'], ['my son Moroni', 'son of Mormon']),
 ], side=[('Mormon', 'a descendant of Nephi and “a pure descendant of Lehi” (see Lehi\'s Later Descendants)', ['MORMON 1:5', '3 NEPHI 5:20'], ['descendant'])])
 
-fam('Chief Judges\' Families', 'Fathers and sons who sat in the judgment seat, and one son who fought for it.', [
+fam('Chief Judges\' Families', 'Fathers and sons who sat in the judgment seat, and one son who contended for it.', [
     ('Nephihah', 'Pahoran', 'son', ['ALMA 50:39', 'ALMA 50:40'], ['son of Nephihah', 'Pahoran']),
     ('Pahoran', 'Pahoran (son of Pahoran)', 'son', ['HELAMAN 1:2', 'HELAMAN 1:3'], ['sons of Pahoran']),
     ('Pahoran', 'Paanchi', 'son', ['HELAMAN 1:3'], ['Paanchi']),

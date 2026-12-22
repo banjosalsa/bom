@@ -247,7 +247,7 @@ add(id='N4', cat='Names and Lineages', verdict='consistent', origin='new',
           dict(label='Three Zorams: Laban\'s servant, a chief captain, the Zoramite leader', v=['1 NEPHI 4:35', 'ALMA 16:5', 'ALMA 31:1'], kw=['Zoram']),
           dict(label='Two Noahs: Zeniff\'s son and a Jaredite rebel', v=['MOSIAH 11:1', 'ETHER 7:14', 'ETHER 7:15'], kw=['Noah']),
           dict(label='Two Amalekis', v=['OMNI 1:12', 'MOSIAH 7:6'], kw=['Amaleki']),
-          dict(label='Three Jacobs: Nephi\'s brother, the Zoramite who holds Mulek for the Lamanites, and the robber king', v=['1 NEPHI 18:7', 'ALMA 52:20', '3 NEPHI 7:9'], kw=['Jacob', 'Zoramite']),
+          dict(label='Three Jacobs besides the patriarch Jacob: Nephi\'s brother, the Zoramite who holds Mulek for the Lamanites, and the robber king', v=['1 NEPHI 18:7', 'ALMA 52:20', '3 NEPHI 7:9'], kw=['Jacob', 'Zoramite']),
           dict(label='More Lehis after the patriarch: Zoram\'s son, a commander under Captain Moroni (perhaps the same man), and Helaman\'s son', v=['ALMA 16:5', 'ALMA 43:35', 'HELAMAN 5:4'], kw=['Lehi', 'a man whose name was Lehi']),
           dict(label='Two Moronihahs: Moroni\'s son and a commander at Cumorah', v=['ALMA 62:43', 'MORMON 6:14'], kw=['Moronihah'])])
 
@@ -363,7 +363,7 @@ add(id='S6', cat='Storylines and Cross-References', verdict='consistent', origin
 
 add(id='S7', cat='Storylines and Cross-References', verdict='consistent', origin='prior',
     title='The Stripling Warriors\' Numbers Hold',
-    summary='Sixty more young men join Helaman\'s 2,000. Later “my two thousand and sixty” have 200 who faint from blood loss, and none die. A separate battle also reports none fallen, and near the end of his letter Helaman says that not one has been slain.',
+    summary='Sixty more young men join Helaman\'s 2,000. Later “my two thousand and sixty” have 200 who faint from blood loss, and none die. A separate battle also reports none fallen, and near the end of his letter Helaman says that they have not lost even one.',
     calc=['2,000 + 60 = 2,060'],
     rows=[dict(label='2,000', v=['ALMA 53:22'], kw=['two thousand']),
           dict(label='Plus 60 sons of the Ammonites', v=['ALMA 57:6'], kw=['sixty']),
@@ -373,10 +373,10 @@ add(id='S7', cat='Storylines and Cross-References', verdict='consistent', origin
 
 add(id='S8', cat='Storylines and Cross-References', verdict='consistent', origin='prior',
     title='Mormon\'s Twenty-Three Ten-Thousands',
-    summary='At Cumorah, Mormon names 13 commanders of ten thousand each, and “ten more,” which makes 23. Twenty-four are left with Mormon, including Moroni, and a few others escape south or desert to the Lamanites.',
+    summary='At Cumorah, Mormon names 13 commanders of ten thousand each, and “ten more,” which makes 23. Only twenty-four are left, counting Mormon and Moroni, and a few others escape south or desert to the Lamanites.',
     calc=['Mormon, Moroni, Gidgiddonah, Lamah, Gilgal, Limhah, Jeneum, Cumenihah, Moronihah, Antionum, Shiblom, Shem, Josh = 13', '13 + 10 = 23'],
     rows=[dict(label='The named commanders', v=['MORMON 6:10', 'MORMON 6:12', 'MORMON 6:13', 'MORMON 6:14'], kw=['ten thousand']),
-          dict(label='“Ten more”; 24 left with Mormon, plus a few who escaped or deserted', v=['MORMON 6:11', 'MORMON 6:15'], kw=['twenty and four', 'ten more'])])
+          dict(label='“Ten more”; 24 left, plus a few who escaped or deserted', v=['MORMON 6:11', 'MORMON 6:15'], kw=['twenty and four', 'ten more'])])
 
 add(id='S9', cat='Storylines and Cross-References', verdict='consistent', origin='new',
     title='Helaman\'s Letter Fits the War Calendar',
@@ -550,7 +550,7 @@ add(id='H7', cat='Original Headings', verdict='consistent', origin='new',
 
 add(id='H8', cat='Original Headings', verdict='consistent', origin='prior',
     title='Who Wrote 4 Nephi?',
-    summary='The 1830 heading reads “The Book of Nephi, which is the son of Nephi, one of the disciples of Jesus Christ.” If the author is the disciple\'s son, every date works. If he is the disciple himself, the book conflicts with the nine disciples departing after age 72, with all the disciples but three gone by year 100, and it requires a lifespan of 130 years or more.',
+    summary='The 1830 heading reads “The Book of Nephi, which is the son of Nephi, one of the disciples of Jesus Christ.” If the author is the disciple\'s son, every date works. If he is the disciple himself, the book conflicts with the nine disciples departing after age 72, with all the disciples but three gone by year 100, and it requires a lifespan of about 130 years, if he was about 20 when he took over the records.',
     detail=['The Joseph Smith Papers transcript of the 1830 edition gives the wording above. The modern wording (“Who Is the Son of Nephi—One of the Disciples of Jesus Christ”) has the same ambiguity.',
             '3 Nephi 19:4 lists among the twelve “his son, whose name was Jonas,” right after the disciple Nephi and his brother Timothy. If “his” means Nephi, the disciple already had a son old enough to be a disciple in the year of Christ\'s visit. The disciple also takes over the records around the year of the sign (3 Nephi 1:2-3). If he was about 20 then, he would be about 130 in year 110, when the author of 4 Nephi dies. The son reading avoids this.',
             '4 Nephi 1:19 calls the author “Nephi, he that kept this last record,” and says he died. That also rules out reading him as one of the three who never die.'],
