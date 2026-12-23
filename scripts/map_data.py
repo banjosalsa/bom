@@ -9,7 +9,7 @@
 
 POS = {
  # ---------- land northward ----------
- 'land_north': (600, 80), 'many_waters': (545, 230), 'bones_land': (632, 358),
+ 'land_north': (505, 135), 'many_waters': (545, 230), 'bones_land': (632, 358),
  'ripliancum': (590, 192), 'ogath': (515, 262), 'cumorah': (565, 298), 'ablom': (805, 285),
  'shurr': (782, 148), 'comnor': (738, 182), 'corihor': (725, 235), 'agosh': (285, 345), 'akish': (345, 392), 'jar_east_shore': (795, 330),
  'jar_landing': (222, 250), 'jacobugath': (420, 70),
@@ -21,7 +21,7 @@ POS = {
  # ---------- Bountiful band ----------
  'hagoth': (442, 524), 'bountiful': (770, 556),
  # ---------- Zarahemla & the Sidon ----------
- 'land_south': (300, 1128),
+ 'land_south': (500, 785),
  'sidon': (515, 700), 'sidon_head': (466, 952),
  'zarahemla': (470, 722), 'sidom': (420, 692), 'minon': (472, 820),
  'gideon': (552, 752), 'amnihu': (588, 680),
@@ -80,7 +80,8 @@ CLUES = {
 }
 
 # How each place is drawn.  city = ball; land = region only (no ball); hill, valley, place = small marker;
-# water = sea/lake/river label; feature = strip/neck/wilderness label; macro = land northward/southward label.
+# water = sea/lake/river label; feature = strip/neck/wilderness label; macro = land northward/southward,
+# named in large faded type arched across that half of the map.
 MARK = {
  'city': ['sherrizah','lib_city','lemuel_c','shimnilom','city_beyond','moronihah_c','gilgal_c','onihah','mocum','gadiandi','gadiomnah','jacob_c','gimgimno','laman_c','josh','gad','kishkumen_c','zarahemla','nephi','bountiful','desolation','gideon','manti','moroni_c','nephihah','lehi_c','morianton','omner','gid',
           'mulek_c','aaron','ammonihah','noah_l','judea','antiparah','cumeni','zeezrom','jeru_l','jashon','shem','angola','boaz',

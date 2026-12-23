@@ -151,7 +151,7 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 #svg-map .lbl.small{font-size:12px;stroke:none}
 #svg-map .lbl.land{font:italic 500 12px var(--font-display)}
 #svg-map .lbl.feat{font:italic 500 11px var(--font-body)}
-#svg-map .lbl.macro{font:600 13px var(--font-body);letter-spacing:.18em}
+#svg-map .bigland{font:600 36px var(--font-display);letter-spacing:.26em;fill:var(--ink);cursor:pointer;transition:fill-opacity .2s}#svg-map .bigland.on{fill:var(--accent)}
 #svg-map .mk .lbl,#svg-map .lbl.rlbl{pointer-events:auto;cursor:pointer}
 #svg-map .lbl.water{font:italic 500 12.5px var(--font-display);fill:var(--water);stroke:var(--sea);pointer-events:auto}
 #svg-map .lake{fill:color-mix(in srgb,var(--water) 38%,var(--sea));stroke:var(--water);stroke-opacity:.8;stroke-width:1.2}#svg-map .tree{fill:var(--wild);fill-opacity:.85}#svg-map .lbl.wl{stroke:var(--land)}
@@ -845,6 +845,15 @@ function buildMap(){
   cr.append('path').attr('d','M0 -34L6 0L-6 0Z').style('fill','var(--ink)').style('fill-opacity',.75);
   cr.append('path').attr('d','M-24 0L0 -4L24 0L0 4Z').style('fill','var(--coast)').style('fill-opacity',.7);
   cr.append('text').attr('class','lbl compassn').attr('text-anchor','middle').attr('y',-40).text('N');
+  // the land northward and the land southward each take in everything on their side of the narrow neck, so their names
+  // arch across the whole half in large faded type, and selecting one outlines that half
+  M.gHalf=root.append('g').style('pointer-events','none'); M.gBig=root.append('g'); M.coastD=coastD;
+  [['land_north','LAND NORTHWARD','M190 215 Q505 55 820 215',-40,MP.neck_y+40],['land_south','LAND SOUTHWARD','M165 690 Q500 880 835 690',MP.neck_y,1300-MP.neck_y]].forEach(function(b){
+    svg.select('defs').append('path').attr('id','arc-'+b[0]).attr('d',b[2]);
+    svg.select('defs').append('clipPath').attr('id','half-'+b[0]).append('rect').attr('x',0).attr('y',b[3]).attr('width',1000).attr('height',b[4]);
+    M.gBig.append('text').attr('class','bigland').attr('data-id',b[0]).attr('text-anchor','middle').on('click',function(ev){ev.stopPropagation(); selectNode(b[0]);})
+      .append('textPath').attr('href','#arc-'+b[0]).attr('startOffset','50%').text(b[1]);
+  });
   // stated-direction arrows
   M.gA=root.append('g');
   EDGES.filter(function(e){return DIR[e.rel]&&NODE[e.a].px!=null&&NODE[e.b].px!=null&&(NODE[e.a].px>=0)===(NODE[e.b].px>=0);}).forEach(function(e){
@@ -857,7 +866,7 @@ function buildMap(){
   // markers
   root.node().appendChild(M.gL.node());
   var gM=root.append('g'); M.gM=gM;
-  var items=D.nodes.filter(function(n){return n.px!=null && ['water'].indexOf(n.mark)<0;});
+  var items=D.nodes.filter(function(n){return n.px!=null && ['water','macro'].indexOf(n.mark)<0;});
   M.mkSel=gM.selectAll('g').data(items).enter().append('g').attr('class',function(n){return 'mk mk-'+n.mark;})
     .attr('transform',function(n){return 'translate('+n.px+','+n.py+')';}).style('cursor','pointer')
     .on('click',function(ev,n){ev.stopPropagation(); selectNode(n.id);});
@@ -870,9 +879,9 @@ function buildMap(){
     else if(n.mark==='valley') g.append('path').attr('class','sym vline').attr('d','M-6 -4L0 5L6 -4');
     else if(n.mark==='place') g.append('rect').attr('class','sym').attr('x',-4.5).attr('y',-4.5).attr('width',9).attr('height',9);
     if(n.mark==='city') g.append('path').attr('class','lostx').attr('d','M-9 -9L9 9M9 -9L-9 9');
-    var cls=n.mark==='land'?'lbl land':n.mark==='feature'?'lbl feat':n.mark==='macro'?'lbl macro':'lbl';
+    var cls=n.mark==='land'?'lbl land':n.mark==='feature'?'lbl feat':'lbl';
     var t=g.append('text').attr('class',cls).attr('text-anchor','middle').attr('dy',['city','hill','place','valley'].indexOf(n.mark)>=0?-11:4)
-      .text(n.mark==='macro'?(n.id==='land_north'?'LAND NORTHWARD · called Mulek':'LAND SOUTHWARD · called Lehi'):shortLabel(n));
+      .text(shortLabel(n));
     var at=LABEL_AT[n.id]; if(at) t.attr('dx',at[0]).attr('dy',at[1]).attr('text-anchor',at[2]||'middle');
   });
   // water-node labels (Sidon, head, lakes)
@@ -908,7 +917,7 @@ function measureLabels(){
     var bb; try{bb=this.getBBox();}catch(x){return;} if(!bb.width) return;
     var mk=this.closest('.mk'), n=mk?d3.select(mk).datum():null, base=this.getAttribute('data-t'); if(base==null){base=this.getAttribute('transform')||''; this.setAttribute('data-t',base);}
     var t=/translate\(([-\d.]+),([-\d.]+)\)(?: rotate\(([-\d.]+)\))?/.exec(base), o={el:this,mk:mk,n:n,bb:bb};
-    if(n){o.x=n.px;o.y=n.py;o.r=0;o.p=(DEG[n.id]||0)+(n.mark==='macro'?60:n.mark==='city'?6:0);}
+    if(n){o.x=n.px;o.y=n.py;o.r=0;o.p=(DEG[n.id]||0)+(n.mark==='city'?6:0);}
     else if(t){o.x=+t[1];o.y=+t[2];o.r=(+t[3]||0)*Math.PI/180;o.p=26; o.wl=this.getAttribute('data-id');}
     else {o.x=+this.getAttribute('x');o.y=+this.getAttribute('y');o.r=0;o.p=24;o.own=true;o.bb={x:bb.x-o.x,y:bb.y-o.y,width:bb.width,height:bb.height};}
     out.push(o);});
@@ -918,14 +927,13 @@ function layoutLabels(){
   if(!M.svg||!M.svg.node().clientWidth) return; var m=M.svg.node().getScreenCTM(); if(!m||!m.a) return;
   if(!M.boxes){M.svg.selectAll('.lhide').classed('lhide',false); M.boxes=measureLabels();}
   var px=11*m.a*(M.k||1), s=Math.min(13,Math.max(small()?11:10.5,px))/px, E=M.era>0?D.map.eras[M.era-1]:null, show=E?new Set(E.show):null;
-  M.svg.style('--s',s); M.s=s;
+  M.svg.style('--s',s); M.s=s; M.gBig.style('fill-opacity',.3*Math.min(1,2/(M.k||1)));
   M.mkSel.attr('transform',function(n){return 'translate('+n.px+','+n.py+') scale('+s+')';});
   M.gSel.select('g').attr('transform',function(){return M.sel&&NODE[M.sel]?'translate('+P(M.sel)[0]+','+P(M.sel)[1]+') scale('+s+')':null;});
   var dots=[]; M.mkSel.each(function(n){if(['city','hill','place','valley'].indexOf(n.mark)<0||this.style.display==='none'||(show&&!show.has(n.id))) return; dots.push({id:n.id,x0:n.px-5*s,x1:n.px+5*s,y0:n.py-5*s,y1:n.py+5*s});});
   var L=M.boxes.filter(function(o){return o.el.style.display!=='none'&&!(o.mk&&o.mk.style.display==='none');});
   L.forEach(function(o){
     var b=o.bb,c=Math.cos(o.r),q=Math.sin(o.r),xs=[],ys=[]; [[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].forEach(function(v){xs.push(o.x+s*(v[0]*c-v[1]*q)); ys.push(o.y+s*(v[0]*q+v[1]*c));});
-    if(o.n&&o.n.mark==='macro'){xs=[o.x+s*.72*b.x,o.x+s*.72*(b.x+b.width)]; ys=[o.y+s*.72*b.y,o.y+s*.72*(b.y+b.height)]; o.el.setAttribute('transform','scale(.72)');}
     o.x0=Math.min.apply(0,xs);o.x1=Math.max.apply(0,xs);o.y0=Math.min.apply(0,ys)+2*s;o.y1=Math.max.apply(0,ys)-2*s;
     var id=o.n?o.n.id:o.wl; o.w=o.p+(id&&id===M.sel?1e6:0)+(M.q&&o.n&&o.n.label.toLowerCase().indexOf(M.q)>=0?1e5:0)+(show&&id&&show.has(id)?1000:0);
     o.off=!!(show&&o.n&&!show.has(id)&&id!==M.sel&&s>1.25);
@@ -1032,7 +1040,7 @@ function paintMap(anim){
   M.svg.selectAll('.lbl').style('display',L.labels?null:'none');
   M.mkSel.each(function(n){
     var g=d3.select(this), vis=!E||show.has(n.id), match=!q||n.label.toLowerCase().indexOf(q)>=0||M.sel===n.id;
-    var onLayer=L.places||n.mark==='land'||n.mark==='macro'||n.mark==='feature';
+    var onLayer=L.places||n.mark==='land'||n.mark==='feature';
     g.style('display',(onLayer&&(n.px>=0||insetOn))?null:'none');
     T(g).style('opacity',(vis?1:.38)*(match?1:.22));
     var side=null; if(E){(M.inReg[n.id]||[]).forEach(function(rid){if(E.control[rid]&&!side) side=E.control[rid];});}
@@ -1041,7 +1049,10 @@ function paintMap(anim){
     if(n.approx) g.select('.sym').style('fill',n.mark==='valley'?'none':'var(--land)').style('stroke',fill).style('stroke-width',2).style('stroke-dasharray','3 2');
     g.select('.lostx').style('display',lost.has(n.id)?null:'none');
   });
-  M.gSel.selectAll('*').remove();
+  M.gBig.style('display',L.labels?null:'none').selectAll('.bigland').each(function(){var id=this.getAttribute('data-id'); d3.select(this).classed('on',M.sel===id).style('opacity',(!E||show.has(id)||M.sel===id)?1:.5);});
+  M.gSel.selectAll('*').remove(); M.gHalf.selectAll('*').remove();
+  if(M.sel&&NODE[M.sel].mark==='macro') M.gHalf.append('path').attr('d',M.coastD).attr('clip-path','url(#half-'+M.sel+')').style('fill','var(--accent)').style('fill-opacity',.08).style('stroke','var(--accent)').style('stroke-width',4);
+  else
   if(M.sel&&NODE[M.sel]&&NODE[M.sel].px!=null&&(NODE[M.sel].px>=0||insetOn)){
     var sp=P(M.sel), sg=M.gSel.append('g').attr('transform','translate('+sp[0]+','+sp[1]+')');
     sg.attr('transform','translate('+sp[0]+','+sp[1]+') scale('+(M.s||1)+')'); sg.append('circle').attr('class','selpulse').attr('r',11);
