@@ -44,9 +44,9 @@ POS = {
  'jeru_ow': (-205, 95), 'lemuel_ow': (-215, 185), 'redsea': (-305, 235), 'shazer': (-194, 258),
  'nahom': (-165, 400), 'bounty_ow': (-70, 425), 'irreantum': (-40, 482),
  # ---------- Jaredite origins inset ----------
- 'nimrod': (-275, 640), 'moriancumer': (-120, 655),
+ 'nimrod': (-262, 682), 'moriancumer': (-105, 725),
  # ---------- places found by the full reading ----------
- 'river_laman': (-250, 210), 'inheritance': (-165, 125), 'tower': (-275, 725), 'shelem': (-95, 605), 'nehor': (395, 372), 'ephraim': (368, 350), 'lib_city': (468, 475), 'lib_shore': (375, 430), 'zeniff_camp': (540, 1012), 'back_pass': (584, 1068), 'sebus': (724, 1124), 'ani_anti': (474, 1082), 'midian': (735, 1072), 'melek_wild': (280, 812), 'valley_w': (456, 866), 'valley_e': (524, 904), 'manti_wild': (388, 932), 'plains_mb': (787, 594), 'mulek_wild': (790, 614), 'plains_nephihah': (735, 915), 'city_beyond': (140, 935), 'sea_north': (600, 14), 'sea_south': (520, 1192),
+ 'river_laman': (-250, 210), 'inheritance': (-165, 125), 'tower': (-262, 780), 'shelem': (-95, 658), 'nehor': (395, 372), 'ephraim': (368, 350), 'lib_city': (468, 475), 'lib_shore': (375, 430), 'zeniff_camp': (540, 1012), 'back_pass': (584, 1068), 'sebus': (724, 1124), 'ani_anti': (474, 1082), 'midian': (735, 1072), 'melek_wild': (280, 812), 'valley_w': (456, 866), 'valley_e': (524, 904), 'manti_wild': (388, 932), 'plains_mb': (787, 594), 'mulek_wild': (790, 614), 'plains_nephihah': (735, 915), 'city_beyond': (140, 935), 'sea_north': (600, 14), 'sea_south': (520, 1192),
  'heth': (482, 390), 'hill_manti': (420, 752), 'onidah': (540, 1102), 'antipas': (556, 1134), 'antipas_v': (528, 1144),
  # region known, exact spot unknown (see APPROX)
  'lemuel_c': (640, 1002), 'shimnilom': (700, 1026), 'gilgal_v': (446, 360), 'heshlon': (500, 366),

@@ -754,7 +754,7 @@ function buildMap(){
   root.append('rect').attr('class','sea').attr('x',-700).attr('y',-300).attr('width',2400).attr('height',1800).style('fill','url(#seagrad)');
   // insets
   var gI=root.append('g'); M.gI=gI;
-  [[40,530,'Old World (inset, not placed relative to the map)'],[590,110,'Jaredite origins (inset)']].forEach(function(b){
+  [[8,562,'Old World'],[590,215,'Jaredite Origins']].forEach(function(b){
     gI.append('rect').attr('x',-350).attr('y',b[0]).attr('width',335).attr('height',b[1]).attr('rx',10).style('fill','var(--land)').style('fill-opacity',.6).style('stroke','var(--coast)').style('stroke-dasharray','5 4');
     gI.append('text').attr('class','lbl small').attr('x',-338).attr('y',b[0]+18).text(b[2]);
   });
@@ -872,7 +872,7 @@ function buildMap(){
   // region membership for city coloring
   M.gSel=root.append('g').style('pointer-events','none');
   M.byReg={}; MP.regions.forEach(function(r){M.byReg[r.id]=r;}); M.inReg={}; MP.regions.forEach(function(r){r.ids.forEach(function(i){(M.inReg[i]=M.inReg[i]||[]).push(r.id);}); (M.inReg[r.link]=M.inReg[r.link]||[]).push(r.id);});
-  rail.appendChild(el('h3','','About This Map')); rail.appendChild(el('p','hint','North is up. Not to scale. Places were placed by hand so that all '+MP.checked+' north, south, east, and west links, stated or implied, hold at once. Where people go from one place to another and the text does not suggest a long trip, the map keeps the two places near each other. The text gives no borders, so regions are soft areas around their places.'));
+  rail.appendChild(el('h3','','About This Map')); rail.appendChild(el('p','hint','North is up. Not to scale. Places were placed by hand so that all '+MP.checked+' north, south, east, and west links, stated or implied, hold at once. Where people go from one place to another and the text does not suggest a long trip, the map keeps the two places near each other. The text gives no borders, so regions are soft areas around their places. The Old World and Jaredite Origins boxes stand apart from the map, and their position beside it means nothing.'));
   rail.appendChild(el('p','hint','In most instances, a city, landmark, or region could be placed in more than one location on the map while still remaining consistent with the Book of Mormon’s text. Accordingly, this map does not imply factual accuracy or certainty, but rather places each named location exactly once so as to present a plausible representation of the various locations. For places that are named in the Book of Mormon without any relational clues whatsoever, the map does not show any placement.'));
   var unp=D.nodes.filter(function(n){return n.px==null;}).sort(function(a,b){return plKey(a.label)<plKey(b.label)?-1:1;});
   if(unp.length){
