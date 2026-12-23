@@ -89,8 +89,8 @@ MARK = {
           'david','moron','mormon','siron'],
  'hill': ['hill_onidah','zerin','shelem','ephraim','antipas','hill_manti','amnihu','hill_shilom','shim','cumorah','comnor','riplah'],
  'valley': ['gilgal_v','antipas_v','valley_w','valley_e','valley_alma','nimrod','shurr','corihor','lemuel_ow'],
- 'place': ['garden_nephi','moriantum','inheritance','tower','lib_shore','heshlon','zeniff_camp','back_pass','sebus','ani_anti','midian','onidah','plains_mb','plains_nephihah','hagoth','mulek_landing','promised','ablom','ogath','agosh','moriancumer','jar_landing','shazer','nahom','bounty_ow','jar_east_shore'],
- 'water': ['river_laman','sea_north','sea_south','sidon','sidon_head','east_sea','west_sea','ripliancum','irreantum','redsea','many_waters'],
+ 'place': ['garden_nephi','moriantum','inheritance','tower','lib_shore','heshlon','zeniff_camp','back_pass','ani_anti','midian','onidah','plains_mb','plains_nephihah','hagoth','mulek_landing','promised','ablom','ogath','agosh','moriancumer','jar_landing','shazer','nahom','bounty_ow','jar_east_shore'],
+ 'water': ['sebus','river_laman','sea_north','sea_south','sidon','sidon_head','east_sea','west_sea','ripliancum','irreantum','redsea','many_waters'],
  'feature': ['melek_wild','manti_wild','mulek_wild','strip','neck','hermounts','east_wild','south_wild','bones_land','akish'],
  'macro': ['land_north','land_south'],
 }
@@ -129,9 +129,13 @@ REGIONS = [
  dict(id='r_hermounts', label='Hermounts', link='hermounts', members=['hermounts'], pad=36, wild=True),
  dict(id='r_south_wild', label='South wilderness', link='south_wild', members=['south_wild',(515,940),(615,952)], pad=22, wild=True),
  dict(id='r_east_wild', label='East wilderness', link='east_wild', members=['east_wild','morianton','lehi_c','moroni_c','nephihah',(790,770)], pad=24, wild=True),
+ # Smaller stretches of wilderness that one story passes through (Alma 8:3, 58:13-18, and 52:22).
+ dict(id='r_melek_wild', label='Wilderness west of Melek', link='melek_wild', members=[(292,770),(276,800),(284,822)], pad=24, wild=True),
+ dict(id='r_manti_wild', label='Wilderness near Manti', link='manti_wild', members=['manti_wild',(376,922),(404,934)], pad=16, wild=True),
  dict(id='r_bountiful', label='Land Bountiful', link='bountiful', members=[(470,512),(535,515),(700,540),(820,575),(260,575),(380,535),(680,575)], pad=16),
  dict(id='r_desolation', label='Land Desolation', link='desolation', members=['desolation','teancum_c',(450,430),(500,402),(650,408)], pad=18),
  dict(id='r_jershon', label='Jershon', link='jershon', members=['jershon',(725,622),(842,640),(848,718),(752,778)], pad=24),
+ dict(id='r_mulek_wild', label='Wilderness west of Mulek', link='mulek_wild', members=['mulek_wild',(784,632),(798,626)], pad=17, wild=True),
  # Alma 31:3 (year 17): Antionum borders the Lamanite-held wilderness to its south. In year 20 Moroni clears it and builds
  # the cities of Moroni and Nephihah there (Alma 50:7-14), so only the Alma era draws Antionum reaching that wilderness.
  dict(id='r_antionum', label='Antionum', link='antionum', members=['antionum',(840,862),(765,826)], pad=28,
@@ -225,7 +229,7 @@ ERAS = [
         'mormon','shilom','shemlon','helam','amulon','east_sea','west_sea','land_north','land_south','neck','bones_land'],
   control={'r_zar':'nephite','r_gideon':'nephite','r_melek':'nephite','r_ammonihah':'lost','r_noah':'nephite','r_sidom':'nephite',
            'r_manti':'nephite','r_bountiful':'nephite','r_jershon':'nephite','r_antionum':'contested','r_east_wild':'lamanite',
-           'r_south_wild':'lamanite','r_hermounts':'wild','r_nephi_land':'lamanite','r_lehinephi':'lamanite','r_ishmael':'lamanite',
+           'r_south_wild':'lamanite','r_hermounts':'wild','r_melek_wild':'wild','r_nephi_land':'lamanite','r_lehinephi':'lamanite','r_ishmael':'lamanite',
            'r_middoni':'lamanite','r_shemlon':'lamanite','r_mormon':'lamanite','r_helam':'lamanite','r_amulon':'lamanite',
            'r_desolation':'wild','M_north':'wild'},
   lost=['ammonihah'],
@@ -245,6 +249,7 @@ ERAS = [
         'cumeni','zeezrom','nephi','east_sea','west_sea','land_north','land_south','many_waters'],
   control={'r_zar':'nephite','r_gideon':'nephite','r_melek':'nephite','r_ammonihah':'nephite','r_noah':'nephite','r_manti':'contested',
            'r_bountiful':'nephite','r_desolation':'nephite','r_jershon':'nephite','r_antionum':'lamanite','r_east_wild':'contested',
+           'r_manti_wild':'wild','r_mulek_wild':'wild',
            'r_sw':'contested','r_nephi_land':'lamanite','r_lehinephi':'lamanite'},
   notes=[("Moroni clears the east wilderness and founds Moroni, Nephihah, and Lehi; a fortified line from the west sea by the head of the Sidon", ['ALMA 50:7','ALMA 50:11','ALMA 50:13','ALMA 50:15']),
          ("Morianton's people head north and the Nephites stop them at the narrow pass", ['ALMA 50:29','ALMA 50:34']),

@@ -154,7 +154,7 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 #svg-map .lbl.macro{font:600 13px var(--font-body);letter-spacing:.18em;fill:var(--muted);stroke:none;opacity:.8}
 #svg-map .mk .lbl,#svg-map .reg .lbl{pointer-events:auto;cursor:pointer}
 #svg-map .lbl.water{font:italic 500 12.5px var(--font-display);fill:var(--water);stroke:var(--sea);pointer-events:auto}
-#svg-map .lbl.wl{stroke:var(--land)}
+#svg-map .lake{fill:color-mix(in srgb,var(--water) 38%,var(--sea));stroke:var(--water);stroke-opacity:.8;stroke-width:1.2}#svg-map .tree{fill:var(--wild);fill-opacity:.85}#svg-map .lbl.wl{stroke:var(--land)}
 #svg-map .lbl.faint{opacity:.6;font-size:11px}
 #svg-map .lbl.rlbl{font:600 10.5px var(--font-body);letter-spacing:.06em;text-transform:uppercase;fill:var(--muted)}
 #svg-map .lbl.compassn{font:600 12px var(--font-display);fill:var(--muted);stroke:none}
@@ -703,13 +703,15 @@ function buildMap(){
   });
   own.appendChild(el('p','hint','Shades only tell neighboring lands apart.')); rail.appendChild(own);
   rail.appendChild(el('h3','','Markers'));
-  rail.appendChild(el('div','hint','<svg width="190" height="84" aria-hidden="true" style="color:var(--ink)"><circle cx="8" cy="9" r="5.5" fill="currentColor"/><text x="20" y="13" font-size="12" fill="currentColor">city</text><path d="M78 3.5L83.5 13.5H72.5Z" fill="currentColor"/><text x="90" y="13" font-size="12" fill="currentColor">hill</text><path d="M3 26L8 34L13 26" fill="none" stroke="currentColor" stroke-width="2"/><text x="20" y="34" font-size="12" fill="currentColor">valley</text><rect x="74" y="25" width="8" height="8" fill="currentColor"/><text x="90" y="34" font-size="12" fill="currentColor">place</text><text x="3" y="55" font-size="12" font-style="italic" fill="currentColor">Land name</text><circle cx="8" cy="73" r="5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/><text x="20" y="77" font-size="12" fill="currentColor">region known, spot is a guess</text></svg>'));
+  rail.appendChild(el('div','hint','<svg width="190" height="105" aria-hidden="true" style="color:var(--ink)"><circle cx="8" cy="9" r="5.5" fill="currentColor"/><text x="20" y="13" font-size="12" fill="currentColor">city</text><path d="M78 3.5L83.5 13.5H72.5Z" fill="currentColor"/><text x="90" y="13" font-size="12" fill="currentColor">hill</text><path d="M3 26L8 34L13 26" fill="none" stroke="currentColor" stroke-width="2"/><text x="20" y="34" font-size="12" fill="currentColor">valley</text><rect x="74" y="25" width="8" height="8" fill="currentColor"/><text x="90" y="34" font-size="12" fill="currentColor">place</text><text x="3" y="55" font-size="12" font-style="italic" fill="currentColor">Land name</text><circle cx="8" cy="73" r="5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/><text x="20" y="77" font-size="12" fill="currentColor">region known, spot is a guess</text><path d="M5 87L9.4 95.6H5.7V98.4H4.3V95.6H.6Z M13 87L17.4 95.6H13.7V98.4H12.3V95.6H8.6Z" fill="var(--wild)"/><text x="22" y="98" font-size="12" fill="currentColor">wilderness</text><ellipse cx="100" cy="94" rx="9" ry="5" fill="color-mix(in srgb,var(--water) 38%,var(--sea))" stroke="var(--water)"/><text x="114" y="98" font-size="12" fill="currentColor">water</text></svg>'));
 
   var svg=d3.select('#svg-map'); M.svg=svg;
   svg.attr('viewBox','0 -40 1000 1250').attr('preserveAspectRatio','xMidYMid meet');
   svg.append('defs').html(
     '<pattern id="pat-contested" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" style="fill:var(--contested);fill-opacity:.22"/><rect width="4" height="9" style="fill:var(--contested);fill-opacity:.7"/></pattern>'+
     '<pattern id="pat-wild" width="22" height="20" patternUnits="userSpaceOnUse"><g style="fill:var(--wild);fill-opacity:.55"><path d="M5 3L8.6 10H1.4Z"/><rect x="4.4" y="10" width="1.2" height="2.4"/><path d="M16 13L19.6 20H12.4Z"/><rect x="15.4" y="20" width="1.2" height="0"/></g></pattern>'+
+    '<pattern id="pat-ripple" width="34" height="24" patternUnits="userSpaceOnUse"><path d="M3 7q3 -3.4 6 0t6 0M20 19q3 -3.4 6 0t6 0" style="fill:none;stroke:var(--water);stroke-width:1.1;stroke-opacity:.42;stroke-linecap:round"/></pattern>'+
+    '<filter id="softstrip" filterUnits="userSpaceOnUse" x="60" y="880" width="880" height="130"><feGaussianBlur stdDeviation="7"/></filter>'+
     '<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>'+
     '<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .09 0"/></filter>'+
     '<radialGradient id="seagrad" cx="50%" cy="50%" r="50%"><stop offset="0" style="stop-color:var(--sea)"/><stop offset="1" style="stop-color:var(--sea2)"/></radialGradient>'+
@@ -743,6 +745,9 @@ function buildMap(){
     document.getElementById('mz-out').addEventListener('click',function(){d3.select(host).transition().duration(250).call(z.scaleBy,1/1.6);});
   })();
   svg.on('click',function(ev){ if(small()&&closeSheet()) return; if(ev.target===svg.node()||ev.target.classList.contains('sea')){M.sel=null; paintMap(false); eraPanel();} });
+  // lakes, springs, and inland seas share one look; selecting one opens its place
+  function lake(host,id,shape,attrs){var p=host.append(shape).attr('class','lake').attr('data-id',id).style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode(id);}); Object.keys(attrs).forEach(function(k){p.attr(k,attrs[k]);}); p.append('title').text(NODE[id].label); return p;}
+  function pond(host,id,x,y,k){return lake(host,id,'path',{d:closed([[-46,2],[-36,-12],[-12,-18],[14,-15],[38,-17],[48,-4],[40,11],[16,16],[-8,13],[-30,17]].map(function(q){return [x+q[0]*k,y+q[1]*k];}))});}
   var closed=d3.line().curve(d3.curveCatmullRomClosed.alpha(.5)), open=d3.line().curve(d3.curveCatmullRom.alpha(.5));
 
   root.append('rect').attr('class','sea').attr('x',-3000).attr('y',-2000).attr('width',7000).attr('height',5000).style('fill','var(--sea2)');
@@ -753,8 +758,8 @@ function buildMap(){
     gI.append('rect').attr('x',-350).attr('y',b[0]).attr('width',335).attr('height',b[1]).attr('rx',10).style('fill','var(--land)').style('fill-opacity',.6).style('stroke','var(--coast)').style('stroke-dasharray','5 4');
     gI.append('text').attr('class','lbl small').attr('x',-338).attr('y',b[0]+18).text(b[2]);
   });
-  gI.append('path').attr('d','M-322 120 Q-334 260 -318 420 Q-306 500 -296 545').style('fill','none').style('stroke','var(--water)').style('stroke-width',16).style('stroke-opacity',.35).style('stroke-linecap','round');
-  gI.append('ellipse').attr('cx',-40).attr('cy',497).attr('rx',60).attr('ry',18).style('fill','var(--sea)').style('stroke','var(--water)');
+  lake(gI,'redsea','path',{d:'M-330 118 Q-316 108 -312 124 Q-323 260 -308 418 Q-297 498 -287 541 Q-294 556 -304 548 Q-316 502 -327 422 Q-344 262 -330 118Z'});
+  lake(gI,'irreantum','ellipse',{cx:-72,cy:501,rx:54,ry:20});
   // the river Laman runs past the valley of Lemuel into the Red Sea (1 Nephi 2:6-9)
   ['var(--water)','transparent'].forEach(function(c,i){gI.append('path').attr('d','M-172 192 Q-205 214 -240 206 T-322 216').style('fill','none').style('stroke',c).style('stroke-width',i?16:3).style('stroke-linecap','round').style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode('river_laman');});});
   // landmass and tints
@@ -797,7 +802,7 @@ function buildMap(){
   var gW=root.append('g'); M.gW=gW;
   var strip=gW.append('g').style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode('strip');});
   strip.attr('clip-path','url(#landclip)');
-  strip.append('path').attr('d',open(MP.strip)).attr('filter','url(#soft)').style('fill','none').style('stroke','var(--wild)').style('stroke-width',26).style('stroke-opacity',.34);
+  strip.append('path').attr('d',open(MP.strip)).attr('filter','url(#softstrip)').style('fill','none').style('stroke','var(--wild)').style('stroke-width',26).style('stroke-opacity',.34);
   strip.append('path').attr('d',open(MP.strip)).style('fill','none').style('stroke','url(#pat-wild)').style('stroke-width',20);
   strip.append('path').attr('d',open(MP.strip)).style('fill','none').style('stroke','transparent').style('stroke-width',22);
   var sid=gW.append('g').style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode('sidon');});
@@ -811,10 +816,15 @@ function buildMap(){
     var g=gW.append('g').attr('class','mline');
     g.append('path').attr('d',d3.line()(L.pts)).style('stroke','var(--ink)').style('stroke-opacity',.55).style('stroke-width',1.4).style('stroke-dasharray','6 4');
   });
-  var lk=P('ripliancum'); gW.append('path').attr('d',closed([[-46,2],[-36,-12],[-12,-18],[14,-15],[38,-17],[48,-4],[40,11],[16,16],[-8,13],[-30,17]].map(function(q){return [lk[0]+q[0],lk[1]+q[1]];}))).style('fill','var(--sea)').style('stroke','var(--water)').style('stroke-opacity',.7).style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode('ripliancum');});
-  gW.append('ellipse').attr('cx',P('many_waters')[0]).attr('cy',P('many_waters')[1]+38).attr('rx',150).attr('ry',116).style('fill','var(--water)').style('fill-opacity',.06).style('stroke','var(--water)').style('stroke-opacity',.5).style('stroke-dasharray','1 5').style('stroke-linecap','round').style('stroke-width',1.8).style('pointer-events','none');
-  [['West sea',38,760,-90,'west_sea'],['East sea',962,760,90,'east_sea'],['sea north (Helaman 3:8)',760,14,0,null],['sea south (Helaman 3:8)',500,1200,0,null]].forEach(function(s){
-    var t=gW.append('text').attr('class','lbl water'+(s[4]?'':' faint')).attr('text-anchor','middle').attr('transform','translate('+s[1]+','+s[2]+') rotate('+s[3]+')').text(s[0]);
+  [.1,1].forEach(function(o,i){gW.append('ellipse').attr('cx',P('many_waters')[0]).attr('cy',P('many_waters')[1]+38).attr('rx',150).attr('ry',116).style('fill',i?'url(#pat-ripple)':'var(--water)').style('fill-opacity',o).style('pointer-events','none');});
+  pond(gW,'ripliancum',P('ripliancum')[0],P('ripliancum')[1],1);
+  pond(gW,'sebus',P('sebus')[0],P('sebus')[1],.36);
+  // the waters of Mormon and the forest near them (Mosiah 18:30)
+  (function(){var x=P('mormon')[0], y=P('mormon')[1]+17; pond(gW,'mormon',x,y,.34);
+    [[20,-3],[27,-9],[25,5],[33,-1]].forEach(function(q){gW.append('path').attr('class','tree').attr('data-id','mormon').attr('d','M'+(x+q[0])+' '+(y+q[1]-7)+'l4.4 8.6h-3.7v2.8h-1.4v-2.8h-3.7Z').style('pointer-events','none');});})();
+  gW.append('ellipse').attr('cx',P('many_waters')[0]).attr('cy',P('many_waters')[1]+38).attr('rx',150).attr('ry',116).style('fill','none').style('stroke','var(--water)').style('stroke-opacity',.5).style('stroke-dasharray','1 5').style('stroke-linecap','round').style('stroke-width',1.8).style('pointer-events','none');
+  [['West sea',38,760,-90,'west_sea'],['East sea',962,760,90,'east_sea'],['sea north (Helaman 3:8)',760,14,0,'sea_north'],['sea south (Helaman 3:8)',500,1200,0,'sea_south']].forEach(function(s){
+    var t=gW.append('text').attr('class','lbl water'+(/^sea/.test(s[0])?' faint':'')).attr('text-anchor','middle').attr('transform','translate('+s[1]+','+s[2]+') rotate('+s[3]+')').text(s[0]);
     if(s[4]) t.style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode(s[4]);});
   });
   var cr=root.append('g').attr('class','compass').attr('transform','translate(930,120)').style('pointer-events','none');
@@ -854,7 +864,7 @@ function buildMap(){
     var at=LABEL_AT[n.id]; if(at) t.attr('dx',at[0]).attr('dy',at[1]).attr('text-anchor',at[2]||'middle');
   });
   // water-node labels (Sidon, head, lakes)
-  [['sidon',548,655,'River Sidon',-62],['sidon_head',454,964,'head of Sidon',0],['ripliancum',P('ripliancum')[0],P('ripliancum')[1]+4,'Ripliancum',0],['irreantum',-40,501,'Irreantum',0],['river_laman',-252,226,'River Laman',0],['redsea',-300,330,'Red Sea',-80],['many_waters',P('many_waters')[0],P('many_waters')[1]-85,'many waters',0]].forEach(function(w){
+  [['sidon',548,655,'River Sidon',-62],['sidon_head',454,964,'head of Sidon',0],['ripliancum',P('ripliancum')[0],P('ripliancum')[1]+4,'Ripliancum',0],['sebus',P('sebus')[0],P('sebus')[1]+17,'Waters of Sebus',0],['irreantum',-72,505,'Irreantum',0],['river_laman',-252,226,'River Laman',0],['redsea',-316,330,'Red Sea',-84],['many_waters',P('many_waters')[0],P('many_waters')[1]-85,'many waters',0]].forEach(function(w){
     gM.append('text').attr('class','lbl water wl').attr('data-id',w[0]).attr('text-anchor','middle')
       .attr('transform','translate('+w[1]+','+w[2]+') rotate('+w[4]+')').attr('text-anchor',w[0]==='sidon_head'?'end':'middle').text(w[3]).style('cursor','pointer')
       .on('click',function(ev){ev.stopPropagation(); selectNode(w[0]);});
@@ -931,7 +941,7 @@ function unreveal(){
 }
 
 // Labels moved off their usual spot above the marker so that they do not cover a neighbor: [right, down, anchor].
-var LABEL_AT={lib_city:[8,-9],zeezrom:[0,20],garden_nephi:[0,18],hagoth:[0,20],neck:[0,5],back_pass:[-9,4,'end'],zeniff_camp:[-9,4,'end'],sebus:[0,18],east_wild:[-72,0],hill_onidah:[10,4,'start'],mulek_wild:[-32,12],lib_shore:[0,18],valley_w:[-10,4,'end'],valley_e:[6,17,'start'],plains_nephihah:[0,18],ani_anti:[-9,4,'end'],antipas:[10,5,'start'],antipas_v:[-10,4,'end']};
+var LABEL_AT={lib_city:[8,-9],zeezrom:[0,20],garden_nephi:[0,18],hagoth:[0,20],neck:[0,5],back_pass:[-9,4,'end'],zeniff_camp:[-9,4,'end'],melek_wild:[-46,0],mormon:[0,0],east_wild:[-72,0],hill_onidah:[10,4,'start'],mulek_wild:[-32,12],lib_shore:[0,18],valley_w:[-10,4,'end'],valley_e:[6,17,'start'],plains_nephihah:[0,18],ani_anti:[-9,4,'end'],antipas:[10,5,'start'],antipas_v:[-10,4,'end']};
 function shortLabel(n){var o={land_north:'Land northward',land_south:'Land southward',nehor:'Nehor',nephi:'Nephi',promised:"Lehi's landing",hermounts:'Hermounts',cumorah:'Cumorah / Ramah',jar_landing:'Jaredite landing'}; if(o[n.id]) return o[n.id]; return n.label.replace(/ \(.*\)$/,'').replace(/^Land (\/ (City|Valley) of |of )?/,'').replace(/^Wilderness of /,'');}
 function buildTimeline(){
   var eras=D.map.eras, host=document.getElementById('tl-stops'), r=document.getElementById('tl');
@@ -1022,6 +1032,7 @@ function paintMap(anim){
     sg.attr('transform','translate('+sp[0]+','+sp[1]+') scale('+(M.s||1)+')'); sg.append('circle').attr('class','selpulse').attr('r',11);
     sg.append('circle').attr('class','selring').attr('r',11);
   }
+  M.svg.selectAll('.lake,.tree').each(function(){var id=this.getAttribute('data-id'); T(d3.select(this)).style('opacity',(!E||show.has(id))?1:.3);});
   M.svg.selectAll('.wl').each(function(){var s=d3.select(this), id=this.getAttribute('data-id'); s.style('display',(NODE[id].px>=0||insetOn)&&L.labels?null:'none'); T(s).style('opacity',(!E||show.has(id))?1:.2);});
   layoutLabels(); if(anim) setTimeout(layoutLabels,700);
   document.getElementById('key-fam').hidden=!!E; document.getElementById('key-own').hidden=!E;
