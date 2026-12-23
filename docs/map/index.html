@@ -841,8 +841,8 @@ function buildMap(){
   // the very rough scale: 100 miles at the middle estimate, a button that opens the reasoning
   var sc=gW.append('g').attr('class','scale').attr('role','button').attr('tabindex',0).attr('aria-label','Very rough scale: how the project estimated it').attr('transform','translate(20,1190)').on('click',function(ev){ev.stopPropagation(); scalePanel();}).on('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault(); scalePanel();}}), su=100/MP.scale.per[1];
   sc.append('rect').attr('x',-14).attr('y',-34).attr('width',su+28).attr('height',50).style('fill','transparent');
-  [0,1].forEach(function(i){sc.append('rect').attr('x',i*su/2).attr('width',su/2).attr('height',7).style('fill',i?'var(--land)':'var(--ink)').style('stroke','var(--ink)').style('stroke-width',1.2);});
-  sc.append('text').attr('class','lbl scl').attr('transform','translate(0,-7)').text('Very roughly 100 miles');
+  sc.append('path').attr('d','M0 -3V9M0 3H'+su+'M'+su+' -3V9').style('fill','none').style('stroke','var(--ink)').style('stroke-width',3);
+  sc.append('text').attr('class','lbl scl').attr('transform','translate(0,-9)').text('Very roughly 100 miles');
   var cr=root.append('g').attr('class','compass').attr('transform','translate(930,120)').style('pointer-events','none');
   cr.append('circle').attr('r',26).style('fill','none').style('stroke','var(--coast)').style('stroke-width',1);
   cr.append('circle').attr('r',21).style('fill','none').style('stroke','var(--coast)').style('stroke-width',.6).style('stroke-dasharray','1 3');
