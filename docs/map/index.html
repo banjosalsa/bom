@@ -464,7 +464,13 @@ function nodeEvidence(id, host, go){
     h.addEventListener('toggle',function(){if(!h.open||h._done) return; h._done=1; rest.forEach(function(p){h.insertAdjacentHTML('beforeend',vhtml(p[0],id));});});
     host.appendChild(h);
   }
-  var aj=el('button','chip','See Every Verse That Names It →'); aj.type='button'; aj.style.margin='14px 0 0'; aj.addEventListener('click',function(){openAll(id);}); host.appendChild(aj);
+  // The All Locations link appears only when that list holds verses this panel leaves out.
+  var here={}; shown.concat(cv,rest.map(function(p){return p[0];})).forEach(function(r){here[r]=1;});
+  var left=(D.mentions[id]||[]).filter(function(m){return !here[m[0]];});
+  if(left.length){
+    var aj=el('button','chip',left.some(function(m){return m[1]==='n';})?'See Every Verse That Names It →':'See Every Verse That Points to It →');
+    aj.type='button'; aj.style.margin='14px 0 0'; aj.addEventListener('click',function(){openAll(id);}); host.appendChild(aj);
+  }
 }
 // The links between two places, together.
 function pairEvidence(a,b,host){
