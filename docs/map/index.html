@@ -148,15 +148,15 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 .chip.back{margin-bottom:10px}
 #evid-map .rlist,.panel .rlist,.rlist{margin:6px 0 8px;padding-left:18px}.rlist li{margin:4px 0}.rlist li .note{display:block;margin-top:1px}
 #svg-map .lbl{font:500 11px var(--font-body);fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
-#svg-map .lbl.small{font-size:12px;fill:var(--muted);stroke:none}
+#svg-map .lbl.small{font-size:12px;stroke:none}
 #svg-map .lbl.land{font:italic 500 12px var(--font-display)}
-#svg-map .lbl.feat{font:italic 11px var(--font-body);fill:var(--muted)}
-#svg-map .lbl.macro{font:600 13px var(--font-body);letter-spacing:.18em;fill:var(--muted);stroke:none;opacity:.8}
-#svg-map .mk .lbl,#svg-map .reg .lbl{pointer-events:auto;cursor:pointer}
+#svg-map .lbl.feat{font:italic 500 11px var(--font-body)}
+#svg-map .lbl.macro{font:600 13px var(--font-body);letter-spacing:.18em}
+#svg-map .mk .lbl,#svg-map .lbl.rlbl{pointer-events:auto;cursor:pointer}
 #svg-map .lbl.water{font:italic 500 12.5px var(--font-display);fill:var(--water);stroke:var(--sea);pointer-events:auto}
 #svg-map .lake{fill:color-mix(in srgb,var(--water) 38%,var(--sea));stroke:var(--water);stroke-opacity:.8;stroke-width:1.2}#svg-map .tree{fill:var(--wild);fill-opacity:.85}#svg-map .lbl.wl{stroke:var(--land)}
 #svg-map .lbl.faint{opacity:.6;font-size:11px}
-#svg-map .lbl.rlbl{font:600 10.5px var(--font-body);letter-spacing:.06em;text-transform:uppercase;fill:var(--muted)}
+#svg-map .lbl.rlbl{font:600 10.5px var(--font-body);letter-spacing:.06em;text-transform:uppercase}
 #svg-map .lbl.compassn{font:600 12px var(--font-display);fill:var(--muted);stroke:none}
 #svg-map .lbl.jl{font:600 calc(11px*var(--s,1)) var(--font-body);stroke-width:calc(3px*var(--s,1));fill:var(--journey)}
 #svg-map .lostx{stroke:var(--bad);stroke-width:2.4}
@@ -471,11 +471,22 @@ function formBlock(id,host){
   });
   host.appendChild(ul); return all;
 }
+// For a place that shares its name with a different place: how the two differ, with a link to the other one.
+function sameBlock(id,host,go){
+  var m=NODE[id].same; if(!m) return [];
+  host.appendChild(el('h3','panh','<span>Same Name, Different Place</span>'));
+  var p=el('p','cluet',esc(m.t).replace(/\[(\w+)\|([^\]]+)\]/g,'<a href="#" class="plk" data-id="$1">$2</a>')), ul=el('ul','clues'), li=el('li');
+  p.addEventListener('click',function(ev){var a=ev.target.closest('a.plk'); if(!a) return; ev.preventDefault(); ev.stopPropagation(); go(a.dataset.id);});
+  li.innerHTML='<div class="refs" style="margin-top:0">'+m.v.map(function(v){return '<button type="button" class="cr" aria-expanded="false" data-r="'+v+'">'+esc(refCase(v))+'</button>';}).join('')+'</div><div class="open"></div>';
+  li.addEventListener('click',function(ev){var b=ev.target.closest('.cr'); if(!b) return; var on=!b.classList.contains('on'); b.classList.toggle('on',on); b.setAttribute('aria-expanded',String(on));
+    li.querySelector('.open').innerHTML=[].map.call(li.querySelectorAll('.cr.on'),function(x){return vhtml(x.dataset.r,id);}).join('');});
+  li.style.borderTop='0'; li.style.paddingTop='0'; host.appendChild(p); ul.appendChild(li); host.appendChild(ul); return m.v;
+}
 function nodeEvidence(id, host, go){
   var n=NODE[id], rels=linksOf(id); host.innerHTML='';
   host.appendChild(el('h2','',esc(n.label)));
   host.appendChild(el('div','sub','<span class="sw" style="display:inline-block;background:'+dotFill(n)+';vertical-align:-1px"></span> '+esc(REG[n.region].name)+' · '+esc(kindOf(n))));
-  var fv=formBlock(id,host), cv=clueBlock(id,host);
+  var fv=sameBlock(id,host,function(x){(NODE[x].px==null?openAll:go||window.goPlace)(x);}).concat(formBlock(id,host)), cv=clueBlock(id,host);
   if(!rels.length) host.appendChild(el('p','hint','The text does not link this place to any other.'));
   var shown=clueList(rels,id,host,go);
   var rest=(D.index[id]||[]).filter(function(p){return shown.indexOf(p[0])<0&&cv.indexOf(p[0])<0&&fv.indexOf(p[0])<0;});
@@ -710,7 +721,6 @@ function buildMap(){
   svg.append('defs').html(
     '<pattern id="pat-contested" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" style="fill:var(--contested);fill-opacity:.22"/><rect width="4" height="9" style="fill:var(--contested);fill-opacity:.7"/></pattern>'+
     '<pattern id="pat-wild" width="22" height="20" patternUnits="userSpaceOnUse"><g style="fill:var(--wild);fill-opacity:.55"><path d="M5 3L8.6 10H1.4Z"/><rect x="4.4" y="10" width="1.2" height="2.4"/><path d="M16 13L19.6 20H12.4Z"/><rect x="15.4" y="20" width="1.2" height="0"/></g></pattern>'+
-    '<pattern id="pat-ripple" width="34" height="24" patternUnits="userSpaceOnUse"><path d="M3 7q3 -3.4 6 0t6 0M20 19q3 -3.4 6 0t6 0" style="fill:none;stroke:var(--water);stroke-width:1.1;stroke-opacity:.42;stroke-linecap:round"/></pattern>'+
     '<filter id="softstrip" filterUnits="userSpaceOnUse" x="60" y="880" width="880" height="130"><feGaussianBlur stdDeviation="7"/></filter>'+
     '<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>'+
     '<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .09 0"/></filter>'+
@@ -794,8 +804,10 @@ function buildMap(){
   M.regSel.filter(function(r){return r.wild;}).append('path').attr('d',blob).style('fill','url(#pat-wild)').style('pointer-events','none');
   M.regSel.append('path').attr('class','rline').attr('d',blob).style('fill','none').style('stroke','none').style('pointer-events','none');
   M.regSel.append('title').text(function(r){return r.label||NODE[r.link].label;});
-  M.regSel.filter(function(r){return !!r.lxy;})
-    .append('text').attr('class','lbl rlbl').attr('text-anchor','middle')
+  // names of whole lands: added to the map after all shading, water, and journeys, so nothing covers them
+  M.gL=d3.select(document.createElementNS('http://www.w3.org/2000/svg','g'));
+  M.lblSel=M.gL.selectAll('text').data(MP.regions.filter(function(r){return !!r.lxy;})).enter()
+    .append('text').attr('class','lbl rlbl').attr('text-anchor','middle').on('click',function(ev,r){ev.stopPropagation(); selectNode(r.link);})
     .attr('x',function(r){return r.lxy[0];}).attr('y',function(r){return r.lxy[1];})
     .text(function(r){return r.label;});
   // water, strip, neck, lines
@@ -816,13 +828,12 @@ function buildMap(){
     var g=gW.append('g').attr('class','mline');
     g.append('path').attr('d',d3.line()(L.pts)).style('stroke','var(--ink)').style('stroke-opacity',.55).style('stroke-width',1.4).style('stroke-dasharray','6 4');
   });
-  [.1,1].forEach(function(o,i){gW.append('ellipse').attr('cx',P('many_waters')[0]).attr('cy',P('many_waters')[1]+38).attr('rx',150).attr('ry',116).style('fill',i?'url(#pat-ripple)':'var(--water)').style('fill-opacity',o).style('pointer-events','none');});
   pond(gW,'ripliancum',P('ripliancum')[0],P('ripliancum')[1],1);
   pond(gW,'sebus',P('sebus')[0],P('sebus')[1],.36);
   // the waters of Mormon and the forest near them (Mosiah 18:30)
   (function(){var x=P('mormon')[0], y=P('mormon')[1]+17; pond(gW,'mormon',x,y,.34);
     [[20,-3],[27,-9],[25,5],[33,-1]].forEach(function(q){gW.append('path').attr('class','tree').attr('data-id','mormon').attr('d','M'+(x+q[0])+' '+(y+q[1]-7)+'l4.4 8.6h-3.7v2.8h-1.4v-2.8h-3.7Z').style('pointer-events','none');});})();
-  gW.append('ellipse').attr('cx',P('many_waters')[0]).attr('cy',P('many_waters')[1]+38).attr('rx',150).attr('ry',116).style('fill','none').style('stroke','var(--water)').style('stroke-opacity',.5).style('stroke-dasharray','1 5').style('stroke-linecap','round').style('stroke-width',1.8).style('pointer-events','none');
+  gW.append('ellipse').attr('cx',P('many_waters')[0]).attr('cy',P('many_waters')[1]+38).attr('rx',150).attr('ry',116).style('fill','var(--water)').style('fill-opacity',.06).style('stroke','var(--water)').style('stroke-opacity',.5).style('stroke-dasharray','1 5').style('stroke-linecap','round').style('stroke-width',1.8).style('pointer-events','none');
   [['West sea',38,760,-90,'west_sea'],['East sea',962,760,90,'east_sea'],['sea north (Helaman 3:8)',760,14,0,'sea_north'],['sea south (Helaman 3:8)',500,1200,0,'sea_south']].forEach(function(s){
     var t=gW.append('text').attr('class','lbl water'+(/^sea/.test(s[0])?' faint':'')).attr('text-anchor','middle').attr('transform','translate('+s[1]+','+s[2]+') rotate('+s[3]+')').text(s[0]);
     if(s[4]) t.style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode(s[4]);});
@@ -844,6 +855,7 @@ function buildMap(){
   // journeys
   M.gJ=root.append('g');
   // markers
+  root.node().appendChild(M.gL.node());
   var gM=root.append('g'); M.gM=gM;
   var items=D.nodes.filter(function(n){return n.px!=null && ['water'].indexOf(n.mark)<0;});
   M.mkSel=gM.selectAll('g').data(items).enter().append('g').attr('class',function(n){return 'mk mk-'+n.mark;})
@@ -864,9 +876,11 @@ function buildMap(){
     var at=LABEL_AT[n.id]; if(at) t.attr('dx',at[0]).attr('dy',at[1]).attr('text-anchor',at[2]||'middle');
   });
   // water-node labels (Sidon, head, lakes)
-  [['sidon',548,655,'River Sidon',-62],['sidon_head',454,964,'head of Sidon',0],['ripliancum',P('ripliancum')[0],P('ripliancum')[1]+4,'Ripliancum',0],['sebus',P('sebus')[0],P('sebus')[1]+17,'Waters of Sebus',0],['irreantum',-72,505,'Irreantum',0],['river_laman',-252,226,'River Laman',0],['redsea',-316,330,'Red Sea',-84],['many_waters',P('many_waters')[0],P('many_waters')[1]-85,'many waters',0]].forEach(function(w){
+  // the river's name runs beside it, at the angle the river has there
+  var sr=sid.select('path').node(), sm=sr.getTotalLength()*.86, s0=sr.getPointAtLength(sm-30), s1=sr.getPointAtLength(sm+30), sp=sr.getPointAtLength(sm);
+  [['sidon',sp.x,sp.y,'River Sidon',Math.atan2(s1.y-s0.y,s1.x-s0.x)*180/Math.PI],['sidon_head',454,964,'head of Sidon',0],['ripliancum',P('ripliancum')[0],P('ripliancum')[1]+4,'Ripliancum',0],['sebus',P('sebus')[0],P('sebus')[1]+17,'Waters of Sebus',0],['irreantum',-72,505,'Irreantum',0],['river_laman',-252,226,'River Laman',0],['redsea',-316,330,'Red Sea',-84],['many_waters',P('many_waters')[0]+66,P('many_waters')[1]+12,'Many Waters',0]].forEach(function(w){
     gM.append('text').attr('class','lbl water wl').attr('data-id',w[0]).attr('text-anchor','middle')
-      .attr('transform','translate('+w[1]+','+w[2]+') rotate('+w[4]+')').attr('text-anchor',w[0]==='sidon_head'?'end':'middle').text(w[3]).style('cursor','pointer')
+      .attr('transform','translate('+w[1]+','+w[2]+') rotate('+w[4]+')').attr('text-anchor',w[0]==='sidon_head'?'end':'middle').attr('dy',w[0]==='sidon'?16:0).text(w[3]).style('cursor','pointer')
       .on('click',function(ev){ev.stopPropagation(); selectNode(w[0]);});
   });
   // region membership for city coloring
@@ -941,7 +955,7 @@ function unreveal(){
 }
 
 // Labels moved off their usual spot above the marker so that they do not cover a neighbor: [right, down, anchor].
-var LABEL_AT={lib_city:[8,-9],zeezrom:[0,20],garden_nephi:[0,18],hagoth:[0,20],neck:[0,5],back_pass:[-9,4,'end'],zeniff_camp:[-9,4,'end'],melek_wild:[-46,0],mormon:[0,0],east_wild:[-72,0],hill_onidah:[10,4,'start'],mulek_wild:[-32,12],lib_shore:[0,18],valley_w:[-10,4,'end'],valley_e:[6,17,'start'],plains_nephihah:[0,18],ani_anti:[-9,4,'end'],antipas:[10,5,'start'],antipas_v:[-10,4,'end']};
+var LABEL_AT={amnihu:[10,4,'start'],lib_city:[8,-9],zeezrom:[0,20],garden_nephi:[0,18],hagoth:[0,20],neck:[0,5],back_pass:[-9,4,'end'],zeniff_camp:[-9,4,'end'],melek_wild:[-46,0],mormon:[0,0],east_wild:[-72,0],hill_onidah:[10,4,'start'],mulek_wild:[-32,12],lib_shore:[0,18],valley_w:[-10,4,'end'],valley_e:[6,17,'start'],plains_nephihah:[0,18],ani_anti:[-9,4,'end'],antipas:[10,5,'start'],antipas_v:[-10,4,'end']};
 function shortLabel(n){var o={land_north:'Land northward',land_south:'Land southward',nehor:'Nehor',nephi:'Nephi',promised:"Lehi's landing",hermounts:'Hermounts',cumorah:'Cumorah / Ramah',jar_landing:'Jaredite landing'}; if(o[n.id]) return o[n.id]; return n.label.replace(/ \(.*\)$/,'').replace(/^Land (\/ (City|Valley) of |of )?/,'').replace(/^Wilderness of /,'');}
 function buildTimeline(){
   var eras=D.map.eras, host=document.getElementById('tl-stops'), r=document.getElementById('tl');
@@ -1000,7 +1014,7 @@ function paintMap(anim){
   T(M.svg).attr('viewBox',insetOn?'-360 -40 1370 1250':'0 -40 1000 1250');
   M.gI.style('display',insetOn?null:'none');
   [['north',M.tN],['south',M.tS]].forEach(function(x){var s=E&&E.control['M_'+x[0]]; x[1].style('fill',s?sideFill(s):'transparent'); T(x[1]).style('fill-opacity',s?(s==='contested'?.5:.2):0);});
-  M.gR.style('display',L.regions?null:'none');
+  M.gR.style('display',L.regions?null:'none'); M.gL.style('display',L.regions?null:'none');
   M.regSel.each(function(r){
     var g=d3.select(this), side=E?E.control[r.id]:null;
     var vis=!E||!!side||show.has(r.link)||r.ids.some(function(i){return show.has(i);});
@@ -1010,6 +1024,7 @@ function paintMap(anim){
     var p=g.select('.rfill').style('fill',col);
     T(p).style('fill-opacity',E?(side?(side==='contested'?.85:.5):.08):(r.id==='r_nephi_land'?.38:.52));
     T(g).style('opacity',(vis?1:.18)*(match?1:.25)).style('stroke-width',null);
+    T(M.lblSel.filter(function(x){return x===r;})).style('opacity',(vis?1:.38)*(match?1:.25));
     g.select('.rline').style('stroke',M.sel===r.link?'var(--accent)':'none').style('stroke-width',2.6);
   });
   M.gW.style('display',L.water?null:'none');
@@ -1055,7 +1070,7 @@ function paintMap(anim){
       var node=path.node(), len=node.getTotalLength(), mid=node.getPointAtLength(len/2);
       var jt=g.append('text').attr('class','lbl jl').attr('x',mid.x).attr('y',mid.y-7).attr('text-anchor','middle').text(p.label);
       // keep the route name off place names: try spots along the route until one is clear
-      (function(){var taken=[];M.svg.selectAll('.mk text, .mk .sym, .reg text, .jl').each(function(){if(this===jt.node()||this.style.display==='none')return; var b=this.getBoundingClientRect(); if(b.width)taken.push(b);});
+      (function(){var taken=[];M.svg.selectAll('.mk text, .mk .sym, .rlbl, .jl').each(function(){if(this===jt.node()||this.style.display==='none')return; var b=this.getBoundingClientRect(); if(b.width)taken.push(b);});
         var hit=function(b){return taken.some(function(t){return b.left<t.right+2&&b.right+2>t.left&&b.top<t.bottom+1&&b.bottom+1>t.top;});};
         var tries=[.5,.38,.62,.28,.72,.2,.8], offs=[-7,15];
         for(var i=0;i<tries.length;i++){for(var j=0;j<offs.length;j++){var q=node.getPointAtLength(len*tries[i]); jt.attr('x',q.x).attr('y',q.y+offs[j]); if(!hit(jt.node().getBoundingClientRect())) return;}}
@@ -1134,7 +1149,7 @@ function fillPlace(body,id){
   if(!p.named.length&&!p.more.length&&!p.rels.length) h+='<p class="hint">The text gives no verses for this place on its own.</p>';
   body.innerHTML=h;
   var mb=body.querySelector('[data-act="map"]'); if(mb) mb.addEventListener('click',function(){window.goPlace(id);});
-  formBlock(id,body.querySelector('.psum')); clueBlock(id,body.querySelector('.psum'));
+  sameBlock(id,body.querySelector('.psum'),openAll); formBlock(id,body.querySelector('.psum')); clueBlock(id,body.querySelector('.psum'));
   clueList(p.rels,id,body.querySelector('.psum'),openAll);
   body.addEventListener('click',function(ev){
         var b=ev.target.closest('.ir'); if(!b) return;

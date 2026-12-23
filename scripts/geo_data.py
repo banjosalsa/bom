@@ -315,6 +315,24 @@ FORMS = {
  ],
 }
 
+# Different places that share a name. Each note opens the place's panel: (text, verses). [id|words] links to the other place.
+SAME_NAME = {
+ 'mulek_c': ('This city is not the [land_north|land northward], which people also called Mulek. The city stands on the east coast, inside the land southward. The land lies north of the narrow neck.', ['ALMA 51:26', 'HELAMAN 6:10']),
+ 'land_north': ('People called this whole land Mulek, but it is not the [mulek_c|city of Mulek]. That city stands on the east coast, south of the narrow neck and inside the land southward.', ['HELAMAN 6:10', 'ALMA 51:26']),
+ 'lehi_c': ('This land and city are not the [land_south|land southward], which people also called Lehi. The city and the land around it are one small part of the east coast, inside that much larger land.', ['ALMA 50:15', 'HELAMAN 6:10']),
+ 'land_south': ('People called this whole land Lehi, but it is not the same as the [lehi_c|land and city of Lehi], one small area on its east coast.', ['HELAMAN 6:10', 'ALMA 50:15']),
+ 'bounty_ow': ('This is not the [bountiful|Bountiful by the narrow neck], a Nephite land and city in the promised land. Lehi’s family gave this seashore its name before they crossed the ocean.', ['1 NEPHI 17:5', 'ALMA 22:29']),
+ 'bountiful': ('This is not the [bounty_ow|Bountiful in the Old World], the place by the sea Irreantum where Lehi’s family built their ship.', ['1 NEPHI 17:5', 'ALMA 22:29']),
+ 'jeru_ow': ('This is not the [jeru_l|Lamanite Jerusalem], a land and city in the promised land. The Lamanites named that one after this one.', ['ALMA 21:1', 'ALMA 21:2']),
+ 'jeru_l': ('This is not the [jeru_ow|Jerusalem that Lehi left]. The Lamanites named this land after the one their fathers came from.', ['ALMA 21:1', 'ALMA 21:2']),
+ 'lemuel_ow': ('This valley near the Red Sea is not the [lemuel_c|city of Lemuel], a Lamanite city in the promised land.', ['1 NEPHI 2:14', 'ALMA 23:12']),
+ 'lemuel_c': ('This Lamanite city is not in the [lemuel_ow|valley of Lemuel], where Lehi’s family camped near the Red Sea.', ['1 NEPHI 2:14', 'ALMA 23:12']),
+ 'river_laman': ('This river in the Old World is not near the [laman_c|city of Laman], one of the cities destroyed in the promised land.', ['1 NEPHI 2:8', '3 NEPHI 9:10']),
+ 'laman_c': ('This city is not near the [river_laman|river Laman], which flows into the Red Sea in the Old World.', ['1 NEPHI 2:8', '3 NEPHI 9:10']),
+ 'onidah': ('This is not the [hill_onidah|hill Onidah], where Alma taught the poor among the Zoramites. This Onidah is a Lamanite gathering place, “the place of arms.”', ['ALMA 47:5', 'ALMA 32:4']),
+ 'hill_onidah': ('This hill, where Alma taught the poor among the Zoramites, is not the [onidah|Onidah] where the Lamanites gathered, “the place of arms.”', ['ALMA 32:4', 'ALMA 47:5']),
+}
+
 RELS = [
  # (a, rel, b, n, verses, note, explicit|inferred). Every link comes from a full-chapter reading of its verses in context,
  # checked a second time by an independent reader. "explicit" means a verse states it; "inferred" means the story implies it.
