@@ -271,7 +271,7 @@ for i, a in enumerate(regions_out):
         de = sum((x-y)**2 for x, y in zip(lab(a['color']), lab(b['color'])))**.5
         if de < 25 or a['tone'] == b['tone']: same_color.append((a['id'], b['id'], round(de), a['tone'], b['tone']))
 print("map: touching lands", touching, "| too alike", same_color)
-eras_out = []
+eras_out = []; no_story = []
 era_refs = {r for c in MD.CLUES.values() for r in c[2]}
 no_clue = [n for n in MD.UNPLACED + MD.APPROX if n not in MD.CLUES]
 for e in MD.ERAS:
@@ -282,6 +282,7 @@ for e in MD.ERAS:
     for pth in e['paths']:
         for i in pth['nodes']: assert isinstance(i, tuple) or i in nodes, i
         era_refs.update(pth['refs'])
+    no_story += [pth['label'] for pth in e['paths'] if not pth.get('t') or not pth['refs']]
     eras_out.append(dict(id=e['id'], label=e['label'], when=e['when'], show=e['show'], control=e['control'],
                          notes=[dict(t=t, v=r) for t, r in e['notes']], paths=e['paths'], lost=e.get('lost', [])))
 for line in MD.LINES: era_refs.update(line['refs'])
@@ -343,7 +344,7 @@ print(stats)
 print("tests:", [(x['id'], x['verdict']) for x in tests])
 # Stop with an error when a check fails, so that a broken build is never published by accident.
 problems = dict(missing_refs=missing, bad_refs=bad, era_refs=[r for r in era_refs if r not in VT], loops=[k for k, v in cyc.items() if v],
-                map_directions=mviol, places_off_land=outside, places_without_position=missing_pos, neighbors_too_alike=same_color, places_without_clue_note=no_clue, bad_forms=bad_forms, bad_same=bad_same, bad_scale=bad_scale)
+                map_directions=mviol, places_off_land=outside, places_without_position=missing_pos, neighbors_too_alike=same_color, places_without_clue_note=no_clue, bad_forms=bad_forms, bad_same=bad_same, bad_scale=bad_scale, journeys_without_text=no_story)
 problems = {k: v for k, v in problems.items() if v}
 if problems:
     print('BUILD CHECKS FAILED:', problems); sys.exit(1)

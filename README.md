@@ -23,7 +23,7 @@ The text gives few absolute directions and very few numbers, so passing means th
 
 The map view draws lands as soft colored regions with cities as balls inside them, trees on every wilderness, blue shapes for lakes and springs, the river Sidon, the east and west seas, the narrow strip of wilderness, and the narrow neck. The names of the land northward and the land southward arch across their whole halves in large faded type, and selecting one outlines that half. A clickable scale bar gives a very rough idea of distance; `analyze.py` works it out from the three trips that have a day count and both ends on the map (`TRIPS`, `PACE`, and `WIND` in `scripts/map_data.py`). Places are hand-placed in `scripts/map_data.py`; `analyze.py` checks that every stated north/south/east/west relation holds on the map and that every place sits on land. Where people go from one place to another and the text does not suggest a long trip, the map keeps the two places near each other. The text gives no borders, so regions are soft areas around their places, and the spacing is uneven.
 
-A timeline with seven stops (Jaredites, Lehi to Benjamin, The Zeniff Colony, Judges: Early Years, Judges: War Years, Judges to Christ, and Mormon and Moroni) shows only the places each era names, colors regions by who holds them, and draws that era's journeys, each with verses.
+A timeline with seven stops (Jaredites, Lehi to Benjamin, The Zeniff Colony, Judges: Early Years, Judges: War Years, Judges to Christ, and Mormon and Moroni) shows only the places each era names, colors regions by who holds them, and draws that era's journeys. Picking a journey opens what happens, the places along the way, and its verses (`paths` in `scripts/map_data.py`).
 
 ## Site Layout
 

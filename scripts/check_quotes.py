@@ -32,6 +32,7 @@ for n_ in g['nodes']:
 for t_ in g['map']['scale']['trips']: items.append(('scale trip ' + t_['t'], t_['d'], t_['v']))
 for e in g['map']['eras']:
     for n in e['notes']: items.append(('map era ' + e['id'], n['t'], None))
+    for j in e['paths']: items.append(('journey ' + j['label'], j['t'], j['refs']))
 for e in c['timeline']: items += [('event ' + e['label'], e['label'], None), ('event ' + e['label'], e['note'], None)]
 SL = c['storyline']
 for e in c['leaders']['rows'] + SL['lanes'] + SL['peoples'] + SL['chars'] + SL['books'] + c['jaredites']: items.append((e['name'], e['note'], None))

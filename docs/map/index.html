@@ -161,7 +161,7 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 #svg-map .lbl.jl{font:600 calc(11px*var(--s,1)) var(--font-body);stroke-width:calc(3px*var(--s,1));fill:var(--journey)}
 #svg-map .lostx{stroke:var(--bad);stroke-width:2.4}
 #svg-map .journey{fill:none;stroke:var(--journey);stroke-width:calc(2.2px*var(--s,1));stroke-dasharray:9 6;animation:march 1.4s linear infinite}
-#svg-map .journey.jdash{stroke-dasharray:3 6}
+#svg-map .jg{cursor:pointer;outline:none}#svg-map .lbl.jl{pointer-events:auto;cursor:pointer}#svg-map .jl:hover{text-decoration:underline}#svg-map .jhit{fill:none;stroke:transparent;stroke-width:calc(18px*var(--s,1));pointer-events:stroke}#svg-map .jg:hover .journey,#svg-map .jg:focus-visible .journey,#svg-map .jg.on .journey{stroke-width:calc(3.8px*var(--s,1))}#svg-map .jg.off .journey,#svg-map .jl.off{opacity:.3}#svg-map .journey.jdash{stroke-dasharray:3 6}
 @keyframes march{to{stroke-dashoffset:-30}}
 .selring{fill:none;stroke:var(--accent);stroke-width:2.6}
 .selpulse{fill:none;stroke:var(--accent);stroke-width:2;transform-origin:center;transform-box:fill-box;animation:selp 1.6s ease-out infinite}
@@ -344,7 +344,7 @@ function openSheet(){return SHEETS.filter(function(x){return document.getElement
 function closeSheet(){
   var id=openSheet(); if(!id) return false;
   document.getElementById(id).classList.remove('open'); if(document.activeElement) document.activeElement.blur();
-  if(id==='side-map'){ if(M.sel){M.sel=null; paintMap(false); eraPanel();} unreveal(); }
+  if(id==='side-map'){ if(M.sel||M.jr){M.sel=null; paintMap(false); eraPanel();} unreveal(); }
   return true;
 }
 function wireSheets(){
@@ -717,7 +717,7 @@ function buildMap(){
   rail.appendChild(el('div','hint','<svg width="190" height="105" aria-hidden="true" style="color:var(--ink)"><circle cx="8" cy="9" r="5.5" fill="currentColor"/><text x="20" y="13" font-size="12" fill="currentColor">city</text><path d="M78 3.5L83.5 13.5H72.5Z" fill="currentColor"/><text x="90" y="13" font-size="12" fill="currentColor">hill</text><path d="M3 26L8 34L13 26" fill="none" stroke="currentColor" stroke-width="2"/><text x="20" y="34" font-size="12" fill="currentColor">valley</text><rect x="74" y="25" width="8" height="8" fill="currentColor"/><text x="90" y="34" font-size="12" fill="currentColor">place</text><text x="3" y="55" font-size="12" font-style="italic" fill="currentColor">Land name</text><circle cx="8" cy="73" r="5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/><text x="20" y="77" font-size="12" fill="currentColor">region known, spot is a guess</text><path d="M5 87L9.4 95.6H5.7V98.4H4.3V95.6H.6Z M13 87L17.4 95.6H13.7V98.4H12.3V95.6H8.6Z" fill="var(--wild)"/><text x="22" y="98" font-size="12" fill="currentColor">wilderness</text><ellipse cx="100" cy="94" rx="9" ry="5" fill="color-mix(in srgb,var(--water) 38%,var(--sea))" stroke="var(--water)"/><text x="114" y="98" font-size="12" fill="currentColor">water</text></svg>'));
 
   var svg=d3.select('#svg-map'); M.svg=svg;
-  svg.attr('viewBox','0 -40 1000 1290').attr('preserveAspectRatio','xMidYMid meet');
+  svg.attr('viewBox','0 -40 1000 1335').attr('preserveAspectRatio','xMidYMid meet');
   svg.append('defs').html(
     '<pattern id="pat-contested" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" style="fill:var(--contested);fill-opacity:.22"/><rect width="4" height="9" style="fill:var(--contested);fill-opacity:.7"/></pattern>'+
     '<pattern id="pat-wild" width="22" height="20" patternUnits="userSpaceOnUse"><g style="fill:var(--wild);fill-opacity:.55"><path d="M5 3L8.6 10H1.4Z"/><rect x="4.4" y="10" width="1.2" height="2.4"/><path d="M16 13L19.6 20H12.4Z"/><rect x="15.4" y="20" width="1.2" height="0"/></g></pattern>'+
@@ -839,10 +839,10 @@ function buildMap(){
     if(s[4]) t.style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode(s[4]);});
   });
   // the very rough scale: 100 miles at the middle estimate, a button that opens the reasoning
-  var sc=gW.append('g').attr('class','scale').attr('role','button').attr('tabindex',0).attr('aria-label','Very rough scale: how the project estimated it').attr('transform','translate(20,1232)').on('click',function(ev){ev.stopPropagation(); scalePanel();}).on('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault(); scalePanel();}}), su=100/MP.scale.per[1];
+  var sc=gW.append('g').attr('class','scale').attr('role','button').attr('tabindex',0).attr('aria-label','Very rough scale: how the project estimated it').attr('transform','translate('+(500-50/MP.scale.per[1])+',1272)').on('click',function(ev){ev.stopPropagation(); scalePanel();}).on('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault(); scalePanel();}}), su=100/MP.scale.per[1];
   sc.append('rect').attr('x',-14).attr('y',-34).attr('width',su+28).attr('height',50).style('fill','transparent');
   sc.append('path').attr('d','M0 -3V9M0 3H'+su+'M'+su+' -3V9').style('fill','none').style('stroke','var(--ink)').style('stroke-width',3);
-  sc.append('text').attr('class','lbl scl').attr('transform','translate(0,-9)').text('Very roughly 100 miles');
+  sc.append('text').attr('class','lbl scl').attr('text-anchor','middle').attr('transform','translate('+su/2+',-10)').text('Very roughly 100 miles');
   var cr=root.append('g').attr('class','compass').attr('transform','translate(964,80)').style('pointer-events','none');
   cr.append('circle').attr('r',26).style('fill','none').style('stroke','var(--coast)').style('stroke-width',1);
   cr.append('circle').attr('r',21).style('fill','none').style('stroke','var(--coast)').style('stroke-width',.6).style('stroke-dasharray','1 3');
@@ -897,6 +897,7 @@ function buildMap(){
       .attr('transform','translate('+w[1]+','+w[2]+') rotate('+w[4]+')').attr('text-anchor',w[0]==='sidon_head'?'end':'middle').attr('dy',w[0]==='sidon'?16:0).text(w[3]).style('cursor','pointer')
       .on('click',function(ev){ev.stopPropagation(); selectNode(w[0]);});
   });
+  M.gJL=root.append('g'); // journey names, above the markers so they stay readable and easy to tap
   // region membership for city coloring
   M.gSel=root.append('g').style('pointer-events','none');
   M.byReg={}; MP.regions.forEach(function(r){M.byReg[r.id]=r;}); M.inReg={}; MP.regions.forEach(function(r){r.ids.forEach(function(i){(M.inReg[i]=M.inReg[i]||[]).push(r.id);}); (M.inReg[r.link]=M.inReg[r.link]||[]).push(r.id);});
@@ -943,14 +944,16 @@ function layoutLabels(){
     var id=o.n?o.n.id:o.wl; o.w=o.p+(id&&id===M.sel?1e6:0)+(M.q&&o.n&&o.n.label.toLowerCase().indexOf(M.q)>=0?1e5:0)+(show&&id&&show.has(id)?1000:0);
     o.off=!!(show&&o.n&&!show.has(id)&&id!==M.sel&&s>1.25);
     if(!o.n) o.el.setAttribute('transform',o.own?'translate('+o.x*(1-s)+','+o.y*(1-s)+') scale('+s+')':o.el.getAttribute('data-t')+' scale('+s+')');});
-  L.sort(function(a,b){return b.w-a.w;}); var kept=[];
+  L.sort(function(a,b){return b.w-a.w;}); var kept=[], jn=[];
+  if(E) M.gJL.selectAll('.jl').each(function(){var b=this.getBBox(); if(b.width) jn.push({x0:b.x,x1:b.x+b.width,y0:b.y+2*s,y1:b.y+b.height-2*s});});
   L.forEach(function(o){
-    var hit=o.off||kept.some(function(k){return o.x0<k.x1&&o.x1>k.x0&&o.y0<k.y1&&o.y1>k.y0;})||(o.w<1e5&&dots.some(function(d){return !(o.n&&o.n.id===d.id)&&o.x0<d.x1&&o.x1>d.x0&&o.y0<d.y1&&o.y1>d.y0;}));
+    var over=function(k){return o.x0<k.x1&&o.x1>k.x0&&o.y0<k.y1&&o.y1>k.y0;}, hit=o.off||kept.some(over)||(o.w<1e5&&jn.some(over))||(o.w<1e5&&dots.some(function(d){return !(o.n&&o.n.id===d.id)&&o.x0<d.x1&&o.x1>d.x0&&o.y0<d.y1&&o.y1>d.y0;}));
     o.el.classList.toggle('lhide',hit); if(!hit) kept.push(o);});
 }
 // On a phone, slide the map so the chosen place stays in view above the sheet.
 function revealSel(){
-  if(!M.sel||!M.host) return; var g=M.root.node().getScreenCTM(), h=M.host.getBoundingClientRect(), side=document.getElementById('side-map'), q=P(M.sel); if(!g) return;
+  if(!(M.sel||M.jr)||!M.host) return; var g=M.root.node().getScreenCTM(), h=M.host.getBoundingClientRect(), side=document.getElementById('side-map'), jl=M.sel?null:M.gJ.select('.jg.on .journey').node(); if(!g||!M.sel&&!jl) return;
+  var jm=jl&&jl.getPointAtLength(jl.getTotalLength()/2), q=jl?[jm.x,jm.y]:P(M.sel);
   var x=g.a*q[0]+g.e-h.left, y=g.d*q[1]+g.f-h.top, H=h.height, V=h.width;
   if(small()&&side.classList.contains('open')){
     if(side.offsetWidth<side.parentElement.clientWidth*.9) V=h.width-side.offsetWidth;  // panel on the right
@@ -988,7 +991,23 @@ function buildTimeline(){
   document.getElementById('tl-next').addEventListener('click',function(){if(M.era<eras.length){r.value=M.era+1; setEra(M.era+1);}});
 }
 function setEra(i){M.era=i; M.sel=null; paintMap(true); eraPanel();}
+// The chosen journey stands out on the map, and the others fade.
+function markJourney(){d3.selectAll('#svg-map .jg, #svg-map .jl').classed('on',function(p){return p===M.jr;}).classed('off',function(p){return !!M.jr&&p!==M.jr;});}
+// One journey: what happens, the places along the way, and every verse behind it, in order.
+function journeyPanel(p){
+  var E=D.map.eras[M.era-1], host=document.getElementById('evid-map'); M.sel=null; M.jr=p; paintMap(false); host.innerHTML='';
+  var back=el('button','chip back','← Back to '+E.label); back.type='button'; back.addEventListener('click',eraPanel); host.appendChild(back);
+  host.appendChild(el('h2','',esc(p.label))); host.appendChild(el('div','sub','Journey · '+esc(E.label))); host.appendChild(el('p','',esc(p.t)));
+  host.appendChild(el('h3','panh','<span>Along the Way</span>'));
+  var way=el('p','cluet',p.nodes.filter(function(x){return typeof x==='string';}).map(function(x){return '<a href="#" class="plk" data-id="'+x+'">'+esc(NODE[x].label.replace(/ \(.*\)$/,''))+'</a>';}).join(' → '));
+  way.addEventListener('click',function(ev){var a=ev.target.closest('a.plk'); if(!a) return; ev.preventDefault(); ev.stopPropagation(); selectNode(a.dataset.id);}); host.appendChild(way);
+  host.appendChild(el('h3','panh','<span>What the Text Says</span>'));
+  p.refs.forEach(function(r){host.insertAdjacentHTML('beforeend',vhtml(r));});
+  host.appendChild(el('p','hint','The line joins the places on the route. The text rarely gives the exact path between them.'));
+  document.getElementById('side-map').scrollTop=0; sheet('side-map',true); setTimeout(revealSel,small()?280:0);
+}
 function eraPanel(){
+  M.jr=null; markJourney();
   var host=document.getElementById('evid-map'), E=M.era>0?D.map.eras[M.era-1]:null; host.innerHTML='';
   Array.prototype.forEach.call(document.querySelectorAll('.tl-stop'),function(b,i){b.classList.toggle('on',i===M.era);});
   document.getElementById('tl-title').textContent=E?E.label:'All Eras';
@@ -1008,13 +1027,14 @@ function eraPanel(){
   });
   if(E.paths.length){
     host.appendChild(el('h4','eh','Journeys Drawn'));
-    E.paths.forEach(function(p){host.appendChild(el('div','row nb','<i class="jsw"></i>'+esc(p.label)+' <span class="hint">('+esc(p.refs.join(', '))+')</span>'));});
+    host.appendChild(el('p','hint','Pick a journey here, or its dotted line on the map, for its verses.'));
+    E.paths.forEach(function(p){var b=el('button','hit','<i class="jsw"></i><span>'+esc(p.label)+' <small>'+plural(p.refs.length,'verse')+'</small></span>'); b.type='button'; b.addEventListener('click',function(){journeyPanel(p);}); host.appendChild(b);});
   }
 }
 function selectNode(id){
   if(NODE[id].px==null){openAll(id); return;}
   if(NODE[id].px<0&&!M.layers.inset){M.layers.inset=true; document.getElementById('lay-inset').checked=true;}
-  M.sel=id; paintMap(false);
+  M.sel=id; M.jr=null; paintMap(false);
   var host=document.getElementById('evid-map'); nodeEvidence(id,host,goPlace); document.getElementById('side-map').scrollTop=0; sheet('side-map',true); setTimeout(revealSel,small()?280:0);
   var back=el('button','chip back','← Back to '+(M.era>0?D.map.eras[M.era-1].label:'All Eras')); back.type='button';
   back.addEventListener('click',function(){M.sel=null; paintMap(false); eraPanel();});
@@ -1024,7 +1044,7 @@ function selectNode(id){
 function scalePanel(){
   var S=D.map.scale, W=S.pace, host=document.getElementById('evid-map'), r=function(x){return Math.round(x/10)*10;}, r5=function(x){return Math.round(x/5)*5;}, span=function(a){return r(a[1])+' miles ('+r(a[0])+' to '+r(a[2])+')';};
   var by=function(u){return S.per.map(function(p){return u*p;});}, ratio=S.per.map(function(p){return 100*p/S.per[1];});
-  M.sel=null; paintMap(false); host.innerHTML='';
+  M.sel=null; M.jr=null; paintMap(false); host.innerHTML='';
   host.appendChild(el('h2','','A Very Rough Scale'));
   host.appendChild(el('div','sub','The bar stands for about 100 miles. The true figure could be anywhere from '+r(ratio[0])+' to '+r(ratio[2])+'.'));
   host.appendChild(el('p','','The text never gives a distance in miles. It does give a few travel times, and this scale turns those days into miles. It can tell a three-day walk from a three-week one, and not much more.'));
@@ -1053,7 +1073,7 @@ function paintMap(anim){
   var E=M.era>0?D.map.eras[M.era-1]:null, show=E?new Set(E.show):null, lost=new Set(E?E.lost:[]), q=M.q, L=M.layers;
   function T(s){return anim?s.transition().duration(650):s;}
   var insetOn=L.inset||(E&&(E.id==='jared'||E.id==='lehi'));
-  T(M.svg).attr('viewBox',insetOn?'-360 -40 1370 1290':'0 -40 1000 1290');
+  T(M.svg).attr('viewBox',insetOn?'-360 -40 1370 1335':'0 -40 1000 1335');
   M.gI.style('display',insetOn?null:'none');
   [['north',M.tN],['south',M.tS]].forEach(function(x){var s=E&&E.control['M_'+x[0]]; x[1].style('fill',s?sideFill(s):'transparent'); T(x[1]).style('fill-opacity',s?(s==='contested'?.5:.2):0);});
   M.gR.style('display',L.regions?null:'none'); M.gL.style('display',L.regions?null:'none');
@@ -1075,7 +1095,7 @@ function paintMap(anim){
   M.mkSel.each(function(n){
     var g=d3.select(this), vis=!E||show.has(n.id), match=!q||n.label.toLowerCase().indexOf(q)>=0||M.sel===n.id;
     var onLayer=L.places||n.mark==='land'||n.mark==='feature';
-    g.style('display',(onLayer&&(n.px>=0||insetOn))?null:'none');
+    g.style('display',(onLayer&&(n.px>=0||insetOn))?null:'none'); g.select('.tap').attr('r',!E?13:vis?9:6); // smaller in an era, so the journey lines between places can be tapped
     T(g).style('opacity',(vis?1:.38)*(match?1:.22));
     var side=null; if(E){(M.inReg[n.id]||[]).forEach(function(rid){if(E.control[rid]&&!side) side=E.control[rid];});}
     var fill=E?(side?'var('+SIDE_VAR[side]+')':'var(--ink)'):dotFill(n);
@@ -1097,8 +1117,8 @@ function paintMap(anim){
   layoutLabels(); if(anim) setTimeout(layoutLabels,700);
   document.getElementById('key-fam').hidden=!!E; document.getElementById('key-own').hidden=!E;
   // journeys
-  M.gJ.selectAll('*').remove();
-  M.gJ.style('display',L.journeys?null:'none');
+  M.gJ.selectAll('*').remove(); M.gJL.selectAll('*').remove();
+  M.gJ.style('display',L.journeys?null:'none'); M.gJL.style('display',L.journeys&&L.labels?null:'none');
   if(E){
     var ln=d3.line().curve(d3.curveCatmullRom.alpha(.5));
     E.paths.forEach(function(p){
@@ -1109,21 +1129,25 @@ function paintMap(anim){
         pts=out;
         if(pts.length===2){var a=pts[0],b=pts[1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),bend=Math.min(40,L*.08); pts=[a,[(a[0]+b[0])/2-dy/L*bend,(a[1]+b[1])/2+dx/L*bend],b];}
       }
-      var g=M.gJ.append('g').style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); eraPanel();});
+      var open=function(ev){ev.stopPropagation(); ev.preventDefault(); journeyPanel(p);};
+      var g=M.gJ.append('g').datum(p).attr('class','jg').attr('role','button').attr('tabindex',0).attr('aria-label',p.label+': the verses for this journey').on('click',open).on('keydown',function(ev){if(ev.key==='Enter'||ev.key===' ') open(ev);});
       var path=g.append('path').attr('class','journey'+(p.dashed||p.sea?' jdash':'')).attr('d',ln(pts)).attr('marker-end','url(#jarw)');
-      g.append('title').text(p.label+' ('+p.refs.join(', ')+')');
+      g.append('path').attr('class','jhit').attr('d',ln(pts));
+      g.append('title').text(p.label+': see the verses');
       var node=path.node(), len=node.getTotalLength(), mid=node.getPointAtLength(len/2);
-      var jt=g.append('text').attr('class','lbl jl').attr('x',mid.x).attr('y',mid.y-7).attr('text-anchor','middle').text(p.label);
-      // keep the route name off place names: try spots along the route until one is clear
-      (function(){var taken=[];M.svg.selectAll('.mk text, .mk .sym, .rlbl, .jl').each(function(){if(this===jt.node()||this.style.display==='none')return; var b=this.getBoundingClientRect(); if(b.width)taken.push(b);});
-        var hit=function(b){return taken.some(function(t){return b.left<t.right+2&&b.right+2>t.left&&b.top<t.bottom+1&&b.bottom+1>t.top;});};
-        var tries=[.5,.38,.62,.28,.72,.2,.8], offs=[-7,15];
-        for(var i=0;i<tries.length;i++){for(var j=0;j<offs.length;j++){var q=node.getPointAtLength(len*tries[i]); jt.attr('x',q.x).attr('y',q.y+offs[j]); if(!hit(jt.node().getBoundingClientRect())) return;}}
-        jt.attr('x',mid.x).attr('y',mid.y-7);})();
-      if(anim){g.style('opacity',0).transition().delay(300).duration(500).style('opacity',1);}
+      var jt=M.gJL.append('text').datum(p).attr('class','lbl jl').on('click',open).attr('x',mid.x).attr('y',mid.y-7).attr('text-anchor','middle').text(p.label);
+      // Keep the route name clear: try spots along and beside the route until one misses every other name and marker.
+      // If none does, accept one that misses the other journey names, and let place names give way.
+      (function(){var taken=[],names=[];M.svg.selectAll('.mk text, .mk .sym, .rlbl, .jl').each(function(){if(this===jt.node()||this.style.display==='none'||this.classList.contains('lhide'))return; var b=this.getBoundingClientRect(); if(b.width){taken.push(b); if(this.classList.contains('jl'))names.push(b);}});
+        var hb=M.host.getBoundingClientRect(), hit=function(b,L){return b.left<hb.left+4||b.right>hb.right-4||L.some(function(t){return b.left<t.right+2&&b.right+2>t.left&&b.top<t.bottom+1&&b.bottom+1>t.top;});};
+        var z=M.s||1, w=jt.node().getBBox().width/2+8*z, tries=[.5,.44,.56,.38,.62,.33,.67,.28,.72,.2,.8,.12,.88], offs=[[0,-7*z],[0,15*z],[w,4*z],[-w,4*z],[0,-19*z],[0,27*z]], lists=[taken,names];
+        for(var n=0;n<2;n++) for(var j=0;j<offs.length;j++) for(var i=0;i<tries.length;i++){var q=node.getPointAtLength(len*tries[i]); jt.attr('x',q.x+offs[j][0]).attr('y',q.y+offs[j][1]); if(!hit(jt.node().getBoundingClientRect(),lists[n])) return;}
+        // no clear spot: stay by the middle of the route, but inside the map
+        jt.attr('x',mid.x).attr('y',mid.y-7*z); var r=jt.node().getBoundingClientRect(), m=M.root.node().getScreenCTM(), dx=Math.max(0,hb.left+4-r.left)-Math.max(0,r.right-hb.right+4); if(m&&dx) jt.attr('x',mid.x+dx/m.a);})();
+      if(anim){[g,jt].forEach(function(x){x.style('opacity',0).transition().delay(300).duration(500).style('opacity',1).on('end',function(){d3.select(this).style('opacity',null);});});}
     });
   }
-  M.gJ.selectAll('.lbl').style('display',L.labels?null:'none');
+  markJourney(); if(E) layoutLabels(); // place names give way to the journey names just drawn
 }
 
 /* ---------- All Locations ---------- */
