@@ -14,6 +14,8 @@ POS = {
  'shurr': (782, 148), 'comnor': (738, 182), 'corihor': (725, 235), 'agosh': (285, 345), 'akish': (345, 392), 'jar_east_shore': (795, 330),
  'jar_landing': (222, 250), 'jacobugath': (420, 70),
  'shem': (355, 262), 'jashon': (400, 330), 'shim': (470, 312), 'antum': (440, 315),
+ # the retreat of Mormon 2:3-6 runs “towards the north countries,” and the next stop, Jashon, is in the land northward
+ 'angola': (330, 316), 'david': (282, 286), 'joshua': (224, 306),
  'jordan': (596, 332), 'boaz': (545, 372),
  'moron': (425, 420), 'mulek_landing': (655, 410),
  'desolation': (518, 440), 'teancum_c': (595, 442),
@@ -28,7 +30,6 @@ POS = {
  'melek': (355, 795), 'ammonihah': (350, 636), 'noah_l': (410, 638), 'hermounts': (262, 648),
  'manti': (425, 900), 'south_wild': (550, 942), 'riplah': (556, 884),
  'east_wild': (862, 800), 'strip': (680, 942),
- 'angola': (450, 598), 'david': (330, 590), 'joshua': (215, 600),
  # ---------- east coast ----------
  'mulek_c': (835, 622), 'gid': (842, 690), 'omner': (848, 736), 'morianton': (856, 778),
  'lehi_c': (856, 824), 'moroni_c': (846, 905), 'nephihah': (760, 895), 'aaron': (640, 850),
@@ -66,6 +67,9 @@ CLUES = {
  'shimnilom': ('region', 'In the land of Nephi, probably near Shilom and Shemlon. Alma 23:12 names it with those two lands and the city of Lemuel, in a list of the Lamanites who were converted. The Amalekites and Amulonites “in that part of the land” where they lived were not converted, so the city is probably not near Jerusalem or Amulon.', ['ALMA 23:11', 'ALMA 23:12', 'ALMA 23:14', 'ALMA 24:1']),
  'gilgal_v': ('region', 'In the land northward, where the Jaredites lived; they kept the land southward “for a wilderness, to get game.” The plains of Heshlon are within a pursuit of it. When the same war starts again two years later, the fighting reaches the wilderness of Akish and the land of Moron, which suggests, but does not state, that the valley is in that area.', ['ETHER 10:21', 'ETHER 13:27', 'ETHER 13:28', 'ETHER 13:29', 'ETHER 14:3', 'ETHER 14:6']),
  'heshlon': ('region', 'In the land northward, where the Jaredites lived; they kept the land southward “for a wilderness, to get game.” The valley of Gilgal is within a pursuit of it. When the same war starts again two years later, the fighting reaches the wilderness of Akish and the land of Moron, which suggests, but does not state, that the plains are in that area.', ['ETHER 10:21', 'ETHER 13:28', 'ETHER 13:29', 'ETHER 14:3', 'ETHER 14:6']),
+ 'angola': ('likely', 'Probably in the land northward. The Nephites reach it on a retreat “towards the north countries,” words that Ether 9:35 also uses for the land northward. The text gives no sign of a crossing between here and Joshua. No verse mentions crossing the narrow neck, so the land southward remains possible.', ['MORMON 2:3', 'MORMON 2:4', 'ETHER 9:35']),
+ 'david': ('likely', 'Probably in the land northward. It falls between Angola and Joshua on the retreat “towards the north countries,” words that Ether 9:35 also uses for the land northward. No verse mentions crossing the narrow neck, so the land southward remains possible.', ['MORMON 2:3', 'MORMON 2:5', 'MORMON 2:6', 'ETHER 9:35']),
+ 'joshua': ('likely', 'Probably in the land northward, on the west coast. The Nephites reach it on a retreat “towards the north countries,” words that Ether 9:35 also uses for the land northward. The next place the text names is Jashon, near the hill Shim in the land northward, and by then Mormon has already gone to that hill for the plates. No verse mentions crossing the narrow neck, so the land southward remains possible.', ['MORMON 2:3', 'MORMON 2:6', 'MORMON 2:16', 'MORMON 2:17', 'MORMON 1:3', 'ETHER 9:35']),
  'moronihah_c': ('likely', 'Probably in the land southward. 3 Nephi 8 describes the ruin of Zarahemla, Moroni, and Moronihah, then sums up with “a great and terrible destruction in the land southward” before it turns to the land northward. That covers half of the map, which is too wide for a marker.', ['3 NEPHI 8:8', '3 NEPHI 8:9', '3 NEPHI 8:10', '3 NEPHI 8:11', '3 NEPHI 8:12']),
  'sherrizah': ('weak', 'Possibly in the land northward. Mormon names it in a letter from his last wars, when he has sacred records to hand over to Moroni, and after year 350 the Nephites held only the land northward. The letter has no date, so this is only a hint. Lamanite armies stand between Sherrizah and Mormon.', ['MORONI 9:7', 'MORONI 9:16', 'MORONI 9:17', 'MORONI 9:24', 'MORMON 2:29']),
  'moriantum': ('weak', 'Possibly in the land northward. Mormon names it in a letter from his last wars, when he has sacred records to hand over to Moroni, and after year 350 the Nephites held only the land northward. The letter has no date, so this is only a hint.', ['MORONI 9:9', 'MORONI 9:24', 'MORMON 2:29']),
@@ -181,7 +185,7 @@ LAND_COLOR = {
  'r_desolation': ('#d3921c', 0), 'r_moron': ('#7d4f1c', 2), 'r_antum': ('#d8bb45', 1), 'r_cumorah': ('#94701f', 2), 'r_corihor': ('#d3921c', 1),
  'r_bountiful': ('#1f8593', 2), 'r_jershon': ('#7fa9dd', 0), 'r_antionum': ('#24588f', 2),
  'r_zar': ('#44a06a', 0), 'r_gideon': ('#1c6b54', 2), 'r_melek': ('#8bb04a', 1), 'r_ammonihah': ('#1c6b54', 2), 'r_noah': ('#a4c25a', 1),
- 'r_sidom': ('#1c6b54', 2), 'r_manti': ('#1c6b54', 2), 'r_sw': ('#a3aa45', 1), 'r_joshua': ('#44a06a', 0), 'r_david': ('#a4c25a', 1),
+ 'r_sidom': ('#1c6b54', 2), 'r_manti': ('#1c6b54', 2), 'r_sw': ('#a3aa45', 1), 'r_joshua': ('#d3921c', 0), 'r_david': ('#94701f', 2),
  'r_nephi_land': ('#dba06c', 1), 'r_lehinephi': ('#b0451c', 2), 'r_shemlon': ('#7f4b33', 0), 'r_mormon': ('#7f4b33', 0), 'r_helam': ('#b0451c', 2),
  'r_amulon': ('#7f4b33', 0), 'r_ishmael': ('#b0451c', 2), 'r_middoni': ('#7f4b33', 0), 'r_first': ('#b0451c', 0),
 }

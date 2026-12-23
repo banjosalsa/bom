@@ -968,7 +968,7 @@ function unreveal(){
 }
 
 // Labels moved off their usual spot above the marker so that they do not cover a neighbor: [right, down, anchor].
-var LABEL_AT={amnihu:[10,4,'start'],lib_city:[8,-9],zeezrom:[0,20],garden_nephi:[0,18],hagoth:[0,20],neck:[0,5],back_pass:[-9,4,'end'],zeniff_camp:[-9,4,'end'],melek_wild:[-46,0],mormon:[0,0],east_wild:[-72,0],hill_onidah:[10,4,'start'],mulek_wild:[-32,12],lib_shore:[0,18],valley_w:[-10,4,'end'],valley_e:[6,17,'start'],plains_nephihah:[0,18],ani_anti:[-9,4,'end'],antipas:[10,5,'start'],antipas_v:[-10,4,'end']};
+var LABEL_AT={angola:[0,19],agosh:[0,20],amnihu:[10,4,'start'],lib_city:[8,-9],zeezrom:[0,20],garden_nephi:[0,18],hagoth:[0,20],neck:[0,5],back_pass:[-9,4,'end'],zeniff_camp:[-9,4,'end'],melek_wild:[-46,0],mormon:[0,0],east_wild:[-72,0],hill_onidah:[10,4,'start'],mulek_wild:[-32,12],lib_shore:[0,18],valley_w:[-10,4,'end'],valley_e:[6,17,'start'],plains_nephihah:[0,18],ani_anti:[-9,4,'end'],antipas:[10,5,'start'],antipas_v:[-10,4,'end']};
 function shortLabel(n){var o={land_north:'Land northward',land_south:'Land southward',nehor:'Nehor',nephi:'Nephi',promised:"Lehi's landing",hermounts:'Hermounts',cumorah:'Cumorah / Ramah',jar_landing:'Jaredite landing'}; if(o[n.id]) return o[n.id]; return n.label.replace(/ \(.*\)$/,'').replace(/^Land (\/ (City|Valley) of |of )?/,'').replace(/^Wilderness of /,'');}
 function buildTimeline(){
   var eras=D.map.eras, host=document.getElementById('tl-stops'), r=document.getElementById('tl');
