@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Book of Mormon Codex: People, Places, and Timelines</title>
-<meta name="description" content="People, places, and timelines in the Book of Mormon, tested for internal consistency, with an approximate map, five timelines, and every family line the text states.">
+<title>Golden Plates Atlas: People, Places, and Timelines of the Book of Mormon</title>
+<meta name="description" content="People, places, and timelines of the Book of Mormon, tested for internal consistency, with an approximate map, five timelines, and every family line the text states.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -212,8 +212,8 @@ footer.site{margin:0 auto;padding:14px 20px 24px;max-width:80ch;text-align:cente
 <body>
 <header>
   <div>
-    <h1><a href="#overview" data-go="overview">Book of Mormon Codex</a></h1>
-    <p>People, places, and timelines, tested for internal consistency.</p>
+    <h1><a href="#overview" data-go="overview">Golden Plates Atlas</a></h1>
+    <p>People, places, and timelines of the Book of Mormon, tested for internal consistency.</p>
   </div>
   <div class="tiles" id="tiles"></div>
 </header>
@@ -264,7 +264,7 @@ footer.site{margin:0 auto;padding:14px 20px 24px;max-width:80ch;text-align:cente
   </section>
   <section class="view method" id="v-about"></section>
 </main>
-<footer class="site"><p>Book of Mormon Codex is an independent project. It is not an official product of The Church of Jesus Christ of Latter-day Saints, and the Church has not reviewed or endorsed it.</p><p>© 2026 Tyler Winterton. No claim is made to the scripture text.</p></footer>
+<footer class="site"><p>Golden Plates Atlas is an independent project. It is not an official product of The Church of Jesus Christ of Latter-day Saints, and the Church has not reviewed or endorsed it.</p><p>© 2026 Tyler Winterton. No claim is made to the scripture text.</p></footer>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const VERD={consistent:['Consistent','The passages agree plainly; nothing needs explaining.'],noteworthy:['Noteworthy','The passages agree, but they reveal something unusual or interesting about the underlying facts.'],minor:['Minor Tension','A small discrepancy in a name or number, not a story conflict.'],open:['Open Tension','Two passages that appear to contradict from the text alone.'],observation:['Observation','A remark about the text or the map, not a test of the story.']};
@@ -475,7 +475,7 @@ function buildOverview(){
   <h2>Verdict Key</h2>
   <div class="keygrid">${Object.keys(VERD).map(k=>`${vtag(k)}<span>${VERD[k][1]}</span>`).join('')}</div>
   <p class="lede">A passing test means the verses checked do not contradict each other. It does not prove the story true or show how the book came to be.</p>
-  <p class="disclaim">Book of Mormon Codex is unrelated to John L. Sorenson’s book <i>Mormon’s Codex</i>.</p>`;
+  <p class="disclaim">Golden Plates Atlas is unrelated to John L. Sorenson’s book <i>Mormon’s Codex</i>.</p>`;
   document.querySelectorAll('#v-overview [data-t]').forEach(b=>b.addEventListener('click',()=>gotoTest(b.dataset.t)));
   document.querySelectorAll('#v-overview [data-v]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
 }
@@ -880,7 +880,7 @@ function buildAbout(){
   <h2>About This Site</h2>
   <p class="lede">This site checks whether the Book of Mormon agrees with itself. The book has many narrators, and the tests compare what they say about places, dates, people, events, and prophecies. It stays neutral on how the book came to be.</p>
   <h2>About the Name</h2>
-  <p>A codex is a book of bound pages. This site is unrelated to <i>Mormon’s Codex</i>, the 2013 book by John L. Sorenson. That book argues for a setting in Mesoamerica. This site works only from the text and does not argue for any real-world location.</p>
+  <p>This site is unrelated to <i>Mormon’s Codex</i>, the 2013 book by John L. Sorenson. That book argues for a setting in Mesoamerica. This site works only from the text and does not argue for any real-world location.</p>
   <h2>Sources</h2>
   <p>The text here is a plain-text copy of the Book of Mormon, ${D.stats.chapters} chapters and ${D.stats.verses.toLocaleString()} verses long. It uses no outside commentary, maps, real-world locations, or historical assumptions.</p>
   <p>The original book and section headings come from the same dataset as the text. These are the headings that belong to the book itself, not the chapter summaries that modern editions add. The Joseph Smith Papers transcript of the 1830 edition reads “which is the son of Nephi” in the 4 Nephi heading, where modern editions read “who is the son of Nephi.” The one-word difference does not affect the test.</p>

@@ -1,6 +1,6 @@
-# Book of Mormon Codex
+# Golden Plates Atlas
 
-People, places, and timelines, tested for internal consistency.
+People, places, and timelines of the Book of Mormon, tested for internal consistency.
 
 This project is unrelated to *Mormon's Codex*, the 2013 book by John L. Sorenson.
 
