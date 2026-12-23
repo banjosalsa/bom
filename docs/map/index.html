@@ -95,7 +95,7 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 .clues .ct{font:600 13.5px/1.45 var(--font-body);color:var(--ink)}
 .clues .refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
 .clues .cr{font:500 12px/1 var(--font-mono);padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--accent);cursor:pointer}
-.clues .cr.on{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.clues .cr[hidden]{display:none}.clues .fmore{font-size:12px;padding:5px 9px}.clues .cr.on{background:var(--accent);border-color:var(--accent);color:var(--panel)}
 .clues .open .v{margin:8px 0 0}.clues .why{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:var(--muted)}
 .evbar{display:none}.tl-about,.railbtn{display:none}
 .lhide{display:none!important}
@@ -282,7 +282,7 @@ function vlink(r,label){var u=ldsURL(r);return u?`<a class="vlink" href="${u}" t
 // Church's site and sits on the same line as the text, and names in the verse are links.
 function vhtml(ref,self){return '<div class="v"><b>'+vlink(ref,esc(refCase(ref)))+'</b>'+placeText(ref,self)+'</div>';}
 // A place's name as it reads inside a sentence.
-var INTEXT={nephi:'the land of Nephi',nehor:'the land of Nehor',jeru_ow:'Jerusalem',jeru_l:'the Lamanite city of Jerusalem',bounty_ow:'Bountiful in the Old World',irreantum:'the sea Irreantum',promised:'Lehi’s landing',mormon:'the waters of Mormon',gideon:'Gideon',noah_l:'the land of Noah',south_wild:'the south wilderness',neck:'the narrow neck',land_south:'the land southward',land_north:'the land northward',many_waters:'the northern land of many waters',bones_land:'the land of Jaredite bones and ruins',mulek_landing:'the Mulekites’ first landing',cumorah:'the hill Cumorah',moriancumer:'Moriancumer',jar_landing:'the Jaredite landing',ablom:'Ablom',jar_east_shore:'the eastern seashore',ani_anti:'the village of Ani-Anti',onidah:'Onidah, the place of arms',sherrizah:'Sherrizah',redsea:'the Red Sea shore',hagoth:'Hagoth’s shipyard',lib_city:'Lib’s great city',lemuel_ow:'the Valley of Lemuel',hill_onidah:'the hill Onidah'};
+var INTEXT={bountiful:'Bountiful',desolation:'Desolation',moroni_c:'the city of Moroni',lehi_c:'the city of Lehi',corihor:'the valley of Corihor',nephi:'the land of Nephi',nehor:'the land of Nehor',jeru_ow:'Jerusalem',jeru_l:'the Lamanite city of Jerusalem',bounty_ow:'Bountiful in the Old World',irreantum:'the sea Irreantum',promised:'Lehi’s landing',mormon:'the waters of Mormon',gideon:'Gideon',noah_l:'the land of Noah',south_wild:'the south wilderness',neck:'the narrow neck',land_south:'the land southward',land_north:'the land northward',many_waters:'the northern land of many waters',bones_land:'the land of Jaredite bones and ruins',mulek_landing:'the Mulekites’ first landing',cumorah:'the hill Cumorah',moriancumer:'Moriancumer',jar_landing:'the Jaredite landing',ablom:'Ablom',jar_east_shore:'the eastern seashore',ani_anti:'the village of Ani-Anti',onidah:'Onidah, the place of arms',sherrizah:'Sherrizah',redsea:'the Red Sea shore',hagoth:'Hagoth’s shipyard',lib_city:'Lib’s great city',lemuel_ow:'the Valley of Lemuel',hill_onidah:'the hill Onidah'};
 function nm(id){
   if(INTEXT[id]) return INTEXT[id];
   var l=NODE[id].label, c=/ \(city\)$/.test(l); l=l.replace(/ \(.*\)$/,'').replace(/ & /g,' and ');
@@ -451,21 +451,41 @@ function clueBlock(id,host){
   vs.forEach(function(r){var d=el('details','vr'); d.innerHTML='<summary><b>'+esc(refCase(r))+'</b></summary>'; d.addEventListener('toggle',function(){if(!d.open||d._done) return; d._done=1; d.insertAdjacentHTML('beforeend',vhtml(r,id));}); host.appendChild(d);});
   return vs;
 }
+// For a name the text gives to more than one kind of place, such as a land and its city: the verses for each kind.
+// Long lists start with the first twelve verses. Returns every verse listed.
+function formBlock(id,host){
+  var n=NODE[id], F=n.forms, all=[], MAX=12; if(!F) return all;
+  var a=kindsOf(n).map(function(k){return (k==='waters'?'':'a ')+KIND[k];}), dot=n.mark==='city'&&F.some(function(f){return f[0]==='city';}), shade=D.map.regions.some(function(r){return r.link===id;});
+  host.appendChild(el('h3','panh','<span>'+(a.length===2?'Both '+andList(a):cap(andList(a)))+'</span>'));
+  host.appendChild(el('p','cluet','The text uses this name for '+andList(a).toLowerCase()+'.'+(dot&&shade?' On the map, the dot marks the city and the shaded area marks the land.':'')));
+  var ul=el('ul','clues');
+  F.forEach(function(f){
+    var li=el('li'), vs=f[1], more=vs.length-MAX>2; all=all.concat(vs);
+    li.innerHTML='<div class="ct">'+KIND[f[0]]+' <span class="hint">· '+plural(vs.length,'verse')+'</span></div><div class="refs">'+vs.map(function(v,i){return '<button type="button" class="cr" aria-expanded="false" data-r="'+v+'"'+(more&&i>=MAX?' hidden':'')+'>'+esc(refCase(v))+'</button>';}).join('')+(more?'<button type="button" class="chip fmore">Show '+(vs.length-MAX)+' More</button>':'')+'</div><div class="open"></div>';
+    li.addEventListener('click',function(ev){
+      if(ev.target.closest('.fmore')){[].forEach.call(li.querySelectorAll('.cr[hidden]'),function(b){b.hidden=false;}); ev.target.closest('.fmore').remove(); return;}
+      var b=ev.target.closest('.cr'); if(!b) return; var on=!b.classList.contains('on'); b.classList.toggle('on',on); b.setAttribute('aria-expanded',String(on));
+      li.querySelector('.open').innerHTML=[].map.call(li.querySelectorAll('.cr.on'),function(x){return vhtml(x.dataset.r,id);}).join('');
+    });
+    ul.appendChild(li);
+  });
+  host.appendChild(ul); return all;
+}
 function nodeEvidence(id, host, go){
   var n=NODE[id], rels=linksOf(id); host.innerHTML='';
   host.appendChild(el('h2','',esc(n.label)));
-  host.appendChild(el('div','sub','<span class="sw" style="display:inline-block;background:'+dotFill(n)+';vertical-align:-1px"></span> '+esc(REG[n.region].name)+' · '+esc(KIND[n.kind]||n.kind)));
-  var cv=clueBlock(id,host);
+  host.appendChild(el('div','sub','<span class="sw" style="display:inline-block;background:'+dotFill(n)+';vertical-align:-1px"></span> '+esc(REG[n.region].name)+' · '+esc(kindOf(n))));
+  var fv=formBlock(id,host), cv=clueBlock(id,host);
   if(!rels.length) host.appendChild(el('p','hint','The text does not link this place to any other.'));
   var shown=clueList(rels,id,host,go);
-  var rest=(D.index[id]||[]).filter(function(p){return shown.indexOf(p[0])<0&&cv.indexOf(p[0])<0;});
+  var rest=(D.index[id]||[]).filter(function(p){return shown.indexOf(p[0])<0&&cv.indexOf(p[0])<0&&fv.indexOf(p[0])<0;});
   if(rest.length){
     var h=el('details','vr more'); h.innerHTML='<summary><b style="font-family:var(--font-body)">'+rest.length+(rest.length===1?' more verse places it or takes':' more verses place it or take')+' someone there</b></summary>';
     h.addEventListener('toggle',function(){if(!h.open||h._done) return; h._done=1; rest.forEach(function(p){h.insertAdjacentHTML('beforeend',vhtml(p[0],id));});});
     host.appendChild(h);
   }
   // The All Locations link appears only when that list holds verses this panel leaves out.
-  var here={}; shown.concat(cv,rest.map(function(p){return p[0];})).forEach(function(r){here[r]=1;});
+  var here={}; shown.concat(cv,fv,rest.map(function(p){return p[0];})).forEach(function(r){here[r]=1;});
   var left=(D.mentions[id]||[]).filter(function(m){return !here[m[0]];});
   if(left.length){
     var aj=el('button','chip',left.some(function(m){return m[1]==='n';})?'See Every Verse That Names It →':'See Every Verse That Points to It →');
@@ -912,7 +932,7 @@ function unreveal(){
 
 // Labels moved off their usual spot above the marker so that they do not cover a neighbor: [right, down, anchor].
 var LABEL_AT={lib_city:[8,-9],zeezrom:[0,20],garden_nephi:[0,18],hagoth:[0,20],neck:[0,5],back_pass:[-9,4,'end'],zeniff_camp:[-9,4,'end'],sebus:[0,18],east_wild:[-72,0],hill_onidah:[10,4,'start'],mulek_wild:[-32,12],lib_shore:[0,18],valley_w:[-10,4,'end'],valley_e:[6,17,'start'],plains_nephihah:[0,18],ani_anti:[-9,4,'end'],antipas:[10,5,'start'],antipas_v:[-10,4,'end']};
-function shortLabel(n){var o={land_north:'Land northward',land_south:'Land southward',nehor:'Nehor',nephi:'Nephi',promised:"Lehi's landing",hermounts:'Hermounts',cumorah:'Cumorah / Ramah',jar_landing:'Jaredite landing'}; if(o[n.id]) return o[n.id]; return n.label.replace(/ \(.*\)$/,'').replace(/^Land (of )?/,'').replace(/^Wilderness of /,'');}
+function shortLabel(n){var o={land_north:'Land northward',land_south:'Land southward',nehor:'Nehor',nephi:'Nephi',promised:"Lehi's landing",hermounts:'Hermounts',cumorah:'Cumorah / Ramah',jar_landing:'Jaredite landing'}; if(o[n.id]) return o[n.id]; return n.label.replace(/ \(.*\)$/,'').replace(/^Land (\/ (City|Valley) of |of )?/,'').replace(/^Wilderness of /,'');}
 function buildTimeline(){
   var eras=D.map.eras, host=document.getElementById('tl-stops'), r=document.getElementById('tl');
   r.max=eras.length;
@@ -1038,7 +1058,12 @@ function paintMap(anim){
 /* ---------- All Locations ---------- */
 var AL={sort:'az',P:null,VL:null,TXT:null,era:'all',wait:null};
 var KIND={city:'City',land:'Land',place:'Place',sea:'Sea',feature:'Feature',valley:'Valley',hill:'Hill',river:'River'};
-function plKey(label){return label.replace(/^(Land \/ city of |Land of the |Land of |Land |City of |Hill |Valley of |River |Wilderness of |Waters of |Plains of )(?=[A-Z])/,'').toLowerCase();}
+KIND.waters='Waters'; KIND.forest='Forest';
+function andList(a){return a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+', and '+a[a.length-1];}
+// The kinds a name covers. A pair reads land first, as in “Land and City,” though the panel lists the city's verses first.
+function kindsOf(n){var k=n.forms.map(function(f){return f[0];}); return k.length===2?k.reverse():k;}
+function kindOf(n){return n.forms?andList(kindsOf(n).map(function(k){return KIND[k];})):KIND[n.kind]||n.kind;}
+function plKey(label){return label.replace(/^(Land \/ City of |Land \/ Valley of |Land of the |Land of |Land |City of |Hill |Valley of |River |Wilderness of |Waters of |Plains of )(?=[A-Z])/,'').toLowerCase();}
 function buildAll(){
   if(AL.wait) return AL.wait;
   var host=document.getElementById('all-body'); host.innerHTML='<p class="hint">Loading…</p>';
@@ -1078,7 +1103,7 @@ function drawAll(){
   L.forEach(function(p){var n=p.n,l=AL.sort==='reg'?REG[n.region].name:p.key.charAt(0).toUpperCase();
     if(l!==cur&&!q){cur=l; h+='<div class="iletter">'+esc(l)+'</div>';}
     var c=[]; if(p.named.length) c.push('Named in '+plural(p.named.length,'verse')); if(p.more.length) c.push(p.named.length?p.more.length+' related':plural(p.more.length,'related verse'));
-    var d=[KIND[n.kind]||n.kind,REG[n.region].name]; if(n.px==null) d.push('Not on the map'); if(p.eras.length) d.push(p.eras.map(function(E){return E.label;}).join(', '));
+    var d=[kindOf(n),REG[n.region].name]; if(n.px==null) d.push('Not on the map'); if(p.eras.length) d.push(p.eras.map(function(E){return E.label;}).join(', '));
     h+='<div class="ip" data-id="'+n.id+'"><button class="iph" aria-expanded="false"><span class="ipn"><i class="sw" style="background:'+REG[n.region].color+'"></i>'+esc(n.label)+'</span><span class="ipc">'+c.join(' · ')+'</span><span class="ipd">'+esc(d.join(' · '))+'</span></button><div class="ipb" hidden></div></div>';
   });
   var box=document.getElementById('all-list'); box.innerHTML=h||'<p class="hint" style="padding:12px 16px">No place matches.</p>';
@@ -1098,7 +1123,7 @@ function fillPlace(body,id){
   if(!p.named.length&&!p.more.length&&!p.rels.length) h+='<p class="hint">The text gives no verses for this place on its own.</p>';
   body.innerHTML=h;
   var mb=body.querySelector('[data-act="map"]'); if(mb) mb.addEventListener('click',function(){window.goPlace(id);});
-  clueBlock(id,body.querySelector('.psum'));
+  formBlock(id,body.querySelector('.psum')); clueBlock(id,body.querySelector('.psum'));
   clueList(p.rels,id,body.querySelector('.psum'),openAll);
   body.addEventListener('click',function(ev){
         var b=ev.target.closest('.ir'); if(!b) return;

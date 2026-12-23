@@ -36,6 +36,7 @@ Run from the repo root:
     python3 scripts/analyze.py      # reads data/parsed.json and scripts/geo_data.py, writes data/geo_out.json and docs/data/geo_out.json
 
 - `scripts/geo_data.py`: places, links, and up/down verses, with verse references (edit here).
+- `FORMS` in `scripts/geo_data.py`: for each name the text gives to more than one kind of place, such as the land and the city of Bountiful, the hand-read verses for each kind. The build stops if a listed verse lacks the word or does not refer to the place.
 - `data/geo_audit.json`: the hand-read verse index: every verse that names or points to each place, and the verses that say where it is or that someone travels to or from it.
 - `scripts/geo_tests.py`: the consistency test write-ups.
 - `scripts/parse.py`, `geo_extract.py`, `geo_show.py`, `v.py`: parsing, candidate extraction, and verse lookup (`python3 scripts/v.py "ALMA 22:27-34"`).

@@ -291,7 +291,15 @@ for n in nodes:
     if n in MD.POS: nodes[n]['px'], nodes[n]['py'] = MD.POS[n]
     nodes[n]['mark'] = mark_of.get(n, 'place')
     if n in MD.APPROX: nodes[n]['approx'] = True
+    if n in g.FORMS: nodes[n]['forms'] = g.FORMS[n]
     if n in MD.CLUES: nodes[n]['clue'] = dict(zip(('s', 't', 'v'), MD.CLUES[n]))
+# Every verse listed for a kind of place must refer to that place and use that word.
+FORM_WORD = {'city': r'\bcit(y|ies)\b', 'land': r'\blands?\b'}
+said = {k: {r for r, _ in v} for k, v in AUD['mentions'].items()}
+bad_forms = [(n, k, r) for n, fs in g.FORMS.items() for k, vs in fs for r in vs
+             if n not in nodes or r not in VT or r not in said.get(n, ()) or not re.search(FORM_WORD.get(k, r'\b' + k + r'\b'), VT[r])]
+for fs in g.FORMS.values():
+    for k, vs in fs: ev.update(vs)
 MAP = dict(violations=len(mviol), checked=sum(1 for a, rel, b, *_ in g.RELS if rel in DIR_REL and a in MD.POS and b in MD.POS), coast=MD.COAST, neck_y=MD.NECK_Y, sidon=MD.SIDON, strip=MD.STRIP, lines=MD.LINES, regions=regions_out, eras=eras_out, sides=MD.SIDES, families=MD.FAMILIES)
 TESTS_PATH = 'scripts/geo_tests.py'
 spec2 = importlib.util.spec_from_file_location('t', TESTS_PATH); t = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(t)
@@ -316,7 +324,7 @@ print(stats)
 print("tests:", [(x['id'], x['verdict']) for x in tests])
 # Stop with an error when a check fails, so that a broken build is never published by accident.
 problems = dict(missing_refs=missing, bad_refs=bad, era_refs=[r for r in era_refs if r not in VT], loops=[k for k, v in cyc.items() if v],
-                map_directions=mviol, places_off_land=outside, places_without_position=missing_pos, neighbors_too_alike=same_color, places_without_clue_note=no_clue)
+                map_directions=mviol, places_off_land=outside, places_without_position=missing_pos, neighbors_too_alike=same_color, places_without_clue_note=no_clue, bad_forms=bad_forms)
 problems = {k: v for k, v in problems.items() if v}
 if problems:
     print('BUILD CHECKS FAILED:', problems); sys.exit(1)

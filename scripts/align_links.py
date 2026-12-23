@@ -46,7 +46,7 @@ EXTRA_WORDS = {
 
 def words_for(pid, label):
     w = list(CPL.TOKENS.get(pid, [])) + EXTRA_WORDS.get(pid, [])
-    core = re.sub(r'^(Land / city of |Land of the |Land of |City of |Hill |Valley of |River |Waters of |Plains of |Mount )', '', label)
+    core = re.sub(r'^(Land / City of |Land / Valley of |Land of the |Land of |City of |Hill |Valley of |River |Waters of |Plains of |Mount )', '', label)
     core = re.sub(r'\s*\(.*\)$', '', core)
     if len(core) > 3: w.append(core)
     return sorted(set(w), key=len, reverse=True)
