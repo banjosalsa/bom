@@ -29,6 +29,7 @@ for e in g['edges']: items.append((f"link {e['a']} {e['rel']} {e['b']}", e['note
 for n_ in g['nodes']:
     if n_.get('clue'): items.append(('clue ' + n_['id'], n_['clue']['t'], n_['clue']['v']))
     if n_.get('same'): items.append(('same-name note ' + n_['id'], re.sub(r'\[\w+\|([^\]]+)\]', r'\1', n_['same']['t']), n_['same']['v']))
+for t_ in g['map']['scale']['trips']: items.append(('scale trip ' + t_['t'], t_['d'], t_['v']))
 for e in g['map']['eras']:
     for n in e['notes']: items.append(('map era ' + e['id'], n['t'], None))
 for e in c['timeline']: items += [('event ' + e['label'], e['label'], None), ('event ' + e['label'], e['note'], None)]

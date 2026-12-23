@@ -155,7 +155,7 @@ a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;te
 #svg-map .mk .lbl,#svg-map .lbl.rlbl{pointer-events:auto;cursor:pointer}
 #svg-map .lbl.water{font:italic 500 12.5px var(--font-display);fill:var(--water);stroke:var(--sea);pointer-events:auto}
 #svg-map .lake{fill:color-mix(in srgb,var(--water) 38%,var(--sea));stroke:var(--water);stroke-opacity:.8;stroke-width:1.2}#svg-map .tree{fill:var(--wild);fill-opacity:.85}#svg-map .lbl.wl{stroke:var(--land)}
-#svg-map .lbl.faint{opacity:.6;font-size:11px}
+#svg-map .scale{cursor:pointer}#svg-map .scale .lbl{stroke:var(--sea2);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}#svg-map .lbl.faint{opacity:.6;font-size:11px}
 #svg-map .lbl.rlbl{font:600 10.5px var(--font-body);letter-spacing:.06em;text-transform:uppercase}
 #svg-map .lbl.compassn{font:600 12px var(--font-display);fill:var(--muted);stroke:none}
 #svg-map .lbl.jl{font:600 calc(11px*var(--s,1)) var(--font-body);stroke-width:calc(3px*var(--s,1));fill:var(--journey)}
@@ -838,6 +838,11 @@ function buildMap(){
     var t=gW.append('text').attr('class','lbl water'+(/^sea/.test(s[0])?' faint':'')).attr('text-anchor','middle').attr('transform','translate('+s[1]+','+s[2]+') rotate('+s[3]+')').text(s[0]);
     if(s[4]) t.style('cursor','pointer').on('click',function(ev){ev.stopPropagation(); selectNode(s[4]);});
   });
+  // the very rough scale: 100 miles at the middle estimate, a button that opens the reasoning
+  var sc=gW.append('g').attr('class','scale').attr('role','button').attr('tabindex',0).attr('aria-label','Very rough scale: how the project estimated it').attr('transform','translate(20,1190)').on('click',function(ev){ev.stopPropagation(); scalePanel();}).on('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault(); scalePanel();}}), su=100/MP.scale.per[1];
+  sc.append('rect').attr('x',-14).attr('y',-34).attr('width',su+28).attr('height',50).style('fill','transparent');
+  [0,1].forEach(function(i){sc.append('rect').attr('x',i*su/2).attr('width',su/2).attr('height',7).style('fill',i?'var(--land)':'var(--ink)').style('stroke','var(--ink)').style('stroke-width',1.2);});
+  sc.append('text').attr('class','lbl scl').attr('transform','translate(0,-7)').text('Very roughly 100 miles');
   var cr=root.append('g').attr('class','compass').attr('transform','translate(930,120)').style('pointer-events','none');
   cr.append('circle').attr('r',26).style('fill','none').style('stroke','var(--coast)').style('stroke-width',1);
   cr.append('circle').attr('r',21).style('fill','none').style('stroke','var(--coast)').style('stroke-width',.6).style('stroke-dasharray','1 3');
@@ -895,7 +900,7 @@ function buildMap(){
   // region membership for city coloring
   M.gSel=root.append('g').style('pointer-events','none');
   M.byReg={}; MP.regions.forEach(function(r){M.byReg[r.id]=r;}); M.inReg={}; MP.regions.forEach(function(r){r.ids.forEach(function(i){(M.inReg[i]=M.inReg[i]||[]).push(r.id);}); (M.inReg[r.link]=M.inReg[r.link]||[]).push(r.id);});
-  rail.appendChild(el('h3','','About This Map')); rail.appendChild(el('p','hint','North is up. Not to scale. Places were placed by hand so that all '+MP.checked+' north, south, east, and west links, stated or implied, hold at once. Where people go from one place to another and the text does not suggest a long trip, the map keeps the two places near each other. The text gives no borders, so regions are soft areas around their places. The Old World and Jaredite Origins boxes stand apart from the map, and their position beside it means nothing.'));
+  rail.appendChild(el('h3','','About This Map')); rail.appendChild(el('p','hint','North is up. The spacing is uneven, so the scale bar is only a very rough guide. Places were placed by hand so that all '+MP.checked+' north, south, east, and west links, stated or implied, hold at once. Where people go from one place to another and the text does not suggest a long trip, the map keeps the two places near each other. The text gives no borders, so regions are soft areas around their places. The Old World and Jaredite Origins boxes stand apart from the map, and their position beside it means nothing.'));
   rail.appendChild(el('p','hint','In most instances, a city, landmark, or region could be placed in more than one location on the map while still remaining consistent with the Book of Mormon’s text. Accordingly, this map does not imply factual accuracy or certainty, but rather places each named location exactly once so as to present a plausible representation of the various locations. For places that are named in the Book of Mormon without any relational clues whatsoever, the map does not show any placement.'));
   var unp=D.nodes.filter(function(n){return n.px==null;}).sort(function(a,b){return plKey(a.label)<plKey(b.label)?-1:1;});
   if(unp.length){
@@ -1014,6 +1019,35 @@ function selectNode(id){
   var back=el('button','chip back','← Back to '+(M.era>0?D.map.eras[M.era-1].label:'All Eras')); back.type='button';
   back.addEventListener('click',function(){M.sel=null; paintMap(false); eraPanel();});
   host.insertBefore(back,host.firstChild);
+}
+// How the project estimated the scale, how big the map might be, and why not to lean on it.
+function scalePanel(){
+  var S=D.map.scale, W=S.pace, host=document.getElementById('evid-map'), r=function(x){return Math.round(x/10)*10;}, r5=function(x){return Math.round(x/5)*5;}, span=function(a){return r(a[1])+' miles ('+r(a[0])+' to '+r(a[2])+')';};
+  var by=function(u){return S.per.map(function(p){return u*p;});}, ratio=S.per.map(function(p){return 100*p/S.per[1];});
+  M.sel=null; paintMap(false); host.innerHTML='';
+  host.appendChild(el('h2','','A Very Rough Scale'));
+  host.appendChild(el('div','sub','The bar stands for about 100 miles. The true figure could be anywhere from '+r(ratio[0])+' to '+r(ratio[2])+'.'));
+  host.appendChild(el('p','','The text never gives a distance in miles. It does give a few travel times, and this scale turns those days into miles. It can tell a three-day walk from a three-week one, and not much more.'));
+  host.appendChild(el('h3','panh','<span>The Trips Behind It</span>'));
+  host.appendChild(el('p','cluet','Only three trips give a day count and have both ends on the map.'));
+  var ul=el('ul','clues'); host.appendChild(ul);
+  S.trips.forEach(function(t){
+    var li=el('li'); li.innerHTML='<div class="ct">'+esc(t.t)+'</div><p class="cluet">'+esc(t.d)+' That comes to about '+r5(t.miles[1])+' miles ('+r5(t.miles[0])+' to '+r5(t.miles[2])+'), after allowing for winding trails.</p><div class="refs">'+t.v.map(function(v){return '<button type="button" class="cr" aria-expanded="false" data-r="'+v+'">'+esc(refCase(v))+'</button>';}).join('')+'</div><div class="open"></div>';
+    li.addEventListener('click',function(ev){var b=ev.target.closest('.cr'); if(!b) return; var on=!b.classList.contains('on'); b.classList.toggle('on',on); b.setAttribute('aria-expanded',String(on));
+      li.querySelector('.open').innerHTML=[].map.call(li.querySelectorAll('.cr.on'),function(x){return vhtml(x.dataset.r);}).join('');});
+    ul.appendChild(li);});
+  host.appendChild(el('h3','panh','<span>From Days to Miles</span>'));
+  host.appendChild(el('p','cluet','The walking speeds come from outside the text. The project assumes that families with flocks cover '+W.family[0]+' to '+W.family[2]+' miles a day, close to the pace of pioneer wagon and handcart companies, and that one person on foot covers '+W.one[0]+' to '+W.one[2]+'. Trails wind, so it counts '+S.wind+' miles walked for each mile in a straight line. It then adds up the miles for all three trips and compares them with the spacing on the map.'));
+  host.appendChild(el('h3','panh','<span>How Big the Map Might Be</span>'));
+  host.appendChild(el('p','cluet','At this scale, the whole map runs about '+span(by(S.size[1]))+' from north to south and about '+span(by(S.size[0]))+' from east to west at its widest. The city of Nephi lies about '+span(by(S.nephi_neck))+' south of the narrow neck.'));
+  host.appendChild(el('h3','panh','<span>Why It Is So Rough</span>'));
+  var why=el('ul','rlist'); ['The map places each spot by hand to fit the directions in the text, so its spacing is uneven. One bar cannot be right everywhere.',
+    'One journey, by Alma’s people, supplies most of the miles.',
+    'No verse times a trip from Zarahemla to the narrow neck, or across the land southward from sea to sea. The width is the weaker of the two numbers.',
+    'The text gives no travel time inside the land northward. Its size here is mostly a drawing choice.',
+    'The scale does not apply to the Old World and Jaredite Origins boxes.'].forEach(function(t){why.appendChild(el('li','',esc(t)));}); host.appendChild(why);
+  var back=el('button','chip back','← Back to '+(M.era>0?D.map.eras[M.era-1].label:'All Eras')); back.type='button'; back.addEventListener('click',eraPanel); host.insertBefore(back,host.firstChild);
+  document.getElementById('side-map').scrollTop=0; sheet('side-map',true);
 }
 function paintMap(anim){
   var E=M.era>0?D.map.eras[M.era-1]:null, show=E?new Set(E.show):null, lost=new Set(E?E.lost:[]), q=M.q, L=M.layers;

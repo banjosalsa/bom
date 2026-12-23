@@ -305,7 +305,21 @@ bad_same = [n for n, to in same_to.items() if n not in nodes or not to or any(n 
 for _, vs in g.SAME_NAME.values(): ev.update(vs)
 for fs in g.FORMS.values():
     for k, vs in fs: ev.update(vs)
-MAP = dict(violations=len(mviol), checked=sum(1 for a, rel, b, *_ in g.RELS if rel in DIR_REL and a in MD.POS and b in MD.POS), coast=MD.COAST, neck_y=MD.NECK_Y, sidon=MD.SIDON, strip=MD.STRIP, lines=MD.LINES, regions=regions_out, eras=eras_out, sides=MD.SIDES, families=MD.FAMILIES)
+# ---------- very rough scale ----------
+def trip_units(path):
+    p = [MD.POS[i] if isinstance(i, str) else i for i in path]
+    return sum(math.dist(a, b) for a, b in zip(p, p[1:]))
+trips = []
+for q in MD.TRIPS:
+    trips.append(dict(t=q['t'], d=q['d'], v=q['v'], units=round(trip_units(q['path'])), miles=[round(q['days'] * m / MD.WIND) for m in MD.PACE[q['who']]]))
+    ev.update(q['v'])
+per = [sum(x['miles'][k] for x in trips) / sum(x['units'] for x in trips) for k in range(3)]  # miles for each map unit: low, middle, high
+xs_, ys_ = [p[0] for p in MD.COAST], [p[1] for p in MD.COAST]
+SCALE = dict(per=[round(x, 4) for x in per], trips=trips, pace=MD.PACE, wind=MD.WIND, size=[max(xs_) - min(xs_), max(ys_) - min(ys_)],
+             nephi_neck=round(MD.POS['nephi'][1] - MD.NECK_Y))
+print("map: rough scale, miles for each 100 units", [round(100 * x) for x in per], [(x['t'], x['miles'], x['units']) for x in trips])
+bad_scale = [r for q in MD.TRIPS for r in q['v'] if r not in VT]
+MAP = dict(scale=SCALE, violations=len(mviol), checked=sum(1 for a, rel, b, *_ in g.RELS if rel in DIR_REL and a in MD.POS and b in MD.POS), coast=MD.COAST, neck_y=MD.NECK_Y, sidon=MD.SIDON, strip=MD.STRIP, lines=MD.LINES, regions=regions_out, eras=eras_out, sides=MD.SIDES, families=MD.FAMILIES)
 TESTS_PATH = 'scripts/geo_tests.py'
 spec2 = importlib.util.spec_from_file_location('t', TESTS_PATH); t = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(t)
 tests = t.build_tests(dict(ns_chain=ns_chain, ew_chain=ew_chain, cyc=cyc, nns=len(ns_all), new=len(ew_all), viol=(len(viol_ns), len(viol_ew)), n_ns_c=len(NSc), n_ew_c=len(EWc),
@@ -329,7 +343,7 @@ print(stats)
 print("tests:", [(x['id'], x['verdict']) for x in tests])
 # Stop with an error when a check fails, so that a broken build is never published by accident.
 problems = dict(missing_refs=missing, bad_refs=bad, era_refs=[r for r in era_refs if r not in VT], loops=[k for k, v in cyc.items() if v],
-                map_directions=mviol, places_off_land=outside, places_without_position=missing_pos, neighbors_too_alike=same_color, places_without_clue_note=no_clue, bad_forms=bad_forms, bad_same=bad_same)
+                map_directions=mviol, places_off_land=outside, places_without_position=missing_pos, neighbors_too_alike=same_color, places_without_clue_note=no_clue, bad_forms=bad_forms, bad_same=bad_same, bad_scale=bad_scale)
 problems = {k: v for k, v in problems.items() if v}
 if problems:
     print('BUILD CHECKS FAILED:', problems); sys.exit(1)

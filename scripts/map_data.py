@@ -118,6 +118,18 @@ LINES = [
  dict(id='line_hel4', label='Fortified line (1 day, Helaman 4:7)', pts=[(454,511),(546,511)], refs=['HELAMAN 4:7']),
 ]
 
+# The very rough scale. The text never gives a distance, only a few travel times. TRIPS lists every trip with a day count
+# and both ends on the map (the lost party's forty days in Mosiah 7:4 do not count). PACE is the one outside number on
+# the site: miles walked in a day, as (low, middle, high). Trails wind, so WIND divides them into straight-line miles.
+# analyze.py compares the miles with the spacing on the map.
+TRIPS = [
+ dict(who='family', days=21, path=['mormon', 'helam', 'valley_alma', 'zarahemla'], t='Alma’s People, Mormon to Zarahemla', d='21 days: eight to Helam, one to the valley of Alma, and twelve more to Zarahemla, with women, children, and flocks.', v=['MOSIAH 23:1', 'MOSIAH 23:3', 'MOSIAH 24:20', 'MOSIAH 24:22', 'MOSIAH 24:25']),
+ dict(who='one', days=3, path=['melek', 'ammonihah'], t='Alma, Melek to Ammonihah', d='Three days for one man on foot.', v=['ALMA 8:6']),
+ dict(who='one', days=1.5, path=[(446, 484), (562, 484)], t='Across the Narrow Neck', d='A day and a half “for a Nephite.” Helaman 4:7 gives one day for what may be a different line nearby.', v=['ALMA 22:32', 'HELAMAN 4:7']),
+]
+PACE = {'family': (8, 11, 15), 'one': (18, 24, 30)}
+WIND = 1.25
+
 # Regions drawn as soft blobs. members = node ids or explicit points. link = node whose verses the region opens.
 REGIONS = [
  dict(id='r_zar', label='Land of Zarahemla', link='zarahemla', members=['zarahemla','sidom','minon',(440,660),(520,780)], pad=34, lxy=(400,845)),
