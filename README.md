@@ -2,7 +2,7 @@
 
 People, places, and timelines of the Book of Mormon
 
-The site at `winterton.fyi/bom/` (`docs/index.html`) has six tabs: Overview, Map, Timeline, People, Tests, and About. The Map tab embeds `docs/map/` (the approximate map, connections diagram, and a list of all locations, by name or by region, with every verse that names each one). Data lives in `docs/data/`: `geo_out.json` (built by `scripts/analyze.py`) and `consistency.json` (built by `scripts/build_consistency.py`). The old `/bom/geography/` and `/bom/consistency/` addresses redirect to the matching tab.
+The site at `goldenplatesatlas.com` (`docs/index.html`) has six tabs: Overview, Map, Timeline, People, Tests, and About. The Map tab embeds `docs/map/` (the approximate map, connections diagram, and a list of all locations, by name or by region, with every verse that names each one). Data lives in `docs/data/`: `geo_out.json` (built by `scripts/analyze.py`) and `consistency.json` (built by `scripts/build_consistency.py`). The old `/bom/geography/` and `/bom/consistency/` addresses redirect to the matching tab.
 
 A study of every direction, distance, and place reference in the Book of Mormon, linked into one graph and tested for internal contradictions. Built only from the text in `data/bom.txt`, with no outside maps or commentary, and no mapping onto real-world places. The one outside assumption is walking speed, used only for the map’s very rough scale bar.
 

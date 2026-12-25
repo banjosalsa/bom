@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Map · Golden Plates Atlas</title>
-<script>/* This page lives inside the Map tab of /bom/. Opened on its own, send the reader there. */if(window.top===window)location.replace('/bom/#map');</script>
+<script>/* This page lives inside the Map tab of /. Opened on its own, send the reader there. */if(window.top===window)location.replace('/#map');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -1232,7 +1232,7 @@ function placeText(r,self){
   var txt=(AL.TXT&&AL.TXT[r])||D.verses[r]||'', S=(AL.VL&&AL.VL[r])||[], h='', i=0;
   S.forEach(function(x){if(x[0]<i) return; var w=esc(txt.slice(x[0],x[1])); h+=esc(txt.slice(i,x[0]));
     if(x[2]==='l') h+=x[3]===self?'<span class="selfp">'+w+'</span>':(NODE[x[3]]?'<a href="#" class="plk" data-id="'+x[3]+'" title="See this place">'+w+'</a>':w);
-    else h+='<a class="plk" href="/bom/#person='+encodeURIComponent(x[3])+'" target="_top" title="See '+esc(x[3])+' on the People tab">'+w+'</a>';
+    else h+='<a class="plk" href="/#person='+encodeURIComponent(x[3])+'" target="_top" title="See '+esc(x[3])+' on the People tab">'+w+'</a>';
     i=x[1];});
   return h+esc(txt.slice(i));
 }
