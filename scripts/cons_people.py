@@ -200,7 +200,7 @@ add('Jesus Christ', 'The Son of God, who appears to the Nephites after his resur
     implied=[('3 NEPHI 9:2', '3 NEPHI 10:7', 'Speaks from heaven in the darkness', FIRST),
              ('3 NEPHI 11:10', '3 NEPHI 28:12', 'Teaches the Nephites in the first person', FIRST)])
 add('Timothy', 'Nephi the disciple\'s brother, raised from the dead; one of the twelve.')
-add('Jonas', 'Nephi the disciple\'s son; one of the twelve.', match=['Jonas'], scope=[('3 NEPHI 19:4', '3 NEPHI 19:4')])
+add('Jonas', 'One of the twelve; son of either Timothy or Nephi the disciple.', match=['Jonas'], scope=[('3 NEPHI 19:4', '3 NEPHI 19:4')])
 add('Jonas (disciple)', 'A second disciple named Jonas among the twelve.', match=['Jonas'], scope=[('3 NEPHI 19:4', '3 NEPHI 19:4')])
 add('Mathoni', 'One of the twelve disciples.')
 add('Mathonihah', 'One of the twelve disciples, Mathoni\'s brother.')

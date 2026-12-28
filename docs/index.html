@@ -824,7 +824,7 @@ function drawTree(i){
     const real=t.kids.filter(k=>k.rel!=='bro');
     if(real.length){const yb=n.spouse?t.y+H/2:t.y+H,ym=t.y+H+(LV-H)/2;edges.push(`<path d="M${cx},${yb} V${ym}" stroke="var(--muted)" fill="none"/>`);
       const ax=k=>k.x+anc(k),xs=real.map(ax);edges.push(`<path d="M${Math.min(cx,...xs)},${ym} H${Math.max(cx,...xs)}" stroke="var(--muted)" fill="none"/>`);
-      real.forEach(k=>edges.push(k.rel==='son-inferred'?`<path d="M${ax(k)},${ym} V${k.y}" stroke="var(--muted)" stroke-dasharray="6 3 1.5 3" fill="none"/><text x="${ax(k)+4}" y="${k.y-6}" font-size="10" font-style="italic" fill="var(--muted)">inferred</text>`:k.gap?`<path d="M${ax(k)},${ym} V${k.y+H/2-8}" stroke="var(--muted)" stroke-dasharray="2 3" fill="none"/>`:`<path d="M${ax(k)},${ym} V${k.y}" stroke="var(--muted)" fill="none"/>`))}
+      real.forEach(k=>edges.push(k.rel==='son-inferred'||k.rel==='son-uncertain'?`<path d="M${ax(k)},${ym} V${k.y}" stroke="var(--muted)" stroke-dasharray="6 3 1.5 3" fill="none"/><text x="${ax(k)+4}" y="${k.y-6}" font-size="10" font-style="italic" fill="var(--muted)">${k.rel==='son-inferred'?'inferred':'uncertain'}</text>`:k.gap?`<path d="M${ax(k)},${ym} V${k.y+H/2-8}" stroke="var(--muted)" stroke-dasharray="2 3" fill="none"/>`:`<path d="M${ax(k)},${ym} V${k.y}" stroke="var(--muted)" fill="none"/>`))}
     t.kids.forEach(draw)};
   forest.forEach(draw);
   // brother ties: dashed line between the two boxes
@@ -836,13 +836,14 @@ function drawTree(i){
 }
 function nodeInfo(i,name){const T=TREE[i],n=T.N[name],out=[];
   n.notes.forEach(x=>out.push(`<div class="row"><div class="lab"><i class="nd"></i> Note: ${esc(capFirst(x.note)+(/[.”)]$/.test(x.note)?'':'.'))}</div>${verseHTML(x.v)}</div>`));
-  const rl=l=>l.rel==='son-inferred'?'Son (inferred) of ':l.rel==='descendant'?'Descendant of ':l.rel==='daughter'||l.rel==='daughters'?'Daughter of ':/s$|children/.test(l.rel)?'Children of ':'Son of ';
+  const rl=l=>l.rel==='son-inferred'?'Son (inferred) of ':l.rel==='son-uncertain'?'Son (uncertain) of ':l.rel==='descendant'?'Descendant of ':l.rel==='daughter'||l.rel==='daughters'?'Daughter of ':/s$|children/.test(l.rel)?'Children of ':'Son of ';
   if(n.up){const l=n.up.l;out.push(`<div class="row"><div class="lab">${esc(rl(l)+n.up.p.name)}</div>${l.rel==='son-inferred'?'':verseHTML(l.v)}</div>`)}
   if(n.isSpouse)out.push(`<div class="row"><div class="lab">Wife of ${esc(n.isSpouse.name)}</div>${verseHTML(n.spouseNote.v)}</div>`);
   if(n.spouse)out.push(`<p class="sum"><b>Wife:</b> ${esc(n.spouse.name)}.</p>`);
   if(n.bro)out.push(`<div class="row"><div class="lab">Brother of ${esc(n.bro.b.name)}; the text does not name their father</div>${verseHTML(n.bro.v)}</div>`);
-  const ch=n.kids.filter(k=>k.up&&k.up.l.rel!=='descendant'&&k.up.l.rel!=='son-inferred'),inf=n.kids.filter(k=>k.up&&k.up.l.rel==='son-inferred'),ds=n.kids.filter(k=>k.up&&k.up.l.rel==='descendant');
+  const ch=n.kids.filter(k=>k.up&&k.up.l.rel!=='descendant'&&k.up.l.rel!=='son-inferred'&&k.up.l.rel!=='son-uncertain'),un=n.kids.filter(k=>k.up&&k.up.l.rel==='son-uncertain'),inf=n.kids.filter(k=>k.up&&k.up.l.rel==='son-inferred'),ds=n.kids.filter(k=>k.up&&k.up.l.rel==='descendant');
   if(ch.length)out.push(`<p class="sum"><b>Children named:</b> ${esc(ch.map(k=>k.name).join(', '))}. Tap a child for the verses.</p>`);
+  if(un.length)out.push(`<p class="sum"><b>Uncertain son:</b> ${esc(un.map(k=>k.name).join(', '))}. Tap the name for why.</p>`);
   if(inf.length)out.push(`<p class="sum"><b>Inferred son:</b> ${esc(inf.map(k=>k.name).join(', '))}. Tap him for the reasoning.</p>`);
   if(ds.length)out.push(`<p class="sum"><b>Descendants named:</b> ${esc(ds.map(k=>k.name).join(', '))}.</p>`);
   document.getElementById('ti'+i).innerHTML=`<div class="tinfo-in"><h3>${esc(name)}${KEEP.has(name)?' <span class="tag v-resolved">Record Keeper</span>':''}</h3>${out.join('')||'<p class="sum">No verses beyond the links shown.</p>'}</div>`;
@@ -858,7 +859,7 @@ function buildLineages(){
   <p class="lede">Every family link the Book of Mormon states, however short: ${L.length} families, ${L.reduce((a,f)=>a+f.links.length,0)} links, and about ${people.size} people or groups. Pick a family or find a name. Tap a name in a tree for its verses.</p>
   <div class="card lpick"><div class="lrow"><label class="count" for="lsel">Family</label><select id="lsel">${opt}</select><button id="lprev" aria-label="Previous family">‹</button><button id="lnext" aria-label="Next family">›</button></div>
   <div class="lrow"><input type="search" id="lq" placeholder="Find a name, such as Amulek" aria-label="Find a name"></div><div class="seg" id="lhits"></div>
-  <p class="lkey"><span><i class="kb keep"></i>Record keeper</span><span><i class="kb"></i>Person</span><span><i class="kb grp"></i>Unnamed group</span><span><i class="kl"></i>Parent and child</span><span><i class="kl dot"></i>Generations not named</span><span><i class="kl dashdot"></i>Inferred son: brother of a named son</span><span><i class="kl dash"></i>Brothers, father not named</span><span><i class="nd"></i>Has a Note (Tap the Name)</span></p></div>
+  <p class="lkey"><span><i class="kb keep"></i>Record keeper</span><span><i class="kb"></i>Person</span><span><i class="kb grp"></i>Unnamed group</span><span><i class="kl"></i>Parent and child</span><span><i class="kl dot"></i>Generations not named</span><span><i class="kl dashdot"></i>Inferred or Uncertain Link (Tap the Name)</span><span><i class="kl dash"></i>Brothers, father not named</span><span><i class="nd"></i>Has a Note (Tap the Name)</span></p></div>
   <div id="lfam">${L.map((f,i)=>`<section class="card fam" data-i="${i}" hidden><div class="top"><h3>${esc(f.name)}</h3><span class="tag v-resolved">${f.links.length} ${f.links.length===1?'link':'links'}</span></div><p class="sum">${esc(f.note)}</p><div class="treewrap" id="tw${i}"></div><div class="tinfo" id="ti${i}"></div></section>`).join('')}
   <section class="card fam" data-i="t1" hidden><h3>The Jaredite King List Against the Story</h3>
   <p class="sum">Each link in Ether 1 (left) beside the verse in Ether 6-11 that tells the same link as story (right). The test “<a href="#test-N1">The Jaredite King List Matches the Jaredite Story</a>” walks through it.</p>

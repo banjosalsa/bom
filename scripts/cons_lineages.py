@@ -87,17 +87,18 @@ fam('Alma\'s Line', 'Nine generations, from Alma the Elder to the last record ke
     ('Helaman', 'Helaman (son of Helaman)', 'son', ['ALMA 63:11', 'HELAMAN 2:2'], ['son of Helaman']),
     ('Helaman (son of Helaman)', 'Nephi (son of Helaman)', 'son', ['HELAMAN 3:21', 'HELAMAN 3:37'], ['Nephi']),
     ('Helaman (son of Helaman)', 'Lehi (son of Helaman)', 'son', ['HELAMAN 3:21', 'HELAMAN 4:14'], ['Lehi']),
-    ('Nephi (son of Helaman)', 'Nephi (the disciple)', 'son', ['3 NEPHI 1:2', '3 NEPHI 1:10'], ['eldest son', 'son of Nephi']),
-    ('Nephi (the disciple)', 'Jonas', 'son', ['3 NEPHI 19:4'], ['his son, whose name was Jonas']),
-    ('Nephi (the disciple)', 'Nephi (writer of 4 Nephi)', 'son', ['4 NEPHI 1:19'], ['Nephi']),
+    ('Nephi (son of Helaman)', 'Nephi (the disciple)', 'son-uncertain', ['3 NEPHI 1:2', '3 NEPHI 1:10'], ['eldest son', 'son of Nephi']),
+    ('Timothy', 'Jonas', 'son-uncertain', ['3 NEPHI 19:4'], ['his son, whose name was Jonas']),
+    ('Nephi (the disciple)', 'Nephi (writer of 4 Nephi)', 'son-uncertain', ['4 NEPHI 1:19'], ['Nephi']),
     ('Nephi (writer of 4 Nephi)', 'Amos', 'son', ['4 NEPHI 1:19'], ['his son Amos']),
     ('Amos', 'Amos (son of Amos)', 'son', ['4 NEPHI 1:21'], ['his son Amos']),
     ('Amos', 'Ammaron', 'son-inferred', ['4 NEPHI 1:47'], ['his brother, Ammaron']),
     ('Nephi (son of Helaman)', 'Timothy', 'son-inferred', ['3 NEPHI 19:4'], ['whose name was Timothy']),
 ], side=[('Timothy', "The tree shows Timothy as a son of Nephi (son of Helaman), but the text does not say so. It only calls him the brother of Nephi the disciple, who raised him from the dead, and never names their father.", ['3 NEPHI 19:4'], ['whose name was Timothy']),
          ('Alma the Elder', "The text calls Alma a descendant of Nephi but does not name the generations between them. The Lehi’s Later Descendants tree shows that link.", ['MOSIAH 17:2'], ['descendant of Nephi']),
-         ('Jonas', "The list of the twelve disciples names Jonas as “his son” right after Nephi and Timothy. The most natural reading is that he is Nephi’s son.", ['3 NEPHI 19:4'], ['his son']),
-         ('Nephi (writer of 4 Nephi)', "The heading of 4 Nephi, part of the original 1830 text, names this Nephi’s father: Nephi the disciple. The verses alone do not.", ['4 NEPHI 1:19'], ['Nephi']),
+         ('Jonas', "This link is ambiguous. The list of the twelve disciples names “Nephi and his brother” Timothy, “and also his son,” Jonas. “His” can mean Timothy, the man named just before, as the tree shows. It can also mean Nephi, the same man as in “his brother.”", ['3 NEPHI 19:4'], ['his son']),
+         ('Nephi (writer of 4 Nephi)', "This link is ambiguous. The heading of 4 Nephi calls the writer the son of Nephi, “one of the Disciples,” which can describe either the writer or his father. The dates favor reading him as the disciple’s son. The test on who wrote 4 Nephi walks through it.", ['4 NEPHI 1:19'], ['Nephi']),
+         ('Nephi (the disciple)', "This link is likely but not stated. 3 Nephi 1:2 gives Nephi (son of Helaman) a son named Nephi, who receives the records. The text never says outright that this son is the disciple Nephi.", ['3 NEPHI 1:2'], ['his son Nephi']),
          ('Ammaron', "The tree shows Ammaron as a son of the first Amos, but the text does not say so. It calls him the brother of the second Amos and never names Ammaron’s father.", ['4 NEPHI 1:47'], ['his brother, Ammaron'])])
 
 fam('Mormon and Moroni', 'The last Nephite record keepers.', [
