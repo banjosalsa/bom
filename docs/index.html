@@ -93,6 +93,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 20px 60px}
 a.nlink{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent)}a.nlink:hover{text-decoration-color:var(--accent)}
 a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}a.vlink:hover{text-decoration-thickness:2px}
 .copy{float:right;background:none;border:1px solid var(--line);border-radius:5px;color:var(--muted);font:12px var(--font-body);padding:2px 8px;cursor:pointer;margin:8px 0 0 8px}
+.trylife{background:var(--accent);border:0;border-radius:16px;color:var(--panel);font:500 13px var(--font-body);padding:6px 12px;cursor:pointer;margin:8px 0 0}
 .tlctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
 .seg{display:flex;flex-wrap:wrap;gap:4px}
 .seg button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:5px 11px;font:500 13px var(--font-body);cursor:pointer}
@@ -504,8 +505,9 @@ function testHTML(t){
   const rows=t.rows.map(r=>`<div class="row"><div class="lab">${esc(r.label)}</div>${verseHTML(r.v)}</div>`).join('');
   const h=t.heading_text?`<div class="head1830"><b>Original Heading${t.heading_text.chapter?' before '+esc(fmtRef(t.heading_text.book+' '+t.heading_text.chapter+':1').replace(/:1$/,'')):' of '+esc(t.heading_text.title||fmtRef(t.heading_text.book+' 1:1').replace(/ 1:1$/,''))}</b>${t.heading_text.subtitle?esc(t.heading_text.subtitle)+'. ':''}${esc(t.heading_text.text)}</div>`:'';
   return `<details class="card" id="t-${t.id}"><summary><div class="top"><span class="id">${t.id}</span><h3>${esc(t.title)}</h3>${t.sub?`<span class="sub">${esc(t.sub)}</span> `:''}${vtag(t.verdict)}</div><p class="sum">${esc(t.summary)}</p><div class="more">Show the Reasoning and Verses</div></summary>
-  <div class="body"><button class="copy" data-link="${t.id}">Copy Link</button>${t.detail.map(p=>`<p>${esc(p)}</p>`).join('')}${t.calc.length?`<div class="calc">${t.calc.map(c=>`<div>${esc(c)}</div>`).join('')}</div>`:''}${h}${rows}</div></details>`;
+  <div class="body"><button class="copy" data-link="${t.id}">Copy Link</button>${LIFE_TESTS[t.id]?`<button class="trylife" data-life="${LIFE_TESTS[t.id]}">Try the Dates Yourself</button>`:''}${t.detail.map(p=>`<p>${esc(p)}</p>`).join('')}${t.calc.length?`<div class="calc">${t.calc.map(c=>`<div>${esc(c)}</div>`).join('')}</div>`:''}${h}${rows}</div></details>`;
 }
+const LIFE_TESTS={D12:'alma',D13:'keepers',H8:'keepers',D8:'mormon'};
 function renderTests(){
   const q=document.getElementById('q').value.trim().toLowerCase(),c=document.getElementById('fcat').value,v=document.getElementById('fver').value;
   const grp={};
@@ -516,6 +518,7 @@ function renderTests(){
     +(CATS.map(cat=>{const G=L.filter(t=>t.cat===cat&&!look.includes(t));if(!G.length)return'';const n={};G.forEach(t=>n[t.verdict]=(n[t.verdict]||0)+1);
       return all?`<details class="tcat"><summary><h3>${cat}</h3><span>${Object.keys(n).map(k=>`<span class="tag v-${k}">${n[k]} ${VERD[k][0]}${k==='observation'&&n[k]>1?'s':''}</span>`).join(' ')}</span></summary><div>${G.map(testHTML).join('')}</div></details>`:`<h2 class="grp">${cat}</h2>`+G.map(testHTML).join('')}).join('')||'<p>No tests match.</p>');
   document.querySelectorAll('#tlist .sum, #tlist .body > p, #tlist .row .lab').forEach(linkifyEl);
+  document.querySelectorAll('.trylife').forEach(b=>b.addEventListener('click',()=>openLife(b.dataset.life)));
   document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const u=location.href.split('#')[0]+'#test-'+b.dataset.link;navigator.clipboard?.writeText(u).then(()=>{b.textContent='Copied'})}));
 }
 
@@ -751,63 +754,94 @@ function drawJudgeScan(){
 // ---------------- lifetimes: move the years the text leaves open and watch the ages change
 // lx from IRS Table 2010CM (26 CFR 20.2031-7): of 100,000 newborns, how many are alive at each age, 0 to 110
 const LX=[100000,99382.28,99341.16,99313.8,99292.72,99276.45,99261.55,99248.33,99236.5,99226.09,99217.03,99208.8,99199.98,99188.21,99170.64,99145.34,99111.91,99070.69,99021.5,98964.16,98898.61,98824.2,98741.32,98652.16,98559.87,98466.8,98373.71,98280.09,98185.51,98089.05,97989.9,97887.47,97781.58,97672.13,97559.2,97442.53,97321.14,97193.66,97058.84,96915.25,96761.2,96595.51,96416.3,96220.61,96005.41,95768.6,95509.98,95229.06,94923.45,94589.88,94225.5,93828.33,93398.01,92934.52,92438.08,91907.95,91342.02,90737.24,90090.97,89401.06,88665.95,87883.66,87051.88,86167.86,85226.77,84221.59,83142.34,81978.28,80728.83,79387.95,77957.53,76429.84,74797.63,73049.33,71177.55,69174.83,67044.59,64773.93,62366.05,59795.5,57080.84,54213.71,51205.27,48059.88,44808.51,41399.79,37895.25,34313.98,30700.82,27106.68,23586.75,20198.02,16996.17,14032.08,11348.23,8975.661,6931.559,5218.261,3823.642,2722.994,1882.108,1261.083,818.2641,513.7236,311.8784,183.02,103.8046,56.91106,30.17214,15.47804,0];
-const LIFE_START={jB:5,eB:60,jH:100,jrB:120,eH:180,oB:185,jrH:240};
-const LIFE_RANGE={jB:[0,8],eB:[14,179],jH:[55,179],jrB:[28,238],eH:[179,238],oB:[42,282],jrH:[238,282]};
-// [earlier, later, fewest years between them]
-const LIFE_ORDER=[['jB','eB',14],['eB','jH',10],['eB','jrB',14],['jrB','eH',10],['jrB','oB',14],['oB','jrH',10]];
-let LV={...LIFE_START};
-const LIFE_END=282;
-const MEN=[
- {n:'Jacob',b:'jB',h:'jH',birth:'Born in the Wilderness',birthWhy:'Lehi’s family spends eight years in the wilderness.',birthV:['1 NEPHI 17:4','1 NEPHI 18:7'],hand:'Gives the Plates to Enos',handWhy:'Jacob receives them in year 55 and passes them on when he expects to die soon.',handV:['JACOB 1:1','JACOB 7:27'],son:'eB',sonName:'Enos'},
- {n:'Enos',b:'eB',h:'eH',got:'jH',birth:'Born to Jacob',birthWhy:'The text gives no year.',birthV:['ENOS 1:1'],hand:'Leaves the Plates to Jarom',handWhy:'Enos is old but still writing in year 179, and Jarom has the plates by year 238.',handV:['ENOS 1:25','JAROM 1:1','JAROM 1:13'],son:'jrB',sonName:'Jarom'},
- {n:'Jarom',b:'jrB',h:'jrH',got:'eH',birth:'Born to Enos',birthWhy:'The text gives no year.',birthV:['JAROM 1:1'],hand:'Gives the Plates to Omni',handWhy:'Jarom writes about year 238, and Omni passes the plates on in year 282.',handV:['JAROM 1:13','JAROM 1:15','OMNI 1:3'],son:'oB',sonName:'Omni'},
- {n:'Omni',b:'oB',got:'jrH',birth:'Born to Jarom',birthWhy:'The text gives no year.',birthV:['OMNI 1:1'],hand:'Gives the Plates to Amaron',handWhy:'The text states the year: 282.',handV:['OMNI 1:3']}];
-function lifeSet(k,val){const R=LIFE_RANGE,clamp=(x,v)=>Math.max(R[x][0],Math.min(R[x][1],v));LV[k]=clamp(k,val);
+// Each case: the dates that can move (vars: earliest, latest, opening value), the order they must keep
+// ([earlier, later, fewest years between]), and the people. A number instead of a name is a date the text fixes.
+// Opening values keep the longest lives as close to typical as the order allows, then keep fathers near 30.
+const LIFE_CASES=[
+{id:'plates',tab:'Jacob to Omni',title:'Four Men and the Small Plates',start:0,end:282,ticks:[0,55,100,179,238,282],era:'Years count from the time Lehi left Jerusalem.',
+ lede:'Jacob, Enos, Jarom, and Omni carry the small plates from year 55 to year 282. All four cannot fit a typical lifespan: Jacob is born in the wilderness and Enos is still writing in year 179, so one or both must live to at least 91. The opening dates keep those two as young as possible and Jarom and Omni within a typical span.',
+ vars:{jB:[0,8,8],eB:[14,169,88],jH:[55,179,98],jrB:[28,228,156],eH:[179,238,179],oB:[42,272,200],jrH:[238,282,238]},
+ order:[['jB','eB',14],['eB','jH',10],['eB','jrB',14],['jrB','eH',10],['jrB','oB',14],['oB','jrH',10]],
+ presets:[['Fathers 60 or Younger',{jB:8,eB:68,jH:78,jrB:128,eH:179,oB:188,jrH:238}],['Every Son Born at 30',{jB:5,eB:35,jH:100,jrB:65,eH:179,oB:95,jrH:238}]],
+ people:[
+  {n:'Jacob',b:'jB',d:'jH',verb:'Lives at least',son:['Enos','eB'],got:55,dates:[['jB','Born in the Wilderness','Lehi’s family spends eight years in the wilderness.',['1 NEPHI 17:4','1 NEPHI 18:7']],['jH','Gives the Plates to Enos','Jacob receives them in year 55 and passes them on when he expects to die soon.',['JACOB 1:1','JACOB 7:27']]]},
+  {n:'Enos',b:'eB',d:'eH',verb:'Lives at least',son:['Jarom','jrB'],got:'jH',dates:[['eB','Born to Jacob','The text gives no year.',['ENOS 1:1']],['eH','Leaves the Plates to Jarom','Enos is old but still writing in year 179, and Jarom has the plates by year 238.',['ENOS 1:25','JAROM 1:1','JAROM 1:13']]]},
+  {n:'Jarom',b:'jrB',d:'jrH',verb:'Lives at least',son:['Omni','oB'],got:'eH',dates:[['jrB','Born to Enos','The text gives no year.',['JAROM 1:1']],['jrH','Gives the Plates to Omni','Jarom writes about year 238, and Omni passes the plates on in year 282.',['JAROM 1:13','JAROM 1:15','OMNI 1:3']]]},
+  {n:'Omni',b:'oB',d:282,verb:'Is at least',got:'jrH',dates:[['oB','Born to Jarom','The text gives no year.',['OMNI 1:1']],[282,'Gives the Plates to Amaron','The text states the year.',['OMNI 1:3']]]}]},
+{id:'alma',tab:'Alma’s Family',title:'Alma the “Young Man,” His Son, and His Grandson',start:420,end:550,ticks:[427,455,479,509,528,544],era:'Years count from the time Lehi left Jerusalem.',
+ lede:'Alma the Elder dies at 82 in year 509, which puts his birth near 427. The later the trial before King Noah, the older the “young man” who stands up for Abinadi. All three men can fit a typical lifespan.',
+ vars:{t:[445,475,455],yB:[441,495,465],hB:[458,509,495]},
+ order:[['yB','hB',14]],
+ presets:[['Every Son Born at 30',{t:455,yB:457,hB:487}]],
+ people:[
+  {n:'Alma the Elder',short:'Alma',b:427,d:509,verb:'Lives',son:['Alma the Younger','yB'],mark:'t',extra:v=>`Is ${v.t-427} at the trial, ${479-v.t} years before Ammon reaches the colony.`,dates:[[427,'Born','Alma dies at 82, and the year is about 509.',['MOSIAH 29:45','MOSIAH 29:46']],['t','The Trial Before King Noah','The text calls Alma “a young man” and gives no year. Ammon arrives about year 479.',['MOSIAH 17:2','MOSIAH 7:2']],[509,'Dies at 82','The text states his age.',['MOSIAH 29:45']]]},
+  {n:'Alma the Younger',short:'Younger',b:'yB',d:528,verb:'Lives at least',son:['Helaman','hB'],extra:v=>`Becomes chief judge at ${509-v.yB}.`,dates:[['yB','Born to Alma','The text gives no year.',['MOSIAH 27:8']],[528,'Leaves and Is Never Heard of Again','This is the nineteenth year of the judges.',['ALMA 45:2','ALMA 45:18']]]},
+  {n:'Helaman',b:'hB',d:544,verb:'Lives',dates:[['hB','Born to Alma the Younger','The text gives no year. Helaman is the eldest son.',['ALMA 31:7']],[544,'Dies','This is the thirty-fifth year of the judges.',['ALMA 62:52']]]}]},
+{id:'keepers',tab:'4 Nephi Keepers',title:'The Record Keepers of 4 Nephi',start:0,end:320,ticks:[0,110,194,305,320],era:'Years count from the sign of Christ’s birth.',
+ lede:'Four men carry the record from before year 110 to year 320. The dates rule out typical lifespans for most of them: the second Amos must live past 110 and Ammaron past 125. The opening dates keep every life as short as the text allows, at the price of very old fathers.',
+ vars:{nB:[1,86,40],aB:[15,100,100],a2B:[29,184,184],arB:[29,194,194]},
+ order:[['nB','aB',14],['aB','a2B',14],['aB','arB',14]],
+ presets:[['Fathers 60 or Younger',{nB:40,aB:100,a2B:160,arB:160}],['Every Son Born at 30',{nB:40,aB:70,a2B:100,arB:101}]],
+ people:[
+  {n:'Nephi',b:'nB',d:110,verb:'Lives at least',son:['Amos','aB'],dates:[['nB','Born','The text gives no year. The tree on the People tab treats his father’s identity as uncertain.',['4 NEPHI 1:19']],[110,'Dies; Amos Keeps the Record','Amos keeps it 84 years and dies in year 194.',['4 NEPHI 1:19','4 NEPHI 1:20','4 NEPHI 1:21']]]},
+  {n:'Amos',b:'aB',d:194,verb:'Lives',son:['Amos (son)','a2B'],got:110,dates:[['aB','Born to Nephi','The text gives no year.',['4 NEPHI 1:19']],[194,'Dies','The text states the year.',['4 NEPHI 1:21']]]},
+  {n:'Amos (son of Amos)',short:'Amos (son)',b:'a2B',d:305,verb:'Lives at least',got:194,dates:[['a2B','Born to Amos','The text gives no year.',['4 NEPHI 1:21']],[305,'Dies After Year 305','His brother Ammaron takes over the record.',['4 NEPHI 1:47']]]},
+  {n:'Ammaron',b:'arB',d:320,verb:'Is at least',got:305,dates:[['arB','Born','The text calls him the brother of the second Amos. This case assumes they share a father, who dies in year 194.',['4 NEPHI 1:47']],[320,'Hides the Records','The text states the year.',['4 NEPHI 1:48']]]}]},
+{id:'mormon',tab:'Mormon and Moroni',title:'Mormon and Moroni',start:300,end:425,ticks:[310,326,345,384,400,421],era:'Years count from the sign of Christ’s birth.',
+ lede:'Mormon states his age several times, which places his birth near year 310. Moroni’s birth is open, and his last date is more than 420 years after the sign. Both men can fit a typical lifespan.',
+ vars:{mB:[309,311,310],mD:[384,400,385],rB:[325,369,340]},
+ order:[],
+ presets:[['Moroni Born When Mormon Is 20',{mB:310,mD:385,rB:330}],['Moroni Born When Mormon Is 50',{mB:310,mD:385,rB:360}]],
+ people:[
+  {n:'Mormon',b:'mB',d:'mD',verb:'Lives at least',son:['Moroni','rB'],extra:v=>`Leads the armies in year 326 at ${326-v.mB} and is ${384-v.mB} at Cumorah.`,dates:[['mB','Born','Mormon is about ten when Ammaron hides the records in year 320.',['MORMON 1:2','MORMON 2:2']],['mD','Is Killed','He survives Cumorah in year 384, and Moroni reports his death by year 400.',['MORMON 6:5','MORMON 8:3','MORMON 8:6']]]},
+  {n:'Moroni',b:'rB',d:421,verb:'Lives at least',extra:v=>`Is ${384-v.rB} when he leads ten thousand at Cumorah.`,dates:[['rB','Born to Mormon','The text gives no year.',['MORMON 6:12']],[421,'Writes After More Than 420 Years','This is the latest date he gives.',['MORONI 10:1']]]}]}];
+let LC=LIFE_CASES[0];const LVS={};
+const lifeOpen=c=>Object.fromEntries(Object.entries(c.vars).map(([k,v])=>[k,v[2]]));
+function lifeSet(k,val){const L=LVS[LC.id],clamp=(x,v)=>Math.max(LC.vars[x][0],Math.min(LC.vars[x][1],v));L[k]=clamp(k,val);
   // the date being moved wins; the others give way only as far as the order of events requires
-  const moved=new Set([k]);for(let pass=0;pass<8;pass++)LIFE_ORDER.forEach(([a,b,gap])=>{if(LV[b]-LV[a]>=gap)return;
-    if(moved.has(b)&&!(moved.has(a)&&a===k)){LV[a]=clamp(a,LV[b]-gap);moved.add(a);if(LV[b]-LV[a]<gap)LV[b]=clamp(b,LV[a]+gap)}else{LV[b]=clamp(b,LV[a]+gap);moved.add(b);if(LV[b]-LV[a]<gap){LV[a]=clamp(a,LV[b]-gap);moved.add(a)}}})}
-// the set of dates that makes the oldest man as young as possible, with no father over a given age at a son's birth
-function lifeEasiest(cap){let best=null;for(let jB=0;jB<=8;jB++)for(let eB=jB+14;eB<=jB+cap;eB++)for(let jrB=eB+14;jrB<=eB+cap;jrB++)for(let oB=jrB+14;oB<=jrB+cap;oB++){
-  const jH=Math.max(55,eB+10),eH=Math.max(179,jrB+10),jrH=Math.max(238,oB+10);if(jH>179||eH>238||jrH>282)continue;const a=[jH-jB,eH-eB,jrH-jrB,LIFE_END-oB],sc=Math.max(...a)*1e6+a.reduce((t,x)=>t+x*x,0);
-  if(!best||sc<best[0])best=[sc,{jB,eB,jH,jrB,eH,oB,jrH}]}return best[1]}
+  const moved=new Set([k]);for(let pass=0;pass<8;pass++)LC.order.forEach(([a,b,gap])=>{if(L[b]-L[a]>=gap)return;
+    if(moved.has(b)&&a!==k){L[a]=clamp(a,L[b]-gap);moved.add(a);if(L[b]-L[a]<gap)L[b]=clamp(b,L[a]+gap)}else{L[b]=clamp(b,L[a]+gap);moved.add(b);if(L[b]-L[a]<gap){L[a]=clamp(a,L[b]-gap);moved.add(a)}}})}
 function lifeOdds(age){const n=LX[Math.min(110,Math.max(0,age))]/1000;
   const [word,cls]=n>=50?['Typical','consistent']:n>=10?['Long','observation']:n>=1?['Rare','minor']:['Very Rare','open'];
   const pc=age>110?'Past the end of the table, which stops at 110.':n>=1?`About ${Math.round(n)} in 100 people today live this long.`:`About ${Math.max(1,Math.round(n*1000)).toLocaleString()} in 100,000 people today live this long.`;
   return {word,cls,pc,col:cls==='consistent'?'var(--ok)':cls==='observation'?'var(--accent)':cls==='minor'?'var(--warn)':'var(--bad)'}}
-const lifeAge=m=>(m.h?LV[m.h]:LIFE_END)-LV[m.b];
-function drawLife(){const V=document.getElementById('tllife');
-  if(!V.firstChild){
-    const slider=(k,label,why,v)=>`<div class="lfc"><div class="lft"><b>${label}</b><output data-o="${k}"></output></div><div class="lfr"><button data-step="-1" data-k="${k}" aria-label="One year earlier">−</button><input type="range" data-k="${k}" min="${LIFE_RANGE[k][0]}" max="${LIFE_RANGE[k][1]}" step="1" aria-label="${label}"><button data-step="1" data-k="${k}" aria-label="One year later">+</button></div><p>${why} ${refLinks(v)}</p></div>`;
-    V.innerHTML=`<h2 class="grp">Four Men and the Small Plates</h2>
-    <p class="lede">Jacob, Enos, Jarom, and Omni carry the small plates from year 55 to year 282. The text fixes only a few of the years between. Move the rest and watch what each choice costs: later births mean shorter lives but older fathers. Years count from the time Lehi left Jerusalem. The sliders assume a father is at least 14 when his son is born, and a son is at least 10 when he receives the plates.</p>
-    <div class="seg" id="lfpre"><button data-pre="start">Reset</button><button data-pre="easy">Shortest Lives, Fathers 60 or Younger</button><button data-pre="30">Every Son Born at 30</button></div>
-    <p class="tlnote" id="lfmsg" aria-live="polite"></p>
+function openLife(id){LC=LIFE_CASES.find(c=>c.id===id);tlview='life';show('timeline');document.querySelectorAll('#tlviews button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==='life'));drawTimeline()}
+function drawLife(){const V=document.getElementById('tllife'),c=LC,L=LVS[c.id]||(LVS[c.id]=lifeOpen(c)),at=x=>typeof x==='number'?x:L[x];
+  if(V.dataset.case!==c.id){V.dataset.case=c.id;
+    const date=([k,label,why,v])=>typeof k==='number'?`<div class="lfc"><div class="lft"><b>${label}</b><output>Year ${k} (fixed)</output></div><p>${why} ${refLinks(v)}</p></div>`:
+      `<div class="lfc"><div class="lft"><b>${label}</b><output data-o="${k}"></output></div><div class="lfr"><button data-step="-1" data-k="${k}" aria-label="${label}: one year earlier">−</button><input type="range" data-k="${k}" min="${c.vars[k][0]}" max="${c.vars[k][1]}" step="1" aria-label="${label}"><button data-step="1" data-k="${k}" aria-label="${label}: one year later">+</button></div><p>${why} ${refLinks(v)}</p></div>`;
+    V.innerHTML=`<div class="seg" id="lfcases">${LIFE_CASES.map(x=>`<button data-c="${x.id}" aria-pressed="${x===c}">${x.tab}</button>`).join('')}</div>
+    <h2 class="grp">${c.title}</h2>
+    <p class="lede">${c.lede} Move any open date and every age updates. ${c.era} A father is at least 14 when his son is born${c.id==='mormon'?'':', and a man is at least 10 when he receives the records'}.</p>
+    <div class="seg" id="lfpre"><button data-pre="-1">Reset to Most Typical</button>${c.presets.map((p,i)=>`<button data-pre="${i}">${p[0]}</button>`).join('')}</div>
     <div class="tlbox" id="lfchart"></div>
-    <div class="lfmen">${MEN.map((m,i)=>`<div class="card lfcard"><div class="top"><h3>${m.n}</h3><span class="tag" data-tag="${i}"></span></div><p class="yrs" data-age="${i}"></p>${slider(m.b,m.birth,m.birthWhy,m.birthV)}${m.h?slider(m.h,m.hand,m.handWhy,m.handV):`<div class="lfc"><div class="lft"><b>${m.hand}</b><output>Year 282 (fixed)</output></div><p>${m.handWhy} ${refLinks(m.handV)}</p></div>`}</div>`).join('')}</div>
+    <div class="lfmen">${c.people.map((m,i)=>`<div class="card lfcard"><div class="top"><h3>${m.n}</h3><span class="tag" data-tag="${i}"></span></div><p class="yrs" data-age="${i}"></p>${m.dates.map(date).join('')}</div>`).join('')}</div>
     <div class="card lfcard"><h3>How to Read These Figures</h3>
     <p class="sum">“Typical” means at least half of people today reach that age, “Long” at least 1 in 10, “Rare” at least 1 in 100, and “Very Rare” fewer. The counts come from IRS Table 2010CM, a current actuarial table built on United States population data from the 2010 census. It reflects modern medicine, sanitation, and nutrition.</p>
     <p class="sum">These figures cannot show what was possible, or even common, in Book of Mormon times. Too much is unknown, including diet, disease, warfare, injury, and care for the old. Research on present-day foraging and small farming groups with little modern medicine finds that <a href="https://gurven.anth.ucsb.edu/sites/secure.lsit.ucsb.edu.anth.d7_gurven/files/sitefiles/papers/GurvenKaplan2007pdr.pdf" target="_blank" rel="noopener">adults most often die at about 70</a> (Gurven and Kaplan, 2007). Those groups are no stand-in for Nephites, but they caution against assuming that everyone long ago died young.</p>
     <p class="sum">Read the table as a yardstick for how unusual an age would be today, not as a verdict on the text. It also says nothing about how old a man can be when a son is born. The <a href="#about">About tab</a> lists the sources.</p></div>`;
     wireRefs('#tllife');
+    V.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{LC=LIFE_CASES.find(x=>x.id===b.dataset.c);drawLife()}));
     V.querySelectorAll('input[type=range]').forEach(r=>r.addEventListener('input',()=>{lifeSet(r.dataset.k,+r.value);drawLife()}));
-    V.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{lifeSet(b.dataset.k,LV[b.dataset.k]+ +b.dataset.step);drawLife()}));
-    V.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.pre,msg=document.getElementById('lfmsg');
-      LV=k==='easy'?lifeEasiest(60):k==='30'?{jB:5,eB:35,jH:100,jrB:65,eH:179,oB:95,jrH:238}:{...LIFE_START};
-      msg.textContent=k==='30'?'With every father 30 at his son’s birth, the last years have to be covered by very long lives.':'';drawLife()}));
+    V.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{lifeSet(b.dataset.k,LVS[LC.id][b.dataset.k]+ +b.dataset.step);drawLife()}));
+    V.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.pre;LVS[LC.id]=i<0?lifeOpen(LC):{...LC.presets[i][1]};drawLife()}));
   }
-  Object.keys(LV).forEach(k=>{const r=V.querySelector(`input[data-k="${k}"]`);r.value=LV[k];V.querySelector(`[data-o="${k}"]`).textContent=`Year ${LV[k]}`});
-  MEN.forEach((m,i)=>{const age=lifeAge(m),o=lifeOdds(age),t=V.querySelector(`[data-tag="${i}"]`);t.textContent=o.word;t.className='tag v-'+o.cls;
-    const bits=[`<b>${m.h?'Lives at least':'Is at least'} ${age} years.</b> ${o.pc}`];
-    if(m.got)bits.push(`Receives the plates at ${LV[m.got]-LV[m.b]}.`);else bits.push(`Receives the plates at ${55-LV.jB}.`);
-    if(m.son)bits.push(`${m.sonName} is born when he is ${LV[m.son]-LV[m.b]}.`);
+  Object.keys(L).forEach(k=>{V.querySelector(`input[data-k="${k}"]`).value=L[k];V.querySelector(`[data-o="${k}"]`).textContent=`Year ${L[k]}`});
+  c.people.forEach((m,i)=>{const age=at(m.d)-at(m.b),o=lifeOdds(age),t=V.querySelector(`[data-tag="${i}"]`);t.textContent=o.word;t.className='tag v-'+o.cls;
+    const bits=[`<b>${m.verb} ${age} years.</b> ${o.pc}`];
+    if(m.got!=null)bits.push(`Receives the records at ${at(m.got)-at(m.b)}.`);
+    if(m.extra)bits.push(m.extra(L));
+    if(m.son)bits.push(`${m.son[0]} is born when he is ${L[m.son[1]]-at(m.b)}.`);
     V.querySelector(`[data-age="${i}"]`).innerHTML=bits.join(' ')});
   // chart: one bar a life
-  const box=document.getElementById('lfchart'),W=Math.max(300,box.clientWidth||700),L=52,R=14,X=y=>L+(W-L-R)*y/LIFE_END,RH=40;let g='';
-  [0,55,100,179,238,282].forEach(y=>g+=`<line x1="${X(y)}" y1="18" x2="${X(y)}" y2="${22+RH*4}" stroke="var(--line)" stroke-dasharray="2 3"/><text x="${X(y)}" y="12" text-anchor="${y===282?'end':'middle'}" font-size="11" fill="var(--muted)">${y}</text>`);
-  MEN.forEach((m,i)=>{const y=24+i*RH,b=LV[m.b],e=m.h?LV[m.h]:LIFE_END,o=lifeOdds(e-b);
-    g+=`<text x="4" y="${y+16}" font-size="12.5" fill="var(--ink)">${m.n}</text><rect x="${X(b)}" y="${y+4}" width="${Math.max(2,X(e)-X(b))}" height="16" rx="4" fill="${o.col}" opacity=".75"/><text x="${(X(b)+X(e))/2}" y="${y+16}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--panel)">${e-b}</text>`;
-    if(m.son)g+=`<circle cx="${X(LV[m.son])}" cy="${y+20}" r="4" fill="var(--ink)"/><line x1="${X(LV[m.son])}" y1="${y+20}" x2="${X(LV[m.son])}" y2="${y+RH+4}" stroke="var(--ink)" stroke-width="1"/>`});
-  box.innerHTML=`<svg width="${W}" height="${28+RH*4}" role="img" aria-label="Lifelines of Jacob, Enos, Jarom, and Omni">${g}</svg>`;
+  const box=document.getElementById('lfchart'),W=Math.max(300,box.clientWidth||700),P=76,R=14,X=y=>P+(W-P-R)*(y-c.start)/(c.end-c.start),RH=40,N=c.people.length;let g='',last=-99;
+  c.ticks.forEach(y=>{g+=`<line x1="${X(y)}" y1="18" x2="${X(y)}" y2="${22+RH*N}" stroke="var(--line)" stroke-dasharray="2 3"/>`;if(X(y)-last>30){g+=`<text x="${X(y)}" y="12" text-anchor="${X(y)>W-30?'end':'middle'}" font-size="11" fill="var(--muted)">${y}</text>`;last=X(y)}});
+  c.people.forEach((m,i)=>{const y=24+i*RH,b=at(m.b),e=at(m.d),o=lifeOdds(e-b);
+    g+=`<text x="4" y="${y+16}" font-size="12" fill="var(--ink)">${m.short||m.n}</text><rect x="${X(b)}" y="${y+4}" width="${Math.max(2,X(e)-X(b))}" height="16" rx="4" fill="${o.col}" opacity=".75"/><text x="${(X(b)+X(e))/2}" y="${y+16}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--panel)">${e-b}</text>`;
+    if(m.mark)g+=`<path d="M${X(L[m.mark])},${y+3} l5,9 l-5,9 l-5,-9 z" fill="var(--ink)"/>`;
+    // a son's birth drops from his father's bar to the start of his own
+    if(m.son){const j=c.people.findIndex(p=>p.b===m.son[1]),sx=X(L[m.son[1]]);g+=`<circle cx="${sx}" cy="${y+20}" r="4" fill="var(--ink)"/><line x1="${sx}" y1="${y+20}" x2="${sx}" y2="${24+j*RH+4}" stroke="var(--ink)" stroke-width="1"/>`}});
+  box.innerHTML=`<svg width="${W}" height="${28+RH*N}" role="img" aria-label="Lifelines: ${c.people.map(m=>m.n).join(', ')}">${g}</svg>`;
 }
 
 // ---------------- lineages
