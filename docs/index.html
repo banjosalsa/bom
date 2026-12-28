@@ -488,7 +488,7 @@ function testHTML(t){
   const rows=t.rows.map(r=>`<div class="row"><div class="lab">${esc(r.label)}</div>${verseHTML(r.v)}</div>`).join('');
   const h=t.heading_text?`<div class="head1830"><b>Original Heading${t.heading_text.chapter?' before '+esc(fmtRef(t.heading_text.book+' '+t.heading_text.chapter+':1').replace(/:1$/,'')):' of '+esc(t.heading_text.title||fmtRef(t.heading_text.book+' 1:1').replace(/ 1:1$/,''))}</b>${t.heading_text.subtitle?esc(t.heading_text.subtitle)+'. ':''}${esc(t.heading_text.text)}</div>`:'';
   return `<details class="card" id="t-${t.id}"><summary><div class="top"><span class="id">${t.id}</span><h3>${esc(t.title)}</h3>${t.sub?`<span class="sub">${esc(t.sub)}</span> `:''}${vtag(t.verdict)}</div><p class="sum">${esc(t.summary)}</p><div class="more">Show the Reasoning and Verses</div></summary>
-  <div class="body"><button class="copy" data-link="${t.id}">Copy Link</button>${t.detail.map(p=>`<p>${esc(p).replace(/^(Why [^:]{0,30}:|Potential conflict:|Resolution:)/,'<b>$1</b>')}</p>`).join('')}${t.calc.length?`<div class="calc">${t.calc.map(c=>`<div>${esc(c)}</div>`).join('')}</div>`:''}${h}${rows}</div></details>`;
+  <div class="body"><button class="copy" data-link="${t.id}">Copy Link</button>${t.detail.map(p=>`<p>${esc(p)}</p>`).join('')}${t.calc.length?`<div class="calc">${t.calc.map(c=>`<div>${esc(c)}</div>`).join('')}</div>`:''}${h}${rows}</div></details>`;
 }
 function renderTests(){
   const q=document.getElementById('q').value.trim().toLowerCase(),c=document.getElementById('fcat').value,v=document.getElementById('fver').value;
