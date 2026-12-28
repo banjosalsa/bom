@@ -421,9 +421,12 @@ function personBody(p){let h='';
   p.implied.forEach(g=>h+=`<div class="igrp"><h4>${esc(g.label)}: ${g.refs.length} more ${g.refs.length===1?'verse':'verses'}</h4>${chipList(g.refs)}</div>`);
   return `<div class="ifamily"></div>`+h}
 function wireIRefs(box){
-  box.querySelectorAll('.ir').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('on');const r=b.dataset.r,id='iv-'+r.replace(/\W/g,'_');
-    const ex=box.querySelector('#'+id);if(!on){ex&&ex.remove();return}
-    if(!ex){let row=b.closest('.ibk'),at=row;while(at.nextElementSibling&&at.nextElementSibling.classList.contains('v'))at=at.nextElementSibling;at.insertAdjacentHTML('afterend',`<div class="v" id="${id}"><b>${vlink(r,esc(fmtRef(r)))}</b>${runText(keyRun(r),TXT)}</div>`)}}));
+  box.querySelectorAll('.ir').forEach(b=>b.addEventListener('click',()=>{const on=!b.classList.contains('on');const r=b.dataset.r,id='iv-'+r.replace(/\W/g,'_');
+    // one verse open at a time; keep the tapped button where it is when text above it closes
+    const top=b.getBoundingClientRect().top;
+    document.querySelectorAll('#ilist .ir.on').forEach(x=>x.classList.remove('on'));document.querySelectorAll('#ilist .ibk~.v').forEach(x=>x.remove());
+    window.scrollBy({top:b.getBoundingClientRect().top-top,behavior:'instant'});
+    if(on){b.classList.add('on');let row=b.closest('.ibk'),at=row;while(at.nextElementSibling&&at.nextElementSibling.classList.contains('v'))at=at.nextElementSibling;at.insertAdjacentHTML('afterend',`<div class="v" id="${id}"><b>${vlink(r,esc(fmtRef(r)))}</b>${runText(keyRun(r),TXT)}</div>`)}}));
 }
 
 function sizeMap(){if(!document.body.classList.contains('mapmode'))return;const f=document.getElementById('mapframe');
