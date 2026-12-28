@@ -88,7 +88,8 @@ main{max-width:1100px;margin:0 auto;padding:18px 20px 60px}
 .row .lab{font-weight:600;font-size:14px}
 .v{margin:5px 0 0;padding:6px 9px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 5px 5px 0;font-size:14px}
 .v b{font:500 12px var(--font-mono);color:var(--accent);margin-right:6px}
-.v sup{font:500 10.5px var(--font-mono);color:var(--muted,inherit);margin-right:1px}
+.vs{display:grid;grid-template-columns:2.4em 1fr;margin-top:6px}.vs+.vs{border-top:1px solid var(--line);padding-top:6px}
+.vs>a,.vs>.vlink{font:500 12px/1.7 var(--font-mono);color:var(--accent)}
 a.nlink{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent)}a.nlink:hover{text-decoration-color:var(--accent)}
 a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}a.vlink:hover{text-decoration-thickness:2px}
 .copy{float:right;background:none;border:1px solid var(--line);border-radius:5px;color:var(--muted);font:12px var(--font-body);padding:2px 8px;cursor:pointer;margin:8px 0 0 8px}
@@ -283,7 +284,7 @@ function vlink(r,label){const u=ldsURL(r);return u?`<a class="vlink" href="${u}"
 // Consecutive verses in a list read as one range: 1:4, 1:5 becomes 1:4-5.
 function refRuns(refs){const out=[];refs.forEach(r=>{const g=out[out.length-1],a=r.match(/^(.*:)(\d+)$/),b=g&&g[g.length-1].match(/^(.*:)(\d+)$/);if(a&&b&&a[1]===b[1]&&+a[2]===+b[2]+1)g.push(r);else out.push([r])});return out}
 const runKey=g=>g.length>1?g[0]+'-'+g[g.length-1].split(':')[1]:g[0];
-function runText(g,src){return g.map(r=>(g.length>1?`<sup>${r.split(':')[1]}</sup> `:'')+linkText(r,src[r]||'')).join(' ')}
+function runText(g,src){return g.length<2?linkText(g[0],src[g[0]]||''):g.map(r=>`<span class="vs">${vlink(r,r.split(':')[1])}<span>${linkText(r,src[r]||'')}</span></span>`).join('')}
 const keyRun=k=>{const m=k.match(/^(.*:)(\d+)(?:-(\d+))?$/),out=[];for(let n=+m[2];n<=+(m[3]||m[2]);n++)out.push(m[1]+n);return out};
 function verseHTML(refs){return refRuns(refs).map(g=>`<div class="v"><b>${vlink(runKey(g),esc(fmtRef(runKey(g))))}</b>${runText(g,D.verses)}</div>`).join('')}
 // ---------------- links from names and places to the People and Map tabs
