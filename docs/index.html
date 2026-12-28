@@ -270,7 +270,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const VERD={consistent:['Consistent','The passages agree plainly; nothing needs explaining.'],noteworthy:['Noteworthy','The passages agree, but they reveal something unusual or interesting about the underlying facts.'],minor:['Minor Tension','A small discrepancy in a name or number, not a story conflict.'],open:['Open Tension','Two passages that appear to contradict from the text alone.'],observation:['Observation','A remark about the text or the map, not a test of the story.']};
 const CATS=['Geography','Dates and Chronology','Names and Lineages','Storylines and Cross-References','Prophecy and Fulfillment','Original Headings','Text Observations'];
 const KINDS={record:'Records and Writers',ruler:'Rulers and Judges',war:'Wars',prophecy:'Prophecy and Signs',migration:'Journeys'};
-const fmtRef=r=>{const m=r.match(/^(.*) (\d+):(\d+(?:-\d+)?)$/);if(!m)return r;let b=m[1].toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace('Of Mormon','of Mormon');return `${b} ${m[2]}:${m[3].replace('-','–')}`};
+const fmtRef=r=>{const m=r.match(/^(.*) (\d+):(\d+(?:-\d+)?)$/);if(!m)return r;let b=m[1].toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace('Of Mormon','of Mormon');return `${b} ${m[2]}:${m[3]}`};
 let D;
 Promise.all([fetch('data/consistency.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/geo_out.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/links.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),fetch('data/names.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null)]).then(([d,g,vl,nm])=>{VL=vl;NM=nm;buildExp();
   const GV={consistent:'consistent','minor tension':'minor',tension:'open',note:'observation'};
@@ -280,7 +280,7 @@ Promise.all([fetch('data/consistency.json',{cache:'no-cache'}).then(r=>r.json())
 const LDS={'1 NEPHI':'1-ne','2 NEPHI':'2-ne','JACOB':'jacob','ENOS':'enos','JAROM':'jarom','OMNI':'omni','WORDS OF MORMON':'w-of-m','MOSIAH':'mosiah','ALMA':'alma','HELAMAN':'hel','3 NEPHI':'3-ne','4 NEPHI':'4-ne','MORMON':'morm','ETHER':'ether','MORONI':'moro'};
 function ldsURL(r){const m=String(r).toUpperCase().match(/^(.*) (\d+):(\d+)(?:-(\d+))?$/);if(!m||!LDS[m[1]])return null;const p=m[4]?`p${m[3]}-p${m[4]}`:`p${m[3]}`;return `https://www.churchofjesuschrist.org/study/scriptures/bofm/${LDS[m[1]]}/${m[2]}?lang=eng&id=${p}#p${m[3]}`}
 function vlink(r,label){const u=ldsURL(r);return u?`<a class="vlink" href="${u}" target="_blank" rel="noopener" title="Open on ChurchofJesusChrist.org">${label}</a>`:label}
-// Consecutive verses in a list read as one range: 1:4, 1:5 becomes 1:4–5.
+// Consecutive verses in a list read as one range: 1:4, 1:5 becomes 1:4-5.
 function refRuns(refs){const out=[];refs.forEach(r=>{const g=out[out.length-1],a=r.match(/^(.*:)(\d+)$/),b=g&&g[g.length-1].match(/^(.*:)(\d+)$/);if(a&&b&&a[1]===b[1]&&+a[2]===+b[2]+1)g.push(r);else out.push([r])});return out}
 const runKey=g=>g.length>1?g[0]+'-'+g[g.length-1].split(':')[1]:g[0];
 function runText(g,src){return g.map(r=>(g.length>1?`<sup>${r.split(':')[1]}</sup> `:'')+linkText(r,src[r]||'')).join(' ')}
@@ -414,7 +414,7 @@ function drawIndividuals(){
   if(L.length===1)el.querySelector('.iph').click();
 }
 function chipList(refs){const byB={};refs.forEach(r=>{const b=r.replace(/ \d+:\d+$/,'');(byB[b]=byB[b]||[]).push(r)});
-  return Object.entries(byB).map(([b,rs])=>`<div class="ibk"><span class="ibn">${esc(fmtRef(b+' 1:1').replace(/ 1:1$/,''))}</span>${refRuns(rs).map(g=>{const k=runKey(g);return `<button class="ir" data-r="${k}">${k.match(/\d+:[\d-]+$/)[0].replace('-','–')}</button>`}).join('')}</div>`).join('')}
+  return Object.entries(byB).map(([b,rs])=>`<div class="ibk"><span class="ibn">${esc(fmtRef(b+' 1:1').replace(/ 1:1$/,''))}</span>${refRuns(rs).map(g=>{const k=runKey(g);return `<button class="ir" data-r="${k}">${k.match(/\d+:[\d-]+$/)[0]}</button>`}).join('')}</div>`).join('')}
 function personBody(p){let h='';
   if(p.named.length)h+=`<div class="igrp"><h4>Named in ${p.named.length} ${p.named.length===1?'verse':'verses'}</h4>${chipList(p.named)}</div>`;
   p.implied.forEach(g=>h+=`<div class="igrp"><h4>${esc(g.label)}: ${g.refs.length} more ${g.refs.length===1?'verse':'verses'}</h4>${chipList(g.refs)}</div>`);
