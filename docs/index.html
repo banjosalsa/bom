@@ -832,6 +832,7 @@ function drawTree(i){
   document.getElementById('tw'+i).innerHTML=`<svg width="${SW}" height="${SH}" role="img" aria-label="Family tree: ${esc(T.f.name)}">${edges.join('')}${boxes.join('')}</svg>`;
 }
 function nodeInfo(i,name){const T=TREE[i],n=T.N[name],out=[];
+  n.notes.forEach(x=>out.push(`<div class="row"><div class="lab"><i class="nd"></i> Note: ${esc(capFirst(x.note)+(/[.”)]$/.test(x.note)?'':'.'))}</div>${verseHTML(x.v)}</div>`));
   const rl=l=>l.rel==='son-inferred'?'Son (inferred) of ':l.rel==='descendant'?'Descendant of ':l.rel==='daughter'||l.rel==='daughters'?'Daughter of ':/s$|children/.test(l.rel)?'Children of ':'Son of ';
   if(n.up){const l=n.up.l;out.push(`<div class="row"><div class="lab">${esc(rl(l)+n.up.p.name)}</div>${l.rel==='son-inferred'?'':verseHTML(l.v)}</div>`)}
   if(n.isSpouse)out.push(`<div class="row"><div class="lab">Wife of ${esc(n.isSpouse.name)}</div>${verseHTML(n.spouseNote.v)}</div>`);
@@ -841,8 +842,8 @@ function nodeInfo(i,name){const T=TREE[i],n=T.N[name],out=[];
   if(ch.length)out.push(`<p class="sum"><b>Children named:</b> ${esc(ch.map(k=>k.name).join(', '))}. Tap a child for the verses.</p>`);
   if(inf.length)out.push(`<p class="sum"><b>Inferred son:</b> ${esc(inf.map(k=>k.name).join(', '))}. Tap him for the reasoning.</p>`);
   if(ds.length)out.push(`<p class="sum"><b>Descendants named:</b> ${esc(ds.map(k=>k.name).join(', '))}.</p>`);
-  n.notes.forEach(x=>out.push(`<div class="row"><div class="lab">${esc(capFirst(x.note)+(/[.”)]$/.test(x.note)?'':'.'))}</div>${verseHTML(x.v)}</div>`));
   document.getElementById('ti'+i).innerHTML=`<div class="tinfo-in"><h3>${esc(name)}${KEEP.has(name)?' <span class="tag v-resolved">Record Keeper</span>':''}</h3>${out.join('')||'<p class="sum">No verses beyond the links shown.</p>'}</div>`;
+  document.getElementById('ti'+i).scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 function buildLineages(){
   const t=id=>D.tests.find(x=>x.id===id),N1=t('N1'),N4=t('N4'),L=D.lineages;
@@ -854,7 +855,7 @@ function buildLineages(){
   <p class="lede">Every family link the Book of Mormon states, however short: ${L.length} families, ${L.reduce((a,f)=>a+f.links.length,0)} links, and about ${people.size} people or groups. Pick a family or find a name. Tap a name in a tree for its verses.</p>
   <div class="card lpick"><div class="lrow"><label class="count" for="lsel">Family</label><select id="lsel">${opt}</select><button id="lprev" aria-label="Previous family">‹</button><button id="lnext" aria-label="Next family">›</button></div>
   <div class="lrow"><input type="search" id="lq" placeholder="Find a name, such as Amulek" aria-label="Find a name"></div><div class="seg" id="lhits"></div>
-  <p class="lkey"><span><i class="kb keep"></i>Record keeper</span><span><i class="kb"></i>Person</span><span><i class="kb grp"></i>Unnamed group</span><span><i class="kl"></i>Parent and child</span><span><i class="kl dot"></i>Generations not named</span><span><i class="kl dashdot"></i>Inferred son: brother of a named son</span><span><i class="kl dash"></i>Brothers, father not named</span><span><i class="nd"></i>Has notes</span></p></div>
+  <p class="lkey"><span><i class="kb keep"></i>Record keeper</span><span><i class="kb"></i>Person</span><span><i class="kb grp"></i>Unnamed group</span><span><i class="kl"></i>Parent and child</span><span><i class="kl dot"></i>Generations not named</span><span><i class="kl dashdot"></i>Inferred son: brother of a named son</span><span><i class="kl dash"></i>Brothers, father not named</span><span><i class="nd"></i>Has a Note (Tap the Name)</span></p></div>
   <div id="lfam">${L.map((f,i)=>`<section class="card fam" data-i="${i}" hidden><div class="top"><h3>${esc(f.name)}</h3><span class="tag v-resolved">${f.links.length} ${f.links.length===1?'link':'links'}</span></div><p class="sum">${esc(f.note)}</p><div class="treewrap" id="tw${i}"></div><div class="tinfo" id="ti${i}"></div></section>`).join('')}
   <section class="card fam" data-i="t1" hidden><h3>The Jaredite King List Against the Story</h3>
   <p class="sum">Each link in Ether 1 (left) beside the verse in Ether 6-11 that tells the same link as story (right). The test “<a href="#test-N1">The Jaredite King List Matches the Jaredite Story</a>” walks through it.</p>

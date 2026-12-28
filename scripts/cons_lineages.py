@@ -26,8 +26,8 @@ fam('Lehi and Sariah', 'Lehi\'s household, his sons\' families, and the small-pl
     ('Chemish', 'Abinadom', 'son', ['OMNI 1:10'], ['son of Chemish']),
     ('Abinadom', 'Amaleki', 'son', ['OMNI 1:12'], ['son of Abinadom']),
 ], side=[('Sariah', 'wife of Lehi', ['1 NEPHI 2:5', '1 NEPHI 5:6'], ['Sariah']),
-         ('Chemish', 'Amaron calls him “my brother.” The text never names Chemish\'s father, so the tree assumes he is also a son of Omni, absent anything to the contrary', ['OMNI 1:8'], ['my brother Chemish']),
-         ('Amaleki', 'had no children and a brother who went with Zeniff', ['OMNI 1:25', 'OMNI 1:30'], ['no seed', 'brother'])])
+         ('Chemish', "The tree shows Chemish as Omni’s son, but the text does not say so. It only has Amaron call him “my brother” and never names Chemish’s father.", ['OMNI 1:8'], ['my brother Chemish']),
+         ('Amaleki', "Amaleki’s line ends with him. He has “no seed” (no children), so he hands the plates to King Benjamin. He also had a brother, whom he does not name, who left with the group going back to the land of Nephi.", ['OMNI 1:25', 'OMNI 1:30'], ['no seed', 'brother'])])
 
 fam('Lehi\'s Later Descendants', 'People the text traces back to Nephi or Lehi, often across many unnamed generations.', [
     ('Nephi', 'Aminadi', 'descendant', ['ALMA 10:3'], ['Aminadi was a descendant of Nephi']),
@@ -36,25 +36,25 @@ fam('Lehi\'s Later Descendants', 'People the text traces back to Nephi or Lehi, 
     ('Giddonah', 'Amulek', 'son', ['ALMA 10:2'], ['son of Giddonah']),
     ('Nephi', 'Alma the Elder', 'descendant', ['MOSIAH 17:2'], ['descendant of Nephi']),
     ('Nephi', 'Mormon', 'descendant', ['MORMON 1:5', 'MORMON 8:13'], ['being a descendant of Nephi', 'my father was a descendant of Nephi']),
-], side=[('Mormon', 'also calls himself “a pure descendant of Lehi,” Nephi\'s father', ['3 NEPHI 5:20'], ['pure descendant of Lehi'])])
+], side=[('Mormon', "Mormon calls himself “a pure descendant of Lehi,” who was Nephi’s father.", ['3 NEPHI 5:20'], ['pure descendant of Lehi'])])
 
 fam('Ishmael\'s Family', 'The household that joins Lehi in the wilderness.', [
     ('Ishmael', 'Two sons of Ishmael', 'sons', ['1 NEPHI 7:6'], ['two sons of Ishmael']),
     ('Ishmael', 'Five daughters of Ishmael', 'daughters', ['1 NEPHI 7:6', '1 NEPHI 16:7'], ['three other daughters', 'eldest daughter']),
     ('Ishmael', 'Lamoni', 'descendant', ['ALMA 17:21'], ['descendant of Ishmael']),
-], side=[('Ishmael', 'his wife travels with him', ['1 NEPHI 7:6', '1 NEPHI 7:19'], ['his wife']),
-         ('Five daughters of Ishmael', 'marry Nephi, Laman, Lemuel, Sam, and Zoram; Zoram marries the eldest', ['1 NEPHI 16:7'], ['Zoram took the eldest'])])
+], side=[('Ishmael', "Ishmael’s wife makes the journey too. The text mentions her but never gives her name.", ['1 NEPHI 7:6', '1 NEPHI 7:19'], ['his wife']),
+         ('Five daughters of Ishmael', "These daughters marry into Lehi’s group: Nephi, Laman, Lemuel, Sam, and Zoram each marry one, and Zoram marries the eldest.", ['1 NEPHI 16:7'], ['Zoram took the eldest'])])
 
 fam('Lamoni\'s Royal Family', 'The Lamanite king over all the land and his sons.', [
     ('King over all the land', 'Lamoni', 'son', ['ALMA 20:8', 'ALMA 22:1'], ['father of Lamoni']),
     ('King over all the land', 'Anti-Nephi-Lehi', 'son', ['ALMA 24:3', 'ALMA 24:5'], ['his son', 'his brother Anti-Nephi-Lehi']),
-], side=[('Lamoni', 'a descendant of Ishmael (see Ishmael\'s Family)', ['ALMA 17:21'], ['descendant of Ishmael'])])
+], side=[('Lamoni', "The text calls King Lamoni a descendant of Ishmael but does not name the generations between them. The Ishmael’s Family tree shows that link.", ['ALMA 17:21'], ['descendant of Ishmael'])])
 
 fam('Zoram\'s Line', 'Laban\'s servant, and the Lamanite kings who claim him as an ancestor.', [
     ('Zoram (Laban\'s servant)', 'Ammoron', 'descendant', ['ALMA 54:23'], ['descendant of Zoram']),
     ('Ammoron', 'Tubaloth', 'son', ['HELAMAN 1:16'], ['Tubaloth, who was the son of Ammoron']),
-], side=[('Ammoron', 'brother of Amalickiah, so Amalickiah shares the same descent', ['ALMA 52:3', 'ALMA 54:16'], ['brother of Amalickiah']),
-         ('Zoram (Laban\'s servant)', 'marries Ishmael\'s eldest daughter', ['1 NEPHI 16:7'], ['Zoram'])])
+], side=[('Ammoron', "Ammoron is Amalickiah’s brother, so what the text says about Ammoron’s ancestors applies to Amalickiah too.", ['ALMA 52:3', 'ALMA 54:16'], ['brother of Amalickiah']),
+         ('Zoram (Laban\'s servant)', "This is the Zoram who was Laban’s servant. He marries Ishmael’s eldest daughter.", ['1 NEPHI 16:7'], ['Zoram'])])
 
 fam('Zedekiah and the Mulekites', 'The king of Judah, his surviving son, and the people of Zarahemla.', [
     ('Zedekiah', 'Mulek', 'son', ['HELAMAN 8:21', 'HELAMAN 6:10'], ['Mulek', 'son of Zedekiah']),
@@ -94,16 +94,16 @@ fam('Alma\'s Line', 'Nine generations, from Alma the Elder to the last record ke
     ('Amos', 'Amos (son of Amos)', 'son', ['4 NEPHI 1:21'], ['his son Amos']),
     ('Amos', 'Ammaron', 'son-inferred', ['4 NEPHI 1:47'], ['his brother, Ammaron']),
     ('Nephi (son of Helaman)', 'Timothy', 'son-inferred', ['3 NEPHI 19:4'], ['whose name was Timothy']),
-], side=[('Timothy', 'brother of Nephi the disciple, who raised him from the dead. The text never names Timothy\'s father, so the tree assumes he is also a son of Nephi (son of Helaman), absent anything to the contrary', ['3 NEPHI 19:4'], ['whose name was Timothy']),
-         ('Alma the Elder', 'a descendant of Nephi (see Lehi\'s Later Descendants)', ['MOSIAH 17:2'], ['descendant of Nephi']),
-         ('Jonas', '“his son” follows Nephi and Timothy in the list of the twelve; it most naturally means Nephi\'s son', ['3 NEPHI 19:4'], ['his son']),
-         ('Nephi (writer of 4 Nephi)', 'the original 1830 heading calls him “the son of Nephi, one of the disciples of Jesus Christ”; the body text alone does not name his father (see test H8)', ['4 NEPHI 1:19'], ['Nephi']),
-         ('Ammaron', 'brother of the second Amos. The text never names Ammaron\'s father, so the tree assumes he is also a son of the first Amos, absent anything to the contrary', ['4 NEPHI 1:47'], ['his brother, Ammaron'])])
+], side=[('Timothy', "The tree shows Timothy as a son of Nephi (son of Helaman), but the text does not say so. It only calls him the brother of Nephi the disciple, who raised him from the dead, and never names their father.", ['3 NEPHI 19:4'], ['whose name was Timothy']),
+         ('Alma the Elder', "The text calls Alma a descendant of Nephi but does not name the generations between them. The Lehi’s Later Descendants tree shows that link.", ['MOSIAH 17:2'], ['descendant of Nephi']),
+         ('Jonas', "The list of the twelve disciples names Jonas as “his son” right after Nephi and Timothy. The most natural reading is that he is Nephi’s son.", ['3 NEPHI 19:4'], ['his son']),
+         ('Nephi (writer of 4 Nephi)', "The heading of 4 Nephi, part of the original 1830 text, names this Nephi’s father: Nephi the disciple. The verses alone do not.", ['4 NEPHI 1:19'], ['Nephi']),
+         ('Ammaron', "The tree shows Ammaron as a son of the first Amos, but the text does not say so. It calls him the brother of the second Amos and never names Ammaron’s father.", ['4 NEPHI 1:47'], ['his brother, Ammaron'])])
 
 fam('Mormon and Moroni', 'The last Nephite record keepers.', [
     ('Mormon (the father)', 'Mormon', 'son', ['MORMON 1:5'], ['my father\'s name was Mormon']),
     ('Mormon', 'Moroni (son of Mormon)', 'son', ['MORMON 6:6', 'MORMON 8:1', 'MORMON 8:13'], ['my son Moroni', 'son of Mormon']),
-], side=[('Mormon', 'a descendant of Nephi and “a pure descendant of Lehi” (see Lehi\'s Later Descendants)', ['MORMON 1:5', '3 NEPHI 5:20'], ['descendant'])])
+], side=[('Mormon', "Mormon calls himself a descendant of Nephi and “a pure descendant of Lehi” but does not name the generations in between. The Lehi’s Later Descendants tree shows that link.", ['MORMON 1:5', '3 NEPHI 5:20'], ['descendant'])])
 
 fam('Chief Judges\' Families', 'Fathers and sons who sat in the judgment seat, and one son who contended for it.', [
     ('Nephihah', 'Pahoran', 'son', ['ALMA 50:39', 'ALMA 50:40'], ['son of Nephihah', 'Pahoran']),
@@ -112,8 +112,8 @@ fam('Chief Judges\' Families', 'Fathers and sons who sat in the judgment seat, a
     ('Pahoran', 'Pacumeni', 'son', ['HELAMAN 1:3', 'HELAMAN 1:13'], ['Pacumeni']),
     ('Cezoram', 'Cezoram\'s son', 'son', ['HELAMAN 6:15'], ['his son']),
     ('Lachoneus', 'Lachoneus (son of Lachoneus)', 'son', ['3 NEPHI 6:19'], ['son of Lachoneus']),
-], side=[('Pahoran', 'had “many” sons; only three are named', ['HELAMAN 1:4'], ['he had many']),
-         ('Seezoram', 'his brother Seantum murders him; their father is not named', ['HELAMAN 9:26', 'HELAMAN 9:27'], ['brother'])])
+], side=[('Pahoran', "The tree shows only three of Pahoran’s sons. The text says he had “many” but names just these.", ['HELAMAN 1:4'], ['he had many']),
+         ('Seezoram', "Seezoram’s brother Seantum murders him. The text never names their father.", ['HELAMAN 9:26', 'HELAMAN 9:27'], ['brother'])])
 
 fam('Military Families', 'Captains whose sons the text names.', [
     ('Zoram (chief captain)', 'Lehi (son of Zoram)', 'son', ['ALMA 16:5'], ['two sons, Lehi and Aha']),
@@ -122,8 +122,8 @@ fam('Military Families', 'Captains whose sons the text names.', [
 ])
 
 fam('Brothers Among the Twelve', 'Brothers named in the list of disciples.', [], side=[
-    ('Mathoni', 'brother of Mathonihah', ['3 NEPHI 19:4'], ['Mathonihah, his brother']),
-    ('Nephi (the disciple)', 'brother of Timothy (see Alma\'s Line)', ['3 NEPHI 19:4'], ['Timothy'])])
+    ('Mathoni', "Mathoni and Mathonihah are brothers, two of the twelve disciples.", ['3 NEPHI 19:4'], ['Mathonihah, his brother']),
+    ('Nephi (the disciple)', "This Nephi and Timothy are brothers. The Alma’s Line tree shows where they fit.", ['3 NEPHI 19:4'], ['Timothy'])])
 
 fam('The Jaredite Royal Line', 'The king line from Jared to Ether, with every side branch the book of Ether names. Ether 1 gives the line as a list; the story in Ether 6-11 follows the same order (see test N1).', [
     ('Jared', 'Jacom', 'son', ['ETHER 6:14'], ['Jacom']),
@@ -170,12 +170,12 @@ fam('The Jaredite Royal Line', 'The king line from Jared to Ether, with every si
     ('Ethem', 'Moron', 'son', ['ETHER 11:14', 'ETHER 1:8'], ['begat Moron']),
     ('Moron', 'Coriantor', 'son', ['ETHER 11:18', 'ETHER 1:7'], ['begat Coriantor']),
     ('Coriantor', 'Ether', 'son', ['ETHER 11:23', 'ETHER 1:6'], ['Coriantor begat Ether']),
-], side=[('Noah (Jaredite)', 'draws away “Cohor his brother”; this Cohor is a different man from Noah\'s son Cohor', ['ETHER 7:15'], ['Cohor his brother']),
-         ('Kim', 'an unnamed brother takes him captive', ['ETHER 10:14'], ['his brother']),
-         ('Shiblom', 'an unnamed brother rebels against him; spelled Shiblon in Ether 1', ['ETHER 11:4'], ['brother of Shiblom']),
-         ('Shez', 'Ether 1:25 calls him Heth\'s son; the story calls him a descendant and the one survivor of Heth\'s household', ['ETHER 10:1'], ['save it were Shez']),
-         ('Ethem', 'Ether 1:9 says son; Ether 11:11 says descendant', ['ETHER 1:9', 'ETHER 11:11'], ['Ethem']),
-         ('Jared\'s daughter', 'marries Akish', ['ETHER 9:4'], ['his daughter to wife'])])
+], side=[('Noah (Jaredite)', "Noah leads “Cohor his brother” into rebellion. This Cohor is a different man from the Cohor who is Noah’s son.", ['ETHER 7:15'], ['Cohor his brother']),
+         ('Kim', "Kim has a brother, whom the text does not name, who rebels and takes him captive.", ['ETHER 10:14'], ['his brother']),
+         ('Shiblom', "Shiblom has a brother, whom the text does not name, who rebels against him. Ether 1 spells this king’s name “Shiblon.”", ['ETHER 11:4'], ['brother of Shiblom']),
+         ('Shez', "Ether 1:25 calls Shez the son of Heth. The story calls him a descendant of Heth and the only survivor of Heth’s household.", ['ETHER 10:1'], ['save it were Shez']),
+         ('Ethem', "The king list calls Ethem the son of Ahah, and the story calls him a descendant of Ahah. A descendant can be a son, so the two agree.", ['ETHER 1:9', 'ETHER 11:11'], ['Ethem']),
+         ('Jared\'s daughter', "Jared’s daughter, whom the text does not name, marries Akish.", ['ETHER 9:4'], ['his daughter to wife'])])
 
 fam('The Brother of Jared\'s Family', 'The brother of Jared, his firstborn, and a later descendant.', [
     ('Brother of Jared', 'Pagag', 'son', ['ETHER 6:25'], ['firstborn of the brother of Jared', 'Pagag']),
@@ -185,8 +185,8 @@ fam('The Brother of Jared\'s Family', 'The brother of Jared, his firstborn, and 
 
 fam('Late Jaredite Rivals', 'Families in the final Jaredite wars whose parents the text does not name.', [
     ('Coriantumr (last Jaredite king)', 'Coriantumr\'s sons', 'sons', ['ETHER 13:19', 'ETHER 13:24'], ['sons of Coriantumr']),
-], side=[('Shared', 'brother of Gilead', ['ETHER 14:8'], ['Gilead']),
-         ('Lib (rival of Coriantumr)', 'brother of Shiz; not the earlier King Lib', ['ETHER 14:16', 'ETHER 14:17'], ['Shiz'])])
+], side=[('Shared', "Shared has a brother named Gilead.", ['ETHER 14:8'], ['Gilead']),
+         ('Lib (rival of Coriantumr)', "Lib has a brother named Shiz. This Lib is not the earlier King Lib.", ['ETHER 14:16', 'ETHER 14:17'], ['Shiz'])])
 
 fam('Biblical Lines Named in the Text', 'Old Testament family links that the Book of Mormon names, including those in its Isaiah chapters.', [
     ('Abraham', 'Isaac', 'son', ['JACOB 4:5'], ['his son Isaac']),
@@ -201,7 +201,7 @@ fam('Biblical Lines Named in the Text', 'Old Testament family links that the Boo
     ('Remaliah', 'Pekah', 'son', ['2 NEPHI 17:1'], ['son of Remaliah']),
     ('Jeberechiah', 'Zechariah', 'son', ['2 NEPHI 18:2'], ['son of Jeberechiah']),
     ('Tabeal', 'Son of Tabeal', 'son', ['2 NEPHI 17:6'], ['son of Tabeal']),
-], side=[('Cain', 'brother of Abel', ['HELAMAN 6:27'], ['his brother Abel'])])
+], side=[('Cain', "Cain is Abel’s brother.", ['HELAMAN 6:27'], ['his brother Abel'])])
 
 # Brothers named without a stated parent: (person, brother, verses, keywords). The family tree draws a dashed sibling tie.
 SIB = [
