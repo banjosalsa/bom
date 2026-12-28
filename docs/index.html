@@ -88,6 +88,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 20px 60px}
 .row .lab{font-weight:600;font-size:14px}
 .v{margin:5px 0 0;padding:6px 9px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 5px 5px 0;font-size:14px}
 .v b{font:500 12px var(--font-mono);color:var(--accent);margin-right:6px}
+.v sup{font:500 10.5px var(--font-mono);color:var(--muted,inherit);margin-right:1px}
 a.nlink{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent)}a.nlink:hover{text-decoration-color:var(--accent)}
 a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}a.vlink:hover{text-decoration-thickness:2px}
 .copy{float:right;background:none;border:1px solid var(--line);border-radius:5px;color:var(--muted);font:12px var(--font-body);padding:2px 8px;cursor:pointer;margin:8px 0 0 8px}
@@ -269,7 +270,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const VERD={consistent:['Consistent','The passages agree plainly; nothing needs explaining.'],noteworthy:['Noteworthy','The passages agree, but they reveal something unusual or interesting about the underlying facts.'],minor:['Minor Tension','A small discrepancy in a name or number, not a story conflict.'],open:['Open Tension','Two passages that appear to contradict from the text alone.'],observation:['Observation','A remark about the text or the map, not a test of the story.']};
 const CATS=['Geography','Dates and Chronology','Names and Lineages','Storylines and Cross-References','Prophecy and Fulfillment','Original Headings','Text Observations'];
 const KINDS={record:'Records and Writers',ruler:'Rulers and Judges',war:'Wars',prophecy:'Prophecy and Signs',migration:'Journeys'};
-const fmtRef=r=>{const m=r.match(/^(.*) (\d+):(\d+)$/);if(!m)return r;let b=m[1].toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace('Of Mormon','of Mormon');return `${b} ${m[2]}:${m[3]}`};
+const fmtRef=r=>{const m=r.match(/^(.*) (\d+):(\d+(?:-\d+)?)$/);if(!m)return r;let b=m[1].toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()).replace('Of Mormon','of Mormon');return `${b} ${m[2]}:${m[3].replace('-','–')}`};
 let D;
 Promise.all([fetch('data/consistency.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/geo_out.json',{cache:'no-cache'}).then(r=>r.json()),fetch('data/links.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),fetch('data/names.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null)]).then(([d,g,vl,nm])=>{VL=vl;NM=nm;buildExp();
   const GV={consistent:'consistent','minor tension':'minor',tension:'open',note:'observation'};
@@ -279,7 +280,12 @@ Promise.all([fetch('data/consistency.json',{cache:'no-cache'}).then(r=>r.json())
 const LDS={'1 NEPHI':'1-ne','2 NEPHI':'2-ne','JACOB':'jacob','ENOS':'enos','JAROM':'jarom','OMNI':'omni','WORDS OF MORMON':'w-of-m','MOSIAH':'mosiah','ALMA':'alma','HELAMAN':'hel','3 NEPHI':'3-ne','4 NEPHI':'4-ne','MORMON':'morm','ETHER':'ether','MORONI':'moro'};
 function ldsURL(r){const m=String(r).toUpperCase().match(/^(.*) (\d+):(\d+)(?:-(\d+))?$/);if(!m||!LDS[m[1]])return null;const p=m[4]?`p${m[3]}-p${m[4]}`:`p${m[3]}`;return `https://www.churchofjesuschrist.org/study/scriptures/bofm/${LDS[m[1]]}/${m[2]}?lang=eng&id=${p}#p${m[3]}`}
 function vlink(r,label){const u=ldsURL(r);return u?`<a class="vlink" href="${u}" target="_blank" rel="noopener" title="Open on ChurchofJesusChrist.org">${label}</a>`:label}
-function verseHTML(refs){return refs.map(r=>`<div class="v"><b>${vlink(r,esc(fmtRef(r)))}</b>${linkText(r,D.verses[r]||'')}</div>`).join('')}
+// Consecutive verses in a list read as one range: 1:4, 1:5 becomes 1:4–5.
+function refRuns(refs){const out=[];refs.forEach(r=>{const g=out[out.length-1],a=r.match(/^(.*:)(\d+)$/),b=g&&g[g.length-1].match(/^(.*:)(\d+)$/);if(a&&b&&a[1]===b[1]&&+a[2]===+b[2]+1)g.push(r);else out.push([r])});return out}
+const runKey=g=>g.length>1?g[0]+'-'+g[g.length-1].split(':')[1]:g[0];
+function runText(g,src){return g.map(r=>(g.length>1?`<sup>${r.split(':')[1]}</sup> `:'')+linkText(r,src[r]||'')).join(' ')}
+const keyRun=k=>{const m=k.match(/^(.*:)(\d+)(?:-(\d+))?$/),out=[];for(let n=+m[2];n<=+(m[3]||m[2]);n++)out.push(m[1]+n);return out};
+function verseHTML(refs){return refRuns(refs).map(g=>`<div class="v"><b>${vlink(runKey(g),esc(fmtRef(runKey(g))))}</b>${runText(g,D.verses)}</div>`).join('')}
 // ---------------- links from names and places to the People and Map tabs
 let VL=null,NM=null,EXP=null;
 const SKIPP=new Set(['Jesus Christ']);
@@ -408,7 +414,7 @@ function drawIndividuals(){
   if(L.length===1)el.querySelector('.iph').click();
 }
 function chipList(refs){const byB={};refs.forEach(r=>{const b=r.replace(/ \d+:\d+$/,'');(byB[b]=byB[b]||[]).push(r)});
-  return Object.entries(byB).map(([b,rs])=>`<div class="ibk"><span class="ibn">${esc(fmtRef(b+' 1:1').replace(/ 1:1$/,''))}</span>${rs.map(r=>`<button class="ir" data-r="${r}">${r.match(/\d+:\d+$/)[0]}</button>`).join('')}</div>`).join('')}
+  return Object.entries(byB).map(([b,rs])=>`<div class="ibk"><span class="ibn">${esc(fmtRef(b+' 1:1').replace(/ 1:1$/,''))}</span>${refRuns(rs).map(g=>{const k=runKey(g);return `<button class="ir" data-r="${k}">${k.match(/\d+:[\d-]+$/)[0].replace('-','–')}</button>`}).join('')}</div>`).join('')}
 function personBody(p){let h='';
   if(p.named.length)h+=`<div class="igrp"><h4>Named in ${p.named.length} ${p.named.length===1?'verse':'verses'}</h4>${chipList(p.named)}</div>`;
   p.implied.forEach(g=>h+=`<div class="igrp"><h4>${esc(g.label)}: ${g.refs.length} more ${g.refs.length===1?'verse':'verses'}</h4>${chipList(g.refs)}</div>`);
@@ -416,7 +422,7 @@ function personBody(p){let h='';
 function wireIRefs(box){
   box.querySelectorAll('.ir').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('on');const r=b.dataset.r,id='iv-'+r.replace(/\W/g,'_');
     const ex=box.querySelector('#'+id);if(!on){ex&&ex.remove();return}
-    if(!ex){let row=b.closest('.ibk'),at=row;while(at.nextElementSibling&&at.nextElementSibling.classList.contains('v'))at=at.nextElementSibling;at.insertAdjacentHTML('afterend',`<div class="v" id="${id}"><b>${vlink(r,esc(fmtRef(r)))}</b>${linkText(r,TXT[r]||'')}</div>`)}}));
+    if(!ex){let row=b.closest('.ibk'),at=row;while(at.nextElementSibling&&at.nextElementSibling.classList.contains('v'))at=at.nextElementSibling;at.insertAdjacentHTML('afterend',`<div class="v" id="${id}"><b>${vlink(r,esc(fmtRef(r)))}</b>${runText(keyRun(r),TXT)}</div>`)}}));
 }
 
 function sizeMap(){if(!document.body.classList.contains('mapmode'))return;const f=document.getElementById('mapframe');
@@ -671,7 +677,7 @@ function drawEvents(wrap,er){
   let h='',cur=null;
   evs.forEach(e=>{if(!er&&e.era!==cur){cur=e.era;h+=`<h3 class="evera">${esc(D.eras.find(x=>x.id===cur).name)}</h3>`}
     const sub=e.y>509&&e.y<=609?`Judge year ${e.y-509}`:e.y>600?`Year ${e.y-600} from the sign`:'';
-    h+=`<div class="ev2" data-i="${e.i}" tabindex="0"><div class="evy"><b>${e.approx?'~':''}${e.y}${e.end!=null?'<small>–'+e.end+'</small>':''}</b>${sub?`<span>${sub}</span>`:''}</div><div class="evd" style="--c:var(--k-${e.kind})"><i class="${e.approx?'ap':''}"></i></div><div class="evb"><div class="evt">${esc(e.label)}</div><div class="evm">${KINDS[e.kind]}${e.approx?' · Approximate year':''} · ${e.v.map(fmtRef).join(', ')}</div><div class="evv" hidden>${e.note?`<p class="sum">${esc(e.note)}</p>`:''}${verseHTML(e.v)}</div></div></div>`});
+    h+=`<div class="ev2" data-i="${e.i}" tabindex="0"><div class="evy"><b>${e.approx?'~':''}${e.y}${e.end!=null?'<small>–'+e.end+'</small>':''}</b>${sub?`<span>${sub}</span>`:''}</div><div class="evd" style="--c:var(--k-${e.kind})"><i class="${e.approx?'ap':''}"></i></div><div class="evb"><div class="evt">${esc(e.label)}</div><div class="evm">${KINDS[e.kind]}${e.approx?' · Approximate year':''} · ${refRuns(e.v).map(g=>fmtRef(runKey(g))).join(', ')}</div><div class="evv" hidden>${e.note?`<p class="sum">${esc(e.note)}</p>`:''}${verseHTML(e.v)}</div></div></div>`});
   wrap.innerHTML=`<div class="evlist">${h||'<p class="sum">No events match these filters.</p>'}</div>`;
   wrap.querySelectorAll('.ev2').forEach(d=>{const t=()=>{const v=d.querySelector('.evv');v.hidden=!v.hidden;d.classList.toggle('open',!v.hidden)};d.addEventListener('click',t);d.addEventListener('keydown',k=>{if(k.key==='Enter')t()})});
 }
@@ -733,7 +739,7 @@ function drawJudgeScan(){
 }
 
 // ---------------- lineages
-const refLinks=v=>v.map(r=>`<span class="ref" data-r="${r}">${esc(fmtRef(r))}</span>`).join(', ');
+const refLinks=v=>refRuns(v).map(g=>`<span class="ref" data-r="${runKey(g)}">${esc(fmtRef(runKey(g)))}</span>`).join(', ');
 function testLinks(sel){document.querySelectorAll(sel+' a[href^="#test-"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();gotoTest(a.getAttribute('href').slice(6))}))}
 function buildKeepers(){
   const N3=D.tests.find(x=>x.id==='N3');
@@ -875,7 +881,7 @@ function buildLineages(){
 }
 function wireRefs(sel){document.querySelectorAll(sel+' .ref').forEach(s=>{s.tabIndex=0;const open=e=>{e.stopPropagation();pop(s,s.dataset.r)};s.addEventListener('click',open);s.addEventListener('keydown',k=>{if(k.key==='Enter')open(k)})})}
 let popEl;
-function pop(anchor,r){popEl?.remove();popEl=document.createElement('div');popEl.className='pop';popEl.innerHTML=`<b style="font:500 12px var(--font-mono);color:var(--accent)">${vlink(r,esc(fmtRef(r)))}</b><div>${linkText(r,D.verses[r]||'')}</div>`;document.body.appendChild(popEl);
+function pop(anchor,r){popEl?.remove();popEl=document.createElement('div');popEl.className='pop';popEl.innerHTML=`<b style="font:500 12px var(--font-mono);color:var(--accent)">${vlink(r,esc(fmtRef(r)))}</b><div>${runText(keyRun(r),D.verses)}</div>`;document.body.appendChild(popEl);
   const b=anchor.getBoundingClientRect();popEl.style.left=Math.max(8,Math.min(b.left,innerWidth-popEl.offsetWidth-8))+'px';popEl.style.top=Math.max(8,b.bottom+6+popEl.offsetHeight>innerHeight?b.top-popEl.offsetHeight-6:b.bottom+6)+'px'}
 const closePop=()=>{popEl?.remove();popEl=null};document.addEventListener('click',closePop);window.addEventListener('scroll',closePop,{passive:true});
 
