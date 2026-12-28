@@ -89,14 +89,14 @@ add('keepers', 'Moroni', C(385), C(421), ['MORMON 6:6', 'MORMON 8:1', 'MORONI 10
 # Peoples as lanes with the years each exists as a distinct people, and the flows between them.
 # A lane marked 'b' begins before the chart does. One marked 'E' fades along its whole length, because the text gives only a range for its end.
 LANES = [
-    dict(id='jaredites', name='Jaredites', color='#8b6a12', segs=[(0, 310, 'bE')],
+    dict(id='jaredites', name='Jaredites', color='#8b6a12', segs=[(0, 310, 'bT')],
          note='The first of the three groups that came from the Old World. They left the great tower long before Lehi, and they destroyed themselves in the land northward. The text gives no year for their end, but it gives a limit. Coriantumr, their last king, outlived his people and lived nine months with the people of Zarahemla, and Mosiah I, who reached Zarahemla around year 350, read a stone that told of him. The thin strand is Coriantumr alone, the one survivor.',
          v=['ETHER 1:33', 'ETHER 15:29', 'ETHER 15:32', 'OMNI 1:20', 'OMNI 1:21', 'OMNI 1:22']),
     dict(id='family', name='Lehi\'s Family', color='#8a8a8a', segs=[(0, 20, 'e')],
          note='Lehi\'s family and Ishmael\'s family travel together until Lehi dies.', v=['1 NEPHI 7:5', '2 NEPHI 4:12', '2 NEPHI 5:5']),
     dict(id='mulekites', name='People of Zarahemla (Mulekites)', color='#7F77DD', segs=[(10, 350, 'se')],
          note='They leave Jerusalem when Zedekiah is carried captive, after Lehi, and unite with Mosiah\'s people. The text gives no year for either. Zarahemla, their leader, descends from Mulek, the son of King Zedekiah. The text calls them only the people of Zarahemla; readers later named them Mulekites after Mulek.', v=['OMNI 1:15', 'OMNI 1:16', 'OMNI 1:19', 'MOSIAH 25:2', 'HELAMAN 6:10']),
-    dict(id='nephites', name='Nephites', color='#1D9E75', segs=[(20, C(34), 's'), (C(231), C(385), '')],
+    dict(id='nephites', name='Nephites', color='#1D9E75', segs=[(20, C(34), 's'), (C(231), C(385), 'T')],
          note='Nephi leads his followers away after Lehi dies. After Christ\'s visit there are no “-ites” until the people divide again in year 231 after the sign. The Nephite nation ends at Cumorah.', v=['2 NEPHI 5:6', '4 NEPHI 1:17', '4 NEPHI 1:36', 'MORMON 6:5']),
     dict(id='colony', name='Zeniff\'s Colony', color='#BA7517', segs=[(409, 480, 'se')],
          note='Zeniff leads a group back to the land of Nephi. Under their third king, Limhi, the people escape to Zarahemla. The years follow from the age of Alma the Elder, worked out in the Tests tab.', v=['MOSIAH 9:1', 'MOSIAH 9:3', 'MOSIAH 22:13']),
@@ -109,7 +109,7 @@ LANES = [
          note='Gadianton takes over Kishkumen\'s band in the 42nd year. The Nephites destroy the robbers in the war of 3 Nephi 4-5. After year 260 the “secret oaths” return, and by Mormon\'s day robbers fill the land.', v=['HELAMAN 2:4', 'HELAMAN 2:13', '3 NEPHI 5:4', '4 NEPHI 1:41', '4 NEPHI 1:42', 'MORMON 2:8']),
     dict(id='one', name='One People', color='#3B8BD0', segs=[(C(34), C(231), '')],
          note='After Christ\'s visit, “there were no robbers, nor murderers, neither were there Lamanites, nor any manner of -ites.”', v=['4 NEPHI 1:17', '4 NEPHI 1:20']),
-    dict(id='lamanites', name='Lamanites', color='#D85A30', segs=[(20, C(34), 's'), (C(194), C(231), 'st'), (C(231), C(421), '')],
+    dict(id='lamanites', name='Lamanites', color='#D85A30', segs=[(20, C(34), 's'), (C(231), C(421), '')],
          note='Laman and Lemuel\'s followers. They merge into the one people after Christ\'s visit. By year 194 after his coming, “a small part of the people” has revolted and taken the name Lamanites again (the thin line). In the great division of year 231, those who reject the gospel take the name, at the same time that the believers become Nephites again.', v=['2 NEPHI 5:5', '4 NEPHI 1:17', '4 NEPHI 1:20', '4 NEPHI 1:35', '4 NEPHI 1:38', 'MORONI 10:1']),
 ]
 # (from lane, to lane, year, label, verses, then 'strand' for one person whose year the text does not give, or 'implied' and why). 'q' marks years when the text is silent about a people. In a lane, 't' marks a thin line: a small group before it is a people of its own size.
