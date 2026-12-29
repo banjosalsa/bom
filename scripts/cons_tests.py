@@ -162,7 +162,7 @@ add(id='D12', cat='Dates and Chronology', verdict='noteworthy', origin='new',
           dict(label='Limhi\'s two years of peace', v=['MOSIAH 19:29'], kw=['two years']),
           dict(label='The army that chased Limhi finds Alma\'s land', v=['MOSIAH 22:16', 'MOSIAH 23:30', 'MOSIAH 23:35'], kw=['lost'])])
 
-add(id='D13', cat='Dates and Chronology', verdict='tension', origin='new',
+add(id='D13', cat='Dates and Chronology', verdict='open', origin='new',
     title='Record Keepers Serve Very Long Terms in 4 Nephi',
     summary='The second Amos must live past 110, and nothing in the text explains such a long life.',
     detail=['4 Nephi covers about three centuries with very few record keepers, which means each one has to hang on for a long while. Amos keeps the record 84 years, and the second Amos, son of the first, keeps it at least 111. Ammaron, brother of the second Amos, would be 125 or so when Ammaron hides the records and talks with young Mormon, if the two brothers share a father.',
