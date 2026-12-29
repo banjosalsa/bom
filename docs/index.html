@@ -812,7 +812,7 @@ function drawLife(){const V=document.getElementById('tllife'),c=LC,L=LVS[c.id]||
       `<div class="lfc"><div class="lft"><b>${label}</b><output data-o="${k}"></output></div><div class="lfr"><button data-step="-1" data-k="${k}" aria-label="${label}: one year earlier">−</button><input type="range" data-k="${k}" min="${c.vars[k][0]}" max="${c.vars[k][1]}" step="1" aria-label="${label}"><button data-step="1" data-k="${k}" aria-label="${label}: one year later">+</button></div><p>${why} ${refLinks(v)}</p></div>`;
     V.innerHTML=`<div class="seg" id="lfcases">${LIFE_CASES.map(x=>`<button data-c="${x.id}" aria-pressed="${x===c}">${x.tab}</button>`).join('')}</div>
     <h2 class="grp">${c.title}</h2>
-    <p class="lede">${c.lede} Move any open date and every age updates. ${c.era} A father is at least 14 when his son is born${c.id==='mormon'?'':', and a man is at least 10 when he receives the records'}.</p>
+    <p class="lede">${c.lede} Move any open date and every age updates. ${c.era} ${c.id==='mormon'?'This project assumes that a father must be at least 14 years old when his son is born.':'Two assumptions this project makes include: (1) a father must be at least 14 years old when his son is born; and (2) the son must be at least 10 when his father confers the records.'}</p>
     <div class="seg" id="lfpre"><button data-pre="-1">Reset to Most Typical</button>${c.presets.map((p,i)=>`<button data-pre="${i}">${p[0]}</button>`).join('')}</div>
     <div class="tlbox" id="lfchart"></div>
     <div class="lfmen">${c.people.map((m,i)=>`<div class="card lfcard"><div class="top"><h3>${m.n}</h3><span class="tag" data-tag="${i}"></span></div><p class="yrs" data-age="${i}"></p>${m.dates.map(date).join('')}</div>`).join('')}</div>
