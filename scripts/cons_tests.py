@@ -686,7 +686,7 @@ add(id='H8', cat='Original Headings', verdict='consistent', origin='prior',
 
 add(id='H9', cat='Original Headings', verdict='observation', origin='prior',
     title='The Title Page\'s “By the Hand of Mormon”',
-    summary='The title page credits Mormon, though others wrote good parts of the book.',
+    summary='The title page credits Mormon, though others wrote large portions of the book.',
     detail=['The title page is the book’s own description of how it came to be. It says the account is “by the hand of Mormon,” yet Mormon drops in the small plates whole, and Moroni writes the last books.',
             'That’s a broad way of putting it more than a contradiction in the story. The parts about sealing and Ether match, and Words of Mormon explains why the small plates are there.',
             'This is a mismatch in how the book describes itself, not a contradiction in its story. Words of Mormon explains the insertion.'],
