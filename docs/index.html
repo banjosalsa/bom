@@ -524,7 +524,7 @@ function renderTests(){
 
 // ---------------- timeline
 let era='all',tlview='events';const KOFF=new Set();
-const TLVIEWS=[['events','Events'],['leaders','Leaders'],['peoples','Peoples'],['books','Books'],['judges','Judge Years'],['life','Lifetimes']];
+const TLVIEWS=[['events','Events'],['leaders','Leaders'],['peoples','Peoples'],['books','Books'],['judges','Judge Years'],['life','Lifespans']];
 const BANDS=[['lehi',0,509],['judges',509,600],['christ',600,905],['mormon',905,1025]];
 function yearText(y){const p=[`${y} years from Lehi`];if(y>509&&y<=609)p.push(`judge year ${y-509}`);if(y>600)p.push(`year ${y-600} from the sign`);return p.join(' · ')}
 function spanText(a,b){return b!=null&&b!==a?`${yearText(a)} to ${yearText(b)}`:yearText(a)}
