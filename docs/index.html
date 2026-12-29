@@ -504,7 +504,7 @@ function buildTestsUI(){
 }
 function testHTML(t){
   const rows=t.rows.map(r=>`<div class="row"><div class="lab">${esc(r.label)}</div>${verseHTML(r.v)}</div>`).join('');
-  const h=t.heading_text?`<div class="head1830"><b>Original Heading${t.heading_text.chapter?' before '+esc(fmtRef(t.heading_text.book+' '+t.heading_text.chapter+':1').replace(/:1$/,'')):' of '+esc(t.heading_text.title||fmtRef(t.heading_text.book+' 1:1').replace(/ 1:1$/,''))}</b>${t.heading_text.subtitle?esc(t.heading_text.subtitle)+'. ':''}${esc(t.heading_text.text)}</div>`:'';
+  const h=(t.heading_texts||[]).map(x=>`<div class="head1830"><b>${x.book==='TITLE PAGE'?'Title Page':'Original Heading'+(x.chapter?' before '+esc(fmtRef(x.book+' '+x.chapter+':1').replace(/:1$/,'')):' of '+esc(x.title||fmtRef(x.book+' 1:1').replace(/ 1:1$/,'')))}</b>${x.subtitle?esc(x.subtitle)+'. ':''}${esc(x.text)}</div>`).join('');
   return `<details class="card" id="t-${t.id}"><summary><div class="top"><span class="id">${t.id}</span><h3>${esc(t.title)}</h3>${t.sub?`<span class="sub">${esc(t.sub)}</span> `:''}${vtag(t.verdict)}</div><p class="sum">${esc(t.summary)}</p><div class="more">Show the Reasoning and Verses</div></summary>
   <div class="body"><button class="copy" data-link="${t.id}">Copy Link</button>${LIFE_TESTS[t.id]?`<button class="trylife" data-life="${LIFE_TESTS[t.id]}">Try the Dates Yourself</button>`:''}${t.detail.map(p=>`<p>${esc(p)}</p>`).join('')}${t.calc.length?`<div class="calc">${t.calc.map(c=>`<div>${esc(c)}</div>`).join('')}</div>`:''}${h}${rows}</div></details>`;
 }

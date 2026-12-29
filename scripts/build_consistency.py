@@ -12,6 +12,7 @@ from cons_lineages import F as LIN, SIB
 import cons_storyline as SL
 import cons_leaders as LD
 import cons_people as CP
+from cited import add_cited
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(os.path.join(ROOT, 'data/parsed.json')))
@@ -88,16 +89,27 @@ missing = [y for y in range(1, 100) if y not in years_seen]
 if errs:
     print('\n'.join(errs)); sys.exit(1)
 
+for t in T:
+    unknown = add_cited(t, V)
+    if unknown: print('unknown reference in', t['id'], unknown); sys.exit(1)
+    used.update(r for row in t['rows'] if row['label'] == 'Other Verses Cited Above' for r in row['v'])
+
 # headings with the 1830 note
 heads = []
 for h in H:
     heads.append(dict(book=h['book'].upper(), chapter=h['chapter'], title=h.get('title'), subtitle=h.get('subtitle'), text=h['heading']))
+# the title page is not a chapter heading; read it from the same plain-text copy
+page = open(os.path.join(ROOT, 'data/bom.txt'), encoding='utf-8-sig').read().splitlines()[:20]
+start = next(i for i, l in enumerate(page) if l.startswith('An Account Written'))
+body = [l.strip() for l in page[start:start + 5] if l.strip()]
+title_page = dict(book='TITLE PAGE', chapter=None, title='Title Page', subtitle=body[0], text=' '.join(body[1:]))
 for t in T:
-    if t.get('heading'):
-        b, c = t['heading']
-        hh = [h for h in heads if h['book'] == b and h['chapter'] == c]
+    found = []
+    for b, c in t.pop('headings', []):
+        hh = [h for h in heads + [title_page] if h['book'] == b and h['chapter'] == c]
         if not hh: print('no heading for', t['id'], b, c); sys.exit(1)
-        t['heading_text'] = hh[0]
+        found.append(hh[0])
+    if found: t['heading_texts'] = found
 
 used |= {m['ref'] for m in marks}  # the judge-year chart shows each dated verse when tapped
 out = dict(tests=T, verses={r: V[r] for r in sorted(used)}, timeline=E, eras=ERAS, jaredites=[dict(name=a, v=b, note=c) for a, b, c in JAR],

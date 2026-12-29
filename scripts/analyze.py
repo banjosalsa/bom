@@ -325,7 +325,11 @@ TESTS_PATH = 'scripts/geo_tests.py'
 spec2 = importlib.util.spec_from_file_location('t', TESTS_PATH); t = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(t)
 tests = t.build_tests(dict(ns_chain=ns_chain, ew_chain=ew_chain, cyc=cyc, nns=len(ns_all), new=len(ew_all), viol=(len(viol_ns), len(viol_ew)), n_ns_c=len(NSc), n_ew_c=len(EWc),
                            pair_conf={'|'.join(k): [(x[0], x[1], x[2]) for x in v] for k, v in pair_conf.items()}, nodes=nodes, VT=VT, UPDOWN=g.UPDOWN))
+sys.path.insert(0, 'scripts')
+from cited import add_cited
 for tt in tests:
+    unknown = add_cited(tt, VT)
+    if unknown: sys.exit(f"unknown reference in test {tt['id']}: {unknown}")
     for r in tt.get('verses', []): ev.add(r)
     for row in tt.get('rows', []):
         for r in row.get('v', []): ev.add(r)
