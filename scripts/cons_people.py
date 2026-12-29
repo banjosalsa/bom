@@ -310,7 +310,7 @@ for nm, note, kw in [
     ('Isaiah', 'The prophet whose words Nephi, Jacob, and Christ quote.', dict(match=['Isaiah'], default=True)),
     ('Amoz', 'Isaiah\'s father.', {}), ('Uzziah', 'King of Judah in Isaiah\'s day.', {}), ('Jotham', 'Uzziah\'s son and the father of Ahaz.', {}),
     ('Ahaz', 'King of Judah in Isaiah\'s day.', {}), ('Rezin', 'King of Syria in Isaiah\'s day.', {}), ('Pekah', 'King of Israel in Isaiah\'s day.', {}),
-    ('Remaliah', 'Pekah\'s father.', {}), ('Tabeal', 'Father of the man Syria and Israel plot to make king of Judah.', {}),
+    ('Remaliah', 'Pekah\'s father.', {}), ('Tabeal', 'Father of the man whom Syria and Israel plot to make king of Judah.', {}),
     ('Shearjashub', 'Isaiah\'s son.', {}), ('Maher-shalal-hash-baz', 'Isaiah\'s son.', dict(match=['Maher-shalal'])),
     ('Uriah', 'A priest, a faithful witness in Isaiah.', {}), ('Zechariah', 'Son of Jeberechiah, a faithful witness in Isaiah.', {}),
     ('Jeberechiah', 'Zechariah\'s father.', {}),
@@ -318,7 +318,7 @@ for nm, note, kw in [
     ('Jeremiah', 'Prophet in Jerusalem in Lehi\'s day.', dict(match=['Jeremiah'], default=True)),
     ('Zenos', 'A prophet of Israel quoted from the brass plates.', {}), ('Zenock', 'A prophet of Israel quoted from the brass plates.', {}),
     ('Neum', 'A prophet of Israel quoted from the brass plates.', {}), ('Ezias', 'A prophet whom Nephi (son of Helaman) names with Zenock, Isaiah, and Jeremiah.', {}),
-    ('Elijah', 'The prophet Malachi says will return.', {}), ('Malachi', 'The prophet whose words Christ gives the Nephites.', {}),
+    ('Elijah', 'The prophet who, Malachi says, will return.', {}), ('Malachi', 'The prophet whose words Christ gives the Nephites.', {}),
     ('Mary', 'The mother of Jesus.', {}), ('John (the apostle)', 'One of the twelve apostles of the Lamb, who will write the end of the world.', dict(match=['John'])),
 ]:
     kw = dict(kw)

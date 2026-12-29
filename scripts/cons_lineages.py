@@ -94,7 +94,7 @@ fam('Alma\'s Line', 'Nine generations, from Alma the Elder to the last record ke
     ('Amos', 'Amos (son of Amos)', 'son', ['4 NEPHI 1:21'], ['his son Amos']),
     ('Amos', 'Ammaron', 'son-inferred', ['4 NEPHI 1:47'], ['his brother, Ammaron']),
     ('Nephi (son of Helaman)', 'Timothy', 'son-inferred', ['3 NEPHI 19:4'], ['whose name was Timothy']),
-], side=[('Timothy', "The tree shows Timothy as a son of Nephi (son of Helaman), but the text does not say so. It only calls him the brother of Nephi the disciple, who raised him from the dead, and never names their father.", ['3 NEPHI 19:4'], ['whose name was Timothy']),
+], side=[('Timothy', "The tree shows Timothy as a son of Nephi (son of Helaman), but the text does not say so. It only calls him the brother of Nephi the disciple, says that Nephi raised Timothy from the dead, and never names their father.", ['3 NEPHI 19:4'], ['whose name was Timothy']),
          ('Alma the Elder', "The text calls Alma a descendant of Nephi but does not name the generations between them. The Lehi’s Later Descendants tree shows that link.", ['MOSIAH 17:2'], ['descendant of Nephi']),
          ('Jonas', "This link is ambiguous. The list of the twelve disciples names “Nephi and his brother” Timothy, “and also his son,” Jonas. “His” can mean Timothy, the man named just before, as the tree shows. It can also mean Nephi, the same man as in “his brother.”", ['3 NEPHI 19:4'], ['his son']),
          ('Nephi (writer of 4 Nephi)', "This link is ambiguous. The heading of 4 Nephi calls the writer the son of Nephi, “one of the Disciples,” which can describe either the writer or his father. The dates favor reading him as the disciple’s son. The test on who wrote 4 Nephi walks through it.", ['4 NEPHI 1:19'], ['Nephi']),
@@ -126,7 +126,7 @@ fam('Brothers Among the Twelve', 'Brothers named in the list of disciples.', [],
     ('Mathoni', "Mathoni and Mathonihah are brothers, two of the twelve disciples.", ['3 NEPHI 19:4'], ['Mathonihah, his brother']),
     ('Nephi (the disciple)', "This Nephi and Timothy are brothers. The Alma’s Line tree shows where they fit.", ['3 NEPHI 19:4'], ['Timothy'])])
 
-fam('The Jaredite Royal Line', 'The king line from Jared to Ether, with every side branch the book of Ether names. Ether 1 gives the line as a list; the story in Ether 6-11 follows the same order (see test N1).', [
+fam('The Jaredite Royal Line', 'The king line from Jared to Ether, with every side branch the book of Ether names. Ether 1 gives the line as a list; the story in Ether 6-11 follows the same order (see the test on the Jaredite king list on the Tests tab).', [
     ('Jared', 'Jacom', 'son', ['ETHER 6:14'], ['Jacom']),
     ('Jared', 'Gilgah', 'son', ['ETHER 6:14'], ['Gilgah']),
     ('Jared', 'Mahah', 'son', ['ETHER 6:14'], ['Mahah']),

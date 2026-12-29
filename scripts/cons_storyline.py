@@ -21,7 +21,7 @@ PEOPLES = [
          v=['OMNI 1:15', 'OMNI 1:16', 'OMNI 1:19'], approx=True),
     dict(id='colony', name='Zeniff\'s Colony', color='#BA7517', off=-1,
          path=[(418, 1), (424, 2), (474, 2), (481, 1)],
-         note='Zeniff leads a group back to the land of Nephi. Three kings later, Limhi\'s people escape to Zarahemla. Placement follows test D12.',
+         note='Zeniff leads a group back to the land of Nephi. Three kings later, Limhi\'s people escape to Zarahemla. The placement follows the test on Alma the Elder’s age on the Tests tab.',
          v=['MOSIAH 9:1', 'MOSIAH 9:3', 'MOSIAH 22:13'], approx=True),
     dict(id='almas', name='Alma\'s People', color='#D4537E', off=1,
          path=[(455, 2), (460, 1.55), (476, 1.55), (482, 1)],
@@ -44,11 +44,11 @@ JAREDITES = dict(name='Jaredites', note='The book of Ether gives no years, so th
 CHARS = [
     dict(name='Nephi', path=[(0, 2), (18, 2), (26, 1), (62, 1)], v=['1 NEPHI 1:1', 'JACOB 1:12'], note='Leads the Nephites; gives the plates to Jacob in year 55 and dies soon after.', approx=True),
     dict(name='Coriantumr', path=[('jar', 2), (330, 0.45), (345, 0.45)], v=['ETHER 13:21', 'OMNI 1:21'], note='The last Jaredite king lives nine months with the people of Zarahemla, as Ether foretold.', approx=True),
-    dict(name='Alma the Elder', path=[(427, 2), (455, 2), (460, 1.55), (476, 1.55), (482, 1), (509, 1)], v=['MOSIAH 17:2', 'MOSIAH 18:35', 'MOSIAH 29:45'], note='A young priest of Noah who believes Abinadi, leads his people to safety, and dies at 82.', approx=True),
+    dict(name='Alma the Elder', path=[(427, 2), (455, 2), (460, 1.55), (476, 1.55), (482, 1), (509, 1)], v=['MOSIAH 17:2', 'MOSIAH 18:35', 'MOSIAH 29:45'], note='A young priest of Noah who believes Abinadi, leads fellow believers to safety, and dies at 82.', approx=True),
     dict(name='Ammon and his brothers', path=[(J(1), 1), (J(2), 3), (J(14), 3), (J(15), 1.25), (J(20), 1)], v=['ALMA 17:6', 'ALMA 17:8', 'ALMA 17:4', 'ALMA 27:26'], note='The four sons of Mosiah spend 14 years among the Lamanites and return with their converts.', approx=False),
     dict(name='Captain Moroni', path=[(J(18), 1), (J(36), 1)], v=['ALMA 43:17', 'ALMA 63:3'], note='Chief captain at 25; dies in the 36th year.', approx=False),
     dict(name='Samuel the Lamanite', path=[(J(83), 3), (J(86), 1.25), (J(89), 3)], v=['HELAMAN 13:2', 'HELAMAN 13:4', 'HELAMAN 16:7'], note='Comes into Zarahemla, preaches from the city wall, and returns to his own country.', approx=True),
-    dict(name='Mormon', path=[(C(310), 1), (C(385), 1)], v=['MORMON 1:2', 'MORMON 8:3'], note='Born about year 310 (test D8); killed after Cumorah.', approx=True),
+    dict(name='Mormon', path=[(C(310), 1), (C(385), 1)], v=['MORMON 1:2', 'MORMON 8:3'], note='Born about year 310 (see the test on Mormon’s age on the Tests tab); killed after Cumorah.', approx=True),
     dict(name='Moroni', path=[(C(360), 1), (C(385), 1), (C(421), 1)], v=['MORMON 6:6', 'MORMON 8:3', 'MORONI 10:1'], note='Mormon\'s son survives his people and writes alone until more than 420 years after the sign.', approx=True),
 ]
 

@@ -19,7 +19,7 @@ def add(g, name, s, e, v, note, a=''):
     L.append(dict(g=g, name=name, s=s, e=e, v=v, note=note, a=a))
 
 # Kings
-add('kings', 'Nephi', 30, 55, ['2 NEPHI 5:18', 'JACOB 1:1', 'JACOB 1:9'], 'His people want him as king; he anoints a successor when he grows old, about year 55.', 'se')
+add('kings', 'Nephi', 30, 55, ['2 NEPHI 5:18', 'JACOB 1:1', 'JACOB 1:9'], 'Nephi’s people want Nephi as king. Nephi anoints a successor when Nephi grows old, about year 55.', 'se')
 add('kings', 'Later kings named Nephi', 55, 340, ['JACOB 1:9', 'JACOB 1:11'], 'Each king takes the name Nephi (“second Nephi, third Nephi”). The text names none of them and gives no reign lengths.', 'se')
 add('kings', 'Mosiah I', 340, 390, ['OMNI 1:12', 'OMNI 1:19', 'OMNI 1:23'], 'Leads the righteous to Zarahemla and becomes king of both peoples. The text gives no years for his reign.', 'se')
 add('kings', 'Benjamin', 390, 476, ['OMNI 1:23', 'OMNI 1:25', 'MOSIAH 6:4'], 'Reigns after his father Mosiah; gives the kingdom to his son in “about” year 476.', 'se')
@@ -32,7 +32,7 @@ add('colony', 'Limhi', 456, 480, ['MOSIAH 19:26', 'MOSIAH 22:11'], 'Reigns under
 
 # Lamanite kings. The text rarely dates them; most ends are tied to a Nephite year only by the story around them.
 add('lamanite', 'Laman', 410, 444, ['MOSIAH 9:10', 'MOSIAH 9:11', 'MOSIAH 10:5', 'MOSIAH 10:6'], 'Gives Zeniff the land, then turns on him after twelve years; dies after the 22 years of peace that follow, about the 35th year of the colony. The text does not say when his reign began.', 'se')
-add('lamanite', 'Laman (son of Laman)', 444, 480, ['MOSIAH 10:6', 'MOSIAH 20:13', 'MOSIAH 24:3'], 'Takes his father\'s name and rules through the years of Noah, Limhi, and Alma\'s people in Helam. The text gives no end.', 'se')
+add('lamanite', 'Laman (son of Laman)', 444, 480, ['MOSIAH 10:6', 'MOSIAH 20:13', 'MOSIAH 24:3'], 'The son of King Laman takes his father\'s name and rules through the years of Noah, Limhi, and Alma\'s people in Helam. The text gives no end.', 'se')
 add('lamanite', "Lamoni's father", J(1), J(10), ['ALMA 20:8', 'ALMA 22:1', 'ALMA 24:4', 'ALMA 25:2', 'ALMA 16:1'], 'King “over all the land” when the sons of Mosiah arrive; dies the year the Lamanites prepare to attack his converted people. That attack comes before the same Lamanites destroy Ammonihah, early in the 11th year. The text states neither the start nor the end of his reign.', 'se')
 add('lamanite', 'Anti-Nephi-Lehi', J(10), J(15), ['ALMA 24:3', 'ALMA 27:14'], 'Receives the kingdom from his father and leads the converted people until they leave for Zarahemla.', 'se')
 add('lamanite', 'Unnamed king slain by Amalickiah', J(15), J(19), ['ALMA 47:1', 'ALMA 47:22'], 'King of the unconverted Lamanites, killed through Amalickiah\'s servants. The text gives neither his name nor his years.', 's')
@@ -51,7 +51,7 @@ add('judges', 'Helaman (son of Helaman)', J(42), J(53), ['HELAMAN 2:2', 'HELAMAN
 add('judges', 'Nephi (son of Helaman)', J(53), J(62), ['HELAMAN 3:37', 'HELAMAN 5:1'], 'Yields the seat to Cezoram in the 62nd year to preach.')
 add('judges', 'Cezoram', J(62), J(66), ['HELAMAN 5:1', 'HELAMAN 6:15'], 'Murdered on the judgment seat in the 66th year.')
 add('judges', 'Son of Cezoram', J(66), J(66), ['HELAMAN 6:15'], 'Murdered the same year as his father.')
-add('judges', 'Seezoram', J(66), J(69), ['HELAMAN 9:23', 'HELAMAN 9:26'], 'Murdered by his brother Seantum while Nephi preaches, between the 69th and 71st years; the text does not give the year he took the seat.', 'se')
+add('judges', 'Seezoram', J(66), J(69), ['HELAMAN 9:23', 'HELAMAN 9:26'], 'Murdered by Seantum, Seezoram’s brother, while Nephi preaches, between the 69th and 71st years. The text does not give the year Seezoram took the seat.', 'se')
 add('judges', 'Lachoneus', C(0), C(28), ['3 NEPHI 1:1', '3 NEPHI 3:1'], 'Chief judge in year 600 and through the war with Giddianhi. The text does not say when he took the seat or when his term ended.', 'se')
 add('judges', 'Lachoneus (son of Lachoneus)', C(28), C(30), ['3 NEPHI 6:19', '3 NEPHI 7:1'], 'Holds his father\'s seat until the chief judge is murdered in the 30th year and the people break into tribes.', 's')
 

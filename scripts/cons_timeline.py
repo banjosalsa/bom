@@ -17,7 +17,7 @@ def ev(y, label, v, era, kind, end=None, approx=False, note=None, lane=None):
     E.append(dict(y=y, end=end, label=label, v=v, era=era, kind=kind, approx=approx, note=note, lane=lane))
 
 # ---------------- Lehi to Benjamin
-ev(0, 'Lehi leaves Jerusalem in the first year of Zedekiah', ['1 NEPHI 1:4', '1 NEPHI 2:4'], 'lehi', 'migration', note='The story opens in that year, and the 3 Nephi heading says Lehi left in it.')
+ev(0, 'Lehi leaves Jerusalem in the first year of Zedekiah', ['1 NEPHI 1:4', '1 NEPHI 2:4'], 'lehi', 'migration', note='The story opens in that year, and the 3 Nephi heading says Lehi left in that year.')
 ev(0, 'Eight years in the wilderness', ['1 NEPHI 17:4'], 'lehi', 'migration', end=8)
 ev(9, 'Ship built at Bountiful; crossing to the promised land', ['1 NEPHI 17:5', '1 NEPHI 18:23'], 'lehi', 'migration', approx=True, note='Placed just after the eight years.')
 ev(20, 'Lehi dies; Nephi separates from his brothers', ['2 NEPHI 4:12', '2 NEPHI 5:5'], 'lehi', 'ruler', approx=True, note='Undated. It falls between the landing and the 30-year mark.')
