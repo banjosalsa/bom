@@ -695,9 +695,12 @@ add(id='H9', cat='Original Headings', verdict='observation', origin='prior',
           dict(label='Moroni seals the records', v=['MORONI 10:2'], kw=['seal'])])
 
 add(id='X1', cat='Text Observations', verdict='observation', origin='prior',
-    title='A Missing Word in Helaman 3:3',
-    summary='Helaman 3:3 is missing the word “year.”',
-    detail=['Helaman 3 is counting years, but this verse says “the forty and sixth, yea,” and never says sixth what.',
-            'It’s a slip in the wording, not in the calendar. Helaman 3:18 closes the 46th year just as you’d expect.'],
-    rows=[dict(label='“The forty and sixth, yea”', v=['HELAMAN 3:3'], kw=['forty and sixth']),
+    title='Helaman 3:3 Leaves Out the Word “Year”',
+    summary='Helaman 3:3 says “the forty and sixth” without adding “year,” possibly on purpose.',
+    detail=['The verse reads “the forty and sixth, yea,” where a reader might expect “the forty and sixth year.”',
+            'The omission could be intentional. The verse just before counts “the forty and fourth year” and “the forty and fifth year,” so “year” is easy to carry forward to the sixth.',
+            'The omission could also be a slip in wording. The text does not say which, and the calendar is the same either way: Helaman 3:18 closes the 46th year.'],
+    rows=[dict(label='The forty-fourth and forty-fifth years, with “year” stated', v=['HELAMAN 3:2'], kw=['forty and fourth year', 'forty and fifth year']),
+          dict(label='“The forty and sixth, yea”', v=['HELAMAN 3:3'], kw=['forty and sixth']),
           dict(label='“The forty and sixth year of the reign of the judges ended”', v=['HELAMAN 3:18'], kw=['forty and sixth year'])])
+
