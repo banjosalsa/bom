@@ -795,6 +795,15 @@ const LIFE_CASES=[
  people:[
   {n:'Mormon',b:'mB',d:'mD',verb:'Lives at least',son:['Moroni','rB'],extra:v=>`Mormon leads the armies in year 326 at age ${326-v.mB} and is ${384-v.mB} at the battle of Cumorah.`,dates:[['mB','Born','Mormon reports being about ten years old when Ammaron hides the records around year 320. Mormon also leads an army in the sixteenth year of life, in year 326. Both statements point to a birth near year 310.',['MORMON 1:2','MORMON 2:2']],['mD','Is Killed','Mormon survives the battle at Cumorah in year 384. Moroni later reports that the Lamanites killed Mormon, in an entry that goes on to mark year 400.',['MORMON 6:5','MORMON 8:3','MORMON 8:6']]]},
   {n:'Moroni',b:'rB',d:421,verb:'Lives at least',extra:v=>`Moroni leads ten thousand at Cumorah at age ${384-v.rB}.`,dates:[['rB','Born to Mormon','Moroni is the son of Mormon, but neither man gives a year for Moroni’s birth. Moroni is old enough to lead ten thousand people at Cumorah in year 384.',['MORMON 6:12']],[421,'Writes After More Than 420 Years','Moroni states that more than 420 years have passed since the sign of Christ’s birth. The record gives no date for Moroni’s death.',['MORONI 10:1']]]}]}];
+// the one other reading: Ammaron is a half brother through the mother, so the death of the first Amos no longer limits his birth
+const HALF_GAP=30;
+{const K=LIFE_CASES.find(c=>c.id==='keepers');
+ LIFE_CASES.push({...K,id:'keepersHalf',base:'keepers',
+  lede:'This reading treats Ammaron as a half brother who shares only a mother with the second Amos. Ammaron can then be born after the first Amos dies, which lowers Ammaron’s age. The second Amos must still live past 110. This reading adds one assumption: the two sons of one mother are born no more than '+HALF_GAP+' years apart.',
+  vars:{...K.vars,arB:[29,184+HALF_GAP,184+HALF_GAP]},
+  order:[['nB','aB',14],['aB','a2B',14],['arB','a2B',-HALF_GAP],['a2B','arB',-HALF_GAP]],
+  presets:K.presets.map(([n,v])=>[n,{...v,arB:v.a2B+HALF_GAP}]),
+  people:K.people.map(m=>m.n!=='Ammaron'?m:{...m,dates:[['arB','Born','The text calls Ammaron the brother of the second Amos. This reading assumes that the two men share a mother but not a father, so Ammaron’s birth depends on the mother’s childbearing years.',['4 NEPHI 1:47']],m.dates[1]]})});}
 let LC=LIFE_CASES[0];const LVS={};
 const lifeOpen=c=>Object.fromEntries(Object.entries(c.vars).map(([k,v])=>[k,v[2]]));
 function lifeSet(k,val){const L=LVS[LC.id],clamp=(x,v)=>Math.max(LC.vars[x][0],Math.min(LC.vars[x][1],v));L[k]=clamp(k,val);
@@ -810,9 +819,10 @@ function drawLife(){const V=document.getElementById('tllife'),c=LC,L=LVS[c.id]||
   if(V.dataset.case!==c.id){V.dataset.case=c.id;
     const date=([k,label,why,v])=>typeof k==='number'?`<div class="lfc"><div class="lft"><b>${label}</b><output>Year ${k} (fixed)</output></div><p>${why} ${refLinks(v)}</p></div>`:
       `<div class="lfc"><div class="lft"><b>${label}</b><output data-o="${k}"></output></div><div class="lfr"><button data-step="-1" data-k="${k}" aria-label="${label}: one year earlier">−</button><input type="range" data-k="${k}" min="${c.vars[k][0]}" max="${c.vars[k][1]}" step="1" aria-label="${label}"><button data-step="1" data-k="${k}" aria-label="${label}: one year later">+</button></div><p>${why} ${refLinks(v)}</p></div>`;
-    V.innerHTML=`<div class="seg" id="lfcases">${LIFE_CASES.map(x=>`<button data-c="${x.id}" aria-pressed="${x===c}">${x.tab}</button>`).join('')}</div>
+    V.innerHTML=`<div class="seg" id="lfcases">${LIFE_CASES.filter(x=>!x.base).map(x=>`<button data-c="${x.id}" aria-pressed="${x.id===(c.base||c.id)}">${x.tab}</button>`).join('')}</div>
     <h2 class="grp">${c.title}</h2>
     <p class="lede">${c.lede} Move any open date and every age updates. ${c.era} Two assumptions this project makes: (1) a father must be at least 14 years old when his son is born; and (2) the recipient must be at least 10 when the records are conferred.</p>
+    ${(c.base||c.id)==='keepers'?`<div class="seg" id="lfhalf"><button data-half="keepers" aria-pressed="${!c.base}">Ammaron Shares a Father</button><button data-half="keepersHalf" aria-pressed="${!!c.base}">Ammaron Shares Only a Mother</button></div>`:''}
     <div class="seg" id="lfpre"><button data-pre="-1">Reset to Most Typical</button>${c.presets.map((p,i)=>`<button data-pre="${i}">${p[0]}</button>`).join('')}</div>
     <div class="tlbox" id="lfchart"></div>
     <div class="lfmen">${c.people.map((m,i)=>`<div class="card lfcard"><div class="top"><h3>${m.n}</h3><span class="tag" data-tag="${i}"></span></div><p class="yrs" data-age="${i}"></p>${m.dates.map(date).join('')}</div>`).join('')}</div>
@@ -822,6 +832,9 @@ function drawLife(){const V=document.getElementById('tllife'),c=LC,L=LVS[c.id]||
     <p class="sum">Read the table as a yardstick for how unusual an age would be today, not as a verdict on the text. It also says nothing about how old a man can be when a son is born. The <a href="#about">About tab</a> lists the sources.</p></div>`;
     wireRefs('#tllife');
     V.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{LC=LIFE_CASES.find(x=>x.id===b.dataset.c);drawLife()}));
+    V.querySelectorAll('[data-half]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.half===LC.id)return;const from=LVS[LC.id];LC=LIFE_CASES.find(x=>x.id===b.dataset.half);
+      // the other three men keep their dates; Ammaron starts as late as this reading allows
+      LVS[LC.id]={...from,arB:Math.min(LC.vars.arB[1],LC.base?from.a2B+HALF_GAP:LC.vars.arB[2])};if(!LC.base)lifeSet('a2B',from.a2B);drawLife()}));
     V.querySelectorAll('input[type=range]').forEach(r=>r.addEventListener('input',()=>{lifeSet(r.dataset.k,+r.value);drawLife()}));
     V.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{lifeSet(b.dataset.k,LVS[LC.id][b.dataset.k]+ +b.dataset.step);drawLife()}));
     V.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.pre;LVS[LC.id]=i<0?lifeOpen(LC):{...LC.presets[i][1]};drawLife()}));
