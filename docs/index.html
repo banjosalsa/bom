@@ -93,6 +93,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 20px 60px}
 a.nlink{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent)}a.nlink:hover{text-decoration-color:var(--accent)}
 a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}a.vlink:hover{text-decoration-thickness:2px}
 .copy{float:right;background:none;border:1px solid var(--line);border-radius:5px;color:var(--muted);font:12px var(--font-body);padding:2px 8px;cursor:pointer;margin:8px 0 0 8px}
+.lfnote{color:var(--muted);font-size:13px;margin:6px 0}.nofit{color:var(--bad)}.seg.off{display:flex;margin:8px 0;opacity:.4}.seg.off button{cursor:default}
 .trylife{background:var(--accent);border:0;border-radius:16px;color:var(--panel);font:500 13px var(--font-body);padding:6px 12px;cursor:pointer;margin:8px 0 0}
 .tlctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
 .seg{display:flex;flex-wrap:wrap;gap:4px}
@@ -804,7 +805,26 @@ const HALF_GAP=30;
   order:[['nB','aB',14],['aB','a2B',14],['arB','a2B',-HALF_GAP],['a2B','arB',-HALF_GAP]],
   presets:K.presets.map(([n,v])=>[n,{...v,arB:v.a2B+HALF_GAP}]),
   people:K.people.map(m=>m.n!=='Ammaron'?m:{...m,dates:[['arB','Born','The text calls Ammaron the brother of the second Amos. This reading assumes that the two men share a mother but not a father, so Ammaron’s birth depends on the mother’s childbearing years.',['4 NEPHI 1:47']],m.dates[1]]})});}
-let LC=LIFE_CASES[0];const LVS={};
+let LC=LIFE_CASES[0],LWIFE='later';const LVS={};
+// the unnamed mothers: the text gives no dates, so these limits are the project's assumptions
+const MOM_MIN=15,MOM_MAX=49,WIFE_GAP=10;
+// one entry per mother drawn under a husband: her birth, the sons, and whether "one wife for life" rules the births out
+function lifeMothers(c,m,L){const at=x=>typeof x==='number'?x:L[x];if(!m.son)return[];
+  const sons=[{name:m.son[0].replace(/^The /,'the '),y:L[m.son[1]],key:m.son[1]}];
+  if(c.people.some(p=>p.n==='Ammaron')&&m.n==='Amos')sons.push({name:'Ammaron',y:L.arB,key:'arB',half:!!c.base});
+  const fb=at(m.b),make=list=>{const lo=Math.min(...list.map(x=>x.y)),hi=Math.max(...list.map(x=>x.y)),bound=list.filter(x=>!x.half);
+    // as near the husband's age as the childbearing years allow
+    let w=Math.min(Math.max(fb,hi-MOM_MAX),lo-MOM_MIN);const bad=LWIFE==='one'&&bound.some(x=>x.y-fb>MOM_MAX+WIFE_GAP);
+    // a mother shared with a half brother keeps one birth year, so the other son's age at her is unaffected by the setting
+    if(bad&&!list.some(x=>x.half))w=Math.min(fb+WIFE_GAP,lo-MOM_MIN);return{w,sons:list,bad,gap:w-fb}};
+  const hi=Math.max(...sons.map(x=>x.y)),lo=Math.min(...sons.map(x=>x.y));
+  return hi-lo<=MOM_MAX-MOM_MIN?[make(sons)]:sons.map(x=>make([x]))}
+function momText(m,mom,x){const age=x.y-mom.w,dad=(m.say||m.n).replace(/^The /,'the ');
+  if(x.half)return `The mother of Ammaron is ${age} at the birth.`;
+  const fb=mom.w-mom.gap,least=x.y-fb-WIFE_GAP;
+  if(mom.bad&&least>MOM_MAX)return `<span class="nofit">One wife for life cannot account for the birth of ${x.name}. The mother would be at least ${least} at the birth.</span>`;
+  const rel=mom.gap>0?`${mom.gap} year${mom.gap>1?'s':''} younger than ${dad}`:mom.gap<0?`${-mom.gap} year${mom.gap<-1?'s':''} older than ${dad}`:`the same age as ${dad}`;
+  return `The mother of ${x.name} is ${age} at the birth and ${rel}.`}
 const lifeOpen=c=>Object.fromEntries(Object.entries(c.vars).map(([k,v])=>[k,v[2]]));
 function lifeSet(k,val){const L=LVS[LC.id],clamp=(x,v)=>Math.max(LC.vars[x][0],Math.min(LC.vars[x][1],v));L[k]=clamp(k,val);
   // the date being moved wins; the others give way only as far as the order of events requires
@@ -824,6 +844,8 @@ function drawLife(){const V=document.getElementById('tllife'),c=LC,L=LVS[c.id]||
     <p class="lede">${c.lede} Move any open date and every age updates. ${c.era} Two assumptions this project makes: (1) a father must be at least 14 years old when his son is born; and (2) the recipient must be at least 10 when the records are conferred.</p>
     ${(c.base||c.id)==='keepers'?`<div class="seg" id="lfhalf"><button data-half="keepers" aria-pressed="${!c.base}">Ammaron Shares a Father</button><button data-half="keepersHalf" aria-pressed="${!!c.base}">Ammaron Shares Only a Mother</button></div>`:''}
     <div class="seg" id="lfpre"><button data-pre="-1">Reset to Most Typical</button>${c.presets.map((p,i)=>`<button data-pre="${i}">${p[0]}</button>`).join('')}</div>
+    <div class="seg" id="lfwife"><button data-wife="later">A Later, Younger Wife Allowed</button><button data-wife="one">One Wife for Life</button></div>
+    <p class="lfnote">The dotted bars show the unnamed mothers, from birth to the last son’s birth. The text gives no dates for these women. This project assumes that a mother is ${MOM_MIN} to ${MOM_MAX} years old at a birth. “One Wife for Life” also assumes that a wife is no more than ${WIFE_GAP} years younger than her husband, and marks in red any birth that cannot fit.</p>
     <div class="tlbox" id="lfchart"></div>
     <div class="lfmen">${c.people.map((m,i)=>`<div class="card lfcard"><div class="top"><h3>${m.n}</h3><span class="tag" data-tag="${i}"></span></div><p class="yrs" data-age="${i}"></p>${m.dates.map(date).join('')}</div>`).join('')}</div>
     <div class="card lfcard"><h3>How to Read These Figures</h3>
@@ -831,6 +853,7 @@ function drawLife(){const V=document.getElementById('tllife'),c=LC,L=LVS[c.id]||
     <p class="sum">These figures cannot show what was possible, or even common, in Book of Mormon times. Too much is unknown, including diet, disease, warfare, injury, and care for the old. Research on present-day foraging and small farming groups with little modern medicine finds that <a href="https://gurven.anth.ucsb.edu/sites/secure.lsit.ucsb.edu.anth.d7_gurven/files/sitefiles/papers/GurvenKaplan2007pdr.pdf" target="_blank" rel="noopener">adults most often die at about 70</a> (Gurven and Kaplan, 2007). Those groups are no stand-in for Nephites, but they caution against assuming that everyone long ago died young.</p>
     <p class="sum">Read the table as a yardstick for how unusual an age would be today, not as a verdict on the text. It also says nothing about how old a man can be when a son is born. The <a href="#about">About tab</a> lists the sources.</p></div>`;
     wireRefs('#tllife');
+    V.querySelectorAll('[data-wife]').forEach(b=>b.addEventListener('click',()=>{LWIFE=b.dataset.wife;drawLife()}));
     V.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{LC=LIFE_CASES.find(x=>x.id===b.dataset.c);drawLife()}));
     V.querySelectorAll('[data-half]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.half===LC.id)return;const from=LVS[LC.id];LC=LIFE_CASES.find(x=>x.id===b.dataset.half);
       // the other three men keep their dates; Ammaron starts as late as this reading allows
@@ -840,21 +863,30 @@ function drawLife(){const V=document.getElementById('tllife'),c=LC,L=LVS[c.id]||
     V.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.pre;LVS[LC.id]=i<0?lifeOpen(LC):{...LC.presets[i][1]};drawLife()}));
   }
   Object.keys(L).forEach(k=>{V.querySelector(`input[data-k="${k}"]`).value=L[k];V.querySelector(`[data-o="${k}"]`).textContent=`Year ${L[k]}`});
+  V.querySelectorAll('[data-wife]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.wife===LWIFE));
   c.people.forEach((m,i)=>{const age=at(m.d)-at(m.b),o=lifeOdds(age),t=V.querySelector(`[data-tag="${i}"]`);t.textContent=o.word;t.className='tag v-'+o.cls;
     const who=m.say||m.n,bits=[`<b>${who} ${m.verb.replace('Is at least','is at least').replace('Lives','lives')} ${age} years${m.verb==='Is at least'?' old':''}.</b> ${o.pc}`];
     if(m.got!=null)bits.push(`${who} receives the records at age ${at(m.got)-at(m.b)}.`);
     if(m.extra)bits.push(m.extra(L));
     if(m.son)bits.push(`${m.son[0]} is born when ${who.replace(/^The /,'the ')} is ${L[m.son[1]]-at(m.b)}.`);
+    lifeMothers(c,m,L).forEach(mom=>mom.sons.filter(x=>!x.half).forEach(x=>bits.push(momText(m,mom,x))));
+    if(c.base&&m.n==='Ammaron'){const dadM=c.people.find(p=>p.n==='Amos'),mom=lifeMothers(c,dadM,L).find(q=>q.sons.some(x=>x.half));
+      bits.push(`${momText(dadM,mom,mom.sons.find(x=>x.half))}<span class="seg off" aria-disabled="true"><button disabled>A Later, Younger Wife Allowed</button><button disabled>One Wife for Life</button></span>The wife setting does not apply to Ammaron. Ammaron has a different father, which means that the number of wives of the first Amos has no bearing on Ammaron’s birth.`)}
     V.querySelector(`[data-age="${i}"]`).innerHTML=bits.join(' ')});
-  // chart: one bar a life
-  const box=document.getElementById('lfchart'),W=Math.max(300,box.clientWidth||700),P=76,R=14,X=y=>P+(W-P-R)*(y-c.start)/(c.end-c.start),RH=40,N=c.people.length;let g='',last=-99;
-  c.ticks.forEach(y=>{g+=`<line x1="${X(y)}" y1="18" x2="${X(y)}" y2="${22+RH*N}" stroke="var(--line)" stroke-dasharray="2 3"/>`;if(X(y)-last>30){g+=`<text x="${X(y)}" y="12" text-anchor="${X(y)>W-30?'end':'middle'}" font-size="11" fill="var(--muted)">${y}</text>`;last=X(y)}});
-  c.people.forEach((m,i)=>{const y=24+i*RH,b=at(m.b),e=at(m.d),o=lifeOdds(e-b);
+  // chart: one bar a life, with a dotted bar under each father for the mother
+  const box=document.getElementById('lfchart'),W=Math.max(300,box.clientWidth||700),P=76,R=26,X=y=>P+(W-P-R)*(y-c.start)/(c.end-c.start),RH=28,MH=20;
+  const moms=c.people.map(m=>lifeMothers(c,m,L)),top=[];let H=24;c.people.forEach((m,i)=>{top.push(H);H+=RH+moms[i].length*MH});
+  let g='',links='',last=-99;
+  c.ticks.forEach(y=>{g+=`<line x1="${X(y)}" y1="18" x2="${X(y)}" y2="${H}" stroke="var(--line)" stroke-dasharray="2 3"/>`;if(X(y)-last>30){g+=`<text x="${X(y)}" y="12" text-anchor="${X(y)>W-30?'end':'middle'}" font-size="11" fill="var(--muted)">${y}</text>`;last=X(y)}});
+  c.people.forEach((m,i)=>{const y=top[i],b=at(m.b),e=at(m.d),o=lifeOdds(e-b);
     g+=`<text x="4" y="${y+16}" font-size="12" fill="var(--ink)">${m.short||m.n}</text><rect x="${X(b)}" y="${y+4}" width="${Math.max(2,X(e)-X(b))}" height="16" rx="4" fill="${o.col}" opacity=".75"/><text x="${(X(b)+X(e))/2}" y="${y+16}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--panel)">${e-b}</text>`;
     if(m.mark)g+=`<path d="M${X(L[m.mark])},${y+3} l5,9 l-5,9 l-5,-9 z" fill="var(--ink)"/>`;
-    // a son's birth drops from his father's bar to the start of his own
-    if(m.son){const j=c.people.findIndex(p=>p.b===m.son[1]),sx=X(L[m.son[1]]);g+=`<circle cx="${sx}" cy="${y+20}" r="4" fill="var(--ink)"/><line x1="${sx}" y1="${y+20}" x2="${sx}" y2="${24+j*RH+4}" stroke="var(--ink)" stroke-width="1"/>`}});
-  box.innerHTML=`<svg width="${W}" height="${28+RH*N}" role="img" aria-label="Lifelines: ${c.people.map(m=>m.n).join(', ')}">${g}</svg>`;
+    moms[i].forEach((mom,k)=>{const my=y+RH+k*MH,end=Math.max(...mom.sons.map(x=>x.y)),col=mom.bad?'var(--bad)':'var(--muted)';
+      g+=`<text x="12" y="${my+10}" font-size="11" fill="${col}">Mother</text><rect x="${X(mom.w)}" y="${my+2}" width="${Math.max(2,X(end)-X(mom.w))}" height="10" rx="3" fill="none" stroke="${col}" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${X(end)+5}" y="${my+11}" font-size="10" fill="${col}">${mom.bad?'✕':mom.sons.map(x=>x.y-mom.w).sort((p,q)=>p-q).join(', ')}</text>`;
+      // each birth drops from the mother's bar to the start of the son's
+      mom.sons.forEach(x=>{const j=c.people.findIndex(p=>p.b===x.key),sx=X(x.y);links+=`<line x1="${sx}" y1="${my+7}" x2="${sx}" y2="${top[j]+4}" stroke="var(--ink)" stroke-width="1"/><circle cx="${sx}" cy="${my+7}" r="3.5" fill="var(--ink)"/>`})})});
+  g+=links;
+  box.innerHTML=`<svg width="${W}" height="${H+4}" role="img" aria-label="Lifelines: ${c.people.map(m=>m.n).join(', ')}">${g}</svg>`;
 }
 
 // ---------------- lineages
