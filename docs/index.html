@@ -807,7 +807,7 @@ const HALF_GAP=30;
   people:K.people.map(m=>m.n!=='Ammaron'?m:{...m,dates:[['arB','Born','The text calls Ammaron the brother of the second Amos. This reading assumes that the two men share a mother but not a father, so Ammaron’s birth depends on the mother’s childbearing years.',['4 NEPHI 1:47']],m.dates[1]]})});}
 let LC=LIFE_CASES[0],LWIFE='later';const LVS={};
 // the unnamed mothers: the text gives no dates, so these limits are the project's assumptions
-const MOM_MIN=15,MOM_MAX=49,WIFE_GAP=10;
+const MOM_MIN=15,MOM_MAX=49,WIFE_GAP=10,OLDEST_DAD=94;
 // one entry per mother drawn under a husband: her birth, the sons, and whether "one wife for life" rules the births out
 function lifeMothers(c,m,L){const at=x=>typeof x==='number'?x:L[x];if(!m.son)return[];
   const sons=[{name:m.son[0].replace(/^The /,'the '),y:L[m.son[1]],key:m.son[1]}];
@@ -869,7 +869,8 @@ function drawLife(){const V=document.getElementById('tllife'),c=LC,L=LVS[c.id]||
     if(m.got!=null)bits.push(`${who} receives the records at age ${at(m.got)-at(m.b)}.`);
     if(m.extra)bits.push(m.extra(L));
     if(m.son)bits.push(`${m.son[0]} is born when ${who.replace(/^The /,'the ')} is ${L[m.son[1]]-at(m.b)}.`);
-    lifeMothers(c,m,L).forEach(mom=>mom.sons.filter(x=>!x.half).forEach(x=>bits.push(momText(m,mom,x))));
+    lifeMothers(c,m,L).forEach(mom=>mom.sons.filter(x=>!x.half).forEach(x=>{bits.push(momText(m,mom,x));const old=x.y-at(m.b);
+      if(old>OLDEST_DAD)bits.push(`<span class="nofit">A father aged ${old} at the birth of ${x.name} would be older than the oldest father documented in the medical literature, a man of ${OLDEST_DAD} (<a href="https://doi.org/10.1001/jama.1935.92760440002009a" target="_blank" rel="noopener">Seymour, Duffy, and Koerner, 1935</a>).</span>`)}));
     if(c.base&&m.n==='Ammaron'){const dadM=c.people.find(p=>p.n==='Amos'),mom=lifeMothers(c,dadM,L).find(q=>q.sons.some(x=>x.half));
       bits.push(`${momText(dadM,mom,mom.sons.find(x=>x.half))}<span class="seg off" aria-disabled="true"><button disabled>A Later, Younger Wife Allowed</button><button disabled>One Wife for Life</button></span>The wife setting does not apply to Ammaron. Ammaron has a different father, which means that the number of wives of the first Amos has no bearing on Ammaron’s birth.`)}
     V.querySelector(`[data-age="${i}"]`).innerHTML=bits.join(' ')});
@@ -1047,7 +1048,7 @@ function buildAbout(){
   <p class="lede">This site checks whether the Book of Mormon agrees with itself. The book has many narrators, and the tests compare what they say about places, dates, people, events, and prophecies. It stays neutral on how the book came to be. It works only from the text and does not argue for any real-world location.</p>
   <h2>Sources</h2>
   <p>The text here is a plain-text copy of the Book of Mormon, ${D.stats.chapters} chapters and ${D.stats.verses.toLocaleString()} verses long. It uses no outside commentary, maps, or real-world locations. The one outside assumption is walking speed, which the very rough scale bar on the Map tab uses to turn days of travel into miles.</p>
-  <p>The Lifespans view on the Timeline tab also draws on two outside sources. Its survival figures come from Table 2010CM in <a href="https://www.law.cornell.edu/cfr/text/26/20.2031-7" target="_blank" rel="noopener">26 CFR 20.2031-7</a>, one of the <a href="https://www.irs.gov/retirement-plans/actuarial-tables" target="_blank" rel="noopener">actuarial tables the IRS publishes</a>. The table shows how many of 100,000 newborns are alive at each age from 0 to 110. Its note on lifespans without modern medicine draws on Michael Gurven and Hillard Kaplan, “<a href="https://gurven.anth.ucsb.edu/sites/secure.lsit.ucsb.edu.anth.d7_gurven/files/sitefiles/papers/GurvenKaplan2007pdr.pdf" target="_blank" rel="noopener">Longevity Among Hunter-Gatherers: A Cross-Cultural Examination</a>,” <i>Population and Development Review</i> 33, no. 2 (2007).</p>
+  <p>The Lifespans view on the Timeline tab also draws on two outside sources. Its survival figures come from Table 2010CM in <a href="https://www.law.cornell.edu/cfr/text/26/20.2031-7" target="_blank" rel="noopener">26 CFR 20.2031-7</a>, one of the <a href="https://www.irs.gov/retirement-plans/actuarial-tables" target="_blank" rel="noopener">actuarial tables the IRS publishes</a>. The table shows how many of 100,000 newborns are alive at each age from 0 to 110. Its note on lifespans without modern medicine draws on Michael Gurven and Hillard Kaplan, “<a href="https://gurven.anth.ucsb.edu/sites/secure.lsit.ucsb.edu.anth.d7_gurven/files/sitefiles/papers/GurvenKaplan2007pdr.pdf" target="_blank" rel="noopener">Longevity Among Hunter-Gatherers: A Cross-Cultural Examination</a>,” <i>Population and Development Review</i> 33, no. 2 (2007). The note on a father older than 94 rests on F. I. Seymour, C. Duffy, and A. Koerner, “<a href="https://doi.org/10.1001/jama.1935.92760440002009a" target="_blank" rel="noopener">A Case of Authenticated Fertility in a Man, Aged 94</a>,” <i>Journal of the American Medical Association</i> 105, no. 18 (1935): 1423-24.</p>
   <p>The original book and section headings come from the same dataset as the text. These are the headings that belong to the book itself, not the chapter summaries that modern editions add. The Joseph Smith Papers transcript of the 1830 edition reads “which is the son of Nephi” in the 4 Nephi heading, where modern editions read “who is the son of Nephi.” The one-word difference does not affect the test.</p>
   <h2>How the Geography Works</h2>
   <ol>
