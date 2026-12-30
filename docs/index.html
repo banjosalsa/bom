@@ -163,13 +163,16 @@ th{font:500 12px var(--font-body);text-transform:uppercase;letter-spacing:.04em;
 .ir.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .ifamily h4{font-size:13px;margin:8px 0 2px}.ifnote{font-size:11.5px;color:var(--muted);margin:2px 0 4px}
 @media (max-width:640px){.iph{grid-template-columns:1fr}.ipc{justify-self:start}.ibn{min-width:100%}}
-.wk-own{background:var(--k-prophecy)}.wk-retell{background:var(--k-record)}.wk-quoted{background:var(--k-war)}
-.wkey{display:grid;gap:5px;margin:0 0 12px;font-size:14px}.wkey i,.wh i,.wj i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;flex:none}
+.wk-own{background:var(--k-prophecy)}.wk-retell{background:var(--k-record)}.wk-quoted{background:var(--k-war)}.wk-speech{background:var(--k-ruler)}
+.wctl{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 10px}.wbooks{margin:0 0 10px}
+#wchart .gtl{position:relative}#wchart .gl{font-size:12.5px}#wchart .gl button{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;line-height:1.15}#wchart .gl.off{color:var(--muted)}
+#winfo{margin-top:12px}.wclose{float:right;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:3px 11px;font:500 12.5px var(--font-body);cursor:pointer}
+@media (max-width:900px),(max-height:900px){#winfo.up{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:40;max-height:56vh;overflow-y:auto;background:var(--panel);border-top:1px solid var(--line);border-radius:12px 12px 0 0;box-shadow:0 -6px 24px rgb(0 0 0/.22);padding-bottom:env(safe-area-inset-bottom)}#winfo.up .card{border:0;margin:0}}
 .wbook{padding:0;margin:0 0 8px}.wbook>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline;padding:11px 14px}.wbook>summary h3{font-size:17px;margin:0}.wnames{font-size:13px;color:var(--muted);text-align:right}
-.wbar{grid-column:1/-1;display:flex;gap:1px;height:7px;border-radius:4px;overflow:hidden}.wbar i{min-width:2px}
-.wrow{border-top:1px solid var(--line);scroll-margin-top:64px}.wh{display:grid;grid-template-columns:10px 128px 1fr;gap:0 10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;padding:10px 14px;color:var(--ink);font:inherit;cursor:pointer}.wh:hover{background:var(--bg)}.wh i{margin:0;align-self:center}.wr{font:500 12.5px var(--font-mono);color:var(--accent)}.wn{font-weight:600;font-size:14.5px}
-.wb{padding:0 14px 14px}.wb p{margin:2px 0 10px}.wb h4{font-size:13px;margin:10px 0 6px}.wmeta{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:13.5px}.wmeta dt{color:var(--muted)}.wmeta dd{margin:0}
-.wper{padding:11px 14px;border-bottom:1px solid var(--line)}.wper:last-child{border-bottom:0}.wph{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin:0 0 6px}.wps{display:flex;flex-wrap:wrap;gap:5px}.wj{display:inline-flex;align-items:center;font:500 11.5px var(--font-mono);padding:4px 8px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--accent);cursor:pointer}.wj i{width:8px;height:8px;margin-right:6px}
+.wrow{border-top:1px solid var(--line);scroll-margin-top:64px}.wh{display:grid;grid-template-columns:10px 128px 1fr;gap:0 10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;padding:10px 14px;color:var(--ink);font:inherit;cursor:pointer}.wh:hover{background:var(--bg)}.wh i{width:10px;height:10px;border-radius:3px;align-self:center}.wr{font:500 12.5px var(--font-mono);color:var(--accent)}.wn{font-weight:600;font-size:14.5px}
+.wrow.sp{border-top:0}.wrow.sp .wh{padding:4px 14px 7px 34px;grid-template-columns:8px 118px 1fr}.wrow.sp .wh i{width:8px;height:8px;border-radius:50%}.wrow.sp .wn{font-weight:400;font-size:14px}
+.wb{padding:0 14px 14px}.wb p,.wcard p.sum{margin:4px 0 10px}.wb h4,.wcard h4{font-size:13px;margin:10px 0 6px}.wmeta{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:13.5px}.wmeta dt{color:var(--muted)}.wmeta dd{margin:0}
+.wcard{padding:12px 14px}.wcard h3{font-size:18px;margin:0}.wcard .yrs{font:500 12.5px var(--font-mono);color:var(--accent);margin:3px 0 6px}
 .lpick{padding:12px 14px;margin-bottom:14px}
 .lrow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .lrow select{flex:1;min-width:0;font:500 14px var(--font-body);padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
@@ -272,7 +275,7 @@ footer.site{margin:0 auto;padding:14px 20px 24px;max-width:80ch;text-align:cente
     </div>
   </section>
   <section class="view" id="v-people">
-    <div class="seg" id="pseg" style="margin:0 0 16px"><button data-p="lineages" aria-pressed="true">Lineages</button><button data-p="keepers" aria-pressed="false">Record Keepers</button><button data-p="writers" aria-pressed="false">Writers</button><button data-p="individuals" aria-pressed="false">Individuals</button></div>
+    <div class="seg" id="pseg" style="margin:0 0 16px"><button data-p="lineages" aria-pressed="true">Lineages</button><button data-p="keepers" aria-pressed="false">Record Keepers</button><button data-p="writers" aria-pressed="false">Writers and Speakers</button><button data-p="individuals" aria-pressed="false">Individuals</button></div>
     <div id="v-lineages"></div>
     <div id="v-keepers" hidden></div>
     <div id="v-writers" hidden></div>
@@ -282,6 +285,8 @@ footer.site{margin:0 auto;padding:14px 20px 24px;max-width:80ch;text-align:cente
 </main>
 <footer class="site"><p>Golden Plates Atlas is an independent project. It is not an official product of The Church of Jesus Christ of Latter-day Saints, and the Church has not reviewed or endorsed it.</p><p>© 2026 Tyler Winterton. No claim is made to the scripture text.</p></footer>
 <script>
+// the width of the page itself: on a tablet, innerWidth shrinks when the reader zooms in, and the charts should not change size then
+const pageW=()=>document.documentElement.clientWidth;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const VERD={consistent:['Consistent','The passages agree plainly; nothing needs explaining.'],noteworthy:['Noteworthy','The passages agree, but they reveal something unusual or interesting about what they describe.'],minor:['Minor Tension','A small discrepancy in a name or number, not a story conflict.'],open:['Open Tension','Passages appear to contradict each other, or require something as unusual as a life longer than 110 years, and the text alone does not settle the matter.'],observation:['Observation','A remark about the text or the map, not a test of the story.']};
 const CATS=['Geography','Dates and Chronology','Names and Lineages','Storylines and Cross-References','Prophecy and Fulfillment','Original Headings','Text Observations'];
@@ -376,7 +381,7 @@ function init(){
   route();window.addEventListener('hashchange',route);window.addEventListener('resize',sizeMap);
 }
 function peopleView(p){document.querySelectorAll('#pseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
-  document.getElementById('v-lineages').hidden=p!=='lineages';document.getElementById('v-keepers').hidden=p!=='keepers';document.getElementById('v-writers').hidden=p!=='writers';document.getElementById('v-individuals').hidden=p!=='individuals';if(p==='individuals')buildIndividuals()}
+  document.getElementById('v-lineages').hidden=p!=='lineages';document.getElementById('v-keepers').hidden=p!=='keepers';document.getElementById('v-writers').hidden=p!=='writers';document.getElementById('v-individuals').hidden=p!=='individuals';if(p==='individuals')buildIndividuals();if(p==='writers')drawWriters();else wCard(null)}
 let PPL=null,TXT=null,pera='all';
 const PERAS=[['all','All'],['old','Old World'],['lehi','Lehi to Benjamin'],['zeniff','The Zeniff Colony'],['judges','Reign of the Judges'],['christ','Christ to Ammaron'],['mormon','Mormon and Moroni'],['jar','Jaredites']];
 async function buildIndividuals(){if(PPLP)return PPLP;PPLP=_buildInd();return PPLP}
@@ -448,7 +453,7 @@ function wireIRefs(box){
 }
 
 function sizeMap(){if(!document.body.classList.contains('mapmode'))return;const f=document.getElementById('mapframe');
-  const top=f.getBoundingClientRect().top+window.scrollY;f.style.height=Math.max(240,window.innerHeight-top-(innerWidth<=640?0:12))+'px'}
+  const top=f.getBoundingClientRect().top+window.scrollY;f.style.height=Math.max(240,window.innerHeight-top-(pageW()<=640?0:12))+'px'}
 const ALIAS={method:'about',lineages:'people',keepers:'people',writers:'people',headings:'tests',consistency:'tests'};
 function show(v,push=true){v=ALIAS[v]||v;document.body.classList.toggle('mapmode',v==='map');document.body.classList.toggle('inner',v!=='overview');
   if(v==='map'){const f=document.getElementById('mapframe');if(!f.src)f.src='map/';setTimeout(sizeMap,0)}
@@ -456,7 +461,7 @@ function show(v,push=true){v=ALIAS[v]||v;document.body.classList.toggle('mapmode
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
   if(push&&location.hash.slice(1).split('/')[0]!==v)history.replaceState(null,'','#'+v);
-  if(v==='timeline')drawTimeline();window.scrollTo(0,0)}
+  if(v==='timeline')drawTimeline();if(v==='people'&&!document.getElementById('v-writers').hidden)drawWriters();window.scrollTo(0,0)}
 function route(){const h=location.hash.slice(1);if(!h){show('overview',false);return}
   if(h.startsWith('test-')){gotoTest(h.slice(5));return}
   if(h.startsWith('person=')){gotoPerson(decodeURIComponent(h.slice(7)));return}
@@ -477,7 +482,7 @@ function buildOverview(){
     ${go('tests','Tests',`${T.length} tests of geography, dates, names, storylines, prophecies, and the original headings. Each one shows its reasoning and the full text of every verse it cites.`)}
     ${go('map','Map',`An approximate map of every place the text locates, a diagram of the ${g.edges.length} links among ${g.nodes.length} places, and an A&#8209;to&#8209;Z list with every verse for each place.`)}
     ${go('timeline','Timeline','Timelines from Lehi to Moroni: dated events, leaders and record keepers, peoples splitting and joining, the years each book covers, how long key people lived, and every judge year in order.')}
-    ${go('people','People',`All ${D.stats.individuals} individuals, each with every verse that names them and, where the text gives any relatives, a family tree, plus every family line the text gives, the chain of record keepers, and who wrote each passage.`)}
+    ${go('people','People',`All ${D.stats.individuals} individuals, each with every verse that names them and, where the text gives any relatives, a family tree, plus every family line the text gives, the chain of record keepers, and a chart of who wrote and who spoke each passage.`)}
   </div>
   <h2>Results</h2>
   <p class="lede">The tests turn up two open tensions, the city of Nephihah and the lifespans of the record keepers in 4 Nephi, and two minor ones: a name spelled two ways and a small gap between two travel times. The verses in every other test agree with each other, though some raise a point worth a closer look. Below are some of the more noteworthy findings.</p>
@@ -550,7 +555,7 @@ function buildTimeline(){
   K.innerHTML=Object.entries(KINDS).map(([k,n])=>`<button data-k="${k}" aria-pressed="true"><i class="dot" style="background:var(--k-${k})"></i>${n}</button>`).join('');
   K.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;KOFF.has(k)?KOFF.delete(k):KOFF.add(k);b.setAttribute('aria-pressed',!KOFF.has(k));drawTimeline()}));
   drawTimeline();drawJudgeScan();
-  let lastW=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lastW)<40)return;lastW=innerWidth;clearTimeout(window._tlr);window._tlr=setTimeout(()=>{if(tlview!=='events'&&tlview!=='jaredites'){const k=document.querySelector('#tlwrap .hit.on')?.dataset.k,keep=document.getElementById('tlinfo').innerHTML;drawTimeline();document.getElementById('tlinfo').innerHTML=keep;if(k)document.querySelector(`#tlwrap .hit[data-k="${k}"]`)?.classList.add('on')}},200)});
+  let lastW=pageW();addEventListener('resize',()=>{if(Math.abs(pageW()-lastW)<40)return;lastW=pageW();clearTimeout(window._tlr);window._tlr=setTimeout(()=>{if(tlview!=='events'&&tlview!=='jaredites'){const k=document.querySelector('#tlwrap .hit.on')?.dataset.k,keep=document.getElementById('tlinfo').innerHTML;drawTimeline();document.getElementById('tlinfo').innerHTML=keep;if(k)document.querySelector(`#tlwrap .hit[data-k="${k}"]`)?.classList.add('on')}},200)});
 }
 // a people's years as whole stretches: leaves out thin lines, and joins a silent stretch to the years before it
 function mergeSpans(segs){const o=[];segs.forEach(([s,e,a])=>{if(a.includes('t'))return;const l=o[o.length-1];if(a.includes('q')&&l&&l[1]===s)l[1]=e;else o.push([s,e,a])});return o}
@@ -614,7 +619,7 @@ function tlTicks(sc,er,minGap){
   let c=er?(()=>{const span=sc.hi-sc.lo,st=[5,10,20,25,50,100].find(s=>span/s<=12)||100,o=[];for(let y=Math.ceil(sc.lo/st)*st;y<=sc.hi;y+=st)o.push(y);return o})():[0,100,200,300,400,450,500,525,550,575,600,625,650,700,800,900,950,1000];
   const o=[];c.forEach(y=>{if(!o.length||sc.x(y)-sc.x(o[o.length-1])>=minGap)o.push(y)});return o}
 function drawGantt(wrap,rows,flows,er,leg){
-  const phone=innerWidth<640,RH=30,HH=46;
+  const phone=pageW()<640,RH=30,HH=46;
   rows=rows.filter(r=>r.group||r.undated||r.segs.some(s=>!er||(s.e>er.start&&s.s<er.end)));
   rows=rows.filter((r,i)=>!r.group||(rows[i+1]&&!rows[i+1].group));
   const LW=Math.min(phone?132:250,Math.max(...rows.map(r=>r.group?tw(r.group.toUpperCase(),11)+40:tw(r.label,13)+(r.thick?44:28)),90));
@@ -648,6 +653,8 @@ function drawGantt(wrap,rows,flows,er,leg){
   ribbons.forEach(R=>{const a=rowIdx[R.f[0]],b=rowIdx[R.f[1]];
     if(!R.ja){const sp=drawn(a,R.f[2]);if(sp&&R.xa<sp[0]+14){const sh=sp[0]+14-R.xa;R.xa+=sh;R.xb+=sh;if(R.jb)cutAt(b,R.ti,'s',R.xb)}}
     if(!R.jb){const sp=drawn(b,R.f[2]);if(sp&&R.xb>sp[1]-14){const sh=R.xb-(sp[1]-14);R.xb-=sh;R.xa-=sh;if(R.ja)cutAt(a,R.si,'e',R.xa)}}});
+  // a lone survivor's line lands on the flat part of the bar it joins, before that bar bends away; the text gives no year, so the point can shift
+  strands.forEach(S=>{const sp=drawn(rows.indexOf(S.b),S.f[2]);if(sp)S.X=Math.min(S.X,sp[1]-26)});
   const pill=(x1,x2,y,h,rl,rr)=>{const r=h/2;return `M${x1+(rl?r:0)},${y}H${x2-(rr?r:0)}${rr?`A${r},${r} 0 0 1 ${x2-r},${y+h}`:`V${y+h}`}H${x1+(rl?r:0)}${rl?`A${r},${r} 0 0 1 ${x1+r},${y}`:`V${y}`}Z`};
   // a people that dies out: the bar narrows to a point and ends
   // (w is half the width left at the tip: zero, or half of a survivor's line so the two join without a step)
@@ -661,14 +668,14 @@ function drawGantt(wrap,rows,flows,er,leg){
     if(r.undated){g+=`<g class="hit" data-k="${r.k}"><text x="${padL}" y="${Y+RH/2+4}" font-size="11.5" font-style="italic" fill="var(--muted)">No years given (Jaredite history before Lehi)</text></g>`;return}
     const bh=r.bh||(r.thick?14:12);
     r.segs.forEach((s,si)=>{if(!live(s))return;let X1=x(s.s),X2=x(s.e);if(X2-X1<7){const m=(X1+X2)/2;X1=m-3.5;X2=m+3.5}
-      const c=cut[i+':'+si]||{};if(c.s!=null)X1=c.s;if(c.e!=null)X2=c.e;if(X2-X1<4)X2=X1+4;const early=s.a&&s.a.includes('b');if(early)X1=2;
+      const c=cut[i+':'+si]||{};if(c.s!=null)X1=c.s;if(c.e!=null)X2=c.e;const surv=strands.find(S=>S.a===r&&Math.abs(S.f[2]-s.e)<=2);if(surv)X2=surv.X;if(X2-X1<4)X2=X1+4;const early=s.a&&s.a.includes('b');if(early)X1=2;
       let fill=r.color;const fs=s.a&&s.a.includes('s')&&c.s==null&&(!er||s.s>=er.start),fe=s.a&&s.a.includes('e')&&c.e==null&&(!er||s.e<=er.end);
       if(s.hatch)fill='url(#hatch)';
       else if(s.a&&s.a.includes('E')){const id='tg'+(gi++);defs+=`<linearGradient id="${id}"><stop offset="0" stop-color="${r.color}"/><stop offset=".08" stop-color="${r.color}"/><stop offset="1" stop-color="${r.color}" stop-opacity=".1"/></linearGradient>`;fill=`url(#${id})`}
       else if(fs||fe){const id='tg'+(gi++);defs+=`<linearGradient id="${id}"><stop offset="0" stop-color="${r.color}" stop-opacity="${fs?.18:1}"/><stop offset="${fs?.35:0}" stop-color="${r.color}" stop-opacity="1"/><stop offset="${fe?.65:1}" stop-color="${r.color}" stop-opacity="1"/><stop offset="1" stop-color="${r.color}" stop-opacity="${fe?.18:1}"/></linearGradient>`;fill=`url(#${id})`}
       const small=s.a&&s.a.includes('t'),hh=small?4:bh,y0=Y+(RH-hh)/2;
       const dies=s.a&&s.a.includes('T')&&c.e==null&&(!er||s.e<=er.end);
-      g+=`<g class="hit" data-k="${s.k}"><path d="${dies?taper(X1,X2,y0,hh,early,c.s==null,strands.some(S=>S.a===r&&Math.abs(S.f[2]-s.e)<=2)?1.1:0):early?`M${X1+7},${y0}H${X2-bh/2}A${bh/2},${bh/2} 0 0 1 ${X2-bh/2},${y0+bh}H${X1+7}L${X1},${y0+bh/2}Z`:pill(X1,X2,y0,hh,c.s==null&&!(s.a&&s.a.includes('q')),c.e==null&&!small&&!r.segs.some(t=>t.s===s.e))}" fill="${fill}" ${s.a&&s.a.includes('q')?'fill-opacity=".32"':''} ${s.hatch?'stroke="var(--warn)" stroke-width="1"':''}/><rect class="hl" x="${X1-3}" y="${y0-3}" width="${X2-X1+6}" height="${hh+6}" rx="${hh/2+3}" fill="none"/><rect x="${X1-4}" y="${Y}" width="${X2-X1+8}" height="${RH}" fill="transparent"/></g>`})});
+      g+=`<g class="hit" data-k="${s.k}"><path d="${dies?taper(X1,X2,y0,hh,early,c.s==null,surv?1.1:0):early?`M${X1+7},${y0}H${X2-bh/2}A${bh/2},${bh/2} 0 0 1 ${X2-bh/2},${y0+bh}H${X1+7}L${X1},${y0+bh/2}Z`:pill(X1,X2,y0,hh,c.s==null&&!(s.a&&s.a.includes('q')),c.e==null&&!small&&!r.segs.some(t=>t.s===s.e))}" fill="${fill}" ${s.a&&s.a.includes('q')?'fill-opacity=".32"':''} ${s.hatch?'stroke="var(--warn)" stroke-width="1"':''}/><rect class="hl" x="${X1-3}" y="${y0-3}" width="${X2-X1+6}" height="${hh+6}" rx="${hh/2+3}" fill="none"/><rect x="${X1-4}" y="${Y}" width="${X2-X1+8}" height="${RH}" fill="transparent"/></g>`})});
   // ribbons: as wide as the bars, shading from one people's color into the other's; drawn under the bars
   let gf='';
   // each ribbon starts as wide as the bar it leaves, narrows in the middle, and widens to the bar it reaches
@@ -689,7 +696,7 @@ function drawGantt(wrap,rows,flows,er,leg){
     const d=`M${R.xa-ea},${R.Y1}H${R.xa}C${m},${R.Y1} ${m},${R.Y2} ${R.xb},${R.Y2}H${R.xb+eb}`;
     gf+=`<g class="hit flow" data-k="f${D.storyline.flows.indexOf(R.f)}"><path d="${poly}" fill="url(#${id})" ${R.f[5]==='implied'?'fill-opacity=".32"':''}/><path d="${d}" fill="none" stroke="transparent" stroke-width="${R.bw+10}"/></g>`});
   // one person moving from a people to another: a single strand, from the end of one bar to the edge of the other
-  strands.forEach(S=>{const id='fg'+(gi++),y2=S.Y2-(S.b.bh||12)/2+1,d=`M${S.X-.5},${S.Y1}H${S.X+5}C${S.X+15},${S.Y1} ${S.X+18},${S.Y1+5} ${S.X+18},${S.Y1+15}V${y2}`;
+  strands.forEach(S=>{const id='fg'+(gi++),y2=S.Y2-(S.b.bh||12)/2+2,d=`M${S.X-.5},${S.Y1}H${S.X+5}C${S.X+15},${S.Y1} ${S.X+18},${S.Y1+5} ${S.X+18},${S.Y1+15}V${y2}`;
     defs+=`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${S.Y1}" y2="${y2}"><stop offset=".3" stop-color="${S.a.color}"/><stop offset="1" stop-color="${S.b.color}"/></linearGradient>`;
     S.svg=`<g class="hit flow" data-k="f${D.storyline.flows.indexOf(S.f)}"><path d="${d}" fill="none" stroke="url(#${id})" stroke-width="2.2"/><path d="${d}" fill="none" stroke="transparent" stroke-width="16"/></g>`});
   g=g.slice(0,gRows)+gf+g.slice(gRows)+strands.map(S=>S.svg).join('');
@@ -903,48 +910,109 @@ function drawLife(){const V=document.getElementById('tllife'),c=LC,L=LVS[c.id]||
 // ---------------- lineages
 const refLinks=v=>refRuns(v).map(g=>`<span class="ref" data-r="${runKey(g)}">${esc(fmtRef(runKey(g)))}</span>`).join(', ');
 function testLinks(sel){document.querySelectorAll(sel+' a[href^="#test-"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();gotoTest(a.getAttribute('href').slice(6))}))}
-// ---------------- who wrote each passage
-const WKIND={own:['First Person','The writer tells his own story, or stops to speak for himself.'],retell:['Retelling','A later writer, Mormon or Moroni, tells older events from earlier records.'],quoted:['Quoted','A letter, record, or speech set down in its author’s own words.']};
-const WSURE={inferred:['Likely','minor'],open:['Unclear','open']};
+// ---------------- who wrote and who spoke each passage
+const WKIND={own:['First Person','The writer tells his own story, or stops to speak for himself.','--k-prophecy'],retell:['Retelling','A later writer, Mormon or Moroni, tells older events from earlier records.','--k-record'],quoted:['Quoted','A letter, record, or speech set down in its author’s own words.','--k-war']};
 const wBook=b=>fmtRef(b+' 1:1').replace(/ 1:1$/,'');
-function wRange(x,L){const [c1,v1]=x.a.split(':'),[c2,v2]=x.b.split(':'),one=L.every(y=>y.a.split(':')[0]==='1'&&y.b.split(':')[0]==='1');
-  if(x.full)return one?'Whole Book':c1===c2?'Chapter '+c1:`Chapters ${c1}-${c2}`;return x.a===x.b?x.a:c1===c2?`${x.a}-${v2}`:`${x.a}-${x.b}`}
-const wWho=x=>x.who.join(' or ');
-let wview='book';
+const W1=new Set(['ENOS','JAROM','OMNI','WORDS OF MORMON','4 NEPHI']); // books of one chapter
+function wRange(x){const [c1,v1]=x.a.split(':'),[c2,v2]=x.b.split(':');
+  if(x.full)return W1.has(x.book)?'Whole Book':c1===c2?'Chapter '+c1:`Chapters ${c1}-${c2}`;return x.a===x.b?x.a:c1===c2?`${x.a}-${v2}`:`${x.a}-${x.b}`}
+const wCite=x=>{const r=wRange(x);return wBook(x.book)+(r==='Whole Book'?'':' '+r.replace(/^Chapters? /,''))};
+const wLikely=x=>x.sure?' <span class="tag v-minor">Likely</span>':'';
+const wNo=r=>{const [c,v]=r.split(':');return +c*1000+ +v};
+const wIn=(s,x)=>s.book===x.book&&wNo(s.a)>=wNo(x.a)&&wNo(s.a)<=wNo(x.b);
+const wCover=(s,x)=>s.book===x.book&&wNo(s.a)<=wNo(x.a)+2&&wNo(s.b)>=wNo(x.b)-2; // the passage is the speech itself
+let wview='chart',wbook='',wlay={w:true,s:true},wsel=null;
 function buildWriters(){
   document.getElementById('v-writers').innerHTML=`
-  <h2 class="grp" style="margin-top:4px">Who Wrote Each Passage</h2>
-  <p class="lede">The writer often changes in the middle of a book, and sometimes in the middle of a chapter. Zeniff writes Mosiah 10 as “I,” for example, while Mosiah 11 talks about Zeniff. This list assigns every verse to the person whose words it gives. Tap a passage to see the evidence.</p>
-  <div class="wkey">${Object.entries(WKIND).map(([k,[n,d]])=>`<span><i class="wk-${k}"></i><b>${n}.</b> ${d}</span>`).join('')}</div>
-  <p class="lede">Mormon rarely names himself, but he says that he made this record from the plates of Nephi (Words of Mormon 1:3-9 and 3 Nephi 5:8-17). From Mosiah through 4 Nephi, the narration therefore counts as Mormon’s wherever the text names no other writer. Speeches stay with the narrator who reports them, unless the text says how the words came to be written down.</p>
-  <div class="seg" id="wseg" style="margin:0 0 12px"><button data-w="book" aria-pressed="true">By Book</button><button data-w="who" aria-pressed="false">By Writer</button></div>
-  <div id="wlist"></div>`;
-  document.querySelectorAll('#wseg button').forEach(b=>b.addEventListener('click',()=>{wview=b.dataset.w;drawWriters()}));
-  drawWriters();
+  <h2 class="grp" style="margin-top:4px">Who Wrote and Who Spoke Each Passage</h2>
+  <p class="lede">The writer often changes in the middle of a book, and sometimes in the middle of a chapter. Zeniff writes Mosiah 10 as “I,” for example, while Mosiah 11 talks about Zeniff. The chart runs through the books in order, with a row for each person. Pick a book to see its chapters, and tap a bar to see the evidence.</p>
+  <div class="wctl"><div class="seg" id="wseg"><button data-w="chart">Chart</button><button data-w="list">List</button></div><div class="seg" id="wlay"><button data-l="w">Writers</button><button data-l="s">Speakers</button></div></div>
+  <div class="seg wbooks" id="wbooks"></div>
+  <div id="wchart" class="tlwrap"></div><div id="winfo"></div><div id="wlist"></div>
+  <p class="tlnote" style="margin-top:14px">Mormon rarely names himself, but he says that he made this record from the plates of Nephi (Words of Mormon 1:3-9 and 3 Nephi 5:8-17). From Mosiah through 4 Nephi, the narration therefore counts as Mormon’s wherever the text names no other writer. The speaker layer shows every speech or prayer of three or more verses by one person. A speech counts as the speaker’s own writing only where the text says that the speaker wrote it, or that his words were written down apart from the story.</p>`;
+  document.querySelectorAll('#wseg button').forEach(b=>b.addEventListener('click',()=>{wview=b.dataset.w;wsel=null;drawWriters()}));
+  document.querySelectorAll('#wlay button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.l,o=k==='w'?'s':'w';wlay[k]=!wlay[k];if(!wlay[k]&&!wlay[o])wlay[o]=true;wsel=null;drawWriters()}));
+  const books=[...new Set(D.writers.map(x=>x.book))];
+  document.getElementById('wbooks').innerHTML=`<button data-b="">All Books</button>`+books.map(b=>`<button data-b="${b}">${esc(wBook(b))}</button>`).join('');
+  document.querySelectorAll('#wbooks button').forEach(b=>b.addEventListener('click',()=>{wbook=b.dataset.b;wsel=null;drawWriters()}));
+  let w0=pageW();window.addEventListener('resize',()=>{if(Math.abs(pageW()-w0)<40)return;w0=pageW();if(!document.getElementById('v-writers').hidden)drawWriters()});
 }
 function drawWriters(){
   document.querySelectorAll('#wseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===wview));
-  const el=document.getElementById('wlist'),W=D.writers,books=[...new Set(W.map(x=>x.book))],of=b=>W.filter(x=>x.book===b);
-  if(wview==='book'){
-    el.innerHTML=books.map(b=>{const L=of(b),names=[...new Set(L.flatMap(x=>x.who))];
-      return `<details class="wbook card"><summary><h3>${esc(wBook(b))}</h3><span class="wnames">${esc(names.length>4?names.slice(0,3).join(', ')+`, and ${names.length-3} others`:names.join(', '))}</span><span class="wbar" aria-hidden="true">${L.map(x=>`<i class="wk-${x.kind}" style="flex:${x.n} 1 0"></i>`).join('')}</span></summary>
-      ${L.map(x=>`<div class="wrow" data-i="${W.indexOf(x)}"><button class="wh" aria-expanded="false"><i class="wk-${x.kind}"></i><span class="wr">${wRange(x,L)}</span><span class="wn">${esc(wWho(x))}${x.sure?` <span class="tag v-${WSURE[x.sure][1]}">${WSURE[x.sure][0]}</span>`:''}</span></button><div class="wb" hidden></div></div>`).join('')}</details>`}).join('');
-    el.querySelectorAll('.wh').forEach(h=>h.addEventListener('click',()=>toggleWriter(h)));
-  }else{
-    const by=new Map();W.forEach(x=>x.who.forEach(n=>{if(!by.has(n))by.set(n,[]);by.get(n).push(x)}));
-    const sum=L=>L.reduce((n,x)=>n+x.n,0);
-    el.innerHTML=`<div class="card">${[...by].map(([n,L])=>[n,L,sum(L)]).sort((a,b)=>b[2]-a[2]).map(([n,L,t])=>`<div class="wper"><div class="wph"><a class="nlink np" href="${prHref(n)}">${esc(n)}</a><span class="ipc">${t.toLocaleString('en-US')} ${t===1?'verse':'verses'}</span></div>
-      <div class="wps">${L.map(x=>{const bk=of(x.book);return `<button class="wj" data-i="${W.indexOf(x)}"><i class="wk-${x.kind}"></i>${esc(wBook(x.book))}${wRange(x,bk)==='Whole Book'?'':' '+wRange(x,bk).replace(/^Chapters? /,'')}${x.sure?` (${WSURE[x.sure][0].toLowerCase()})`:''}</button>`}).join('')}</div></div>`).join('')}</div>
-      <p class="tlnote">Verses count for the person whose words they give, so a letter counts for the person who wrote it and not for the person who copied it. The verses of Alma 10 and 11 count for both possible writers.</p>`;
-    el.querySelectorAll('.wj').forEach(b=>b.addEventListener('click',()=>{const i=b.dataset.i;wview='book';drawWriters();
-      const row=el.querySelector(`.wrow[data-i="${i}"]`);row.closest('details').open=true;toggleWriter(row.querySelector('.wh'));row.scrollIntoView({block:'start',behavior:'instant'})}));
-  }
+  document.querySelectorAll('#wlay button').forEach(b=>b.setAttribute('aria-pressed',wlay[b.dataset.l]));
+  document.querySelectorAll('#wbooks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===wbook));
+  document.getElementById('wchart').hidden=wview!=='chart';document.getElementById('wlist').hidden=wview==='chart';
+  if(wview==='chart')wChart();else wList();wCard(null);if(wsel)wPick(wsel)}
+function wChart(){
+  const el=document.getElementById('wchart');if(!el.clientWidth)return;
+  const phone=pageW()<640,RH=phone?31:27,HH=wbook?40:34,books=[...new Set(D.writers.map(x=>x.book))].filter(b=>!wbook||b===wbook),CH=D.chapters;
+  const W=D.writers.map((x,i)=>({...x,k:'w'+i})).filter(x=>books.includes(x.book)),S=D.speakers.map((x,i)=>({...x,k:'s'+i})).filter(x=>books.includes(x.book));
+  // one row per person, in the order the reader meets them
+  const rows=[],seen=new Map(),put=(n,g)=>{if(!seen.has(n)){const r={n,g,w:[],s:[]};seen.set(n,r);rows.push(r)}return seen.get(n)};
+  if(wlay.w)W.forEach(x=>x.who.forEach(n=>put(n,'w').w.push(x)));
+  const nw=rows.length;
+  if(wlay.s)S.forEach(x=>put(x.who,'s').s.push(x));
+  const both=wlay.w&&wlay.s&&rows.length>nw,list=both?[{h:'Writers'},...rows.slice(0,nw),{h:phone?'Speakers':'Speakers Only'},...rows.slice(nw)]:rows;
+  const LW=Math.min(phone?122:230,Math.max(...rows.map(r=>tw(r.n,12.5)+26))),avail=el.clientWidth-LW-2;
+  // the width of a book follows its length, with room for the name of a short one
+  const len=b=>CH[b].reduce((a,c)=>a+c,0),pad=6,gap=wbook?0:3;
+  const low=books.map(b=>wbook?0:tw(wShort(b),10.5)+8),free=(wbook?Math.max(avail,Math.min(len(wbook)*1.6,1100)):Math.max(avail,phone?900:700))-pad*2-gap*(books.length-1)-low.reduce((a,c)=>a+c,0),all=books.reduce((a,b)=>a+len(b),0);
+  let X=pad;const bx={};books.forEach((b,i)=>{const w=low[i]+free*len(b)/all;bx[b]=[X,w];X+=w+gap});const TW=X-gap+pad;
+  const at=(b,r,end)=>{const [c,v]=r.split(':').map(Number);let n=0;for(let i=0;i<c-1;i++)n+=CH[b][i];return bx[b][0]+(n+v-(end?0:1))/len(b)*bx[b][1]};
+  const H=HH+list.length*RH+6;let g='';
+  const bookNames=y=>wbook?'':books.map(b=>`<text x="${bx[b][0]+bx[b][1]/2}" y="${y}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--muted)" pointer-events="none">${esc(tw(wBook(b),10.5)<bx[b][1]-6?wBook(b):wShort(b))}</text>`).join('');
+  books.forEach((b,i)=>{const [x0,w]=bx[b];
+    if(!wbook)g+=`<rect x="${x0-gap/2}" y="0" width="${w+gap}" height="${H}" fill="${i%2?'color-mix(in srgb,var(--accent) 6%,transparent)':'transparent'}"/><g class="wbk" data-b="${b}" style="cursor:pointer"><rect x="${x0}" y="0" width="${w}" height="${HH}" fill="transparent"/></g>`;
+    else{g+=`<text x="${pad}" y="14" font-size="11.5" font-weight="600" fill="var(--muted)">${CH[b].length>1?'Chapters':'Verses'} of ${esc(wBook(b))}</text>`;
+      let lx=-99;if(CH[b].length>1)CH[b].forEach((n,c)=>{const x1=at(b,`${c+1}:1`),x2=at(b,`${c+1}:${n}`,true);g+=`<rect x="${x1}" y="${HH-6}" width="${x2-x1}" height="${H}" fill="${c%2?'color-mix(in srgb,var(--accent) 6%,transparent)':'transparent'}"/>`;const m=(x1+x2)/2;if(m-lx>=17){g+=`<text x="${m}" y="${HH-11}" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="var(--font-mono)">${c+1}</text>`;lx=m}});
+      else for(let v=1;v<=CH[b][0];v+=CH[b][0]>30?5:2)g+=`<text x="${(at(b,'1:'+v)+at(b,'1:'+v,true))/2}" y="${HH-11}" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="var(--font-mono)">${v}</text>`}});
+  g+=bookNames(20)+`<line x1="0" x2="${TW}" y1="${HH-5}" y2="${HH-5}" stroke="var(--line)"/>`;
+  const box=(x,Y,y,h,r)=>{let x1=at(x.book,x.a),x2=at(x.book,x.b,true);x1+=.5;x2-=.5;const m=(x1+x2)/2,least=x.kind?4:h;if(x2-x1<least){x1=Math.max(1,m-least/2);x2=x1+least} // a very short passage still shows
+    const fill=x.kind?WKIND[x.kind][2]:'--k-ruler',nm=(x.kind?x.who[0]:x.who)+', '+wCite(x);
+    return `<g class="hit" data-k="${x.k}" tabindex="0" role="button" aria-label="${esc(nm)}"><title>${esc(nm)}</title><rect x="${x1}" y="${Y+y}" width="${x2-x1}" height="${h}" rx="${Math.min(r,(x2-x1)/2)}" fill="var(${fill})" ${x.sure?'fill-opacity=".45"':''}/><rect class="hl" x="${x1-2}" y="${Y+y-2}" width="${x2-x1+4}" height="${h+4}" rx="${r+2}" fill="none"/><rect x="${x1-1}" y="${Y+(x.kind?0:wlay.w?RH/2+1:0)}" width="${x2-x1+2}" height="${x.kind&&wlay.s?RH/2+1:x.kind||!wlay.w?RH:RH/2-1}" fill="transparent"/></g>`};
+  list.forEach((r,i)=>{const Y=HH+i*RH;if(r.h){if(i)g+=`<line x1="0" x2="${TW}" y1="${Y+.5}" y2="${Y+.5}" stroke="var(--line)"/>`+bookNames(Y+RH/2+4);return}
+    g+=`<line x1="0" x2="${TW}" y1="${Y+RH/2}" y2="${Y+RH/2}" stroke="var(--line)" stroke-dasharray="1 5" stroke-linecap="round"/>`;
+    const two=wlay.w&&wlay.s&&r.w.length>0;
+    r.w.forEach(x=>g+=box(x,Y,two?3.5:(RH-11)/2,11,3));r.s.forEach(x=>g+=box(x,Y,two?17:(RH-7)/2,two?5.5:7,3.5))});
+  const sw=(c,h=9,o=1)=>`<svg width="24" height="12" aria-hidden="true"><rect x="1" y="${(12-h)/2}" width="22" height="${h}" rx="3" fill="var(${c})" fill-opacity="${o}"/></svg>`;
+  const leg=[...(wlay.w?Object.values(WKIND).map(([n,d,c])=>[sw(c),`<b>${n}:</b> ${d}`]):[]),...(wlay.w?[[sw('--k-record',9,.45),'<b>Paler:</b> The passage names no writer, and this one is the most likely.']]:[]),...(wlay.s?[[sw('--k-ruler',6),'<b>Speaking:</b> A speech or prayer of three or more verses.']]:[])];
+  el.innerHTML=`<div class="gt"><div class="gtl" style="width:${LW}px;padding-top:${HH}px">${list.map(r=>r.h?`<div class="gl glg" style="height:${RH}px">${r.h}</div>`:`<div class="gl" style="height:${RH}px;padding:0 6px 0 12px"><button data-n="${esc(r.n)}">${esc(r.n)}</button></div>`).join('')}</div><div class="gtc"><svg width="${TW}" height="${H}" role="group" aria-label="Chart of writers and speakers, by book"><defs></defs>${g}</svg></div></div><div class="tlleg">${leg.map(([a,b])=>`<span>${a}<span style="display:inline">${b}</span></span>`).join('')}</div><p class="tlaxis">${wbook?'Each bar covers the verses it stands over.':'Books run in order, and longer books take more room. Tap the name of a book to open it by chapter.'}</p>`;
+  el.querySelectorAll('.hit').forEach(h=>{const go=()=>wPick(h.dataset.k);h.addEventListener('click',go);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+  el.querySelectorAll('.wbk').forEach(h=>h.addEventListener('click',()=>{wbook=h.dataset.b;wsel=null;drawWriters()}));
+  el.querySelectorAll('.gl button').forEach(b=>b.addEventListener('click',()=>wPick('n'+b.dataset.n)));
+}
+const wShort=b=>({'WORDS OF MORMON':'W of M','1 NEPHI':'1 Ne','2 NEPHI':'2 Ne','3 NEPHI':'3 Ne','4 NEPHI':'4 Ne'}[b]||wBook(b));
+const wName=(n,p=true)=>p?`<a class="nlink np" href="${prHref(n)}">${esc(n)}</a>`:esc(n);
+// what a passage or a speech opens to
+function wDetail(k){const x=k[0]==='w'?D.writers[+k.slice(1)]:D.speakers[+k.slice(1)],row=(a,b)=>`<dt>${a}</dt><dd>${b}</dd>`;
+  if(k[0]==='w'){const sp=D.speakers.filter(s=>wCover(s,x));
+    return `<p class="sum">${esc(x.note)}</p><dl class="wmeta">${row('Kind',WKIND[x.kind][0])}${x.by?row('Recorded By',wName(x.by)):''}${x.src?row('Older Record',esc(x.src)):''}${sp.length?row('Spoken By',sp.map(s=>wName(s.who,s.p)+(s.who===x.who[0]?'':', aloud')).join(', ')):''}</dl><h4>Evidence</h4>${verseHTML(x.v)}`}
+  const ws=D.writers.filter(w=>w.book===x.book&&wNo(w.b)>=wNo(x.a)&&wNo(w.a)<=wNo(x.b)),names=[...new Set(ws.map(w=>w.who[0]))],by=[...new Set(ws.map(w=>w.by).filter(Boolean))].filter(n=>!names.includes(n));
+  return `<p class="sum">${esc(x.note)}</p><dl class="wmeta">${row('Length',x.n+' verses')}${row(names.length>1?'Writers':'Written By',names.map(n=>wName(n)).join(', '))}${by.length?row('Recorded By',by.map(n=>wName(n)).join(', ')):''}</dl><h4>Where the Speech Begins</h4>${verseHTML(x.start)}<h4>Where It Ends, and the Next Verse</h4>${verseHTML(x.end)}`}
+function wCard(html){const el=document.getElementById('winfo');el.classList.toggle('up',!!html);el.innerHTML=html?`<div class="card wcard"><button class="wclose">Close</button>${html}</div>`:'';
+  if(html){el.scrollTop=0;linkifyEl(el);el.querySelector('.wclose').addEventListener('click',()=>{wsel=null;document.querySelectorAll('#wchart .hit.on').forEach(h=>h.classList.remove('on'));wCard(null)})}}
+function wPick(k){wsel=k;
+  if(k[0]==='n'){const n=k.slice(1),W=D.writers.filter(x=>x.who.includes(n)),S=D.speakers.filter(x=>x.who===n),tot=L=>L.reduce((a,x)=>a+x.n,0).toLocaleString('en-US'),pl=(c,w)=>`${c} ${w}${c===1?'':'s'}`,ids=new Set([...W.map(x=>'w'+D.writers.indexOf(x)),...S.map(x=>'s'+D.speakers.indexOf(x))]);
+    document.querySelectorAll('#wchart .hit').forEach(h=>h.classList.toggle('on',ids.has(h.dataset.k)));
+    const btn=(x,c)=>`<button class="ir" data-k="${c}">${esc(wCite(x))}</button>`,person=S.length?S[0].p:true;
+    wCard(`<h3>${wName(n,person)}</h3>${W.length?`<h4>Writes ${tot(W)} ${W.length===1&&W[0].n===1?'Verse':'Verses'} in ${pl(W.length,'Passage')}</h4><div class="ibk">${W.map(x=>btn(x,'w'+D.writers.indexOf(x))).join('')}</div>`:''}${S.length?`<h4>Speaks ${tot(S)} Verses in ${S.length===1?'1 Speech':S.length+' Speeches'}</h4><div class="ibk">${S.map(x=>btn(x,'s'+D.speakers.indexOf(x))).join('')}</div>`:''}`);
+    document.querySelectorAll('#winfo .ir').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.k,x=c[0]==='w'?D.writers[+c.slice(1)]:D.speakers[+c.slice(1)];if(wbook&&wbook!==x.book)wbook='';wlay[c[0]]=true;wsel=c;drawWriters();wSee(c)}));return}
+  document.querySelectorAll('#wchart .hit').forEach(h=>h.classList.toggle('on',h.dataset.k===k));
+  const x=k[0]==='w'?D.writers[+k.slice(1)]:D.speakers[+k.slice(1)],who=k[0]==='w'?x.who[0]:x.who;
+  wCard(`<h3>${wName(who,k[0]==='w'||x.p)}${k[0]==='w'?wLikely(x):''}</h3><p class="yrs">${k[0]==='w'?'Writes':x.who.startsWith('The ')&&/people|Zoramites|unbelievers/.test(x.who)||/^(Some|Nephi.s brothers|King Noah.s people)/.test(x.who)?'Speak in':'Speaks in'} ${esc(wCite(x))}</p>${wDetail(k)}`)}
+function wSee(k){const h=document.querySelector(`#wchart .hit[data-k="${k}"]`),c=document.querySelector('#wchart .gtc');if(h&&c)c.scrollLeft=Math.max(0,h.getBBox().x-40)}
+function wList(){
+  const el=document.getElementById('wlist'),W=D.writers,books=[...new Set(W.map(x=>x.book))].filter(b=>!wbook||b===wbook);
+  const row=(k,c,r,n,sp)=>`<div class="wrow${sp?' sp':''}" data-k="${k}"><button class="wh" aria-expanded="false"><i class="wk-${c}"></i><span class="wr">${r}</span><span class="wn">${n}</span></button><div class="wb" hidden></div></div>`;
+  el.innerHTML=books.map(b=>{const L=W.filter(x=>x.book===b),SP=D.speakers.filter(x=>x.book===b),names=[...new Set(wlay.w?L.flatMap(x=>x.who):SP.map(x=>x.who))];
+    if(!wlay.w&&!SP.length)return '';
+    const say=s=>row('s'+D.speakers.indexOf(s),'speech',wRange(s),(wlay.w?'<span style="color:var(--muted)">Speaking:</span> ':'')+esc(s.who),wlay.w);
+    return `<details class="wbook card"${wbook?' open':''}><summary><h3>${esc(wBook(b))}</h3><span class="wnames">${esc(names.length>4?names.slice(0,3).join(', ')+`, and ${names.length-3} others`:names.join(', '))}</span></summary>${wlay.w?L.map(x=>row('w'+W.indexOf(x),x.kind,wRange(x),esc(x.who[0])+wLikely(x))+(wlay.s?SP.filter(s=>wIn(s,x)).map(say).join(''):'')).join(''):SP.map(say).join('')}</details>`}).join('');
+  el.querySelectorAll('.wh').forEach(h=>h.addEventListener('click',()=>toggleWriter(h)));
 }
 function toggleWriter(h){const box=h.nextElementSibling,open=box.hidden,top=h.getBoundingClientRect().top;
   document.querySelectorAll('#wlist .wh[aria-expanded="true"]').forEach(o=>{o.setAttribute('aria-expanded','false');o.nextElementSibling.hidden=true});
-  if(open){const x=D.writers[+h.parentElement.dataset.i];
-    if(!box.innerHTML){box.innerHTML=`<p>${esc(x.note)}</p><dl class="wmeta"><dt>Kind</dt><dd>${WKIND[x.kind][0]}</dd>${x.by?`<dt>Recorded By</dt><dd>${esc(x.by)}</dd>`:''}${x.src?`<dt>Older Record</dt><dd>${esc(x.src)}</dd>`:''}</dl><h4>Evidence</h4>${verseHTML(x.v)}`;linkifyEl(box)}
-    box.hidden=false;h.setAttribute('aria-expanded','true')}
+  if(open){if(!box.innerHTML){box.innerHTML=wDetail(h.parentElement.dataset.k);linkifyEl(box)}box.hidden=false;h.setAttribute('aria-expanded','true')}
   window.scrollBy({top:h.getBoundingClientRect().top-top,behavior:'instant'})}
 function buildKeepers(){
   const N3=D.tests.find(x=>x.id==='N3');
@@ -1089,7 +1157,7 @@ function buildLineages(){
 function wireRefs(sel){document.querySelectorAll(sel+' .ref').forEach(s=>{s.tabIndex=0;const open=e=>{e.stopPropagation();pop(s,s.dataset.r)};s.addEventListener('click',open);s.addEventListener('keydown',k=>{if(k.key==='Enter')open(k)})})}
 let popEl;
 function pop(anchor,r){popEl?.remove();popEl=document.createElement('div');popEl.className='pop';popEl.innerHTML=runText(keyRun(r),D.verses);document.body.appendChild(popEl);
-  const b=anchor.getBoundingClientRect();popEl.style.left=Math.max(8,Math.min(b.left,innerWidth-popEl.offsetWidth-8))+'px';popEl.style.top=Math.max(8,b.bottom+6+popEl.offsetHeight>innerHeight?b.top-popEl.offsetHeight-6:b.bottom+6)+'px'}
+  const b=anchor.getBoundingClientRect();popEl.style.left=Math.max(8,Math.min(b.left,pageW()-popEl.offsetWidth-8))+'px';popEl.style.top=Math.max(8,b.bottom+6+popEl.offsetHeight>innerHeight?b.top-popEl.offsetHeight-6:b.bottom+6)+'px'}
 const closePop=()=>{popEl?.remove();popEl=null};document.addEventListener('click',closePop);window.addEventListener('scroll',closePop,{passive:true});
 
 
@@ -1127,8 +1195,9 @@ function buildAbout(){
   <p>The scripts that assemble this site stop with an error if a cited verse is missing, if a quotation does not match the text, if a word or number that a consistency test relies on does not appear in its verses, if a written sum does not add up, if a judge year goes backward without a flashback to explain it, or if the map breaks a recorded direction. Every verse on the site comes straight from the same text.</p>
   <h2>Individuals</h2>
   <p>The Individuals list on the People tab covers every person the text names, plus a few it describes without a name, such as the brother of Jared. A verse counts as naming a person when the name stands for a person and not a place, so “the land of Gideon” does not count for Gideon. Where several people share a name, such as the four Nephis, the list sorts each mention by its context, and a reader checked every one of them against its verse. A few mentions stay unassigned because the text leaves them open, such as the Cohor and Corihor of Ether 13:17. A verse counts as implied when it points to a person without the name: a narrator’s or speaker’s “I” in that person’s own writing or sermon, Nephi’s “my father” for Lehi, or “the king” while Aaron teaches Lamoni’s father. The list does not follow pronouns elsewhere in the story.</p>
-  <h2>Writers</h2>
-  <p>The Writers list on the People tab assigns every verse to the person whose words it gives. The evidence is the text itself: who says “I,” who is called “he,” where a letter or a record begins and ends, and what the original headings say about sources. Where a passage has no name and the answer takes a step of reasoning, the list marks it “Likely.” Where the text leaves the question open, the list says “Unclear.” Short comments by a narrator stay with the story around them, and only long ones get their own entry.</p>
+  <h2>Writers and Speakers</h2>
+  <p>The Writers and Speakers chart on the People tab assigns every verse to the person whose words it gives. The evidence is the text itself: who says “I,” who is called “he,” where a letter or a record begins and ends, and what the original headings say about sources. Where a passage has no name and the answer takes a step of reasoning, the chart marks it “Likely” and gives the reasoning. Short comments by a narrator stay with the story around them, and only long ones get their own entry.</p>
+  <p>The second layer marks ${D.speakers.length} speeches and prayers: every one that a single person carries on for three or more verses. Conversations with shorter turns stay with the narrator. A prophet who gives the Lord’s words, or anyone who quotes someone else, counts as the speaker. The chart does not divide speeches inside quoted scripture, such as Isaiah or the allegory of the olive tree. Each speech opens to the verses where it begins and ends, along with the verse that comes next.</p>
   <h2>Limits</h2>
   <ul>
    <li>“Consistent” means the verses checked do not contradict each other, and nothing more. Many statements are loose (“many days,” “about”), so they could hardly conflict, and the text gives few absolute directions and very few numbers.</li>
