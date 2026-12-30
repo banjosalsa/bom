@@ -75,6 +75,7 @@ main{flex:1;min-height:0;position:relative;overflow:hidden;overflow:clip}
 .cuekey{margin:6px 0 8px;padding:7px 9px;border:1px solid var(--line);border-radius:5px;background:var(--panel);font-size:12.5px;line-height:1.9}
 .v{margin:5px 0 0;padding:6px 9px;border-left:3px solid var(--line);background:var(--bg);border-radius:0 5px 5px 0;font-size:14px;line-height:1.55}
 .v b{font:500 12px var(--font-mono);color:var(--accent);margin-right:6px}
+.vs+.vs{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
 a.vlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
 .chip{display:inline-block;font:500 11.5px var(--font-mono);border:1px solid var(--line);border-radius:12px;padding:1px 8px;margin:2px 3px 0 0;background:var(--bg);color:var(--ink);cursor:pointer}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
@@ -280,7 +281,27 @@ function ldsURL(r){var m=String(r).toUpperCase().match(/^(.*) (\d+):(\d+)(?:-(\d
 function vlink(r,label){var u=ldsURL(r);return u?`<a class="vlink" href="${u}" target="_blank" rel="noopener" title="Open on ChurchofJesusChrist.org">${label}</a>`:label}
 // Every verse on this page is drawn here, the same way as on the other tabs: the reference links to the
 // Church's site and sits on the same line as the text, and names in the verse are links.
-function vhtml(ref,self){return '<div class="v"><b>'+vlink(ref,esc(refCase(ref)))+'</b>'+placeText(ref,self)+'</div>';}
+// Consecutive verses share one button and one box; inside the box each verse keeps its own full citation.
+function refSpan(r){var m=String(r).match(/^(.*:)(\d+)(?:-(\d+))?$/); return {p:m[1],a:+m[2],b:+(m[3]||m[2])};}
+function runs(refs){var by={},all=[],out=[];
+  refs.forEach(function(r,i){var x=refSpan(r); if(!by[x.p]){by[x.p]=[];all.push(x.p);} by[x.p].push({p:x.p,a:x.a,b:x.b,at:i});});
+  all.forEach(function(p){var g=null; by[p].sort(function(x,y){return x.a-y.a||x.at-y.at;}).forEach(function(x){
+    if(g&&x.a<=g.b+1){g.b=Math.max(g.b,x.b); g.at=Math.min(g.at,x.at);} else {g=x; out.push(g);}});});
+  return out.sort(function(x,y){return x.at-y.at;}).map(function(g){return g.p+g.a+(g.b>g.a?'-'+g.b:'');});}
+function vhtml(ref,self){var x=refSpan(ref), h='';
+  for(var n=x.a;n<=x.b;n++){var r=x.p+n; h+='<div class="vs"><b>'+vlink(r,esc(refCase(r)))+'</b>'+placeText(r,self)+'</div>';}
+  return '<div class="v">'+h+'</div>';}
+// Only one verse button is open at a time. Each button's own handler closes it, and the tapped button stays in place.
+function closeVerses(keep){
+  [].forEach.call(document.querySelectorAll('.cr.on, .ir.on'),function(o){if(o!==keep) o.click();});
+  [].forEach.call(document.querySelectorAll('details.vr[open]:not(.more)'),function(d){if(d!==keep) d.open=false;});}
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest&&ev.target.closest('.cr, .ir, details.vr:not(.more) > summary'); if(!b||b.classList.contains('on')) return;
+  if(b.tagName==='SUMMARY'){if(!b.parentElement.open) closeVerses(b.parentElement); return;}
+  var top=b.getBoundingClientRect().top; closeVerses(b);
+  var box=b.parentElement; while(box&&!(box.scrollHeight>box.clientHeight&&/(auto|scroll)/.test(getComputedStyle(box).overflowY))) box=box.parentElement;
+  var d=b.getBoundingClientRect().top-top; if(box) box.scrollTop+=d; else window.scrollBy(0,d);
+},true);
 // A place's name as it reads inside a sentence.
 var INTEXT={bountiful:'Bountiful',desolation:'Desolation',moroni_c:'the city of Moroni',lehi_c:'the city of Lehi',corihor:'the valley of Corihor',nephi:'the land of Nephi',nehor:'the land of Nehor',jeru_ow:'Jerusalem',jeru_l:'the Lamanite city of Jerusalem',bounty_ow:'Bountiful in the Old World',irreantum:'the sea Irreantum',promised:'Lehi’s landing',mormon:'the waters of Mormon',gideon:'Gideon',noah_l:'the land of Noah',south_wild:'the south wilderness',neck:'the narrow neck',land_south:'the land southward',land_north:'the land northward',many_waters:'the northern land of many waters',bones_land:'the land of Jaredite bones and ruins',mulek_landing:'the Mulekites’ first landing',cumorah:'the hill Cumorah',moriancumer:'Moriancumer',jar_landing:'the Jaredite landing',ablom:'Ablom',jar_east_shore:'the eastern seashore',ani_anti:'the village of Ani-Anti',onidah:'Onidah, the place of arms',sherrizah:'Sherrizah',redsea:'the Red Sea shore',hagoth:'Hagoth’s shipyard',lib_city:'Lib’s great city',lemuel_ow:'the Valley of Lemuel',hill_onidah:'the hill Onidah'};
 function nm(id){
@@ -420,11 +441,12 @@ function clueList(links,me,host,go){
   all.type='button'; h.appendChild(all); host.appendChild(h); host.appendChild(ul);
   list.forEach(function(g){
     var li=el('li'), notes=[];
+    g.vs.forEach(function(v){shown.push(v);});
     g.f.forEach(function(f){f.e.forEach(function(e){if(e.note&&notes.indexOf(e.note)<0) notes.push(e.note);});});
     li.innerHTML=g.f.map(function(f){
         var imp=f.e.every(function(e){return e.st==='inferred';}), q=f.e[0].rel==='tension';
         return '<div class="ct">'+f.html+(imp?' <span class="tag inf">implied</span>':'')+(q?' <span class="tag bad">open question</span>':'')+'</div>';}).join('')+
-      '<div class="refs">'+g.vs.map(function(v){shown.push(v); return '<button type="button" class="cr" aria-expanded="false" data-r="'+v+'">'+esc(refCase(v))+'</button>';}).join('')+'</div><div class="open"></div>';
+      '<div class="refs">'+runs(g.vs).map(function(v){return '<button type="button" class="cr" aria-expanded="false" data-r="'+v+'">'+esc(refCase(v))+'</button>';}).join('')+'</div><div class="open"></div>';
     // open verses stay in the order of their buttons, with one explanation under them
     function draw(){
       var on=[].slice.call(li.querySelectorAll('.cr.on')).map(function(b){return b.dataset.r;});
@@ -448,7 +470,7 @@ function clueBlock(id,host){
   linksOf(id).forEach(function(e){e.v.forEach(function(v){seen[v]=1;});}); var vs=c.v.filter(function(r){return !seen[r];}); // verses under the links below are not repeated here
   host.appendChild(el('h3','panh','<span>'+k[1]+' <span class="tag'+(c.s==='region'?'':c.s==='likely'?'':' inf')+'">'+k[0]+'</span></span>'));
   host.appendChild(el('p','cluet',esc(c.t)+(NODE[id].approx?' The hollow marker on the map shows the region, not the exact spot.':'')));
-  vs.forEach(function(r){var d=el('details','vr'); d.innerHTML='<summary><b>'+esc(refCase(r))+'</b></summary>'; d.addEventListener('toggle',function(){if(!d.open||d._done) return; d._done=1; d.insertAdjacentHTML('beforeend',vhtml(r,id));}); host.appendChild(d);});
+  runs(vs).forEach(function(r){var d=el('details','vr'); d.innerHTML='<summary><b>'+esc(refCase(r))+'</b></summary>'; d.addEventListener('toggle',function(){if(!d.open||d._done) return; d._done=1; d.insertAdjacentHTML('beforeend',vhtml(r,id));}); host.appendChild(d);});
   return vs;
 }
 // For a name the text gives to more than one kind of place, such as a land and its city: the verses for each kind.
@@ -460,8 +482,8 @@ function formBlock(id,host){
   host.appendChild(el('p','cluet','The text uses this name for '+andList(a).toLowerCase()+'.'+(dot&&shade?' On the map, the dot marks the city and the shaded area marks the land.':'')));
   var ul=el('ul','clues');
   F.forEach(function(f){
-    var li=el('li'), vs=f[1], more=vs.length-MAX>2; all=all.concat(vs);
-    li.innerHTML='<div class="ct">'+KIND[f[0]]+' <span class="hint">· '+plural(vs.length,'verse')+'</span></div><div class="refs">'+vs.map(function(v,i){return '<button type="button" class="cr" aria-expanded="false" data-r="'+v+'"'+(more&&i>=MAX?' hidden':'')+'>'+esc(refCase(v))+'</button>';}).join('')+(more?'<button type="button" class="chip fmore">Show '+(vs.length-MAX)+' More</button>':'')+'</div><div class="open"></div>';
+    var li=el('li'), vs=runs(f[1]), more=vs.length-MAX>2; all=all.concat(f[1]);
+    li.innerHTML='<div class="ct">'+KIND[f[0]]+' <span class="hint">· '+plural(f[1].length,'verse')+'</span></div><div class="refs">'+vs.map(function(v,i){return '<button type="button" class="cr" aria-expanded="false" data-r="'+v+'"'+(more&&i>=MAX?' hidden':'')+'>'+esc(refCase(v))+'</button>';}).join('')+(more?'<button type="button" class="chip fmore">Show '+(vs.length-MAX)+' More</button>':'')+'</div><div class="open"></div>';
     li.addEventListener('click',function(ev){
       if(ev.target.closest('.fmore')){[].forEach.call(li.querySelectorAll('.cr[hidden]'),function(b){b.hidden=false;}); ev.target.closest('.fmore').remove(); return;}
       var b=ev.target.closest('.cr'); if(!b) return; var on=!b.classList.contains('on'); b.classList.toggle('on',on); b.setAttribute('aria-expanded',String(on));
@@ -477,7 +499,7 @@ function sameBlock(id,host,go){
   host.appendChild(el('h3','panh','<span>Same Name, Different Place</span>'));
   var p=el('p','cluet',esc(m.t).replace(/\[(\w+)\|([^\]]+)\]/g,'<a href="#" class="plk" data-id="$1">$2</a>')), ul=el('ul','clues'), li=el('li');
   p.addEventListener('click',function(ev){var a=ev.target.closest('a.plk'); if(!a) return; ev.preventDefault(); ev.stopPropagation(); go(a.dataset.id);});
-  li.innerHTML='<div class="refs" style="margin-top:0">'+m.v.map(function(v){return '<button type="button" class="cr" aria-expanded="false" data-r="'+v+'">'+esc(refCase(v))+'</button>';}).join('')+'</div><div class="open"></div>';
+  li.innerHTML='<div class="refs" style="margin-top:0">'+runs(m.v).map(function(v){return '<button type="button" class="cr" aria-expanded="false" data-r="'+v+'">'+esc(refCase(v))+'</button>';}).join('')+'</div><div class="open"></div>';
   li.addEventListener('click',function(ev){var b=ev.target.closest('.cr'); if(!b) return; var on=!b.classList.contains('on'); b.classList.toggle('on',on); b.setAttribute('aria-expanded',String(on));
     li.querySelector('.open').innerHTML=[].map.call(li.querySelectorAll('.cr.on'),function(x){return vhtml(x.dataset.r,id);}).join('');});
   li.style.borderTop='0'; li.style.paddingTop='0'; host.appendChild(p); ul.appendChild(li); host.appendChild(ul); return m.v;
@@ -492,7 +514,7 @@ function nodeEvidence(id, host, go){
   var rest=(D.index[id]||[]).filter(function(p){return shown.indexOf(p[0])<0&&cv.indexOf(p[0])<0&&fv.indexOf(p[0])<0;});
   if(rest.length){
     var h=el('details','vr more'); h.innerHTML='<summary><b style="font-family:var(--font-body)">'+rest.length+(rest.length===1?' more verse places it or takes':' more verses place it or take')+' someone there</b></summary>';
-    h.addEventListener('toggle',function(){if(!h.open||h._done) return; h._done=1; rest.forEach(function(p){h.insertAdjacentHTML('beforeend',vhtml(p[0],id));});});
+    h.addEventListener('toggle',function(){if(!h.open||h._done) return; h._done=1; runs(rest.map(function(p){return p[0];})).forEach(function(r){h.insertAdjacentHTML('beforeend',vhtml(r,id));});});
     host.appendChild(h);
   }
   // The All Locations link appears only when that list holds verses this panel leaves out.
@@ -1002,7 +1024,7 @@ function journeyPanel(p){
   var way=el('p','cluet',p.nodes.filter(function(x){return typeof x==='string';}).map(function(x){return '<a href="#" class="plk" data-id="'+x+'">'+esc(NODE[x].label.replace(/ \(.*\)$/,''))+'</a>';}).join(' → '));
   way.addEventListener('click',function(ev){var a=ev.target.closest('a.plk'); if(!a) return; ev.preventDefault(); ev.stopPropagation(); selectNode(a.dataset.id);}); host.appendChild(way);
   host.appendChild(el('h3','panh','<span>What the Text Says</span>'));
-  p.refs.forEach(function(r){host.insertAdjacentHTML('beforeend',vhtml(r));});
+  runs(p.refs).forEach(function(r){host.insertAdjacentHTML('beforeend',vhtml(r));});
   host.appendChild(el('p','hint','The line joins the places on the route. The text rarely gives the exact path between them.'));
   document.getElementById('side-map').scrollTop=0; sheet('side-map',true); setTimeout(revealSel,small()?280:0);
 }
@@ -1021,7 +1043,7 @@ function eraPanel(){
   E.notes.forEach(function(n){
     var d=el('div','enote'); d.appendChild(el('div','',esc(n.t)));
     var chips=el('div','');
-    n.v.forEach(function(ref){var c=el('button','ir',esc(refCase(ref))); c.type='button'; var open=null;
+    runs(n.v).forEach(function(ref){var c=el('button','ir',esc(refCase(ref))); c.type='button'; var open=null;
       c.addEventListener('click',function(){ c.classList.toggle('on',!open); if(open){open.remove(); open=null; return;} open=el('div','',vhtml(ref)); d.appendChild(open);}); chips.appendChild(c);});
     d.appendChild(chips); host.appendChild(d);
   });
@@ -1052,7 +1074,7 @@ function scalePanel(){
   host.appendChild(el('p','cluet','Only three trips give a day count and have both ends on the map.'));
   var ul=el('ul','clues'); host.appendChild(ul);
   S.trips.forEach(function(t){
-    var li=el('li'); li.innerHTML='<div class="ct">'+esc(t.t)+'</div><p class="cluet">'+esc(t.d)+' That comes to about '+r5(t.miles[1])+' miles ('+r5(t.miles[0])+' to '+r5(t.miles[2])+'), after allowing for winding trails.</p><div class="refs">'+t.v.map(function(v){return '<button type="button" class="cr" aria-expanded="false" data-r="'+v+'">'+esc(refCase(v))+'</button>';}).join('')+'</div><div class="open"></div>';
+    var li=el('li'); li.innerHTML='<div class="ct">'+esc(t.t)+'</div><p class="cluet">'+esc(t.d)+' That comes to about '+r5(t.miles[1])+' miles ('+r5(t.miles[0])+' to '+r5(t.miles[2])+'), after allowing for winding trails.</p><div class="refs">'+runs(t.v).map(function(v){return '<button type="button" class="cr" aria-expanded="false" data-r="'+v+'">'+esc(refCase(v))+'</button>';}).join('')+'</div><div class="open"></div>';
     li.addEventListener('click',function(ev){var b=ev.target.closest('.cr'); if(!b) return; var on=!b.classList.contains('on'); b.classList.toggle('on',on); b.setAttribute('aria-expanded',String(on));
       li.querySelector('.open').innerHTML=[].map.call(li.querySelectorAll('.cr.on'),function(x){return vhtml(x.dataset.r);}).join('');});
     ul.appendChild(li);});
@@ -1210,7 +1232,7 @@ function drawAll(){
 }
 function refChips(refs){var by={},order=[];
   refs.forEach(function(r){var b=r.replace(/ \d+:\d+(-\d+)?$/,''); if(!by[b]){by[b]=[];order.push(b);} by[b].push(r);});
-  return order.map(function(b){return '<div class="ibk"><span class="ibn">'+esc(refCase(b+' 1:1').replace(/ 1:1$/,''))+'</span>'+by[b].map(function(r){return '<button class="ir" data-r="'+r+'">'+r.match(/\d+:\d+(-\d+)?$/)[0]+'</button>';}).join('')+'</div>';}).join('');}
+  return order.map(function(b){return '<div class="ibk"><span class="ibn">'+esc(refCase(b+' 1:1').replace(/ 1:1$/,''))+'</span>'+runs(by[b]).map(function(r){return '<button class="ir" data-r="'+r+'">'+r.match(/\d+:\d+(-\d+)?$/)[0]+'</button>';}).join('')+'</div>';}).join('');}
 function fillPlace(body,id){
   var p=AL.P.filter(function(x){return x.n.id===id;})[0], onMap=NODE[id].px!=null, h='<div class="iact">'+(onMap?'<button type="button" class="chip" data-act="map">Show on the Map</button>':'<span class="hint" style="margin:0">Not on the map</span>')+'</div><div class="psum"></div>';
   if(p.named.length) h+='<div class="igrp"><h4>Named in '+plural(p.named.length,'Verse')+'</h4>'+refChips(p.named)+'</div>';
