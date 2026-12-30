@@ -163,6 +163,13 @@ th{font:500 12px var(--font-body);text-transform:uppercase;letter-spacing:.04em;
 .ir.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .ifamily h4{font-size:13px;margin:8px 0 2px}.ifnote{font-size:11.5px;color:var(--muted);margin:2px 0 4px}
 @media (max-width:640px){.iph{grid-template-columns:1fr}.ipc{justify-self:start}.ibn{min-width:100%}}
+.wk-own{background:var(--k-prophecy)}.wk-retell{background:var(--k-record)}.wk-quoted{background:var(--k-war)}
+.wkey{display:grid;gap:5px;margin:0 0 12px;font-size:14px}.wkey i,.wh i,.wj i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;flex:none}
+.wbook{padding:0;margin:0 0 8px}.wbook>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline;padding:11px 14px}.wbook>summary h3{font-size:17px;margin:0}.wnames{font-size:13px;color:var(--muted);text-align:right}
+.wbar{grid-column:1/-1;display:flex;gap:1px;height:7px;border-radius:4px;overflow:hidden}.wbar i{min-width:2px}
+.wrow{border-top:1px solid var(--line);scroll-margin-top:64px}.wh{display:grid;grid-template-columns:10px 128px 1fr;gap:0 10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;padding:10px 14px;color:var(--ink);font:inherit;cursor:pointer}.wh:hover{background:var(--bg)}.wh i{margin:0;align-self:center}.wr{font:500 12.5px var(--font-mono);color:var(--accent)}.wn{font-weight:600;font-size:14.5px}
+.wb{padding:0 14px 14px}.wb p{margin:2px 0 10px}.wb h4{font-size:13px;margin:10px 0 6px}.wmeta{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:13.5px}.wmeta dt{color:var(--muted)}.wmeta dd{margin:0}
+.wper{padding:11px 14px;border-bottom:1px solid var(--line)}.wper:last-child{border-bottom:0}.wph{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin:0 0 6px}.wps{display:flex;flex-wrap:wrap;gap:5px}.wj{display:inline-flex;align-items:center;font:500 11.5px var(--font-mono);padding:4px 8px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--accent);cursor:pointer}.wj i{width:8px;height:8px;margin-right:6px}
 .lpick{padding:12px 14px;margin-bottom:14px}
 .lrow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .lrow select{flex:1;min-width:0;font:500 14px var(--font-body);padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
@@ -265,9 +272,10 @@ footer.site{margin:0 auto;padding:14px 20px 24px;max-width:80ch;text-align:cente
     </div>
   </section>
   <section class="view" id="v-people">
-    <div class="seg" id="pseg" style="margin:0 0 16px"><button data-p="lineages" aria-pressed="true">Lineages</button><button data-p="keepers" aria-pressed="false">Record Keepers</button><button data-p="individuals" aria-pressed="false">Individuals</button></div>
+    <div class="seg" id="pseg" style="margin:0 0 16px"><button data-p="lineages" aria-pressed="true">Lineages</button><button data-p="keepers" aria-pressed="false">Record Keepers</button><button data-p="writers" aria-pressed="false">Writers</button><button data-p="individuals" aria-pressed="false">Individuals</button></div>
     <div id="v-lineages"></div>
     <div id="v-keepers" hidden></div>
+    <div id="v-writers" hidden></div>
     <div id="v-individuals" hidden></div>
   </section>
   <section class="view method" id="v-about"></section>
@@ -364,11 +372,11 @@ function init(){
     show(v)}));
   document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
   document.querySelectorAll('#pseg button').forEach(b=>b.addEventListener('click',()=>peopleView(b.dataset.p)));
-  buildOverview();buildTestsUI();buildTimeline();buildKeepers();buildLineages();buildAbout();
+  buildOverview();buildTestsUI();buildTimeline();buildKeepers();buildWriters();buildLineages();buildAbout();
   route();window.addEventListener('hashchange',route);window.addEventListener('resize',sizeMap);
 }
 function peopleView(p){document.querySelectorAll('#pseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
-  document.getElementById('v-lineages').hidden=p!=='lineages';document.getElementById('v-keepers').hidden=p!=='keepers';document.getElementById('v-individuals').hidden=p!=='individuals';if(p==='individuals')buildIndividuals()}
+  document.getElementById('v-lineages').hidden=p!=='lineages';document.getElementById('v-keepers').hidden=p!=='keepers';document.getElementById('v-writers').hidden=p!=='writers';document.getElementById('v-individuals').hidden=p!=='individuals';if(p==='individuals')buildIndividuals()}
 let PPL=null,TXT=null,pera='all';
 const PERAS=[['all','All'],['old','Old World'],['lehi','Lehi to Benjamin'],['zeniff','The Zeniff Colony'],['judges','Reign of the Judges'],['christ','Christ to Ammaron'],['mormon','Mormon and Moroni'],['jar','Jaredites']];
 async function buildIndividuals(){if(PPLP)return PPLP;PPLP=_buildInd();return PPLP}
@@ -441,10 +449,10 @@ function wireIRefs(box){
 
 function sizeMap(){if(!document.body.classList.contains('mapmode'))return;const f=document.getElementById('mapframe');
   const top=f.getBoundingClientRect().top+window.scrollY;f.style.height=Math.max(240,window.innerHeight-top-(innerWidth<=640?0:12))+'px'}
-const ALIAS={method:'about',lineages:'people',keepers:'people',headings:'tests',consistency:'tests'};
+const ALIAS={method:'about',lineages:'people',keepers:'people',writers:'people',headings:'tests',consistency:'tests'};
 function show(v,push=true){v=ALIAS[v]||v;document.body.classList.toggle('mapmode',v==='map');document.body.classList.toggle('inner',v!=='overview');
   if(v==='map'){const f=document.getElementById('mapframe');if(!f.src)f.src='map/';setTimeout(sizeMap,0)}
-  if(ALIAS[location.hash.slice(1)]==='people')peopleView(location.hash.slice(1)==='keepers'?'keepers':'lineages');
+  if(ALIAS[location.hash.slice(1)]==='people')peopleView(['keepers','writers'].includes(location.hash.slice(1))?location.hash.slice(1):'lineages');
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
   if(push&&location.hash.slice(1).split('/')[0]!==v)history.replaceState(null,'','#'+v);
@@ -469,7 +477,7 @@ function buildOverview(){
     ${go('tests','Tests',`${T.length} tests of geography, dates, names, storylines, prophecies, and the original headings. Each one shows its reasoning and the full text of every verse it cites.`)}
     ${go('map','Map',`An approximate map of every place the text locates, a diagram of the ${g.edges.length} links among ${g.nodes.length} places, and an A&#8209;to&#8209;Z list with every verse for each place.`)}
     ${go('timeline','Timeline','Timelines from Lehi to Moroni: dated events, leaders and record keepers, peoples splitting and joining, the years each book covers, how long key people lived, and every judge year in order.')}
-    ${go('people','People',`All ${D.stats.individuals} individuals, each with every verse that names them and, where the text gives any relatives, a family tree, plus every family line the text gives and the chain of record keepers.`)}
+    ${go('people','People',`All ${D.stats.individuals} individuals, each with every verse that names them and, where the text gives any relatives, a family tree, plus every family line the text gives, the chain of record keepers, and who wrote each passage.`)}
   </div>
   <h2>Results</h2>
   <p class="lede">The tests turn up two open tensions, the city of Nephihah and the lifespans of the record keepers in 4 Nephi, and two minor ones: a name spelled two ways and a small gap between two travel times. The verses in every other test agree with each other, though some raise a point worth a closer look. Below are some of the more noteworthy findings.</p>
@@ -895,6 +903,49 @@ function drawLife(){const V=document.getElementById('tllife'),c=LC,L=LVS[c.id]||
 // ---------------- lineages
 const refLinks=v=>refRuns(v).map(g=>`<span class="ref" data-r="${runKey(g)}">${esc(fmtRef(runKey(g)))}</span>`).join(', ');
 function testLinks(sel){document.querySelectorAll(sel+' a[href^="#test-"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();gotoTest(a.getAttribute('href').slice(6))}))}
+// ---------------- who wrote each passage
+const WKIND={own:['First Person','The writer tells his own story, or stops to speak for himself.'],retell:['Retelling','A later writer, Mormon or Moroni, tells older events from earlier records.'],quoted:['Quoted','A letter, record, or speech set down in its author’s own words.']};
+const WSURE={inferred:['Likely','minor'],open:['Unclear','open']};
+const wBook=b=>fmtRef(b+' 1:1').replace(/ 1:1$/,'');
+function wRange(x,L){const [c1,v1]=x.a.split(':'),[c2,v2]=x.b.split(':'),one=L.every(y=>y.a.split(':')[0]==='1'&&y.b.split(':')[0]==='1');
+  if(x.full)return one?'Whole Book':c1===c2?'Chapter '+c1:`Chapters ${c1}-${c2}`;return x.a===x.b?x.a:c1===c2?`${x.a}-${v2}`:`${x.a}-${x.b}`}
+const wWho=x=>x.who.join(' or ');
+let wview='book';
+function buildWriters(){
+  document.getElementById('v-writers').innerHTML=`
+  <h2 class="grp" style="margin-top:4px">Who Wrote Each Passage</h2>
+  <p class="lede">The writer often changes in the middle of a book, and sometimes in the middle of a chapter. Zeniff writes Mosiah 10 as “I,” for example, while Mosiah 11 talks about Zeniff. This list assigns every verse to the person whose words it gives. Tap a passage to see the evidence.</p>
+  <div class="wkey">${Object.entries(WKIND).map(([k,[n,d]])=>`<span><i class="wk-${k}"></i><b>${n}.</b> ${d}</span>`).join('')}</div>
+  <p class="lede">Mormon rarely names himself, but he says that he made this record from the plates of Nephi (Words of Mormon 1:3-9 and 3 Nephi 5:8-17). From Mosiah through 4 Nephi, the narration therefore counts as Mormon’s wherever the text names no other writer. Speeches stay with the narrator who reports them, unless the text says how the words came to be written down.</p>
+  <div class="seg" id="wseg" style="margin:0 0 12px"><button data-w="book" aria-pressed="true">By Book</button><button data-w="who" aria-pressed="false">By Writer</button></div>
+  <div id="wlist"></div>`;
+  document.querySelectorAll('#wseg button').forEach(b=>b.addEventListener('click',()=>{wview=b.dataset.w;drawWriters()}));
+  drawWriters();
+}
+function drawWriters(){
+  document.querySelectorAll('#wseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===wview));
+  const el=document.getElementById('wlist'),W=D.writers,books=[...new Set(W.map(x=>x.book))],of=b=>W.filter(x=>x.book===b);
+  if(wview==='book'){
+    el.innerHTML=books.map(b=>{const L=of(b),names=[...new Set(L.flatMap(x=>x.who))];
+      return `<details class="wbook card"><summary><h3>${esc(wBook(b))}</h3><span class="wnames">${esc(names.length>4?names.slice(0,3).join(', ')+`, and ${names.length-3} others`:names.join(', '))}</span><span class="wbar" aria-hidden="true">${L.map(x=>`<i class="wk-${x.kind}" style="flex:${x.n} 1 0"></i>`).join('')}</span></summary>
+      ${L.map(x=>`<div class="wrow" data-i="${W.indexOf(x)}"><button class="wh" aria-expanded="false"><i class="wk-${x.kind}"></i><span class="wr">${wRange(x,L)}</span><span class="wn">${esc(wWho(x))}${x.sure?` <span class="tag v-${WSURE[x.sure][1]}">${WSURE[x.sure][0]}</span>`:''}</span></button><div class="wb" hidden></div></div>`).join('')}</details>`}).join('');
+    el.querySelectorAll('.wh').forEach(h=>h.addEventListener('click',()=>toggleWriter(h)));
+  }else{
+    const by=new Map();W.forEach(x=>x.who.forEach(n=>{if(!by.has(n))by.set(n,[]);by.get(n).push(x)}));
+    const sum=L=>L.reduce((n,x)=>n+x.n,0);
+    el.innerHTML=`<div class="card">${[...by].map(([n,L])=>[n,L,sum(L)]).sort((a,b)=>b[2]-a[2]).map(([n,L,t])=>`<div class="wper"><div class="wph"><a class="nlink np" href="${prHref(n)}">${esc(n)}</a><span class="ipc">${t.toLocaleString('en-US')} ${t===1?'verse':'verses'}</span></div>
+      <div class="wps">${L.map(x=>{const bk=of(x.book);return `<button class="wj" data-i="${W.indexOf(x)}"><i class="wk-${x.kind}"></i>${esc(wBook(x.book))}${wRange(x,bk)==='Whole Book'?'':' '+wRange(x,bk).replace(/^Chapters? /,'')}${x.sure?` (${WSURE[x.sure][0].toLowerCase()})`:''}</button>`}).join('')}</div></div>`).join('')}</div>
+      <p class="tlnote">Verses count for the person whose words they give, so a letter counts for the person who wrote it and not for the person who copied it. The verses of Alma 10 and 11 count for both possible writers.</p>`;
+    el.querySelectorAll('.wj').forEach(b=>b.addEventListener('click',()=>{const i=b.dataset.i;wview='book';drawWriters();
+      const row=el.querySelector(`.wrow[data-i="${i}"]`);row.closest('details').open=true;toggleWriter(row.querySelector('.wh'));row.scrollIntoView({block:'start',behavior:'instant'})}));
+  }
+}
+function toggleWriter(h){const box=h.nextElementSibling,open=box.hidden,top=h.getBoundingClientRect().top;
+  document.querySelectorAll('#wlist .wh[aria-expanded="true"]').forEach(o=>{o.setAttribute('aria-expanded','false');o.nextElementSibling.hidden=true});
+  if(open){const x=D.writers[+h.parentElement.dataset.i];
+    if(!box.innerHTML){box.innerHTML=`<p>${esc(x.note)}</p><dl class="wmeta"><dt>Kind</dt><dd>${WKIND[x.kind][0]}</dd>${x.by?`<dt>Recorded By</dt><dd>${esc(x.by)}</dd>`:''}${x.src?`<dt>Older Record</dt><dd>${esc(x.src)}</dd>`:''}</dl><h4>Evidence</h4>${verseHTML(x.v)}`;linkifyEl(box)}
+    box.hidden=false;h.setAttribute('aria-expanded','true')}
+  window.scrollBy({top:h.getBoundingClientRect().top-top,behavior:'instant'})}
 function buildKeepers(){
   const N3=D.tests.find(x=>x.id==='N3');
   document.getElementById('v-keepers').innerHTML=`
@@ -1076,6 +1127,8 @@ function buildAbout(){
   <p>The scripts that assemble this site stop with an error if a cited verse is missing, if a quotation does not match the text, if a word or number that a consistency test relies on does not appear in its verses, if a written sum does not add up, if a judge year goes backward without a flashback to explain it, or if the map breaks a recorded direction. Every verse on the site comes straight from the same text.</p>
   <h2>Individuals</h2>
   <p>The Individuals list on the People tab covers every person the text names, plus a few it describes without a name, such as the brother of Jared. A verse counts as naming a person when the name stands for a person and not a place, so “the land of Gideon” does not count for Gideon. Where several people share a name, such as the four Nephis, the list sorts each mention by its context, and a reader checked every one of them against its verse. A few mentions stay unassigned because the text leaves them open, such as the Cohor and Corihor of Ether 13:17. A verse counts as implied when it points to a person without the name: a narrator’s or speaker’s “I” in that person’s own writing or sermon, Nephi’s “my father” for Lehi, or “the king” while Aaron teaches Lamoni’s father. The list does not follow pronouns elsewhere in the story.</p>
+  <h2>Writers</h2>
+  <p>The Writers list on the People tab assigns every verse to the person whose words it gives. The evidence is the text itself: who says “I,” who is called “he,” where a letter or a record begins and ends, and what the original headings say about sources. Where a passage has no name and the answer takes a step of reasoning, the list marks it “Likely.” Where the text leaves the question open, the list says “Unclear.” Short comments by a narrator stay with the story around them, and only long ones get their own entry.</p>
   <h2>Limits</h2>
   <ul>
    <li>“Consistent” means the verses checked do not contradict each other, and nothing more. Many statements are loose (“many days,” “about”), so they could hardly conflict, and the text gives few absolute directions and very few numbers.</li>

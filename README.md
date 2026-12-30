@@ -27,7 +27,7 @@ A timeline with seven stops (Jaredites, Lehi to Benjamin, The Zeniff Colony, Jud
 
 ## Site Layout
 
-`docs/index.html` is the whole site: Overview (headline findings), Tests (geography tests carry a "G" prefix, such as GX7), Map (an embedded `docs/map/index.html` with the approximate map and eras, the connections diagram, and all locations), Timeline (five views behind a toggle: Events, Leaders, Peoples, and Books, each filterable by era, and Judge Years, which plots every judge-year date in reading order), People (lineages, one family at a time with a picker and name search, drawn as family trees; record keepers; and every individual, with the verses that name or imply each one), and About (sources, method, limits, and a link to contribute). The three header cards link to Tests, the Map, and People. To view locally, serve a folder that contains `docs` as `bom` (for example, `mkdir -p /tmp/site && ln -s "$PWD/docs" /tmp/site/bom && cd /tmp/site && python3 -m http.server`) and open `/bom/`.
+`docs/index.html` is the whole site: Overview (headline findings), Tests (geography tests carry a "G" prefix, such as GX7), Map (an embedded `docs/map/index.html` with the approximate map and eras, the connections diagram, and all locations), Timeline (five views behind a toggle: Events, Leaders, Peoples, and Books, each filterable by era, and Judge Years, which plots every judge-year date in reading order), People (lineages, one family at a time with a picker and name search, drawn as family trees; record keepers; writers, which assigns every passage to the person whose words it gives; and every individual, with the verses that name or imply each one), and About (sources, method, limits, and a link to contribute). The three header cards link to Tests, the Map, and People. To view locally, serve a folder that contains `docs` as `bom` (for example, `mkdir -p /tmp/site && ln -s "$PWD/docs" /tmp/site/bom && cd /tmp/site && python3 -m http.server`) and open `/bom/`.
 
 ## Rebuilding
 
@@ -65,4 +65,5 @@ Rebuild from the repo root:
 - `scripts/cons_storyline.py`: the book spans and flashbacks for the Books view.
 - `scripts/cons_people.py` and `scripts/build_people.py`: every individual, the rules that sort shared names, and the implied passages; the build writes `docs/data/people.json` and the full text in `docs/data/text.json`, which the Individuals view loads only when opened. Run `python3 scripts/build_people.py` after editing.
 - `scripts/cons_leaders.py`: kings, chief judges, chief captains, and record keepers with their years, plus the peoples and the points where they split and join, for the Leaders and Peoples views.
+- `scripts/cons_writers.py`: who wrote each passage, with the evidence, for the Writers view on the People tab. Every verse belongs to exactly one entry, and the build stops if one is missed or counted twice.
 - `data/headings.json`: the original book and section headings (not the modern chapter summaries).

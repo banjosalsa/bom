@@ -12,6 +12,7 @@ from cons_lineages import F as LIN, SIB
 import cons_storyline as SL
 import cons_leaders as LD
 import cons_people as CP
+import cons_writers as CW
 from cited import add_cited
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -111,6 +112,8 @@ for t in T:
         found.append(hh[0])
     if found: t['heading_texts'] = found
 
+WR = CW.build(d, {p['name'] for p in CP.P})
+used |= {r for x in WR for r in x['v']}
 used |= {m['ref'] for m in marks}  # the judge-year chart shows each dated verse when tapped
 out = dict(tests=T, verses={r: V[r] for r in sorted(used)}, timeline=E, eras=ERAS, jaredites=[dict(name=a, v=b, note=c) for a, b, c in JAR],
            storyline=dict(peoples=SL.PEOPLES, chars=SL.CHARS, books=SL.BOOKS, jaredites=SL.JAREDITES, lanes=LD.LANES, flows=LD.FLOWS),
@@ -118,10 +121,11 @@ out = dict(tests=T, verses={r: V[r] for r in sorted(used)}, timeline=E, eras=ERA
            siblings=[dict(a=a, b=b, v=v) for a, b, v, _ in SIB],
            lineages=[dict(name=f['name'], note=f['note'], links=[dict(p=a, c=b, rel=r, v=v) for a, b, r, v, _ in f['links']], side=[dict(who=w, note=n, v=v) for w, n, v, _ in f['side']]) for f in LIN],
            judgeScan=dict(count=len(marks), marks=marks, flashbacks=[m for m in marks if 'flash' in m], missing=missing, reversals=len(reversals)),
-           headings=heads, stats=dict(verses=len(V), chapters=len(d), individuals=len(CP.P)))
+           writers=WR, headings=heads, stats=dict(verses=len(V), chapters=len(d), individuals=len(CP.P)))
 os.makedirs(os.path.join(ROOT, 'docs/data'), exist_ok=True)
 json.dump(out, open(os.path.join(ROOT, 'docs/data/consistency.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 from collections import Counter
 print('tests', len(T), Counter(t['verdict'] for t in T), Counter(t['origin'] for t in T))
+print('writer passages', len(WR), 'writers', len({n for x in WR for n in x['who']}))
 print('lineage families', len(LIN), 'links', sum(len(f['links']) for f in LIN))
 print('verses cited', len(used), 'timeline events', len(E), 'judge-year markers', len(marks), 'flashback markers', len(out['judgeScan']['flashbacks']), 'unmentioned judge years', missing)

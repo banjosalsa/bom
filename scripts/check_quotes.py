@@ -38,6 +38,7 @@ SL = c['storyline']
 for e in c['leaders']['rows'] + SL['lanes'] + SL['peoples'] + SL['chars'] + SL['books'] + c['jaredites']: items.append((e['name'], e['note'], None))
 for f in c['lineages']:
     items.append(('family ' + f['name'], f['note'], None)); items += [('family ' + f['name'], s['note'], None) for s in f['side']]
+items += [('writer of ' + x['book'] + ' ' + x['a'], x['note'], x['v']) for x in c['writers']]
 items += [('person ' + p['name'], p['note'], None) for p in people]
 
 bad = []; n = 0
