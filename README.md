@@ -66,5 +66,6 @@ Rebuild from the repo root:
 - `scripts/cons_people.py` and `scripts/build_people.py`: every individual, the rules that sort shared names, and the implied passages; the build writes `docs/data/people.json` and the full text in `docs/data/text.json`, which the Individuals view loads only when opened. Run `python3 scripts/build_people.py` after editing.
 - `scripts/cons_leaders.py`: kings, chief judges, chief captains, and record keepers with their years, plus the peoples and the points where they split and join, for the Leaders and Peoples views.
 - `scripts/cons_writers.py`: who wrote each passage, with the evidence, for the Writers and Speakers chart on the People tab. Every verse belongs to exactly one entry, and the build stops if one is missed or counted twice.
+- `scripts/cons_plates.py`: the plates that hold each passage and the older plates it was taken from, for the plates layer of the same chart.
 - `scripts/cons_speakers.py`: every speech or prayer of three or more verses by one person, for the speaker layer of the same chart. The build stops if two speeches overlap.
 - `data/headings.json`: the original book and section headings (not the modern chapter summaries).

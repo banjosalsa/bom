@@ -15,7 +15,7 @@
   --note:#6d5a9e; --note-soft:#ebe6f6;
   --k-record:#1d6a87; --k-ruler:#6d5a9e; --k-war:#b4571f; --k-prophecy:#2c7a4b; --k-migration:#8b6a12;
   /* writers chart: far apart in brightness as well as hue, for dim screens */
-  --w-own:#d08c00; --w-retell:#1f5fa8; --w-quoted:#c2366f; --w-speech:#4a5a63;
+  --w-own:#d08c00; --w-retell:#1f5fa8; --w-quoted:#c2366f; --w-speech:#4a5a63; --w-plate:#2c7a4b;
   --font-display:'Newsreader',Georgia,serif; --font-body:'IBM Plex Sans',system-ui,sans-serif; --font-mono:'IBM Plex Mono',ui-monospace,monospace;
 }
 @media (prefers-color-scheme: dark){
@@ -25,7 +25,7 @@
     --ok:#6cc58c; --ok-soft:#1c3a29; --warn:#e0a35a; --warn-soft:#3d2d16; --bad:#ee8a7f; --bad-soft:#431f1b;
     --note:#a993e0; --note-soft:#2b2443;
     --k-record:#6cc0de; --k-ruler:#a993e0; --k-war:#e08850; --k-prophecy:#6cc58c; --k-migration:#d4b04a;
-    --w-own:#f0b429; --w-retell:#3f7fd0; --w-quoted:#d9568c; --w-speech:#c3cfd6;
+    --w-own:#f0b429; --w-retell:#3f7fd0; --w-quoted:#d9568c; --w-speech:#c3cfd6; --w-plate:#6cc58c;
   }
 }
 *{box-sizing:border-box}
@@ -166,8 +166,8 @@ th{font:500 12px var(--font-body);text-transform:uppercase;letter-spacing:.04em;
 .ir.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .ifamily h4{font-size:13px;margin:8px 0 2px}.ifnote{font-size:11.5px;color:var(--muted);margin:2px 0 4px}
 @media (max-width:640px){.iph{grid-template-columns:1fr}.ipc{justify-self:start}.ibn{min-width:100%}}
-.wk-own{background:var(--w-own)}.wk-retell{background:var(--w-retell)}.wk-quoted{background:var(--w-quoted)}.wk-speech{background:var(--w-speech)}
-.wctl{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 10px}.wbooks{margin:0 0 10px}
+.wk-own{background:var(--w-own)}.wk-retell{background:var(--w-retell)}.wk-quoted{background:var(--w-quoted)}.wk-speech{background:var(--w-speech)}.wk-plate{background:var(--w-plate)}#wchart .hit.dim{opacity:.18}
+.wctl{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 10px}.wbooks{margin:0 0 10px}.wpl{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}.wsrc{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
 #wchart .gtl{position:relative}#wchart .gl{font-size:12.5px}#wchart .gl button{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;line-height:1.15}#wchart .gl.off{color:var(--muted)}
 #winfo{margin-top:12px}.wclose{float:right;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:3px 11px;font:500 12.5px var(--font-body);cursor:pointer}
 @media (max-width:900px),(max-height:900px){#winfo.up{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:40;max-height:56vh;overflow-y:auto;background:var(--panel);border-top:1px solid var(--line);border-radius:12px 12px 0 0;box-shadow:0 -6px 24px rgb(0 0 0/.22);padding-bottom:env(safe-area-inset-bottom)}#winfo.up .card{border:0;margin:0}}
@@ -924,17 +924,17 @@ const wLikely=x=>x.sure?' <span class="tag v-minor">Likely</span>':'';
 const wNo=r=>{const [c,v]=r.split(':');return +c*1000+ +v};
 const wIn=(s,x)=>s.book===x.book&&wNo(s.a)>=wNo(x.a)&&wNo(s.a)<=wNo(x.b);
 const wCover=(s,x)=>s.book===x.book&&wNo(s.a)<=wNo(x.a)+2&&wNo(s.b)>=wNo(x.b)-2; // the passage is the speech itself
-let wview='chart',wbook='',wlay={w:true,s:true},wsel=null;
+let wview='chart',wbook='',wlay={p:true,w:true,s:true},wsel=null,wAt=null;
 function buildWriters(){
   document.getElementById('v-writers').innerHTML=`
-  <h2 class="grp" style="margin-top:4px">Who Wrote and Who Spoke Each Passage</h2>
-  <p class="lede">The writer often changes in the middle of a book, and sometimes in the middle of a chapter. Zeniff writes Mosiah 10 as “I,” for example, while Mosiah 11 talks about Zeniff. The chart runs through the books in order, with a row for each person. Pick a book to see its chapters, and tap a bar to see the evidence.</p>
-  <div class="wctl"><div class="seg" id="wseg"><button data-w="chart">Chart</button><button data-w="list">List</button></div><div class="seg" id="wlay"><button data-l="w">Writers</button><button data-l="s">Speakers</button></div></div>
+  <h2 class="grp" style="margin-top:4px">Who Wrote and Who Spoke Each Passage, and on Which Plates</h2>
+  <p class="lede">The writer often changes in the middle of a book, and sometimes in the middle of a chapter. Zeniff writes Mosiah 10 as “I,” for example, while Mosiah 11 talks about Zeniff. The chart runs through the books in order, with a row for each person and each set of plates. Pick a book to see its chapters, and tap a bar to see the evidence. Tap a set of plates to highlight the people whose words came from it.</p>
+  <div class="wctl"><div class="seg" id="wseg"><button data-w="chart">Chart</button><button data-w="list">List</button></div><div class="seg" id="wlay"><button data-l="p">Plates</button><button data-l="w">Writers</button><button data-l="s">Speakers</button></div></div>
   <div class="seg wbooks" id="wbooks"></div>
   <div id="wchart" class="tlwrap"></div><div id="winfo"></div><div id="wlist"></div>
   <p class="tlnote" style="margin-top:14px">Mormon rarely names himself, but he says that he made this record from the plates of Nephi (Words of Mormon 1:3-9 and 3 Nephi 5:8-17). From Mosiah through 4 Nephi, the narration therefore counts as Mormon’s wherever the text names no other writer. The speaker layer shows every speech or prayer of three or more verses by one person. A speech counts as the speaker’s own writing only where the text says that the speaker wrote it, or that his words were written down apart from the story.</p>`;
   document.querySelectorAll('#wseg button').forEach(b=>b.addEventListener('click',()=>{wview=b.dataset.w;wsel=null;drawWriters()}));
-  document.querySelectorAll('#wlay button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.l,o=k==='w'?'s':'w';wlay[k]=!wlay[k];if(!wlay[k]&&!wlay[o])wlay[o]=true;wsel=null;drawWriters()}));
+  document.querySelectorAll('#wlay button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.l;wlay[k]=!wlay[k];if(!wlay.p&&!wlay.w&&!wlay.s)wlay[k==='w'?'s':'w']=true;wsel=null;drawWriters()}));
   const books=[...new Set(D.writers.map(x=>x.book))];
   document.getElementById('wbooks').innerHTML=`<button data-b="">All Books</button>`+books.map(b=>`<button data-b="${b}">${esc(wBook(b))}</button>`).join('');
   document.querySelectorAll('#wbooks button').forEach(b=>b.addEventListener('click',()=>{wbook=b.dataset.b;wsel=null;drawWriters()}));
@@ -955,13 +955,16 @@ function wChart(){
   if(wlay.w)W.forEach(x=>x.who.forEach(n=>put(n,'w').w.push(x)));
   const nw=rows.length;
   if(wlay.s)S.forEach(x=>put(x.who,'s').s.push(x));
-  const both=wlay.w&&wlay.s&&rows.length>nw,list=both?[{h:'Writers'},...rows.slice(0,nw),{h:phone?'Speakers':'Speakers Only'},...rows.slice(nw)]:rows;
+  const both=wlay.w&&wlay.s&&rows.length>nw;let list=both?[{h:'Writers'},...rows.slice(0,nw),{h:phone?'Speakers':'Speakers Only'},...rows.slice(nw)]:rows;
+  // plates: what the words were written on, then the older plates they were taken from
+  if(wlay.p){const PL=wPlateRows(books);if(!both&&rows.length)list=[{h:wlay.w?'Writers':'Speakers'},...rows];list=[...PL,...list];rows.push(...PL.filter(r=>r.n))}
   const LW=Math.min(phone?122:230,Math.max(...rows.map(r=>tw(r.n,12.5)+26))),avail=el.clientWidth-LW-2;
   // the width of a book follows its length, with room for the name of a short one
   const len=b=>CH[b].reduce((a,c)=>a+c,0),pad=6,gap=wbook?0:3;
   const low=books.map(b=>wbook?0:tw(wShort(b),10.5)+8),free=(wbook?Math.max(avail,Math.min(len(wbook)*1.6,1100)):Math.max(avail,phone?900:700))-pad*2-gap*(books.length-1)-low.reduce((a,c)=>a+c,0),all=books.reduce((a,b)=>a+len(b),0);
   let X=pad;const bx={};books.forEach((b,i)=>{const w=low[i]+free*len(b)/all;bx[b]=[X,w];X+=w+gap});const TW=X-gap+pad;
   const at=(b,r,end)=>{const [c,v]=r.split(':').map(Number);let n=0;for(let i=0;i<c-1;i++)n+=CH[b][i];return bx[b][0]+(n+v-(end?0:1))/len(b)*bx[b][1]};
+  wAt={at,H:HH+list.length*RH+6,top:HH-5};
   const H=HH+list.length*RH+6;let g='';
   const bookNames=y=>wbook?'':books.map(b=>`<text x="${bx[b][0]+bx[b][1]/2}" y="${y}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--muted)" pointer-events="none">${esc(tw(wBook(b),10.5)<bx[b][1]-6?wBook(b):wShort(b))}</text>`).join('');
   books.forEach((b,i)=>{const [x0,w]=bx[b];
@@ -971,30 +974,50 @@ function wChart(){
       else for(let v=1;v<=CH[b][0];v+=CH[b][0]>30?5:2)g+=`<text x="${(at(b,'1:'+v)+at(b,'1:'+v,true))/2}" y="${HH-11}" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="var(--font-mono)">${v}</text>`}});
   g+=bookNames(20)+`<line x1="0" x2="${TW}" y1="${HH-5}" y2="${HH-5}" stroke="var(--line)"/>`;
   const box=(x,Y,y,h,r)=>{let x1=at(x.book,x.a),x2=at(x.book,x.b,true);x1+=.5;x2-=.5;const m=(x1+x2)/2,least=x.kind?4:h;if(x2-x1<least){x1=Math.max(1,m-least/2);x2=x1+least} // a very short passage still shows
-    const fill=x.kind?WKIND[x.kind][2]:'--w-speech',nm=(x.kind?x.who[0]:x.who)+', '+wCite(x);
-    return `<g class="hit" data-k="${x.k}" tabindex="0" role="button" aria-label="${esc(nm)}"><title>${esc(nm)}</title><rect x="${x1}" y="${Y+y}" width="${x2-x1}" height="${h}" rx="${Math.min(r,(x2-x1)/2)}" fill="var(${fill})" ${x.sure?'fill-opacity=".55"':''}/><rect class="hl" x="${x1-2}" y="${Y+y-2}" width="${x2-x1+4}" height="${h+4}" rx="${r+2}" fill="none"/><rect x="${x1-1}" y="${Y+(x.kind?0:wlay.w?RH/2+1:0)}" width="${x2-x1+2}" height="${x.kind&&wlay.s?RH/2+1:x.kind||!wlay.w?RH:RH/2-1}" fill="transparent"/></g>`};
+    const fill=x.plate?'--w-plate':x.kind?WKIND[x.kind][2]:'--w-speech',nm=(x.plate||(x.kind?x.who[0]:x.who))+', '+wCite(x);
+    return `<g class="hit" data-k="${x.k}" tabindex="0" role="button" aria-label="${esc(nm)}"><title>${esc(nm)}</title><rect x="${x1}" y="${Y+y}" width="${x2-x1}" height="${h}" rx="${Math.min(r,(x2-x1)/2)}" fill="var(${fill})" ${x.sure?'fill-opacity=".55"':''}/><rect class="hl" x="${x1-2}" y="${Y+y-2}" width="${x2-x1+4}" height="${h+4}" rx="${r+2}" fill="none"/><rect x="${x1-1}" y="${Y+(x.kind?0:wlay.w?RH/2+1:0)}" width="${x2-x1+2}" height="${x.kind&&!x.plate&&wlay.s?RH/2+1:x.kind||!wlay.w?RH:RH/2-1}" fill="transparent"/></g>`};
   list.forEach((r,i)=>{const Y=HH+i*RH;if(r.h){if(i)g+=`<line x1="0" x2="${TW}" y1="${Y+.5}" y2="${Y+.5}" stroke="var(--line)"/>`+bookNames(Y+RH/2+4);return}
     g+=`<line x1="0" x2="${TW}" y1="${Y+RH/2}" y2="${Y+RH/2}" stroke="var(--line)" stroke-dasharray="1 5" stroke-linecap="round"/>`;
     const two=wlay.w&&wlay.s&&r.w.length>0;
+    if(r.p){r.p.forEach(x=>g+=box(x,Y,(RH-11)/2,11,3));return}
     r.w.forEach(x=>g+=box(x,Y,two?3.5:(RH-11)/2,11,3));r.s.forEach(x=>g+=box(x,Y,two?17:(RH-7)/2,two?5.5:7,3.5))});
   const sw=(c,h=9,o=1)=>`<svg width="24" height="12" aria-hidden="true"><rect x="1" y="${(12-h)/2}" width="22" height="${h}" rx="3" fill="var(${c})" fill-opacity="${o}"/></svg>`;
-  const leg=[...(wlay.w?Object.values(WKIND).map(([n,d,c])=>[sw(c),`<b>${n}:</b> ${d}`]):[]),...(wlay.w?[[sw('--w-retell',9,.55),'<b>Paler:</b> The passage names no writer, and this one is the most likely.']]:[]),...(wlay.s?[[sw('--w-speech',6),'<b>Speaking:</b> A speech or prayer of three or more verses.']]:[])];
-  el.innerHTML=`<div class="gt"><div class="gtl" style="width:${LW}px;padding-top:${HH}px">${list.map(r=>r.h?`<div class="gl glg" style="height:${RH}px">${r.h}</div>`:`<div class="gl" style="height:${RH}px;padding:0 6px 0 12px"><button data-n="${esc(r.n)}">${esc(r.n)}</button></div>`).join('')}</div><div class="gtc"><svg width="${TW}" height="${H}" role="group" aria-label="Chart of writers and speakers, by book"><defs></defs>${g}</svg></div></div><div class="tlleg">${leg.map(([a,b])=>`<span>${a}<span style="display:inline">${b}</span></span>`).join('')}</div><p class="tlaxis">${wbook?'Each bar covers the verses it stands over.':'Books run in order, and longer books take more room. Tap the name of a book to open it by chapter.'}</p>`;
+  const leg=[...(wlay.p?[[sw('--w-plate'),'<b>Plates:</b> The plates that hold a passage, or the older plates it was taken from.']]:[]),...(wlay.w?Object.values(WKIND).map(([n,d,c])=>[sw(c),`<b>${n}:</b> ${d}`]):[]),...(wlay.w||wlay.p?[[sw(wlay.w?'--w-retell':'--w-plate',9,.55),'<b>Paler:</b> The text does not say outright, and this answer is the most likely.']]:[]),...(wlay.s?[[sw('--w-speech',6),'<b>Speaking:</b> A speech or prayer of three or more verses.']]:[])];
+  el.innerHTML=`<div class="gt"><div class="gtl" style="width:${LW}px;padding-top:${HH}px">${list.map(r=>r.h?`<div class="gl glg" style="height:${RH}px">${r.h}</div>`:`<div class="gl" style="height:${RH}px;padding:0 6px 0 12px"><button data-n="${esc(r.n)}"${r.p?' data-pl="1"':''}>${esc(r.n)}</button></div>`).join('')}</div><div class="gtc"><svg width="${TW}" height="${H}" role="group" aria-label="Chart of plates, writers, and speakers, by book"><g id="wtint"></g>${g}</svg></div></div><div class="tlleg">${leg.map(([a,b])=>`<span>${a}<span style="display:inline">${b}</span></span>`).join('')}</div><p class="tlaxis">${wbook?'Each bar covers the verses it stands over.':'Books run in order, and longer books take more room. Tap the name of a book to open it by chapter.'}</p>`;
   el.querySelectorAll('.hit').forEach(h=>{const go=()=>wPick(h.dataset.k);h.addEventListener('click',go);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
   el.querySelectorAll('.wbk').forEach(h=>h.addEventListener('click',()=>{wbook=h.dataset.b;wsel=null;drawWriters()}));
-  el.querySelectorAll('.gl button').forEach(b=>b.addEventListener('click',()=>wPick('n'+b.dataset.n)));
+  el.querySelectorAll('.gl button').forEach(b=>b.addEventListener('click',()=>wPick((b.dataset.pl?'q':'n')+b.dataset.n)));
 }
 const wShort=b=>({'WORDS OF MORMON':'W of M','1 NEPHI':'1 Ne','2 NEPHI':'2 Ne','3 NEPHI':'3 Ne','4 NEPHI':'4 Ne'}[b]||wBook(b));
 const wName=(n,p=true)=>p?`<a class="nlink np" href="${prHref(n)}">${esc(n)}</a>`:esc(n);
 // what a passage or a speech opens to
+const wOver=(x,q)=>x.book===q.book&&wNo(x.a)<=wNo(q.b)&&wNo(x.b)>=wNo(q.a);
+function wPlateRows(books){const m=new Map();D.plates.forEach((x,i)=>x.parts.filter(q=>books.includes(q.book)).forEach(q=>{const k=x.kind+x.plate;if(!m.has(k))m.set(k,{n:x.plate,kind:x.kind,p:[],w:[],s:[]});m.get(k).p.push({...q,plate:x.plate,kind:x.kind,sure:x.sure,k:'p'+i})}));
+  const R=[...m.values()],on=R.filter(r=>r.kind==='on'),fr=R.filter(r=>r.kind==='from');return [{h:'Written On'},...on,...(fr.length?[{h:'Taken From'},...fr]:[])]}
+// the plates behind one passage or speech; a plate that covers only part of it says which part
+function wPlOf(x,kind){const xs=x.parts||[x],o=[];D.plates.forEach((p,i)=>{if(p.kind!==kind)return;const qs=p.parts.filter(q=>xs.some(y=>wOver(y,q)));if(!qs.length)return;
+    const all=xs.every(y=>p.parts.some(q=>q.book===y.book&&wNo(q.a)<=wNo(y.a)&&wNo(q.b)>=wNo(y.b)));o.push(`<button class="wpl" data-p="p${i}">${esc(p.plate)}</button>${all?'':` (${qs.map(q=>esc(wCite(q))).join(', ')})`}${p.sure?', likely':''}`)});return o.join('<br>')}
+const wGroup=x=>{const o=[];x.parts.forEach(q=>o.push(q));if(!x.parts[1]||new Set(o.map(q=>q.book)).size<3)return o.map(wCite).join(', ');const f=o[0],l=o[o.length-1],nm=q=>q.full&&wNo(q.a)===1001?wBook(q.book):wCite(q);return nm(f)+' through '+(l.full&&D.chapters[l.book].length===+l.b.split(':')[0]?wBook(l.book):fmtRef(l.book+' '+l.b))};
+// shade the stretches that came from the chosen plates, and dim everything else
+function wShade(parts){const T=document.getElementById('wtint');if(!T)return;T.innerHTML=parts&&wAt?parts.filter(q=>!wbook||q.book===wbook).map(q=>{const a=wAt.at(q.book,q.a),b=wAt.at(q.book,q.b,true);return `<rect x="${a}" y="${wAt.top}" width="${Math.max(3,b-a)}" height="${wAt.H}" fill="var(--w-plate)" fill-opacity=".17"/>`}).join(''):'';
+  document.querySelectorAll('#wchart .hit').forEach(h=>{const k=h.dataset.k,L=k[0]==='p'?null:k[0]==='w'?D.writers:D.speakers;h.classList.toggle('dim',!!parts&&!!L&&!parts.some(q=>wOver(L[+k.slice(1)],q)))})}
+function wPlCard(ids,title){const X=ids.map(i=>D.plates[i]),parts=X.flatMap(x=>x.parts),W=D.writers.filter(w=>parts.some(q=>wOver(w,q))),S=D.speakers.filter(s=>parts.some(q=>wOver(s,q))),nm=(L,f)=>[...new Set(L.map(f))].map(esc).join(', ');
+  document.querySelectorAll('#wchart .hit').forEach(h=>h.classList.toggle('on',ids.includes(+h.dataset.k.slice(1))&&h.dataset.k[0]==='p'));wShade(parts);
+  wCard(`<h3>${esc(title)}${ids.length===1?wLikely(X[0]):''}</h3>`+X.map(x=>`<p class="yrs">${x.kind==='on'?'Hold':'Behind'} ${esc(wGroup(x))}${ids.length>1&&x.sure?' (likely)':''}</p><p class="sum">${esc(x.note)}</p>${ids.length===1?`<dl class="wmeta"><dt>Writers</dt><dd>${nm(W,w=>w.who[0])}</dd>${S.length?`<dt>Speakers</dt><dd>${nm(S,s=>s.who)}</dd>`:''}</dl><h4>Evidence</h4>${verseHTML(x.v)}`:''}`).join('')+(ids.length>1?`<p class="tlnote">Tap a single bar for its evidence.</p>`:''))}
+const wPlRows=(x,row)=>{const f=wPlOf(x,'from');return row('Written On',wPlOf(x,'on'))+(f?row('Taken From',f):'')};
 function wDetail(k){const x=k[0]==='w'?D.writers[+k.slice(1)]:D.speakers[+k.slice(1)],row=(a,b)=>`<dt>${a}</dt><dd>${b}</dd>`;
   if(k[0]==='w'){const sp=D.speakers.filter(s=>wCover(s,x));
-    return `<p class="sum">${esc(x.note)}</p><dl class="wmeta">${row('Kind',WKIND[x.kind][0])}${x.by?row('Recorded By',wName(x.by)):''}${x.src?row('Older Record',esc(x.src)):''}${sp.length?row('Spoken By',sp.map(s=>wName(s.who,s.p)+(s.who===x.who[0]?'':', aloud')).join(', ')):''}</dl><h4>Evidence</h4>${verseHTML(x.v)}`}
+    return `<p class="sum">${esc(x.note)}</p><dl class="wmeta">${row('Kind',WKIND[x.kind][0])}${x.by?row('Recorded By',wName(x.by)):''}${x.src&&!/plates/.test(x.src)?row('Older Record',esc(x.src)):''}${wPlRows(x,row)}${sp.length?row('Spoken By',sp.map(s=>wName(s.who,s.p)+(s.who===x.who[0]?'':', aloud')).join(', ')):''}</dl><h4>Evidence</h4>${verseHTML(x.v)}`}
   const ws=D.writers.filter(w=>w.book===x.book&&wNo(w.b)>=wNo(x.a)&&wNo(w.a)<=wNo(x.b)),names=[...new Set(ws.map(w=>w.who[0]))],by=[...new Set(ws.map(w=>w.by).filter(Boolean))].filter(n=>!names.includes(n));
-  return `<p class="sum">${esc(x.note)}</p><dl class="wmeta">${row('Length',x.n+' verses')}${row(names.length>1?'Writers':'Written By',names.map(n=>wName(n)).join(', '))}${by.length?row('Recorded By',by.map(n=>wName(n)).join(', ')):''}</dl><h4>Where the Speech Begins</h4>${verseHTML(x.start)}<h4>Where It Ends, and the Next Verse</h4>${verseHTML(x.end)}`}
+  return `<p class="sum">${esc(x.note)}</p><dl class="wmeta">${row('Length',x.n+' verses')}${row(names.length>1?'Writers':'Written By',names.map(n=>wName(n)).join(', '))}${by.length?row('Recorded By',by.map(n=>wName(n)).join(', ')):''}${wPlRows(x,row)}</dl><h4>Where the Speech Begins</h4>${verseHTML(x.start)}<h4>Where It Ends, and the Next Verse</h4>${verseHTML(x.end)}`}
 function wCard(html){const el=document.getElementById('winfo');el.classList.toggle('up',!!html);el.innerHTML=html?`<div class="card wcard"><button class="wclose">Close</button>${html}</div>`:'';
-  if(html){el.scrollTop=0;linkifyEl(el);el.querySelector('.wclose').addEventListener('click',()=>{wsel=null;document.querySelectorAll('#wchart .hit.on').forEach(h=>h.classList.remove('on'));wCard(null)})}}
+  if(!html)wShade(null);
+  if(html){el.scrollTop=0;linkifyEl(el);wPlLinks(el);el.querySelector('.wclose').addEventListener('click',()=>{wsel=null;document.querySelectorAll('#wchart .hit.on').forEach(h=>h.classList.remove('on'));wCard(null)})}}
+function wPlLinks(el){el.querySelectorAll('.wpl').forEach(b=>b.addEventListener('click',()=>{const re=wview!=='chart'||!wlay.p;wview='chart';wlay.p=true;if(re){wsel=b.dataset.p;drawWriters();document.getElementById('wchart').scrollIntoView({block:'start'})}else wPick(b.dataset.p)}))}
 function wPick(k){wsel=k;
+  if(k[0]==='p')return wPlCard([+k.slice(1)],D.plates[+k.slice(1)].plate);
+  if(k[0]==='q'){const n=k.slice(1);return wPlCard(D.plates.map((x,i)=>x.plate===n&&(!wbook||x.parts.some(q=>q.book===wbook))?i:-1).filter(i=>i>=0),n)}
+  wShade(null);
   if(k[0]==='n'){const n=k.slice(1),W=D.writers.filter(x=>x.who.includes(n)),S=D.speakers.filter(x=>x.who===n),tot=L=>L.reduce((a,x)=>a+x.n,0).toLocaleString('en-US'),pl=(c,w)=>`${c} ${w}${c===1?'':'s'}`,ids=new Set([...W.map(x=>'w'+D.writers.indexOf(x)),...S.map(x=>'s'+D.speakers.indexOf(x))]);
     document.querySelectorAll('#wchart .hit').forEach(h=>h.classList.toggle('on',ids.has(h.dataset.k)));
     const btn=(x,c)=>`<button class="ir" data-k="${c}">${esc(wCite(x))}</button>`,person=S.length?S[0].p:true;
@@ -1009,13 +1032,14 @@ function wList(){
   const row=(k,c,r,n,sp)=>`<div class="wrow${sp?' sp':''}" data-k="${k}"><button class="wh" aria-expanded="false"><i class="wk-${c}"></i><span class="wr">${r}</span><span class="wn">${n}</span></button><div class="wb" hidden></div></div>`;
   el.innerHTML=books.map(b=>{const L=W.filter(x=>x.book===b),SP=D.speakers.filter(x=>x.book===b),names=[...new Set(wlay.w?L.flatMap(x=>x.who):SP.map(x=>x.who))];
     if(!wlay.w&&!SP.length)return '';
+    const plS=x=>{if(!wlay.p)return '';const t=[...new Set(D.plates.filter(p=>p.parts.some(q=>wOver(x,q))).sort((a,b)=>(a.kind==='from')-(b.kind==='from')).map(p=>(p.kind==='on'?'On ':'from ')+p.plate+(p.sure?' (likely)':'')))];return `<span class="wsrc">${esc(t.join(', '))}</span>`};
     const say=s=>row('s'+D.speakers.indexOf(s),'speech',wRange(s),(wlay.w?'<span style="color:var(--muted)">Speaking:</span> ':'')+esc(s.who),wlay.w);
-    return `<details class="wbook card"${wbook?' open':''}><summary><h3>${esc(wBook(b))}</h3><span class="wnames">${esc(names.length>4?names.slice(0,3).join(', ')+`, and ${names.length-3} others`:names.join(', '))}</span></summary>${wlay.w?L.map(x=>row('w'+W.indexOf(x),x.kind,wRange(x),esc(x.who[0])+wLikely(x))+(wlay.s?SP.filter(s=>wIn(s,x)).map(say).join(''):'')).join(''):SP.map(say).join('')}</details>`}).join('');
+    return `<details class="wbook card"${wbook?' open':''}><summary><h3>${esc(wBook(b))}</h3><span class="wnames">${esc(names.length>4?names.slice(0,3).join(', ')+`, and ${names.length-3} others`:names.join(', '))}</span></summary>${wlay.w?L.map(x=>row('w'+W.indexOf(x),x.kind,wRange(x),esc(x.who[0])+wLikely(x)+plS(x))+(wlay.s?SP.filter(s=>wIn(s,x)).map(say).join(''):'')).join(''):SP.map(say).join('')}</details>`}).join('');
   el.querySelectorAll('.wh').forEach(h=>h.addEventListener('click',()=>toggleWriter(h)));
 }
 function toggleWriter(h){const box=h.nextElementSibling,open=box.hidden,top=h.getBoundingClientRect().top;
   document.querySelectorAll('#wlist .wh[aria-expanded="true"]').forEach(o=>{o.setAttribute('aria-expanded','false');o.nextElementSibling.hidden=true});
-  if(open){if(!box.innerHTML){box.innerHTML=wDetail(h.parentElement.dataset.k);linkifyEl(box)}box.hidden=false;h.setAttribute('aria-expanded','true')}
+  if(open){if(!box.innerHTML){box.innerHTML=wDetail(h.parentElement.dataset.k);linkifyEl(box);wPlLinks(box)}box.hidden=false;h.setAttribute('aria-expanded','true')}
   window.scrollBy({top:h.getBoundingClientRect().top-top,behavior:'instant'})}
 function buildKeepers(){
   const N3=D.tests.find(x=>x.id==='N3');
@@ -1201,6 +1225,7 @@ function buildAbout(){
   <h2>Writers and Speakers</h2>
   <p>The Writers and Speakers chart on the People tab assigns every verse to the person whose words it gives. The evidence is the text itself: who says “I,” who is called “he,” where a letter or a record begins and ends, and what the original headings say about sources. Where a passage has no name and the answer takes a step of reasoning, the chart marks it “Likely” and gives the reasoning. Short comments by a narrator stay with the story around them, and only long ones get their own entry.</p>
   <p>The second layer marks ${D.speakers.length} speeches and prayers: every one that a single person carries on for three or more verses. Conversations with shorter turns stay with the narrator. A prophet who gives the Lord’s words, or anyone who quotes someone else, counts as the speaker. The chart does not divide speeches inside quoted scripture, such as Isaiah or the allegory of the olive tree. Each speech opens to the verses where it begins and ends, along with the verse that comes next.</p>
+  <p>The plates layer shows two things: the plates that hold each passage, and the older plates that the writer copied or shortened. The rows for older plates appear only where the text points to a source, so they leave gaps where a writer speaks for himself. The record of Lehi, which Nephi shortens early in 1 Nephi, has no row, because the text does not say what Lehi wrote it on.</p>
   <h2>Limits</h2>
   <ul>
    <li>“Consistent” means the verses checked do not contradict each other, and nothing more. Many statements are loose (“many days,” “about”), so they could hardly conflict, and the text gives few absolute directions and very few numbers.</li>
