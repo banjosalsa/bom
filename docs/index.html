@@ -14,6 +14,8 @@
   --ok:#2c7a4b; --ok-soft:#dff0e5; --warn:#a8641a; --warn-soft:#f7e8d3; --bad:#b3372c; --bad-soft:#f6dcd9;
   --note:#6d5a9e; --note-soft:#ebe6f6;
   --k-record:#1d6a87; --k-ruler:#6d5a9e; --k-war:#b4571f; --k-prophecy:#2c7a4b; --k-migration:#8b6a12;
+  /* writers chart: far apart in brightness as well as hue, for dim screens */
+  --w-own:#d08c00; --w-retell:#1f5fa8; --w-quoted:#c2366f; --w-speech:#4a5a63;
   --font-display:'Newsreader',Georgia,serif; --font-body:'IBM Plex Sans',system-ui,sans-serif; --font-mono:'IBM Plex Mono',ui-monospace,monospace;
 }
 @media (prefers-color-scheme: dark){
@@ -23,6 +25,7 @@
     --ok:#6cc58c; --ok-soft:#1c3a29; --warn:#e0a35a; --warn-soft:#3d2d16; --bad:#ee8a7f; --bad-soft:#431f1b;
     --note:#a993e0; --note-soft:#2b2443;
     --k-record:#6cc0de; --k-ruler:#a993e0; --k-war:#e08850; --k-prophecy:#6cc58c; --k-migration:#d4b04a;
+    --w-own:#f0b429; --w-retell:#3f7fd0; --w-quoted:#d9568c; --w-speech:#c3cfd6;
   }
 }
 *{box-sizing:border-box}
@@ -163,7 +166,7 @@ th{font:500 12px var(--font-body);text-transform:uppercase;letter-spacing:.04em;
 .ir.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .ifamily h4{font-size:13px;margin:8px 0 2px}.ifnote{font-size:11.5px;color:var(--muted);margin:2px 0 4px}
 @media (max-width:640px){.iph{grid-template-columns:1fr}.ipc{justify-self:start}.ibn{min-width:100%}}
-.wk-own{background:var(--k-prophecy)}.wk-retell{background:var(--k-record)}.wk-quoted{background:var(--k-war)}.wk-speech{background:var(--k-ruler)}
+.wk-own{background:var(--w-own)}.wk-retell{background:var(--w-retell)}.wk-quoted{background:var(--w-quoted)}.wk-speech{background:var(--w-speech)}
 .wctl{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 10px}.wbooks{margin:0 0 10px}
 #wchart .gtl{position:relative}#wchart .gl{font-size:12.5px}#wchart .gl button{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;line-height:1.15}#wchart .gl.off{color:var(--muted)}
 #winfo{margin-top:12px}.wclose{float:right;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:3px 11px;font:500 12.5px var(--font-body);cursor:pointer}
@@ -911,7 +914,7 @@ function drawLife(){const V=document.getElementById('tllife'),c=LC,L=LVS[c.id]||
 const refLinks=v=>refRuns(v).map(g=>`<span class="ref" data-r="${runKey(g)}">${esc(fmtRef(runKey(g)))}</span>`).join(', ');
 function testLinks(sel){document.querySelectorAll(sel+' a[href^="#test-"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();gotoTest(a.getAttribute('href').slice(6))}))}
 // ---------------- who wrote and who spoke each passage
-const WKIND={own:['First Person','The writer tells his own story, or stops to speak for himself.','--k-prophecy'],retell:['Retelling','A later writer, Mormon or Moroni, tells older events from earlier records.','--k-record'],quoted:['Quoted','A letter, record, or speech set down in its author’s own words.','--k-war']};
+const WKIND={own:['First Person','The writer tells his own story, or stops to speak for himself.','--w-own'],retell:['Retelling','A later writer, Mormon or Moroni, tells older events from earlier records.','--w-retell'],quoted:['Quoted','A letter, record, or speech set down in its author’s own words.','--w-quoted']};
 const wBook=b=>fmtRef(b+' 1:1').replace(/ 1:1$/,'');
 const W1=new Set(['ENOS','JAROM','OMNI','WORDS OF MORMON','4 NEPHI']); // books of one chapter
 function wRange(x){const [c1,v1]=x.a.split(':'),[c2,v2]=x.b.split(':');
@@ -968,14 +971,14 @@ function wChart(){
       else for(let v=1;v<=CH[b][0];v+=CH[b][0]>30?5:2)g+=`<text x="${(at(b,'1:'+v)+at(b,'1:'+v,true))/2}" y="${HH-11}" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="var(--font-mono)">${v}</text>`}});
   g+=bookNames(20)+`<line x1="0" x2="${TW}" y1="${HH-5}" y2="${HH-5}" stroke="var(--line)"/>`;
   const box=(x,Y,y,h,r)=>{let x1=at(x.book,x.a),x2=at(x.book,x.b,true);x1+=.5;x2-=.5;const m=(x1+x2)/2,least=x.kind?4:h;if(x2-x1<least){x1=Math.max(1,m-least/2);x2=x1+least} // a very short passage still shows
-    const fill=x.kind?WKIND[x.kind][2]:'--k-ruler',nm=(x.kind?x.who[0]:x.who)+', '+wCite(x);
-    return `<g class="hit" data-k="${x.k}" tabindex="0" role="button" aria-label="${esc(nm)}"><title>${esc(nm)}</title><rect x="${x1}" y="${Y+y}" width="${x2-x1}" height="${h}" rx="${Math.min(r,(x2-x1)/2)}" fill="var(${fill})" ${x.sure?'fill-opacity=".45"':''}/><rect class="hl" x="${x1-2}" y="${Y+y-2}" width="${x2-x1+4}" height="${h+4}" rx="${r+2}" fill="none"/><rect x="${x1-1}" y="${Y+(x.kind?0:wlay.w?RH/2+1:0)}" width="${x2-x1+2}" height="${x.kind&&wlay.s?RH/2+1:x.kind||!wlay.w?RH:RH/2-1}" fill="transparent"/></g>`};
+    const fill=x.kind?WKIND[x.kind][2]:'--w-speech',nm=(x.kind?x.who[0]:x.who)+', '+wCite(x);
+    return `<g class="hit" data-k="${x.k}" tabindex="0" role="button" aria-label="${esc(nm)}"><title>${esc(nm)}</title><rect x="${x1}" y="${Y+y}" width="${x2-x1}" height="${h}" rx="${Math.min(r,(x2-x1)/2)}" fill="var(${fill})" ${x.sure?'fill-opacity=".55"':''}/><rect class="hl" x="${x1-2}" y="${Y+y-2}" width="${x2-x1+4}" height="${h+4}" rx="${r+2}" fill="none"/><rect x="${x1-1}" y="${Y+(x.kind?0:wlay.w?RH/2+1:0)}" width="${x2-x1+2}" height="${x.kind&&wlay.s?RH/2+1:x.kind||!wlay.w?RH:RH/2-1}" fill="transparent"/></g>`};
   list.forEach((r,i)=>{const Y=HH+i*RH;if(r.h){if(i)g+=`<line x1="0" x2="${TW}" y1="${Y+.5}" y2="${Y+.5}" stroke="var(--line)"/>`+bookNames(Y+RH/2+4);return}
     g+=`<line x1="0" x2="${TW}" y1="${Y+RH/2}" y2="${Y+RH/2}" stroke="var(--line)" stroke-dasharray="1 5" stroke-linecap="round"/>`;
     const two=wlay.w&&wlay.s&&r.w.length>0;
     r.w.forEach(x=>g+=box(x,Y,two?3.5:(RH-11)/2,11,3));r.s.forEach(x=>g+=box(x,Y,two?17:(RH-7)/2,two?5.5:7,3.5))});
   const sw=(c,h=9,o=1)=>`<svg width="24" height="12" aria-hidden="true"><rect x="1" y="${(12-h)/2}" width="22" height="${h}" rx="3" fill="var(${c})" fill-opacity="${o}"/></svg>`;
-  const leg=[...(wlay.w?Object.values(WKIND).map(([n,d,c])=>[sw(c),`<b>${n}:</b> ${d}`]):[]),...(wlay.w?[[sw('--k-record',9,.45),'<b>Paler:</b> The passage names no writer, and this one is the most likely.']]:[]),...(wlay.s?[[sw('--k-ruler',6),'<b>Speaking:</b> A speech or prayer of three or more verses.']]:[])];
+  const leg=[...(wlay.w?Object.values(WKIND).map(([n,d,c])=>[sw(c),`<b>${n}:</b> ${d}`]):[]),...(wlay.w?[[sw('--w-retell',9,.55),'<b>Paler:</b> The passage names no writer, and this one is the most likely.']]:[]),...(wlay.s?[[sw('--w-speech',6),'<b>Speaking:</b> A speech or prayer of three or more verses.']]:[])];
   el.innerHTML=`<div class="gt"><div class="gtl" style="width:${LW}px;padding-top:${HH}px">${list.map(r=>r.h?`<div class="gl glg" style="height:${RH}px">${r.h}</div>`:`<div class="gl" style="height:${RH}px;padding:0 6px 0 12px"><button data-n="${esc(r.n)}">${esc(r.n)}</button></div>`).join('')}</div><div class="gtc"><svg width="${TW}" height="${H}" role="group" aria-label="Chart of writers and speakers, by book"><defs></defs>${g}</svg></div></div><div class="tlleg">${leg.map(([a,b])=>`<span>${a}<span style="display:inline">${b}</span></span>`).join('')}</div><p class="tlaxis">${wbook?'Each bar covers the verses it stands over.':'Books run in order, and longer books take more room. Tap the name of a book to open it by chapter.'}</p>`;
   el.querySelectorAll('.hit').forEach(h=>{const go=()=>wPick(h.dataset.k);h.addEventListener('click',go);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
   el.querySelectorAll('.wbk').forEach(h=>h.addEventListener('click',()=>{wbook=h.dataset.b;wsel=null;drawWriters()}));
